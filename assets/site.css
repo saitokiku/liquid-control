@@ -738,7 +738,7 @@ main { display: block; }
   3%, 25% { opacity: 1; }
   28%, 100% { opacity: 0; }
 }
-.stick-pause {
+.stick-pause, .hw-pause {
   position: absolute;
   top: 0;
   right: 0;
@@ -786,6 +786,7 @@ p.fcc { margin-top: 16px; max-width: 46em; padding: 10px 14px; border-left: 3px 
 .get-body > p:first-child { margin-top: 14px; }
 .get-item .actions { margin-top: 24px; }
 .get-item .fine { margin-top: 12px; color: var(--text-2); font-size: 14px; }
+.get-art { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 12px; }
 .steps { margin-top: 12px; padding-left: 1.4em; max-width: 46em; color: var(--text-2); }
 .steps li { padding-left: .2em; }
 .steps li + li { margin-top: 8px; }
@@ -814,18 +815,93 @@ p.fcc { margin-top: 16px; max-width: 46em; padding: 10px 14px; border-left: 3px 
 .prose li + li, .prose li > ul { margin-top: 8px; }
 .prose code { overflow-wrap: anywhere; }
 .table-wrap { overflow-x: auto; }
-.prose table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
-.prose th, .prose td { padding: 12px 12px 12px 0; border-top: .5px solid var(--edge); text-align: left; vertical-align: top; }
-.prose thead th { border-top: 0; color: var(--text-2); font-size: 13px; font-weight: 600; }
-.prose tbody th { font-weight: 600; }
+.prose table, .hw-compare table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.prose th, .prose td, .hw-compare th, .hw-compare td {
+  padding: 12px 12px 12px 0;
+  border-top: .5px solid var(--edge);
+  text-align: left;
+  vertical-align: top;
+}
+.prose thead th, .hw-compare thead th { border-top: 0; color: var(--text-2); font-size: 13px; font-weight: 600; }
+.prose tbody th, .hw-compare tbody th { font-weight: 600; }
 
 /* A narrow screen reads each row of a table as a short block, each cell under its column's name. */
 @media (max-width: 640px) {
-  .prose table, .prose tbody, .prose tr, .prose th, .prose td { display: block; }
-  .prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .prose tr { padding: 14px 0; border-top: .5px solid var(--edge); }
-  .prose tbody th, .prose td { padding: 4px 0 0; border: 0; }
-  .prose td::before { content: attr(data-label); display: block; color: var(--text-2); font-size: 13px; font-weight: 600; }
+  .prose table, .prose tbody, .prose tr, .prose th, .prose td,
+  .hw-compare table, .hw-compare tbody, .hw-compare tr, .hw-compare th, .hw-compare td { display: block; }
+  .prose thead, .hw-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prose tr, .hw-compare tr { padding: 14px 0; border-top: .5px solid var(--edge); }
+  .prose tbody th, .prose td, .hw-compare tbody th, .hw-compare td { padding: 4px 0 0; border: 0; }
+  .prose td::before, .hw-compare td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+/* The Stick page: one card per device laid out like the home page's Stick used to be, and a comparison. */
+.stick-art > img { display: block; width: 100%; height: auto; }
+.hw-list { display: grid; gap: 16px; }
+.hw-compare h2 { font-size: clamp(26px, 1.2vw + 20px, 34px); font-weight: 700; }
+.hw-compare .table-wrap { margin-top: 16px; }
+.hw-compare .fine { margin-top: 12px; color: var(--text-2); font-size: 14px; }
+
+/* The Stick page's hero: the Stick floats over its shadow, which stays on the floor, and its status light breathes.
+   site.js starts it (.moving) and shows a Pause button (WCAG 2.2.2); without the script, or with Reduce Motion, it
+   stands still. */
+.hw-hero-band { display: grid; gap: 16px; align-items: center; padding-top: clamp(32px, 5vw, 72px); margin-bottom: clamp(24px, 4vw, 56px); }
+.hw-hero-text h1 { font-size: clamp(40px, 3.6vw + 22px, 72px); font-weight: 700; letter-spacing: -.03em; line-height: 1.03; }
+.hw-hero-text .lead { margin-top: 18px; max-width: 30em; color: var(--text-2); font-size: clamp(19px, .5vw + 16px, 23px); }
+.hw-hero-text .actions { margin-top: 28px; }
+.hw-hero-text .fine { margin-top: 16px; max-width: 34em; color: var(--text-2); font-size: 14px; }
+.hw-stage { position: relative; margin: 0; }
+.hw-stage::before { content: ""; display: block; aspect-ratio: 1400 / 870; }
+.hw-stage > img, .hw-float { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1400 / 870; height: auto; }
+.hw-float img { display: block; width: 100%; height: auto; }
+.hw-led {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 175, 255, .6), rgba(90, 175, 255, 0) 68%);
+  transform: translate(-50%, -50%);
+  opacity: .45;
+  pointer-events: none;
+}
+.hw-stage figcaption { margin-top: 4px; color: var(--text-2); font-size: 13px; text-align: center; }
+.hw-figure { margin: 0 0 8px; }
+.hw-figure img { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto; }
+.hw-figure figcaption { margin-top: 4px; color: var(--text-2); font-size: 13px; text-align: center; }
+@media (min-width: 900px) {
+  .hw-hero-band { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hw-hero-text, .hw-stage { animation: hw-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .hw-stage { animation-delay: .12s; }
+  .hw-stage.moving .hw-float { animation: hw-float 7s ease-in-out infinite; }
+  .hw-stage.moving .hw-shadow { animation: hw-shadow 7s ease-in-out infinite; }
+  .hw-stage.moving .hw-led { animation: hw-led 3.5s ease-in-out infinite; }
+  .hw-stage.paused .hw-float, .hw-stage.paused .hw-shadow, .hw-stage.paused .hw-led { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw-pause { display: none; }
+}
+@keyframes hw-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes hw-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.4%); } }
+@keyframes hw-shadow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .7; transform: scale(.975); } }
+@keyframes hw-led { 0%, 100% { opacity: .3; } 50% { opacity: .95; } }
+
+/* Home: the three devices side by side, each linking to its part of the Stick page. */
+.hw-grid { display: grid; gap: 16px; }
+.hw-card img { display: block; width: 100%; height: auto; margin-bottom: 8px; }
+.hw-card h3 a { color: inherit; text-decoration: none; }
+.hw-card h3 a:hover { text-decoration: underline; }
+.hw-card .hw-price { margin-top: 12px; color: var(--text); font-size: 15px; font-weight: 600; }
+p.hw-fcc { margin-top: 20px; }
+@media (min-width: 860px) {
+  .hw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* 404 */

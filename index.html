@@ -23,10 +23,10 @@
   <link rel="canonical" href="https://saitokiku.github.io/liquid-control/">
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
-  <link rel="stylesheet" href="assets/site.css?v=b42fe100">
+  <link rel="stylesheet" href="assets/site.css?v=b0b0c824">
   <!-- demo.js runs first because it shows Try it here, and site.js lights each piece of glass from where it sits. -->
   <script src="assets/demo.js?v=0055e276" defer></script>
-  <script src="assets/site.js?v=db268793" defer></script>
+  <script src="assets/site.js?v=abb7f24c" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
       <ul class="nav-links">
         <li><a href="#features">Features</a></li>
         <li><a href="#works">Works with</a></li>
-        <li><a href="#stick">The Stick</a></li>
+        <li><a href="stick/">The Stick</a></li>
         <li><a href="support/">Support</a></li>
       </ul>
       <a class="btn btn-primary btn-small" href="get/">Get it</a>
@@ -203,56 +203,52 @@
           <div>
             <h3>Anything with a USB port</h3>
             <p class="brands">Older TVs, game consoles, locked-down PCs</p>
-            <p>Plug in <a href="#stick">the Stick</a> and it types what your phone sends. It’s on pre-order, and its
-              delivery depends on FCC equipment authorization.</p>
+            <p>Plug in <a href="stick/">a Stick</a> and it types what your phone sends. The first ones are on
+              pre-order, and their delivery depends on FCC equipment authorization.</p>
           </div>
         </article>
       </div>
     </section>
 
     <section class="section wrap" id="stick" aria-labelledby="stick-title">
-      <div class="stick glass">
-        <figure class="stick-art">
-          <div class="stick-renders" role="img" aria-label="The Liquid Control Stick: a clear USB stick with a small screen. The screen cycles through Liquid Control, a six-digit pairing code to compare with your phone’s, a phone connected to a Mac, and a watch and a phone connected to a PC.">
-            <img src="assets/stick-1-start-980.webp" srcset="assets/stick-1-start-980.webp 980w, assets/stick-1-start.webp 1400w"
-              sizes="(min-width: 860px) 444px, calc(100vw - 80px)" width="1400" height="870" alt="" loading="lazy" decoding="async">
-            <img src="assets/stick-2-pair-980.webp" srcset="assets/stick-2-pair-980.webp 980w, assets/stick-2-pair.webp 1400w"
-              sizes="(min-width: 860px) 444px, calc(100vw - 80px)" width="1400" height="870" alt="" loading="lazy" decoding="async">
-            <img src="assets/stick-3-connected-980.webp" srcset="assets/stick-3-connected-980.webp 980w, assets/stick-3-connected.webp 1400w"
-              sizes="(min-width: 860px) 444px, calc(100vw - 80px)" width="1400" height="870" alt="" loading="lazy" decoding="async">
-            <img src="assets/stick-4-two-980.webp" srcset="assets/stick-4-two-980.webp 980w, assets/stick-4-two.webp 1400w"
-              sizes="(min-width: 860px) 444px, calc(100vw - 80px)" width="1400" height="870" alt="" loading="lazy" decoding="async">
-          </div>
-          <button type="button" class="stick-pause" hidden>Pause</button>
-          <figcaption>A render: LilyGO’s T-Dongle-S3 with the screens our firmware will show.</figcaption>
-        </figure>
-        <div>
-          <p class="eyebrow">Pre-order</p>
-          <h2 id="stick-title">The Liquid Control Stick</h2>
-          <p>A small USB receiver for computers that can’t pair over Bluetooth. Plug it in, and it types what your
-            phone sends as a USB keyboard and mouse.</p>
-          <ul>
-            <li>Pairs once, with a code you check on both screens. After that, everything it gets is encrypted.</li>
-            <li>No network connection, and it keeps nothing you type.</li>
-          </ul>
-          <p>Its firmware is written, but it hasn’t run on a Stick yet, so how it pairs may still change before it
-            ships.</p>
-          <p class="fcc"><strong>Pre-orders and the FCC:</strong> The Stick is subject to the FCC’s rules, and delivery
-            depends on it completing FCC equipment authorization: nothing ships before then. FCC rules don’t address
-            consumer protection, contract or other federal or state law, which still apply to your order. If
-            authorization isn’t granted, every pre-order is refunded in full, and you can cancel yours for a full refund
-            any time before it ships.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="https://buy.stripe.com/fZu8wR2SpabLe6BgTB33W00">Pre-order, $34.99</a>
-          </div>
-          <p class="fine">$34.99 plus sales tax, up to 5 an order, US addresses only, free shipping; it ships in
-            February 2027. You’re charged in full when you order: Stripe takes the payment, and your receipt and card
-            statement show Kaizenedu.net. To cancel, reply to your receipt. Not ready to pay? <a href="https://github.com/saitokiku/liquid-control/issues/new?template=stick.yml">Get notified</a> instead: a short form on GitHub,
-            where your GitHub name is public.</p>
-          <p class="fine">Coming later: <a href="get/#stick-ir">the Stick with IR</a>, which works TVs and boxes that
-            only take a remote, and <a href="get/#ir-cable">the IR cable</a>, which does it straight from your phone.</p>
-        </div>
+      <div class="section-head">
+        <h2 id="stick-title">The Sticks and the IR cable</h2>
+        <p>For a computer that can’t pair over Bluetooth, and a TV or box that only listens to a remote.</p>
       </div>
+      <div class="hw-grid">
+        <article class="card glass hw-card">
+          <img src="assets/stick-ir-980.webp" srcset="assets/stick-ir-980.webp 980w, assets/stick-ir.webp 1400w"
+            sizes="(min-width: 860px) 360px, calc(100vw - 80px)" width="1400" height="870" loading="lazy" decoding="async"
+            alt="A render of the Stick with IR: a dark USB stick with a USB-A plug, a USB-C plug, a blue status light and a 3.5 mm jack on its side.">
+          <p class="eyebrow">Refundable deposit</p>
+          <h3><a href="stick/#stick-ir">The Stick with IR</a></h3>
+          <p>Our own Stick. It types what your phone sends into any computer or TV over USB-A or USB-C, and its four
+            infrared LEDs work the TVs and boxes that only take a remote.</p>
+          <p class="hw-price">$49.99 · $5 deposit to hold one · in development</p>
+        </article>
+        <article class="card glass hw-card">
+          <img src="assets/ir-cable-980.webp" srcset="assets/ir-cable-980.webp 980w, assets/ir-cable.webp 1400w"
+            sizes="(min-width: 860px) 360px, calc(100vw - 80px)" width="1400" height="870" loading="lazy" decoding="async"
+            alt="A render of the IR cable: a 3.5 mm plug, a black cable and a small emitter head with two infrared LEDs.">
+          <p class="eyebrow">Coming soon</p>
+          <h3><a href="stick/#ir-cable">The IR cable</a></h3>
+          <p>Two infrared LEDs on a 3.5 mm plug. Plug it into your phone, through Apple’s headphone adapter on an iPhone,
+            and your phone works the TV by infrared. It fits the Stick with IR’s jack too.</p>
+          <p class="hw-price">$9.99 · coming soon</p>
+        </article>
+        <article class="card glass hw-card">
+          <img src="assets/stick-3-connected-980.webp" srcset="assets/stick-3-connected-980.webp 980w, assets/stick-3-connected.webp 1400w"
+            sizes="(min-width: 860px) 360px, calc(100vw - 80px)" width="1400" height="870" loading="lazy" decoding="async"
+            alt="A render of a beta Stick: LilyGO’s T-Dongle-S3, a clear USB stick with a small screen showing a phone connected to a Mac.">
+          <p class="eyebrow">Pre-order</p>
+          <h3><a href="stick/#beta">The Stick, beta units</a></h3>
+          <p>The first Sticks, for early testers: LilyGO’s T-Dongle-S3 running our firmware, with a small screen for
+            the pairing code. It types what your phone sends over USB-A; no infrared.</p>
+          <p class="hw-price">$34.99 · ships February 2027</p>
+        </article>
+      </div>
+      <p class="fcc hw-fcc"><strong>The FCC:</strong> The Sticks are subject to the FCC’s rules, and none is sold or
+        delivered before it completes FCC equipment authorization. <a href="stick/">Prices, deposits and refunds</a>.</p>
     </section>
 
     <section class="section wrap" id="get" aria-labelledby="get-title">

@@ -62,11 +62,25 @@
 // (site.css). Without it, the Connected screen shows, still, and the button stays hidden.
 (() => {
   const renders = document.querySelector(".stick-renders");
-  const button = document.querySelector(".stick-pause");
+  const button = renders && renders.parentElement.querySelector(".stick-pause");
   if (!renders || !button) return;
   renders.classList.add("cycling");
   button.addEventListener("click", () => {
     const paused = renders.classList.toggle("paused");
+    button.textContent = paused ? "Play" : "Pause";
+  });
+  button.hidden = false;
+})();
+
+// The Stick page's hero floats the Stick and lets its light breathe only once this script starts it, with a button
+// that stops it (site.css). Without it, the Stick stands still and the button stays hidden.
+(() => {
+  const stage = document.querySelector(".hw-stage");
+  const button = stage && stage.querySelector(".hw-pause");
+  if (!stage || !button) return;
+  stage.classList.add("moving");
+  button.addEventListener("click", () => {
+    const paused = stage.classList.toggle("paused");
     button.textContent = paused ? "Play" : "Pause";
   });
   button.hidden = false;
