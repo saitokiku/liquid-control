@@ -1,6 +1,6 @@
 # Reporting a security problem
 
-If you find a security problem in Liquid Control, such as a way into its pairing or its encrypted Bluetooth link, or
+If you find a security problem in Handspan, such as a way into its pairing or its encrypted Bluetooth link, or
 to the passwords and codes it types, please don't open an issue about it: issues here are public.
 
 Report it privately instead. On this repository's Security tab, choose Report a vulnerability, or go straight to

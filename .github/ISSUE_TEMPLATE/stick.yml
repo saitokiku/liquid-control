@@ -1,5 +1,5 @@
 name: Get notified about the Stick
-description: Hear when there's news about the Liquid Control Stick, the USB receiver for computers that can't pair over Bluetooth.
+description: Hear when there's news about the Handspan Stick, the USB receiver for computers that can't pair over Bluetooth.
 title: "Stick: notify me"
 labels: ["stick"]
 body:

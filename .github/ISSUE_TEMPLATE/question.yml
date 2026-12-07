@@ -1,5 +1,5 @@
 name: Ask a question
-description: How to do something with Liquid Control, or whether it can.
+description: How to do something with Handspan, or whether it can.
 labels: ["question"]
 body:
   - type: markdown
