@@ -1,6 +1,7 @@
 # Handspan
 
-The website of Handspan, at https://saitokiku.github.io/liquid-control/.
+The website of Handspan, at https://saitokiku.github.io/liquid-control/ (GitHub Pages) and
+https://handspan-self.vercel.app/ (Vercel).
 
 Handspan turns your iPhone, Apple Watch or Android phone into the trackpad, keyboard and remote for your Mac, PC,
 iPad and TV. This repository holds the site and, in its Releases, the downloads. The apps' source code is
@@ -11,15 +12,20 @@ private.
 - Security problems: report them privately, as https://github.com/saitokiku/liquid-control/security/policy says
 - Privacy policy: https://saitokiku.github.io/liquid-control/privacy/
 
-The site is plain HTML and CSS with a few lines of JavaScript, served by GitHub Pages from `main` with no build step.
-It has no analytics and no cookies, and loads nothing from anywhere else.
+The site is plain HTML and CSS with a few lines of JavaScript, served from `main` with no build step by GitHub Pages
+and by Vercel. It has no analytics and no cookies, and loads nothing from anywhere else. GitHub Pages serves it under
+`/liquid-control/`, Vercel at the root of its address: `vercel.json` sends a `/liquid-control/` link (404.html's)
+there, adds the trailing slash Pages adds, and sets the security headers (a Content-Security-Policy that allows only
+the site's own files, plus inline `style=` for the TV tiles and the Stick's LED). `.vercelignore` keeps this README,
+`.github` and Pages' `.nojekyll` out of Vercel's copy.
 
 Browsers keep what GitHub Pages serves for up to 10 minutes, so the pages load `assets/site.css`, `site.js` and
 `demo.js` with `?v=` set to the first 8 hex digits of the file's SHA-256 (`sha256sum assets/site.css | cut -c1-8`).
 When you change one of them, change its `?v=` on every page that loads it, so a changed page doesn't arrive with the
 old file.
 
-Nothing checks a push here: GitHub Pages publishes `main` as it is. The site's checks are in the apps' repository, so
+Nothing checks a push here: GitHub Pages publishes `main` as it is, and so does Vercel (to production; every other
+branch gets a preview behind a Vercel login). The site's checks are in the apps' repository, so
 before you commit, run them from its folder with this repository cloned beside it:
 
 - `node tools/site-check.mjs ../liquid-control`: links and their anchors, alt text, what loads from where, no email
