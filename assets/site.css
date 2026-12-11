@@ -792,7 +792,10 @@ p.fcc { margin-top: 16px; max-width: 46em; padding: 10px 14px; border-left: 3px 
 .steps li + li { margin-top: 8px; }
 .steps li::marker { color: var(--text); font-weight: 600; }
 .sha { margin-top: 16px; color: var(--text-2); font-size: 15px; }
-.sha code { word-break: break-all; color: var(--text); }
+/* The hash keeps together, in a box of its own: both halves on one line where there's room, and where there isn't,
+   two whole lines of 32 (get/index.html has it in two halves for that), not a line and a stray digit. */
+.sha code { display: inline-block; word-break: break-all; color: var(--text); }
+.sha code span { display: inline-block; }
 
 @media (min-width: 900px) {
   .get-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); column-gap: 48px; }
@@ -905,7 +908,11 @@ p.hw-fcc { margin-top: 20px; }
 }
 
 /* 404 */
-.notfound { display: grid; justify-items: start; align-content: center; min-height: 56vh; padding-top: 48px; }
+/* One window tall when its words fit: the header, the message and the footer stack in a column as tall as the
+   window (svh: with the browser's bars showing), and the message takes what the other two leave. A fixed share
+   of the window for the message ran the page 51 px past an iPhone's window, so it scrolled by a sliver. */
+body.one-window { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.notfound { display: grid; justify-items: start; align-content: center; flex: 1 0 auto; padding-top: 48px; }
 .notfound h1 { font-size: clamp(36px, 2.8vw + 24px, 58px); font-weight: 700; }
 .notfound > p:not(.eyebrow) { margin-top: 16px; color: var(--text-2); font-size: 20px; }
 .notfound .actions { margin-top: 32px; }
