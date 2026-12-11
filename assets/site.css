@@ -1,9 +1,10 @@
 /* Handspan: the website's look.
    The app's spectral glass: flat system backgrounds, translucent glass with a hairline, and one sun on the right edge,
-   two thirds up, whose light catches each glass rim from its own angle: white in the middle, a faint warm side and a
-   faint cool side, and the light that passes through landing on the far edge with the same thin split.
-   No web fonts, no images from anywhere else. assets/site.js aims each rim at the sun; without it they keep the angle
-   set here. */
+   two thirds up. The sun shows as a soft bloom on the page, and every piece of glass is lit from its side: the rim
+   that faces it is bright where the light strikes and cools as it fades along the edge, the face has a faint sheen,
+   and what passes through lands, much fainter, on the far rim. One light, one direction, on everything.
+   No web fonts, no images from anywhere else. assets/site.js tells each piece where the sun is from where it sits;
+   without it they keep the angle set here. */
 
 /* ---------- Tokens ---------- */
 
@@ -22,20 +23,16 @@
   --edge: rgba(60, 60, 67, .29);
   --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 16px rgba(0, 0, 0, .07);
   --blend: normal;
-  /* The light on the rims: the app's Natural strength (0.6) at about 0.85 of the sun's reach, softer in light mode
-     (white glass on a light page shows colour as dirt). From the warm #FFA774 and #FFDC99 and the cool #A4E0FF and
-     #A1AEFF below. */
-  --hi: rgba(255, 255, 255, .72);
-  --hi-2: rgba(255, 255, 255, .32);
-  --fr-w1: rgba(255, 167, 116, .21);
-  --fr-w2: rgba(255, 220, 153, .17);
-  --fr-c1: rgba(164, 224, 255, .17);
-  --fr-c2: rgba(161, 174, 255, .21);
-  --ca-w1: rgba(255, 167, 116, .19);
-  --ca-w2: rgba(255, 220, 153, .15);
-  --ca-hi: rgba(255, 255, 255, .22);
-  --ca-c1: rgba(164, 224, 255, .15);
-  --ca-c2: rgba(161, 174, 255, .19);
+  /* The light. On a light page it is white only: white glass on a light page shows colour as dirt. --rim-1 to
+     --rim-3 run along the rim from where the light strikes to where it gives out; --rim-far is what lands on the far
+     rim; --sheen is the lit face; --sun-1 and --sun-2 are the bloom on the page, core and halo. */
+  --rim-1: rgba(255, 255, 255, .95);
+  --rim-2: rgba(255, 255, 255, .6);
+  --rim-3: rgba(255, 255, 255, .22);
+  --rim-far: rgba(255, 255, 255, .3);
+  --sheen: rgba(255, 255, 255, .28);
+  --sun-1: rgba(255, 255, 255, .85);
+  --sun-2: rgba(255, 255, 255, .4);
 
   /* The same in both themes. */
   --warm-1: #FFA774;
@@ -70,17 +67,15 @@
     --edge: rgba(235, 235, 245, .3);
     --shadow: 0 6px 18px rgba(0, 0, 0, .6);
     --blend: plus-lighter;
-    --hi: rgba(255, 255, 255, .77);
-    --hi-2: rgba(255, 255, 255, .43);
-    --fr-w1: rgba(255, 167, 116, .28);
-    --fr-w2: rgba(255, 220, 153, .23);
-    --fr-c1: rgba(164, 224, 255, .23);
-    --fr-c2: rgba(161, 174, 255, .28);
-    --ca-w1: rgba(255, 167, 116, .26);
-    --ca-w2: rgba(255, 220, 153, .2);
-    --ca-hi: rgba(255, 255, 255, .3);
-    --ca-c1: rgba(164, 224, 255, .2);
-    --ca-c2: rgba(161, 174, 255, .26);
+    /* In the dark the light has its colour: warm where it strikes (from #FFDC99), cool where it gives out and on
+       the far rim (from #A4E0FF and #A1AEFF). */
+    --rim-1: rgba(255, 244, 226, .82);
+    --rim-2: rgba(255, 255, 255, .4);
+    --rim-3: rgba(190, 216, 255, .15);
+    --rim-far: rgba(161, 174, 255, .2);
+    --sheen: rgba(255, 255, 255, .05);
+    --sun-1: rgba(255, 190, 132, .15);
+    --sun-2: rgba(132, 150, 255, .07);
   }
 }
 
@@ -152,13 +147,17 @@ code { font-family: var(--mono); font-size: .9em; }
 
 /* ---------- Glass ---------- */
 
-/* Fill, blur, hairline and shadow; then the light: ::before is the highlight facing the sun (white, with the warm and
-   cool split on its shoulders), ::after the caustic on the far edge. Both are thin rings, masked to the rim. */
+/* Fill, blur, hairline and shadow; then the light. --sun-angle is where the sun is from this piece (degrees clockwise
+   from straight up; site.js measures it). --light holds it between 24° and 56°, so every piece is lit from above
+   and to the right, a little more from the side near the top of the page, and none from below. The face has a faint
+   sheen from that side; ::before is the rim that faces the light, a thin ring bright at the corner nearest the sun
+   and fading along both edges; ::after is the far rim, where what passes through lands. */
 .glass {
-  --sun-angle: 60deg;
+  --sun-angle: 40deg;
+  --light: clamp(24deg, var(--sun-angle), 56deg);
   position: relative;
   isolation: isolate;
-  background: var(--glass);
+  background: linear-gradient(calc(var(--light) + 180deg), var(--sheen), transparent 48%), var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(1.7);
   backdrop-filter: blur(18px) saturate(1.7);
   box-shadow: inset 0 0 0 .5px var(--hair), var(--shadow);
@@ -179,21 +178,27 @@ code { font-family: var(--mono); font-size: .9em; }
 
 .glass::before {
   padding: 1.2px;
-  background:
-    conic-gradient(from calc(var(--sun-angle) - 180deg),
-      transparent 156deg, var(--fr-w1) 164deg, var(--fr-w2) 170deg, transparent 175deg,
-      transparent 185deg, var(--fr-c1) 190deg, var(--fr-c2) 196deg, transparent 204deg),
-    conic-gradient(from calc(var(--sun-angle) - 180deg),
-      transparent 146deg, var(--hi-2) 170deg, var(--hi) 180deg, var(--hi-2) 190deg, transparent 214deg);
+  background: linear-gradient(calc(var(--light) + 180deg),
+    var(--rim-1) 0%, var(--rim-2) 22%, var(--rim-3) 50%, transparent 76%);
 }
 
 .glass::after {
-  padding: 1.8px;
-  filter: blur(.4px);
-  background:
-    conic-gradient(from var(--sun-angle),
-      transparent 150deg, var(--ca-w1) 160deg, var(--ca-w2) 168deg, var(--ca-hi) 176deg,
-      var(--ca-hi) 184deg, var(--ca-c1) 192deg, var(--ca-c2) 200deg, transparent 210deg);
+  padding: 1.2px;
+  background: linear-gradient(var(--light), var(--rim-far) 0%, transparent 30%);
+}
+
+/* The sun itself: a soft bloom on the right edge of the first screen, where site.js puts it. It scrolls away with
+   the page. */
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: max(100vh, 720px);
+  background: radial-gradient(ellipse 62% 58% at 100% 33%, var(--sun-1) 0%, var(--sun-2) 40%, transparent 72%);
+  pointer-events: none;
 }
 
 /* Solid glass, when Reduce Transparency or Increase Contrast asks for it: opaque, with an edge, never invisible;
@@ -206,7 +211,8 @@ code { font-family: var(--mono); font-size: .9em; }
     box-shadow: inset 0 0 0 1px var(--edge), var(--shadow);
   }
   .glass::before,
-  .glass::after { content: none; }
+  .glass::after,
+  body::before { content: none; }
 }
 
 @media (prefers-contrast: more) {
@@ -217,7 +223,8 @@ code { font-family: var(--mono); font-size: .9em; }
     box-shadow: inset 0 0 0 1px var(--edge-strong), var(--shadow);
   }
   .glass::before,
-  .glass::after { content: none; }
+  .glass::after,
+  body::before { content: none; }
 }
 
 /* ---------- Buttons ---------- */
