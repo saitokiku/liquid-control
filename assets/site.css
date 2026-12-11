@@ -25,12 +25,13 @@
   --blend: normal;
   /* The light. On a light page it is white only: white glass on a light page shows colour as dirt. --rim-1 to
      --rim-3 run along the rim from where the light strikes to where it gives out; --rim-far is what lands on the far
-     rim; --sheen is the lit face; --sun-1 and --sun-2 are the bloom on the page, core and halo. */
+     rim; --sheen is the lit face; --sun-1 and --sun-2 are the bloom on the page, core and halo. No sheen on a light
+     page: white fading into near-white has too few steps to fade through, and showed as faint stripes. */
   --rim-1: rgba(255, 255, 255, .95);
   --rim-2: rgba(255, 255, 255, .6);
   --rim-3: rgba(255, 255, 255, .22);
   --rim-far: rgba(255, 255, 255, .3);
-  --sheen: rgba(255, 255, 255, .28);
+  --sheen: rgba(255, 255, 255, 0);
   --sun-1: rgba(255, 255, 255, .85);
   --sun-2: rgba(255, 255, 255, .4);
 
