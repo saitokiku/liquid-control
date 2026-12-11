@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         **Issues are public. Don't include passwords, emails or anything personal.**
-        The IR cable isn't on sale yet, and [Get it](https://saitokiku.github.io/liquid-control/get/#ir-cable) has the details. This form doesn't order one. Submit it and GitHub will notify you when this issue gets the news. Your GitHub name is public here, and we ask for no email.
+        The IR cable isn't on sale yet, and [Get it](https://www.handspan.io/get/#ir-cable) has the details. This form doesn't order one. Submit it and GitHub will notify you when this issue gets the news. Your GitHub name is public here, and we ask for no email.
   - type: dropdown
     id: phone
     attributes:

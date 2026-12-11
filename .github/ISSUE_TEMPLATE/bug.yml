@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         **Issues are public. Don't include passwords, emails or anything personal.**
-        Common questions are answered in the [FAQ](https://saitokiku.github.io/liquid-control/support/#faq).
+        Common questions are answered in the [FAQ](https://www.handspan.io/support/#faq).
   - type: textarea
     id: what
     attributes:

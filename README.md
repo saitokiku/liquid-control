@@ -1,35 +1,37 @@
 # Handspan
 
-The website of Handspan, at https://saitokiku.github.io/liquid-control/ (GitHub Pages) and
-https://handspan-self.vercel.app/ (Vercel).
+The website of Handspan, at https://www.handspan.io/ (served by Vercel; handspan.io forwards to it). Its first
+address, https://saitokiku.github.io/liquid-control/, forwards there too: apps already installed open it.
 
 Handspan turns your iPhone, Apple Watch or Android phone into the trackpad, keyboard and remote for your Mac, PC,
 iPad and TV. This repository holds the site and, in its Releases, the downloads. The apps' source code is
 private.
 
-- Get it: https://saitokiku.github.io/liquid-control/get/
+- Get it: https://www.handspan.io/get/
 - Support and questions: https://github.com/saitokiku/liquid-control/issues/new/choose (issues are public)
 - Security problems: report them privately, as https://github.com/saitokiku/liquid-control/security/policy says
-- Privacy policy: https://saitokiku.github.io/liquid-control/privacy/
+- Privacy policy: https://www.handspan.io/privacy/
 
-The site is plain HTML and CSS with a few lines of JavaScript, served with no build step by GitHub Pages and by
-Vercel. It has no analytics and no cookies, and loads nothing from anywhere else. GitHub Pages serves it under
-`/liquid-control/`, Vercel at the root of its address: `vercel.json` sends a `/liquid-control/` link (404.html's)
-there, adds the trailing slash Pages adds, and sets the security headers (a Content-Security-Policy that allows only
-the site's own files, plus inline `style=` for the TV tiles and the Stick's LED). Only a path of lowercase letters,
+The site is plain HTML and CSS with a few lines of JavaScript, served with no build step by Vercel at the root of
+handspan.io. It has no analytics and no cookies, and loads nothing from anywhere else. The `CNAME` file names the
+domain to GitHub Pages, which then forwards every `saitokiku.github.io/liquid-control/…` address to it: **don't
+delete that file, or rename this repository or its account**, because installed apps open those addresses for the
+privacy policy and support. `vercel.json` sends a `/liquid-control/…` link on to the root as well, adds the trailing
+slash, and sets the security headers (a Content-Security-Policy that allows only the site's own files, plus inline
+`style=` for the TV tiles and the Stick's LED). Only a path of lowercase letters,
 digits and `._/-` is sent on, so a made-up address such as `/liquid-control//example.com` can't send a visitor to
 another site; name every file within those characters. Vercel matches `/stick/` and `/stick` as different paths, so
-each redirect is written for the path with its trailing slash. `.vercelignore` keeps this README, `.github` and
-Pages' `.nojekyll` out of Vercel's copy.
+each redirect is written for the path with its trailing slash. `.vercelignore` keeps this README, `.github`,
+Pages' `.nojekyll` and `CNAME` out of Vercel's copy.
 
-Browsers keep what GitHub Pages serves for up to 10 minutes, so the pages load `assets/site.css`, `site.js` and
+Browsers can keep a file for a while, so the pages load `assets/site.css`, `site.js` and
 `demo.js` with `?v=` set to the first 8 hex digits of the file's SHA-256 (`sha256sum assets/site.css | cut -c1-8`).
 When you change one of them, change its `?v=` on every page that loads it, so a changed page doesn't arrive with the
 old file.
 
-Nothing checks a push here: GitHub Pages publishes `main` as it is, and Vercel publishes its project's production
-branch the same way (Settings, Environments, Production; keep it `main`, so both addresses show the same site), with
-every other branch a preview behind a Vercel login. The site's checks are in the apps' repository, so
+Nothing checks a push here: Vercel publishes its project's production branch as it is (Settings, Environments,
+Production; keep it `main`), with every other branch a preview behind a Vercel login, and GitHub Pages rebuilds from
+`main` too, which keeps its forwarding in place. The site's checks are in the apps' repository, so
 before you commit, run them from its folder with this repository cloned beside it:
 
 - `node tools/site-check.mjs ../liquid-control`: links and their anchors, alt text, what loads from where, no email
