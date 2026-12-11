@@ -850,6 +850,9 @@ p.fcc { margin-top: 16px; max-width: 46em; padding: 10px 14px; border-left: 3px 
 .hw-compare h2 { font-size: clamp(26px, 1.2vw + 20px, 34px); font-weight: 700; }
 .hw-compare .table-wrap { margin-top: 16px; }
 .hw-compare .fine { margin-top: 12px; color: var(--text-2); font-size: 14px; }
+/* A board of your own: the comparison's card, with a few lines to read before its table. */
+.hw-own > p:not(.eyebrow):not(.fine) { max-width: 46em; }
+.hw-own .actions { margin-top: 20px; }
 
 /* The Stick page's hero: the Stick floats over its shadow, which stays on the floor, and its status light breathes.
    site.js starts it (.moving) and shows a Pause button (WCAG 2.2.2); without the script, or with Reduce Motion, it

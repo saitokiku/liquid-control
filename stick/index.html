@@ -23,7 +23,7 @@
   <link rel="canonical" href="https://saitokiku.github.io/liquid-control/stick/">
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
-  <link rel="stylesheet" href="../assets/site.css?v=67df66f3">
+  <link rel="stylesheet" href="../assets/site.css?v=f612b436">
   <script src="../assets/site.js?v=abb7f24c" defer></script>
 </head>
 <body>
@@ -168,7 +168,32 @@
             February 2027. You’re charged in full when you order: Stripe takes the payment, and your receipt and card
             statement show Kaizenedu.net. To cancel, reply to your receipt. Not ready to pay? <a href="https://github.com/saitokiku/liquid-control/issues/new?template=stick.yml">Get notified</a>
             instead: a short form on GitHub, where your GitHub name is public.</p>
+          <p class="fine">Have an ESP32-S3 board already? See <a href="#own-board">Use a board of your own</a>.</p>
         </div>
+      </section>
+
+      <section class="card glass hw-compare hw-own" id="own-board" aria-labelledby="own-title">
+        <p class="eyebrow">Not out yet</p>
+        <h2 id="own-title">Use a board of your own</h2>
+        <p>The Stick’s firmware runs on small ESP32-S3 boards that their makers sell. We’re getting it ready to hand
+          out: plug the board into a computer, open a page on this site in Chrome or Edge, and the page puts the
+          firmware on it. There’s no Stick to buy from us.</p>
+        <p>It comes out when it has run on every board in the list below and each build can be checked against the
+          one we released. One thing to know first: a board you flash yourself stays open. Anyone holding it can put
+          other firmware on it by cable, or read its pairings off it.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Board</th><th scope="col">What it is</th><th scope="col">Where it stands</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Waveshare ESP32-S3-GEEK</th><td data-label="What it is">A USB-A stick with a small screen for the pairing code</td><td data-label="Where it stands">Our firmware runs on it today</td></tr>
+          <tr><th scope="row">LilyGO T-Dongle-S3</th><td data-label="What it is">The beta Sticks’ board: USB-A, with a small screen</td><td data-label="Where it stands">Built for it, not yet run on one</td></tr>
+          <tr><th scope="row">Seeed Studio XIAO ESP32S3</th><td data-label="What it is">A thumbnail-sized board with a USB-C socket and no screen; it types the pairing code into the computer</td><td data-label="Where it stands">Built for it, not yet run on one</td></tr>
+          </tbody>
+        </table></div>
+        <div class="actions">
+          <a class="btn glass" href="https://github.com/saitokiku/liquid-control/issues/new?template=stick.yml">Get notified</a>
+        </div>
+        <p class="fine">Buying a board for this? Wait until its line says the firmware runs on it. We don’t sell these
+          boards and earn nothing from them. Get notified is a short form on GitHub, where your GitHub name is public.</p>
       </section>
 
       <section class="card glass hw-compare" id="compare" aria-labelledby="compare-title">
@@ -206,6 +231,7 @@
     </ul>
     <p>This site sets no cookies and runs no analytics.</p>
     <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them.</p>
+    <p>iPhone, iPad, Mac, Apple Watch, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, Google TV, Android TV, ChromeOS, Google Cast and Google Play are trademarks of Google LLC. Handspan isn’t affiliated with or endorsed by Apple or Google.</p>
     <p>© 2026 Manan Bhardwaj</p>
   </footer>
 </body>
