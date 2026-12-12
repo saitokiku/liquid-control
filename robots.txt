@@ -1,0 +1,34 @@
+# Handspan (https://www.handspan.io/)
+# Public documentation and product site: search engines and AI assistants are welcome.
+
+User-agent: *
+Allow: /
+
+# OpenAI (ChatGPT Search, user-triggered browsing, and training)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+Allow: /
+
+# Anthropic (Claude search, user-triggered fetches, and training)
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity (search index and user-triggered fetches)
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Google (Search / AI Overviews / AI Mode via Googlebot; Gemini training & grounding via Google-Extended)
+User-agent: Googlebot
+User-agent: Google-Extended
+Allow: /
+
+# Apple (Siri, Spotlight, Safari via Applebot; Apple Intelligence training via Applebot-Extended)
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.handspan.io/sitemap.xml
