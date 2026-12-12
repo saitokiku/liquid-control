@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://www.handspan.io/compare/">
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
-  <link rel="stylesheet" href="../assets/site.css?v=54a7cf6b">
+  <link rel="stylesheet" href="../assets/site.css?v=b0b616d9">
   <script src="../assets/site.js?v=abb7f24c" defer></script>
   <script type="application/ld+json">
   {
@@ -118,7 +118,7 @@
     <nav class="nav glass" aria-label="Main">
       <a class="brand" href="../"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
       <ul class="nav-links">
-        <li><a href="../#surfaces">Features</a></li>
+        <li><a href="../#surfaces">Surfaces</a></li>
         <li><a href="../stick/">The Stick</a></li>
         <li><a href="./" aria-current="page">Compare</a></li>
         <li><a href="../support/">Support</a></li>
@@ -129,12 +129,11 @@
 
   <main id="main" class="wrap">
     <div class="page-head">
-      <p class="eyebrow">Why Handspan</p>
       <h1>One free controller instead of four paid apps.</h1>
-      <p>Most remote apps charge weekly subscriptions for basic TV keys, bury features behind full-screen ads, or lock you to one desktop server. Handspan keeps every local software feature free forever—supported by optional USB and infrared hardware.</p>
+      <p>No weekly TV subscriptions, no full-screen ads, and no mandatory desktop servers. Optional hardware pays the bills.</p>
       <ul class="jump-pills" aria-label="Page sections">
-        <li><a href="#matrix">How it compares</a></li>
-        <li><a href="#guides">Guides &amp; alternatives</a></li>
+        <li><a href="#matrix">Comparison</a></li>
+        <li><a href="#guides">Guides</a></li>
         <li><a href="#use-cases">Use cases</a></li>
         <li><a href="#model">Why it’s free</a></li>
       </ul>
@@ -142,151 +141,134 @@
 
     <div class="hw-list">
       <section class="card glass hw-compare" id="matrix" aria-labelledby="matrix-title">
-        <p class="eyebrow">Architecture comparison</p>
-        <h2 id="matrix-title">Handspan vs. typical remote categories</h2>
+        <h2 id="matrix-title">Handspan vs. remote categories</h2>
         <div class="table-wrap"><table>
           <thead>
             <tr>
               <th scope="col">Capability</th>
               <th scope="col" class="col-handspan">Handspan</th>
-              <th scope="col">Typical TV remote apps</th>
-              <th scope="col">Desktop-server mouse apps</th>
-              <th scope="col">Paid macro deck apps</th>
+              <th scope="col">TV remote apps</th>
+              <th scope="col">Server mouse apps</th>
+              <th scope="col">Macro deck apps</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Software price</th>
+              <th scope="row">Price</th>
               <td data-label="Handspan" class="col-handspan">Free forever ($0)</td>
-              <td data-label="Typical TV remote apps">Often $4.99–$6.99/week or ad-supported</td>
-              <td data-label="Desktop-server mouse apps">Freemium or $10–$40 paid upgrades</td>
-              <td data-label="Paid macro deck apps">Monthly subscription or $14–$50 license</td>
+              <td data-label="TV remote apps">$5–$7/week or ads</td>
+              <td data-label="Server mouse apps">$10–$40 upgrades</td>
+              <td data-label="Macro deck apps">Monthly or $14–$50</td>
             </tr>
             <tr>
-              <th scope="row">Ads, tracking &amp; accounts</th>
+              <th scope="row">Ads &amp; accounts</th>
               <td data-label="Handspan" class="col-handspan">None. Zero servers.</td>
-              <td data-label="Typical TV remote apps">Full-screen ads &amp; analytics SDKs common</td>
-              <td data-label="Desktop-server mouse apps">Accounts or telemetry often included</td>
-              <td data-label="Paid macro deck apps">Cloud accounts often required for sync</td>
+              <td data-label="TV remote apps">Ads &amp; tracking common</td>
+              <td data-label="Server mouse apps">Often telemetry</td>
+              <td data-label="Macro deck apps">Cloud sync account</td>
             </tr>
             <tr>
-              <th scope="row">Driverless Mac, PC &amp; iPad</th>
-              <td data-label="Handspan" class="col-handspan">Yes (Bluetooth keyboard &amp; mouse, nothing installed)</td>
-              <td data-label="Typical TV remote apps">No</td>
-              <td data-label="Desktop-server mouse apps">Usually requires installing a desktop server</td>
-              <td data-label="Paid macro deck apps">Requires desktop server software</td>
+              <th scope="row">Mac, PC &amp; iPad</th>
+              <td data-label="Handspan" class="col-handspan">Direct Bluetooth HID</td>
+              <td data-label="TV remote apps">No</td>
+              <td data-label="Server mouse apps">Needs PC server</td>
+              <td data-label="Macro deck apps">Needs PC server</td>
             </tr>
             <tr>
-              <th scope="row">Smart TVs &amp; speakers</th>
-              <td data-label="Handspan" class="col-handspan">Roku, Google TV, LG, Samsung, Sonos, Cast &amp; IR</td>
-              <td data-label="Typical TV remote apps">TV brands only (often split per brand)</td>
-              <td data-label="Desktop-server mouse apps">No</td>
-              <td data-label="Paid macro deck apps">No</td>
+              <th scope="row">TVs &amp; speakers</th>
+              <td data-label="Handspan" class="col-handspan">Roku, Google, LG, Samsung, Sonos, IR</td>
+              <td data-label="TV remote apps">Split per brand</td>
+              <td data-label="Server mouse apps">No</td>
+              <td data-label="Macro deck apps">No</td>
             </tr>
             <tr>
-              <th scope="row">Custom Deck &amp; QR scanner</th>
-              <td data-label="Handspan" class="col-handspan">Built in, open local JSON profiles</td>
-              <td data-label="Typical TV remote apps">No</td>
-              <td data-label="Desktop-server mouse apps">Limited or paid add-on</td>
-              <td data-label="Paid macro deck apps">Core feature, usually proprietary format</td>
+              <th scope="row">Custom Deck &amp; QR</th>
+              <td data-label="Handspan" class="col-handspan">Built in, open JSON</td>
+              <td data-label="TV remote apps">No</td>
+              <td data-label="Server mouse apps">Paid add-on</td>
+              <td data-label="Macro deck apps">Proprietary</td>
             </tr>
             <tr>
-              <th scope="row">Gamepad &amp; physical grip pass-through</th>
-              <td data-label="Handspan" class="col-handspan">Landscape touch + Kishi/Backbone pass-through + tilt steering</td>
-              <td data-label="Typical TV remote apps">No</td>
-              <td data-label="Desktop-server mouse apps">Rare; virtual driver required on PC</td>
-              <td data-label="Paid macro deck apps">No</td>
+              <th scope="row">Gamepad &amp; grips</th>
+              <td data-label="Handspan" class="col-handspan">Touch, Kishi/Backbone, tilt</td>
+              <td data-label="TV remote apps">No</td>
+              <td data-label="Server mouse apps">Rare</td>
+              <td data-label="Macro deck apps">No</td>
             </tr>
             <tr>
-              <th scope="row">Optional USB &amp; IR hardware</th>
-              <td data-label="Handspan" class="col-handspan">Handspan Stick (USB-A/C, IR, console typing)</td>
-              <td data-label="Typical TV remote apps">No</td>
-              <td data-label="Desktop-server mouse apps">Occasionally single-OS dongles</td>
-              <td data-label="Paid macro deck apps">Dedicated desk hardware ($150+)</td>
+              <th scope="row">Hardware</th>
+              <td data-label="Handspan" class="col-handspan">Optional Stick &amp; IR</td>
+              <td data-label="TV remote apps">No</td>
+              <td data-label="Server mouse apps">Rare</td>
+              <td data-label="Macro deck apps">$150+ desk pads</td>
             </tr>
           </tbody>
         </table></div>
-        <p class="fine">Comparison reflects typical public pricing and architecture across consumer remote-control app categories. Every Handspan feature listed runs strictly on your own devices and local network.</p>
       </section>
 
       <section id="guides" class="section" aria-labelledby="guides-title">
         <div class="section-head">
-          <p class="eyebrow">Side-by-side &amp; setup deep dives</p>
-          <h2 id="guides-title">Detailed guides &amp; alternatives</h2>
-          <p>Explore honest head-to-head comparisons and direct setup guides for your exact workflow.</p>
+          <h2 id="guides-title">Guides and alternatives.</h2>
         </div>
         <div class="grid-3">
           <article class="card glass">
-            <p class="eyebrow">Alternative</p>
             <h3><a href="../alternatives/unified-remote/">Unified Remote alternative</a></h3>
-            <p>Driverless Bluetooth HID with no desktop server daemon, zero ads, and built-in TV, speaker, and Watch control.</p>
+            <p>Direct Bluetooth HID with no server daemon, no ads, and built-in TVs.</p>
           </article>
           <article class="card glass">
-            <p class="eyebrow">Alternative</p>
             <h3><a href="../alternatives/remote-mouse/">Remote Mouse alternative</a></h3>
-            <p>Free, ad-free trackpad, keyboard, voice mic, and Air gyro pointer across iPhone, Apple Watch, and Android.</p>
+            <p>Ad-free trackpad, voice, Air pointer, and Apple Watch for $0.</p>
           </article>
           <article class="card glass">
-            <p class="eyebrow">Alternative</p>
-            <h3><a href="../alternatives/stream-deck/">Stream Deck Mobile alternative</a></h3>
-            <p>Built-in Custom Deck macro pad with open local JSON Schema Draft 2020-12 profiles and zero monthly subscription.</p>
+            <h3><a href="../alternatives/stream-deck/">Stream Deck alternative</a></h3>
+            <p>Custom Deck grids with open local JSON files and no subscription.</p>
           </article>
           <article class="card glass">
-            <p class="eyebrow">Setup guide</p>
             <h3><a href="../bluetooth-mouse/">Bluetooth mouse &amp; keyboard</a></h3>
-            <p>Pair iPhone or Android to Mac, Windows 11, Linux, ChromeOS, or iPad over standard Bluetooth HID—nothing installed.</p>
+            <p>Pair iPhone or Android to Mac, Windows, Linux, or iPad in 30 seconds.</p>
           </article>
           <article class="card glass">
-            <p class="eyebrow">Gaming guide</p>
             <h3><a href="../gamepad/">Wireless game controller</a></h3>
-            <p>Landscape touch gamepad, Razer Kishi &amp; Backbone grip pass-through via Handspan Stick, tilt steering, and DSU beta.</p>
+            <p>Landscape touch pad, Kishi/Backbone pass-through, and tilt steering.</p>
           </article>
           <article class="card glass">
-            <p class="eyebrow">Developer workflow</p>
-            <h3><a href="../agents/">Control Claude Code &amp; Codex</a></h3>
-            <p>Tap Approve, Stop, 1/2/3, Ctrl-C, or dictate follow-ups to terminal coding agents from Apple Watch or phone.</p>
+            <h3><a href="../agents/">Claude Code &amp; Codex</a></h3>
+            <p>Approve, Stop, 1/2/3, Ctrl-C, and voice dictation from Watch or phone.</p>
           </article>
         </div>
       </section>
 
       <section id="use-cases" class="section" aria-labelledby="use-cases-title">
         <div class="section-head">
-          <p class="eyebrow">Built for real rooms</p>
-          <h2 id="use-cases-title">Where one controller replaces a pile of remotes</h2>
+          <h2 id="use-cases-title">Built for real rooms.</h2>
         </div>
-        <div class="grid">
-          <article class="card glass">
-            <span class="icon-tile c-tv" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 20.5h8"/><path d="M10.2 8.4v5.2l4.4-2.6z" fill="currentColor"/></svg></span>
-            <h3>Living room &amp; couch</h3>
-            <p>Type TV searches with your phone’s keyboard or voice instead of pecking an on-screen alphabet. Switch from your Roku or LG TV to your Sonos volume or living-room HTPC in one tap at the top bar.</p>
+        <div class="pillar-grid">
+          <article>
+            <h3>Living room</h3>
+            <p>Search TVs by keyboard or voice, then jump to Sonos volume or your HTPC in one tap.</p>
           </article>
-          <article class="card glass">
-            <span class="icon-tile c-mac" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="6" width="11" height="12" rx="3.2"/><path d="M9 6l.7-3h4.6l.7 3M9 18l.7 3h4.6l.7-3"/></svg></span>
-            <h3>Desk &amp; local AI workstations</h3>
-            <p>Walk away to make coffee while a coding agent or local AI model runs on your Mac. Approve prompts, hit Stop, pick option 1/2/3, or dictate a follow-up from your Apple Watch or iPhone—plus one-tap Custom Deck macros and Scan QR straight into your terminal.</p>
+          <article>
+            <h3>AI workstations</h3>
+            <p>Approve or stop terminal agents from your Apple Watch while away from the desk.</p>
           </article>
-          <article class="card glass">
-            <span class="icon-tile c-pc" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10.5" rx="5.2"/><path d="M7.2 10.6v3.4M5.5 12.3h3.4"/><path d="M15.4 11.2h.01M17.9 13.4h.01"/></svg></span>
-            <h3>Couch gaming &amp; physical grips</h3>
-            <p>Need a spare controller on a Windows PC, Steam Deck, or Google TV box? Play casually on glass with tilt steering, or snap in a Razer Kishi or Backbone grip for physical sticks and triggers passed wirelessly through your phone and a Handspan Stick.</p>
+          <article>
+            <h3>Couch gaming</h3>
+            <p>Play on glass or pass a Razer Kishi wirelessly to your PC through a Stick.</p>
           </article>
-          <article class="card glass">
-            <span class="icon-tile c-stick" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7.5" y="8.5" width="13.5" height="7" rx="3.5"/><path d="M7.5 10H3.5v4h4"/><path d="M16.5 12h.01"/></svg></span>
-            <h3>Presentations &amp; locked-down PCs</h3>
-            <p>Aim with Air pointer and advance slides from your Custom Deck without installing anything. On a corporate workstation, conference room PC, or console where Bluetooth is locked down, plug in a Handspan Stick—it looks like an ordinary USB keyboard and mouse.</p>
+          <article>
+            <h3>Presentations</h3>
+            <p>Advance slides from Custom Deck and steer with Air pointer, with nothing installed.</p>
           </article>
         </div>
       </section>
 
       <section class="section" id="model" aria-labelledby="model-title">
         <div class="card glass">
-          <p class="eyebrow">Business model</p>
-          <h2 class="subhead" id="model-title">How Handspan stays free forever</h2>
-          <p>Handspan follows a simple rule: <strong>software for your own local devices should never rent you back your own hardware.</strong></p>
-          <p>All consumer software features—trackpad, keyboard, on-device voice typing, TV and speaker control, Air pointer, Custom Deck, Barcode/QR scanner, and game controller—are free with zero ads, zero paywalls, and zero tracking. Revenue comes from optional physical hardware (<a href="../stick/">the Handspan Sticks and IR cable</a>) for machines without Bluetooth or TVs that only listen to infrared.</p>
+          <h2 class="subhead" id="model-title">Why it stays free.</h2>
+          <p>Software for your own local devices should never rent you back your hardware. Every app surface stays free forever; optional <a href="../stick/">Sticks and IR cables</a> fund the project.</p>
           <div class="actions" style="margin-top: 24px">
             <a class="btn btn-primary" href="../get/">Get Handspan free</a>
-            <a class="btn glass" href="../stick/">Explore optional hardware</a>
+            <a class="btn glass" href="../stick/">Explore hardware</a>
           </div>
         </div>
       </section>

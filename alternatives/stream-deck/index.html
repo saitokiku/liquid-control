@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://www.handspan.io/alternatives/stream-deck/">
   <link rel="icon" href="../../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/icon-180.png">
-  <link rel="stylesheet" href="../../assets/site.css?v=54a7cf6b">
+  <link rel="stylesheet" href="../../assets/site.css?v=b0b616d9">
   <script src="../../assets/site.js?v=abb7f24c" defer></script>
   <script type="application/ld+json">
   {
@@ -98,7 +98,7 @@
     <nav class="nav glass" aria-label="Main">
       <a class="brand" href="../../"><img src="../../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
       <ul class="nav-links">
-        <li><a href="../../#surfaces">Features</a></li>
+        <li><a href="../../#surfaces">Surfaces</a></li>
         <li><a href="../../stick/">The Stick</a></li>
         <li><a href="../../compare/">Compare</a></li>
         <li><a href="../../support/">Support</a></li>
@@ -110,31 +110,23 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <nav class="eyebrow" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../compare/">Compare</a> / Stream Deck Mobile Alternative</nav>
-      <h1>A free Stream Deck Mobile alternative with a built-in Custom Deck.</h1>
-      <p>Need programmable shortcut buttons on your iPhone or Android phone for presentations, media control, editing hotkeys, or coding agents—without paying a monthly subscription or hitting a 6-key wall? Handspan includes a full <strong>Custom Deck</strong> free forever, backed by open local JSON profiles and driverless Bluetooth HID.</p>
-      <div class="actions" style="margin-top: 28px">
+      <h1>A free Stream Deck Mobile alternative with open JSON decks.</h1>
+      <p>Programmable button grids on iPhone and Android for slides, editing, and coding agents. Free forever with no 6-key cap, no monthly fee, and driverless Bluetooth HID.</p>
+      <div class="actions" style="margin-top: 26px">
         <a class="btn btn-primary" href="../../get/">Download Handspan free</a>
-        <a class="btn glass" href="../../#try">Try the Deck preview live</a>
+        <a class="btn glass" href="../../#try">Try Deck live</a>
       </div>
-      <ul class="promise-strip" aria-label="Key advantages">
-        <li>$0 forever · no key-count paywall</li>
-        <li>Open local JSON profiles</li>
-        <li>No mandatory desktop studio app</li>
-        <li>Trackpad, voice &amp; Watch built in</li>
-      </ul>
       <ul class="jump-pills" aria-label="Page sections">
-        <li><a href="#comparison">Side-by-side comparison</a></li>
-        <li><a href="#open-json">Open JSON profiles</a></li>
-        <li><a href="#tradeoffs">Honest trade-offs</a></li>
+        <li><a href="#comparison">Comparison</a></li>
+        <li><a href="#open-json">Open JSON</a></li>
         <li><a href="#presets">Starter presets</a></li>
+        <li><a href="#tradeoffs">Trade-offs</a></li>
       </ul>
     </div>
 
     <div class="hw-list">
       <section class="card glass hw-compare" id="comparison" aria-labelledby="comparison-title">
-        <p class="eyebrow">Feature comparison · Updated December 2026</p>
         <h2 id="comparison-title">Handspan Custom Deck vs. Stream Deck Mobile</h2>
-        <p>Published by Handspan based on publicly available product details as of December 2026. Stream Deck excels at deep streaming-studio plugin integrations; Handspan focuses on fast, free, driverless shortcuts and universal device control.</p>
         <div class="table-wrap"><table>
           <thead>
             <tr>
@@ -144,117 +136,72 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <th scope="row">Pricing</th>
-              <td data-label="Handspan Custom Deck" class="col-handspan">Free forever ($0), no key-count paywall</td>
-              <td data-label="Elgato Stream Deck Mobile">Free 6-key starter tier; Pro subscription or paid lifetime unlock for larger grids</td>
-            </tr>
-            <tr>
-              <th scope="row">Desktop software required</th>
-              <td data-label="Handspan Custom Deck" class="col-handspan">None required—sends real Bluetooth HID hotkeys (optional free Mac companion)</td>
-              <td data-label="Elgato Stream Deck Mobile">Requires Elgato Stream Deck desktop software on macOS or Windows</td>
-            </tr>
-            <tr>
-              <th scope="row">Linux, ChromeOS &amp; iPad support</th>
-              <td data-label="Handspan Custom Deck" class="col-handspan">Yes—standard Bluetooth keyboard shortcuts (or USB via Handspan Stick)</td>
-              <td data-label="Elgato Stream Deck Mobile">Official desktop host is macOS &amp; Windows only</td>
-            </tr>
-            <tr>
-              <th scope="row">Profile portability</th>
-              <td data-label="Handspan Custom Deck" class="col-handspan">Open JSON Schema Draft 2020-12 files imported/exported locally</td>
-              <td data-label="Elgato Stream Deck Mobile">Elgato Stream Deck profile format &amp; Marketplace account</td>
-            </tr>
-            <tr>
-              <th scope="row">Accounts &amp; telemetry</th>
-              <td data-label="Handspan Custom Deck" class="col-handspan">Zero accounts, zero cloud sync lock-in, zero analytics</td>
-              <td data-label="Elgato Stream Deck Mobile">Marketplace account used for plugins and icon packs</td>
-            </tr>
-            <tr>
-              <th scope="row">Streaming studio plugins (OBS, Twitch, Hue)</th>
-              <td data-label="Handspan Custom Deck" class="col-handspan">Keyboard hotkeys &amp; snippets (local MCP bridge in design)</td>
-              <td data-label="Elgato Stream Deck Mobile">Deep native plugin ecosystem with live two-way state icons</td>
-            </tr>
-            <tr>
-              <th scope="row">All-in-one remote surfaces</th>
-              <td data-label="Handspan Custom Deck" class="col-handspan">Trackpad, voice mic, Air pointer, TV remote, QR scanner, gamepad &amp; Apple Watch</td>
-              <td data-label="Elgato Stream Deck Mobile">Dedicated macro keypad surface only</td>
-            </tr>
+            <tr><th scope="row">Pricing</th><td data-label="Handspan Custom Deck" class="col-handspan">Free forever ($0), no key cap</td><td data-label="Elgato Stream Deck Mobile">6 free keys; paid subscription or lifetime unlock</td></tr>
+            <tr><th scope="row">Desktop software</th><td data-label="Handspan Custom Deck" class="col-handspan">None (real Bluetooth HID hotkeys)</td><td data-label="Elgato Stream Deck Mobile">Elgato desktop app required</td></tr>
+            <tr><th scope="row">Linux, ChromeOS &amp; iPad</th><td data-label="Handspan Custom Deck" class="col-handspan">Yes (Bluetooth or Stick)</td><td data-label="Elgato Stream Deck Mobile">macOS and Windows only</td></tr>
+            <tr><th scope="row">Profile format</th><td data-label="Handspan Custom Deck" class="col-handspan">Open JSON Schema Draft 2020-12</td><td data-label="Elgato Stream Deck Mobile">Proprietary format &amp; Marketplace</td></tr>
+            <tr><th scope="row">Accounts</th><td data-label="Handspan Custom Deck" class="col-handspan">None</td><td data-label="Elgato Stream Deck Mobile">Marketplace account for plugins</td></tr>
+            <tr><th scope="row">Broadcast plugins</th><td data-label="Handspan Custom Deck" class="col-handspan">Hotkeys &amp; snippets (local MCP in design)</td><td data-label="Elgato Stream Deck Mobile">Deep OBS, Twitch &amp; Hue two-way plugins</td></tr>
+            <tr><th scope="row">Extra surfaces</th><td data-label="Handspan Custom Deck" class="col-handspan">Trackpad, voice, Air, TV, QR, gamepad, Watch</td><td data-label="Elgato Stream Deck Mobile">Macro keypad only</td></tr>
           </tbody>
         </table></div>
-        <p class="fine">Disclosures: Handspan is developed by Manan Bhardwaj. Stream Deck Mobile features and pricing tiers reflect publicly available product listings as of December 2026.</p>
+        <p class="fine">Published by Handspan based on publicly available listings as of December 2026.</p>
       </section>
 
       <article class="showcase showcase-split glass" id="open-json">
         <div class="showcase-copy">
-          <p class="eyebrow">Open by design</p>
-          <h2>Portable JSON profiles—no cloud account, no subscription trap</h2>
-          <p>Custom Deck grids in Handspan are stored locally as plain, documented JSON files matching Handspan’s open JSON Schema Draft 2020-12 format. Back up your layouts in Git, edit them in any text editor, or AirDrop/share a deck with a teammate—zero vendor lock-in.</p>
-          <p>Because Handspan sends real keyboard combinations, media keys, and text snippets directly over Bluetooth HID (or USB via an optional <a href="../../stick/">Handspan Stick</a>), your presentation or coding deck works even on a conference-room computer or Linux workstation where you cannot install background studio software.</p>
-          <ul class="showcase-list">
-            <li><strong>One-tap switch to trackpad &amp; Air pointer:</strong> Advance slides from your Deck, point with the gyroscope in Air mode, and answer Q&amp;A with voice typing without leaving the app.</li>
-            <li><strong>Try it in your browser right now:</strong> Switch to the <strong>Deck</strong> tab inside our <a href="../../#try">interactive home-page demo</a> to test live presentation triggers.</li>
-          </ul>
-          <div class="spec-row" aria-label="Custom Deck highlights">
-            <span class="spec-chip">Open JSON schema</span>
-            <span class="spec-chip">Shortcuts &amp; snippets</span>
-            <span class="spec-chip">Media &amp; slides</span>
-            <span class="spec-chip">Local import/export</span>
-          </div>
+          <h2>Portable local JSON profiles.</h2>
+          <p>Store decks in Git, edit them in plain text, or AirDrop them to a teammate. Because Handspan sends standard Bluetooth HID hotkeys (or USB via <a href="../../stick/">Handspan Stick</a>), your deck works on conference-room PCs and Linux boxes with nothing installed. Try it inside our <a href="../../#try">live interactive preview</a>.</p>
         </div>
         <figure class="showcase-media">
           <div>
             <div class="frame-portrait">
               <img src="../../assets/shot-more.webp" width="720" height="1566" decoding="async"
-                alt="Handspan on iPhone showing the More sheet with Trackpad, Keys, Joystick, Air, Controller, and Deck surfaces alongside quick Mac shortcuts and Scan QR.">
+                alt="Handspan More sheet showing Trackpad, Keys, Joystick, Air, Controller, Deck, shortcuts, and Scan QR.">
             </div>
-            <figcaption>Jump into Deck, Trackpad, Air or Scan QR from the same sheet.</figcaption>
+            <figcaption>Jump between Deck, Trackpad, Air, and Scan QR.</figcaption>
           </div>
         </figure>
       </article>
 
       <section class="section" id="presets" aria-labelledby="presets-title">
         <div class="section-head">
-          <p class="eyebrow">Built-in starter decks</p>
-          <h2 id="presets-title">Three ready-to-use presets out of the box</h2>
-          <p>Start immediately or customize every button label, shortcut, and text snippet locally.</p>
+          <h2 id="presets-title">Three starter presets.</h2>
         </div>
-        <div class="grid-3">
-          <article class="card glass">
+        <div class="pillar-grid pillar-grid-3">
+          <article>
             <h3>Presentations</h3>
-            <p>Next slide, previous slide, start/exit slideshow, blank screen, and quick switch into gyroscope Air pointer—works on Keynote, PowerPoint, and browser decks over Bluetooth with nothing installed.</p>
+            <p>Slide navigation, blank screen, and gyroscope Air pointer for Keynote, PowerPoint, and web decks.</p>
           </article>
-          <article class="card glass">
+          <article>
             <h3>Media &amp; Editing</h3>
-            <p>Play/pause, timeline scrub hotkeys, mute, volume, screenshot, undo/redo, and copy/paste shortcuts tailored automatically to <kbd>⌘</kbd> on Mac or <kbd>Ctrl</kbd> on Windows and Linux.</p>
+            <p>Playback, volume, screenshot, and timeline hotkeys mapped to <kbd>⌘</kbd> on Mac or <kbd>Ctrl</kbd> on PC.</p>
           </article>
-          <article class="card glass">
+          <article>
             <h3>AI Coding Agents</h3>
-            <p>One-tap Approve, Stop, numbered choices, <kbd>^C</kbd>, Mode switch, and custom slash-command snippets for <a href="../../agents/">Claude Code, Codex, and local AI workstations</a>.</p>
+            <p>Approve, Stop, 1/2/3, <kbd>^C</kbd>, Mode, and slash snippets for <a href="../../agents/">Claude Code and Codex</a>.</p>
           </article>
         </div>
       </section>
 
       <section class="section" id="tradeoffs" aria-labelledby="tradeoffs-title">
         <div class="section-head">
-          <p class="eyebrow">Balanced verdict</p>
-          <h2 id="tradeoffs-title">When Elgato Stream Deck vs. Handspan fits best</h2>
-          <p>Pick the tool built for your workflow.</p>
+          <h2 id="tradeoffs-title">Honest trade-offs.</h2>
         </div>
         <div class="grid">
           <article class="card glass">
-            <h3>Choose Handspan Custom Deck when you want…</h3>
+            <h3>Choose Handspan for…</h3>
             <ul class="showcase-list">
-              <li>A free, unlimited shortcut and snippet deck on iPhone or Android with no monthly subscription.</li>
-              <li>Driverless Bluetooth hotkeys on Mac, Windows, Linux, ChromeOS, or iPad—without installing heavy host software.</li>
-              <li>Open, version-controllable local JSON deck profiles with zero accounts.</li>
-              <li>A single app that doubles as your trackpad, voice mic, Air pointer, Apple Watch remote, and Smart TV controller.</li>
+              <li>A free, unlimited shortcut deck with open local JSON files.</li>
+              <li>Driverless Bluetooth hotkeys across Mac, Windows, Linux, ChromeOS, and iPad.</li>
+              <li>Trackpad, voice, Air pointer, TV remote, and Watch keys in one app.</li>
             </ul>
           </article>
           <article class="card glass">
-            <h3>Elgato Stream Deck still makes sense if you need…</h3>
+            <h3>Choose Elgato Stream Deck for…</h3>
             <ul class="showcase-list">
-              <li>Deep two-way broadcast plugins (OBS scene state, Twitch chat counters, Wave Link mixers, Philips Hue dynamic status icons).</li>
-              <li>Tactile physical LCD push-buttons on your desk for eyes-free live streaming production.</li>
+              <li>Live two-way OBS, Twitch, Wave Link, and Philips Hue studio plugins.</li>
+              <li>Physical LCD desk push-buttons for eyes-free live streaming.</li>
             </ul>
           </article>
         </div>
@@ -262,15 +209,14 @@
 
       <section class="section" aria-labelledby="cta-title">
         <div class="card glass">
-          <p class="eyebrow">Free forever · Open JSON</p>
-          <h2 class="subhead" id="cta-title">Build your first Custom Deck in Handspan</h2>
-          <p>Install Handspan on iPhone or Android, pair your computer over Bluetooth, and tap <strong>Deck</strong>—zero accounts, zero subscriptions.</p>
-          <div class="actions" style="margin-top: 24px">
-            <a class="btn btn-primary" href="../../get/#iphone">Join the iPhone beta</a>
-            <a class="btn glass" href="../../get/#android">Get the Android beta</a>
+          <h2 class="subhead" id="cta-title">Build your first Custom Deck.</h2>
+          <p>Install Handspan, pair over Bluetooth, and tap <strong>Deck</strong>. Zero accounts or subscriptions.</p>
+          <div class="actions" style="margin-top: 22px">
+            <a class="btn btn-primary" href="../../get/#iphone">Join iPhone beta</a>
+            <a class="btn glass" href="../../get/#android">Get Android beta</a>
             <a class="btn glass" href="../../compare/">Compare all categories</a>
           </div>
-          <p class="note">More guides: <a href="../../agents/">Control Claude Code &amp; Codex</a> · <a href="../unified-remote/">Unified Remote alternative</a> · <a href="../remote-mouse/">Remote Mouse alternative</a></p>
+          <p class="note">More: <a href="../../agents/">Coding Agents</a>, <a href="../unified-remote/">Unified Remote alternative</a>, <a href="../remote-mouse/">Remote Mouse alternative</a>.</p>
         </div>
       </section>
     </div>

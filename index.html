@@ -27,9 +27,9 @@
   <link rel="canonical" href="https://www.handspan.io/">
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
-  <link rel="stylesheet" href="assets/site.css?v=54a7cf6b">
-  <!-- demo.js runs first because it shows Try it here, and site.js lights each piece of glass from where it sits. -->
-  <script src="assets/demo.js?v=bdee02cc" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=b0b616d9">
+  <!-- demo.js runs first because it reveals #try, and site.js lights each piece of glass from where it sits. -->
+  <script src="assets/demo.js?v=9cc0b522" defer></script>
   <script src="assets/site.js?v=abb7f24c" defer></script>
   <script type="application/ld+json">
   {
@@ -109,7 +109,7 @@
     <nav class="nav glass" aria-label="Main">
       <a class="brand" href="./"><img src="assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
       <ul class="nav-links">
-        <li><a href="#surfaces">Features</a></li>
+        <li><a href="#surfaces">Surfaces</a></li>
         <li><a href="stick/">The Stick</a></li>
         <li><a href="compare/">Compare</a></li>
         <li><a href="support/">Support</a></li>
@@ -121,55 +121,104 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">iPhone, Apple Watch &amp; Android · Public beta</p>
-        <h1 id="hero-title">Every device. One controller. <span class="h1-soft">Free forever.</span></h1>
-        <p class="lede">Trackpad, keyboard, voice, TV remote, Air pointer, Custom Deck and gamepad—on the phone you
-          already carry. Tap the bar at the top to jump from your Mac to your PC to your living room TV.</p>
+        <h1 id="hero-title">Every device.<br>One controller.</h1>
+        <p class="lede">Trackpad, gamepad, TV remote, and coding-agent keys on iPhone, Apple Watch, and Android. Free forever, with no ads or accounts.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="get/#iphone">Join the iPhone beta</a>
-          <a class="btn glass" href="get/#android">Get the Android beta</a>
+          <a class="btn btn-primary" href="get/#iphone">Join iPhone beta</a>
+          <a class="btn glass" href="get/#android">Get Android beta</a>
         </div>
-        <ul class="promise-strip" aria-label="Core promises">
-          <li>No ads</li>
-          <li>No subscriptions</li>
-          <li>No accounts</li>
-          <li>Nothing collected</li>
-        </ul>
-        <p class="fine">Macs, PCs and iPads pair over Bluetooth with nothing installed.</p>
+        <p class="fine">Pairs directly over Bluetooth and local Wi-Fi. Nothing installed on your Mac or PC.</p>
       </div>
 
       <div class="hero-art">
         <figure class="shots">
-          <div class="shot-phone"><img src="assets/shot-more.webp" width="720" height="1566" alt="Handspan on an iPhone connected to MacBook Pro: the device bar with MacBook Pro, TV, PC and + at the top, active field Safari Address bar, and the More sheet showing Trackpad, Keys, Joystick, Air, Controller, Deck, shortcuts and Scan QR." fetchpriority="high"></div>
-          <div class="shot-watch"><img src="assets/shot-watch.webp" width="422" height="514" alt="The Apple Watch app controlling MacBook Pro: Approve, Stop, 1, 2, 3, Control-C and Mode."></div>
+          <div class="shot-phone"><img src="assets/shot-more.webp" width="720" height="1566" alt="Handspan on an iPhone connected to MacBook Pro showing the top device bar, active field indicator, and More sheet with Trackpad, Keys, Joystick, Air, Controller, Deck, shortcuts and Scan QR." fetchpriority="high"></div>
+          <div class="shot-watch"><img src="assets/shot-watch.webp" width="422" height="514" alt="Handspan on Apple Watch controlling MacBook Pro: Approve, Stop, 1, 2, 3, Control-C and Mode."></div>
         </figure>
       </div>
     </section>
 
-    <!-- Hidden until assets/demo.js has set the demo up: without it, its controls would do nothing. -->
+    <!-- Revealed synchronously by assets/demo.js before site.js calculates glass lighting. -->
     <section class="section wrap" id="try" aria-labelledby="try-title" hidden>
       <div class="section-head">
-        <p class="eyebrow">Interactive preview</p>
-        <h2 id="try-title">Try it here</h2>
-        <p>Drag on the trackpad, type, or hold the mic. Switch between Mac, TV and Custom Deck right on the phone.</p>
+        <h2 id="try-title">Try every surface live.</h2>
+        <p>Glide and scroll the trackpad, steer the gamepad with touch or WASD, spin TV volume, or approve an agent prompt.</p>
       </div>
+
+      <div class="demo-tabs" role="group" aria-label="Interactive surface">
+        <button type="button" data-mode="mac" aria-pressed="true"><span class="tab-dot" aria-hidden="true"></span>Trackpad</button>
+        <button type="button" data-mode="gamepad" aria-pressed="false"><span class="tab-dot" aria-hidden="true"></span>Controller</button>
+        <button type="button" data-mode="tv" aria-pressed="false"><span class="tab-dot" aria-hidden="true"></span>TV &amp; Speaker</button>
+        <button type="button" data-mode="agents" aria-pressed="false"><span class="tab-dot" aria-hidden="true"></span>AI Agents</button>
+      </div>
+
       <div class="demo" data-mode="mac">
         <div class="demo-screen" aria-hidden="true">
+          <!-- Screen 1: Trackpad / Mac -->
           <div class="demo-mac">
-            <div class="mac-menu"><span>Notes</span><span>9:41</span></div>
-            <div class="mac-win mac-notes">
-              <div class="mac-chrome"><i></i><i></i><i></i><span>Notes</span></div>
-              <p class="mac-text"><span class="typed"></span><span class="caret"></span></p>
+            <div class="mac-menu">
+              <span>Notes</span>
+              <span class="mac-scroll-badge">Scroll ↓</span>
+              <span>9:41</span>
             </div>
-            <div class="mac-win mac-term">
-              <div class="mac-chrome"><i></i><i></i><i></i><span>Terminal</span></div>
-              <pre class="term-out"></pre>
+            <div class="mac-win">
+              <div class="mac-chrome"><i></i><i></i><i></i><span>Notes</span></div>
+              <div class="mac-body">
+                <p class="mac-text"><span class="typed"></span><span class="caret"></span></p>
+                <div class="mac-scrollbar"><div class="mac-thumb"></div></div>
+              </div>
+            </div>
+            <div class="mac-ctx">
+              <span>Copy</span>
+              <span>Paste</span>
+              <span>Look Up</span>
+              <span>Dictate</span>
             </div>
             <svg class="pointer" viewBox="0 0 16 24"><path d="M1 1v19l5-4.6 3.2 7.1 3.4-1.5-3.2-6.9 6.6-.6z"/></svg>
             <span class="ripple"></span>
           </div>
+
+          <!-- Screen 2: Controller Telemetry -->
+          <div class="demo-gamepad">
+            <div class="gp-hud-top">
+              <div class="gp-gauge">
+                <div class="gp-gauge-head"><span>L2 BRAKE</span><span class="gp-l2-val">0%</span></div>
+                <div class="gp-gauge-bar"><div class="gp-gauge-fill l2"></div></div>
+              </div>
+              <span class="gp-mode-tag">HID · TILT WHEEL</span>
+              <div class="gp-gauge">
+                <div class="gp-gauge-head"><span>R2 GAS</span><span class="gp-r2-val">0%</span></div>
+                <div class="gp-gauge-bar"><div class="gp-gauge-fill r2"></div></div>
+              </div>
+            </div>
+            <div class="gp-arena">
+              <div class="gp-horizon"></div>
+              <svg class="gp-craft" viewBox="0 0 36 36"><path d="M18 3l12 27-12-6-12 6z" fill="currentColor"/></svg>
+              <div class="gp-reticle"></div>
+            </div>
+            <div class="gp-hud-bottom">
+              <span class="gp-readout">L 0.0,0.0 · R 0.0,0.0</span>
+              <div class="gp-abxy-hud">
+                <span data-btn="A">A</span>
+                <span data-btn="B">B</span>
+                <span data-btn="X">X</span>
+                <span data-btn="Y">Y</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Screen 3: TV & Speaker -->
           <div class="demo-tv">
-            <div class="tv-search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span class="typed"></span><span class="caret"></span></div>
+            <div class="tv-top">
+              <div class="tv-search">
+                <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+                <span class="typed"></span><span class="caret"></span>
+              </div>
+              <div class="tv-vol-osd">
+                <svg class="tv-vol-arc" viewBox="0 0 28 28"><circle class="arc-bg" cx="14" cy="14" r="10"/><circle class="arc-fg" cx="14" cy="14" r="10"/></svg>
+                <span class="tv-vol-osd-text">42%</span>
+              </div>
+            </div>
             <div class="tv-row">
               <div class="tv-tile" style="--tile: #1F5F8B"><span>Ocean</span></div>
               <div class="tv-tile" style="--tile: #3B2F7A"><span>Space</span></div>
@@ -177,84 +226,164 @@
               <div class="tv-tile" style="--tile: #2F6B52"><span>Mountains</span></div>
               <div class="tv-tile" style="--tile: #7A2F4E"><span>Jazz</span></div>
             </div>
+            <div class="tv-speaker-bar">
+              <span>Speaker</span>
+              <strong class="tv-speaker-status">Sonos Beam · Space · Vol 42%</strong>
+            </div>
             <div class="tv-play"><span>Playing</span><strong></strong><span class="tv-bar"></span></div>
           </div>
-          <div class="demo-stage">
-            <div class="stage-top">
-              <span class="stage-profile">DECK · SLIDES.JSON</span>
-              <span class="stage-counter">01 / 04</span>
+
+          <!-- Screen 4: AI Agents / Deck -->
+          <div class="demo-agents" data-sub="watch">
+            <div class="agent-head">
+              <span>claude</span>
+              <span class="agent-mode-pill">Plan</span>
             </div>
-            <div class="stage-slide">
-              <span class="stage-kicker">SLIDE 01 · LAUNCH</span>
-              <strong class="stage-title">Every device. One controller.</strong>
-              <p class="stage-sub">Bluetooth HID, local Wi-Fi, USB Stick, and infrared—all from one app.</p>
-            </div>
-            <div class="stage-hud">
-              <span>Action</span>
-              <strong class="stage-status">Ready · tap any button on the phone</strong>
+            <pre class="agent-term"></pre>
+            <div class="agent-slides">
+              <span class="slide-count"></span>
+              <strong class="slide-title"></strong>
+              <p class="slide-sub"></p>
+              <div class="slide-hud"></div>
             </div>
           </div>
         </div>
-        <div class="demo-phone">
-          <div class="demo-bar" role="group" aria-label="Control">
-            <button type="button" data-mode="mac" aria-pressed="true">Mac</button>
-            <button type="button" data-mode="tv" aria-pressed="false">TV</button>
-            <button type="button" data-mode="deck" aria-pressed="false">Deck</button>
+
+        <div class="demo-phone" data-agent-sub="watch">
+          <div class="phone-bar">
+            <span class="phone-bar-left"><span class="phone-dot" aria-hidden="true"></span><span class="phone-bar-label">MacBook Pro</span></span>
+            <span class="phone-bar-meta">Bluetooth</span>
           </div>
-          <div class="demo-pad" tabindex="0" role="button" aria-label="Trackpad: drag to move the pointer and tap to click. The arrow keys and Enter work too.">
-            <span class="pad-hint">Drag here · tap to click</span>
-            <span class="pad-listening">Listening…</span>
+
+          <!-- Face 1: Trackpad -->
+          <div class="demo-face face-mac">
+            <div class="demo-pad" tabindex="0" role="button" aria-label="Trackpad: drag to glide cursor, scroll to scroll Notes, tap to click, right-click for menu.">
+              <span class="pad-glow" aria-hidden="true"></span>
+              <span class="pad-hint">Drag · Scroll · Tap</span>
+              <span class="pad-listening">Listening…</span>
+            </div>
+            <div class="demo-type">
+              <input type="text" placeholder="Type to Mac" aria-label="Type to Mac" autocomplete="off" enterkeyhint="send">
+              <button type="button" class="send-btn" aria-label="Send line">↩</button>
+            </div>
+            <div class="pad-dock">
+              <button type="button" data-click="left">Click</button>
+              <button type="button" class="demo-mic" aria-label="Hold to dictate"><svg viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
+              <button type="button" data-click="right">Right-click</button>
+            </div>
           </div>
-          <div class="demo-deck" role="group" aria-label="Custom Deck buttons">
-            <button type="button"></button>
-            <button type="button"></button>
-            <button type="button"></button>
-            <button type="button"></button>
-            <button type="button"></button>
-            <button type="button"></button>
+
+          <!-- Face 2: Controller -->
+          <div class="demo-face face-gamepad">
+            <div class="gp-triggers">
+              <button type="button" class="gp-trig" data-trig="l2" aria-label="L2 analog brake trigger"><span class="gp-trig-fill"></span><span>L2</span><span>Q</span></button>
+              <div class="gp-tilt-dial" aria-hidden="true">
+                <div class="gp-tilt-bar"></div>
+                <span class="gp-tilt-val">+0°</span>
+              </div>
+              <button type="button" class="gp-trig" data-trig="r2" aria-label="R2 analog throttle trigger"><span class="gp-trig-fill"></span><span>R2</span><span>E</span></button>
+            </div>
+            <div class="gp-mid">
+              <div class="gp-stick" data-stick="l" tabindex="0" role="application" aria-label="Left analog stick. Drag or use WASD.">
+                <div class="gp-knob">L</div>
+              </div>
+              <div class="gp-abxy" role="group" aria-label="Face buttons">
+                <button type="button" data-btn="Y">Y</button>
+                <button type="button" data-btn="X">X</button>
+                <button type="button" data-btn="B">B</button>
+                <button type="button" data-btn="A">A</button>
+              </div>
+            </div>
+            <div class="gp-bot">
+              <div class="gp-hint-col">
+                <button type="button" class="gp-tilt-btn" aria-pressed="true">Tilt: On</button>
+                <span class="gp-key-hint">WASD / Arrows</span>
+              </div>
+              <div class="gp-stick gp-stick-r" data-stick="r" tabindex="0" role="application" aria-label="Right analog stick. Drag or use Arrow keys.">
+                <div class="gp-knob">R</div>
+              </div>
+            </div>
           </div>
-          <div class="demo-keys">
-            <button type="button" data-key="1"></button>
-            <button type="button" data-key="2"></button>
+
+          <!-- Face 3: TV & Speaker -->
+          <div class="demo-face face-tv">
+            <div class="tv-controls">
+              <div class="tv-dpad" role="group" aria-label="TV directional pad">
+                <button type="button" class="tv-dir" data-dir="up" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+                <button type="button" class="tv-dir" data-dir="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+                <button type="button" class="tv-dir" data-dir="down" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <button type="button" class="tv-dir" data-dir="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <button type="button" class="tv-ok" aria-label="Select">OK</button>
+              </div>
+              <div class="tv-vol-panel">
+                <button type="button" class="tv-arc-btn" aria-label="Toggle speaker mute" aria-pressed="false">
+                  <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fg" cx="32" cy="32" r="26"/></svg>
+                  <span class="tv-arc-val">42%</span>
+                </button>
+                <div class="tv-vol-btns">
+                  <button type="button" data-vol="-1" aria-label="Volume down">−</button>
+                  <button type="button" data-vol="1" aria-label="Volume up">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="tv-dock">
+              <button type="button" data-tv="back">Back</button>
+              <button type="button" class="demo-mic" aria-label="Hold to voice search TV"><svg viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
+              <button type="button" data-tv="home">Home</button>
+            </div>
           </div>
-          <div class="demo-type">
-            <input type="text" placeholder="Type here" aria-label="Type" autocomplete="off" autocapitalize="sentences" enterkeyhint="send">
-            <button type="button" class="demo-mic" aria-label="Hold to talk"><svg viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
+
+          <!-- Face 4: AI Agents Watch & Custom Deck -->
+          <div class="demo-face face-agents">
+            <div class="agent-switch" role="group" aria-label="Agent surface">
+              <button type="button" data-sub="watch" aria-pressed="true">Watch</button>
+              <button type="button" data-sub="deck" aria-pressed="false">Deck</button>
+            </div>
+            <div class="watch-keys" role="group" aria-label="Coding agent keys">
+              <div class="watch-row-2">
+                <button type="button" class="watch-key" data-agent="approve"><strong>Approve</strong><small>↩</small></button>
+                <button type="button" class="watch-key" data-agent="stop"><strong>Stop</strong><small>esc</small></button>
+              </div>
+              <div class="watch-row-3">
+                <button type="button" class="watch-key" data-agent="1"><strong>1</strong></button>
+                <button type="button" class="watch-key" data-agent="2"><strong>2</strong></button>
+                <button type="button" class="watch-key" data-agent="3"><strong>3</strong></button>
+              </div>
+              <div class="watch-row-2">
+                <button type="button" class="watch-key" data-agent="ctrlc"><strong>^C</strong></button>
+                <button type="button" class="watch-key" data-agent="mode"><strong>Mode</strong><small>⇧⇥</small></button>
+              </div>
+            </div>
+            <div class="deck-grid" role="group" aria-label="Custom Deck buttons">
+              <button type="button"></button>
+              <button type="button"></button>
+              <button type="button"></button>
+              <button type="button"></button>
+              <button type="button"></button>
+              <button type="button"></button>
+            </div>
+            <div class="agent-dock">
+              <input type="text" placeholder="Follow-up…" aria-label="Follow-up prompt" autocomplete="off" enterkeyhint="send">
+              <button type="button" class="demo-mic" aria-label="Hold to dictate follow-up"><svg viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
+            </div>
           </div>
         </div>
-        <p class="visually-hidden demo-question" id="demo-question"></p>
         <p class="visually-hidden demo-live" aria-live="polite"></p>
       </div>
     </section>
 
     <section class="section wrap" id="surfaces" aria-labelledby="surfaces-title">
       <div class="section-head">
-        <p class="eyebrow">Every surface included</p>
-        <h2 id="surfaces-title">One phone, every surface</h2>
-        <p>Move from a precision trackpad to a landscape controller, gyro Air pointer, TV remote or programmable macro deck in one tap—every local feature free forever.</p>
+        <h2 id="surfaces-title">One phone. Every surface.</h2>
+        <p>Move between trackpad, gamepad, TV remote, Air pointer, and Custom Deck in one tap.</p>
       </div>
 
       <div class="showcase-stack">
         <article class="showcase showcase-wide glass">
           <div class="showcase-copy">
-            <p class="eyebrow">Controller &amp; physical grips</p>
-            <h3>Touch controller, physical grips, and motion play</h3>
-            <p>Turn your phone sideways for a full dual-stick controller with floating thumbstick, analog triggers,
-              throttle latch, haptics and tilt steering. Touch handles casual play; for fast or competitive games, snap
-              in a physical grip like a Razer Kishi or Backbone—or pair any controller to your phone—and Handspan
-              passes it straight through to your PC via a Handspan Stick.</p>
-            <ul class="showcase-list">
-              <li><strong>PC, Steam Deck &amp; TV boxes:</strong> Standard HID gamepad through a Stick or Android Bluetooth, with Windows XInput mode in development under Handspan’s own USB identity.</li>
-              <li><strong>Physical grip pass-through:</strong> Forward Razer Kishi, Backbone, or paired USB/Bluetooth controllers wirelessly through your phone and Stick.</li>
-              <li><strong>Opt-in by design:</strong> Off by default so existing computer pairings never change, with zero cheat macros or turbo scripts.</li>
-            </ul>
-            <div class="spec-row" aria-label="Controller capabilities">
-              <span class="spec-chip">Landscape &amp; portrait</span>
-              <span class="spec-chip">Grip pass-through</span>
-              <span class="spec-chip">Tilt steering</span>
-              <span class="spec-chip">Opt-in HID</span>
-            </div>
-            <p class="note"><a href="gamepad/">Full wireless game controller &amp; grip pass-through guide</a></p>
+            <h3>Glass or physical grip.</h3>
+            <p>Rotate for dual sticks, analog triggers, and tilt steering, or snap on a Razer Kishi or Backbone to pass it wirelessly through a Stick.</p>
+            <p class="note"><a href="gamepad/">Gamepad guide</a></p>
           </div>
           <figure class="showcase-media">
             <div>
@@ -262,115 +391,84 @@
                 <picture>
                   <source srcset="assets/shot-gamepad-landscape-dark.webp" media="(prefers-color-scheme: dark)">
                   <img src="assets/shot-gamepad-landscape.webp" width="1200" height="552"
-                    alt="Handspan’s landscape game controller on iPhone connected to MacBook Pro: MacBook Pro Standard HUD pill, L1, L2, R1, R2 triggers, sculpted D-pad, concentric left and right analog sticks, color-ringed A B X Y buttons, and Select, Home, Start.">
+                    alt="Handspan landscape game controller on iPhone connected to MacBook Pro with triggers, D-pad, left and right analog sticks, and A B X Y buttons.">
                 </picture>
               </div>
-              <figcaption>Actual capture from the iOS app in landscape.</figcaption>
+              <figcaption>iOS landscape controller.</figcaption>
             </div>
           </figure>
         </article>
 
         <article class="showcase showcase-split glass">
           <div class="showcase-copy">
-            <p class="eyebrow">Living room &amp; Android</p>
-            <h3>Your TV, your speakers and your voice—without hunting for remotes</h3>
-            <p>Handspan finds Google TV, Android TV, Roku, LG webOS, Samsung TVs and Sonos or Google Cast speakers on
-              your Wi-Fi automatically—a clean, distraction-free remote with zero ads and zero weekly subscriptions.
-              Search with your phone’s keyboard or on-device voice instead of arrow-pecking letters on screen.</p>
-            <ul class="showcase-list">
-              <li><strong>Same craft on iPhone and Android:</strong> Native iOS Liquid Glass and Android Material 3, both free forever with zero ads.</li>
-              <li><strong>Built-in infrared on Android:</strong> Control legacy TVs and Xbox media playback today on phones with an IR emitter—and soon on iPhone with the <a href="stick/#ir-cable">IR cable</a> or <a href="stick/#stick-ir">Stick with IR</a>.</li>
-              <li><strong>Passwords stay off TVs:</strong> Saved passwords and secret code words are never sent to a TV or game console.</li>
-            </ul>
-            <div class="spec-row" aria-label="TV capabilities">
-              <span class="spec-chip">Wi-Fi discovery</span>
-              <span class="spec-chip">Voice search</span>
-              <span class="spec-chip">Android IR today</span>
-              <span class="spec-chip">Sonos &amp; Cast</span>
-            </div>
+            <h3>TVs and speakers, ad-free.</h3>
+            <p>Finds Google TV, Roku, LG, Samsung, Sonos, and Cast on Wi-Fi automatically. Search by keyboard or voice, plus built-in Android infrared.</p>
+            <p class="note"><a href="compare/">Compare remote apps</a></p>
           </div>
           <figure class="showcase-media">
             <div>
               <div class="frame-portrait">
-                <img src="assets/shot-tv-android.webp" width="720" height="1602" decoding="async"
-                  alt="Handspan on Android controlling Living Room TV in dark mode: directional pad with OK, Search, play/pause, volume rocker, Back, microphone button and Home.">
+                <img src="assets/shot-tv-android.webp" width="720" height="1602"
+                  alt="Handspan on Android controlling Living Room TV in dark mode with D-pad, Search, playback, volume rocker, Back, mic, and Home.">
               </div>
-              <figcaption>Actual capture from the Android app controlling a Living Room TV.</figcaption>
+              <figcaption>Android TV remote.</figcaption>
             </div>
           </figure>
         </article>
       </div>
-    </section>
 
-    <section class="section wrap" id="features" aria-labelledby="features-title">
-      <div class="section-head">
-        <p class="eyebrow">Power without paywalls</p>
-        <h2 id="features-title">Talk, point, automate, approve</h2>
-      </div>
-      <div class="grid">
-        <article class="card glass">
+      <div class="pillar-grid" id="features">
+        <article>
           <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4"/></svg></span>
-          <h3>Talk &amp; type anywhere</h3>
-          <p>Hold the mic and speak—speech recognition runs right on your phone, with Whisper mode, Code Words, and
-            no monthly dictation subscription. Fill passwords from iOS Passwords without storing or logging them, or
-            scan any barcode or QR code straight into your active computer.</p>
+          <h3>Voice, passwords, QR</h3>
+          <p>On-device dictation, Whisper mode, AutoFill keystrokes without logging, and Scan QR.</p>
         </article>
-        <article class="card glass">
+        <article>
           <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg></span>
-          <h3>Air pointer &amp; motion controls</h3>
-          <p>Point your phone to steer the pointer with the gyroscope and twist to scroll. Includes zero-acceleration
-            aim mode, instant recentre, wrist flicks on iPhone and Android, and presets for slides and media—nothing
-            installed on the computer.</p>
+          <h3>Air pointer</h3>
+          <p>Steer with the gyroscope, twist to scroll, or flick your wrist over standard Bluetooth.</p>
         </article>
-        <article class="card glass">
+        <article>
           <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
-          <h3>Custom Deck &amp; open JSON profiles</h3>
-          <p>Build programmable button grids for slides, media, shortcuts and coding agents—free forever instead of
-            renting a macro pad. Export and share plain JSON profiles locally with zero cloud servers.
-            <a href="alternatives/stream-deck/">See how Custom Deck compares</a>.</p>
+          <h3>Custom Deck</h3>
+          <p>Programmable grids stored as open local JSON files. <a href="alternatives/stream-deck/">Compare to Stream Deck</a>.</p>
         </article>
-        <article class="card glass">
+        <article>
           <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="6" width="11" height="12" rx="3.2"/><path d="M9 6l.7-3h4.6l.7 3M9 18l.7 3h4.6l.7-3"/></svg></span>
-          <h3>On your wrist</h3>
-          <p>The Apple Watch app puts a trackpad, voice mic, TV remote and big keys for coding agents—Approve,
-            Stop, 1, 2, 3, Control-C and Mode—on your wrist, turning your watch into a couch controller for local AI
-            and dev workstations. <a href="agents/">Control Claude Code &amp; Codex</a>.</p>
+          <h3>Apple Watch</h3>
+          <p>Approve, Stop, 1, 2, 3, Control-C, and voice right on your wrist. <a href="agents/">Agent guide</a>.</p>
         </article>
       </div>
     </section>
 
     <section class="section wrap" id="works" aria-labelledby="works-title">
       <div class="section-head">
-        <p class="eyebrow">Universal compatibility</p>
-        <h2 id="works-title">Works with what you already have</h2>
-        <p>Each device gets its own native keys: <kbd>⌘</kbd> on a Mac, <kbd>Win</kbd> on Windows, Back and Home on a TV.</p>
+        <h2 id="works-title">Works with what you own.</h2>
+        <p>Native keys per host: <kbd>⌘</kbd> on Mac, <kbd>Win</kbd> on Windows, Back on TV.</p>
       </div>
       <div class="kinds">
         <article>
           <span class="icon-tile c-mac" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 18.5h19"/></svg></span>
           <div>
             <h3>Computers</h3>
-            <p class="brands">Mac, Windows, Linux and ChromeOS</p>
-            <p>Pairs over Bluetooth as a keyboard and mouse—nothing to install. Optional free Handspan for Mac
-              companion adds live field status and macros. <a href="bluetooth-mouse/">Bluetooth mouse &amp; keyboard guide</a>.</p>
+            <p class="brands">Mac, Windows, Linux, ChromeOS</p>
+            <p>Direct Bluetooth HID. <a href="bluetooth-mouse/">Setup guide</a>.</p>
           </div>
         </article>
         <article>
           <span class="icon-tile c-pc" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="12.5" height="17" rx="2"/><rect x="16.5" y="8.5" width="5" height="12" rx="1.4"/></svg></span>
           <div>
-            <h3>Tablets and phones</h3>
-            <p class="brands">iPad, and Android tablets and phones</p>
-            <p>Pair over Bluetooth as a keyboard and pointer. Some Android devices don’t list Bluetooth peripherals and
-              can’t be added yet.</p>
+            <h3>Tablets</h3>
+            <p class="brands">iPad and Android</p>
+            <p>External Bluetooth keyboard and pointer.</p>
           </div>
         </article>
         <article>
           <span class="icon-tile c-tv" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 20.5h8"/><path d="M10.2 8.4v5.2l4.4-2.6z" fill="currentColor"/></svg></span>
           <div>
             <h3>Smart TVs</h3>
-            <p class="brands">Google TV, Android TV, Roku, LG webOS and Samsung</p>
-            <p>Discovered automatically on your Wi-Fi. Any other TV that takes a Bluetooth keyboard pairs over
-              Bluetooth, and Android phones with IR cover older sets.</p>
+            <p class="brands">Google TV, Roku, LG, Samsung</p>
+            <p>Automatic Wi-Fi discovery and Android IR.</p>
           </div>
         </article>
         <article>
@@ -378,26 +476,23 @@
           <div>
             <h3>Speakers</h3>
             <p class="brands">Sonos and Google Cast</p>
-            <p>Play, pause, skip and adjust volume over your local Wi-Fi, from iPhone today.</p>
+            <p>Volume and playback over Wi-Fi (iPhone).</p>
           </div>
         </article>
         <article>
           <span class="icon-tile c-console" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10.5" rx="5.2"/><path d="M7.2 10.6v3.4M5.5 12.3h3.4"/><path d="M15.4 11.2h.01M17.9 13.4h.01"/></svg></span>
           <div>
-            <h3>Game consoles via Stick</h3>
-            <p class="brands">PlayStation 5 &amp; 4, Xbox Series &amp; One, Nintendo Switch</p>
-            <p>With a <a href="stick/#consoles">Handspan Stick</a> plugged into USB, your phone types into search and
-              messages and navigates menus on PlayStation and Xbox. It isn’t a licensed console controller; Xbox also
-              takes infrared media keys and power.</p>
+            <h3>Consoles via Stick</h3>
+            <p class="brands">PlayStation, Xbox, Switch</p>
+            <p>USB typing, menus, Xbox IR. <a href="stick/#consoles">Limits</a>.</p>
           </div>
         </article>
         <article>
           <span class="icon-tile c-stick" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7.5" y="8.5" width="13.5" height="7" rx="3.5"/><path d="M7.5 10H3.5v4h4"/><path d="M16.5 12h.01"/></svg></span>
           <div>
-            <h3>Any USB or IR device</h3>
-            <p class="brands">Locked-down PCs, BIOS screens, older TVs, AV receivers</p>
-            <p>Plug in <a href="stick/">a Stick</a> for driverless USB keyboard, mouse and PC gamepad—or use infrared
-              via the Stick with IR or IR cable. Sticks are on pre-order subject to FCC authorization.</p>
+            <h3>USB and IR</h3>
+            <p class="brands">Locked PCs, BIOS, legacy TVs</p>
+            <p>Add a <a href="stick/">Stick</a> where Bluetooth is absent.</p>
           </div>
         </article>
       </div>
@@ -405,130 +500,100 @@
 
     <section class="section wrap" id="stick" aria-labelledby="stick-title">
       <div class="section-head">
-        <p class="eyebrow">Optional hardware</p>
-        <h2 id="stick-title">The Sticks and the IR cable</h2>
-        <p>The apps are free forever. Optional USB and infrared hardware extends Handspan to locked-down PCs, game
-          consoles, PC gaming and legacy TVs.</p>
+        <h2 id="stick-title">Optional hardware.</h2>
+        <p>Software stays free forever. Add USB or infrared only where needed.</p>
       </div>
       <div class="hw-grid">
         <article class="card glass hw-card">
           <img src="assets/stick-ir-980.webp" srcset="assets/stick-ir-980.webp 980w, assets/stick-ir.webp 1400w"
-            sizes="(min-width: 860px) 360px, calc(100vw - 80px)" width="1400" height="870" decoding="async"
-            alt="A render of the Stick with IR: a dark USB stick with a USB-A plug, a USB-C plug, a blue status light and a 3.5 mm jack on its side.">
-          <p class="eyebrow">Refundable deposit</p>
-          <h3><a href="stick/#stick-ir">The Stick with IR</a></h3>
-          <p>Our own Stick. Delivers USB-A or USB-C input to any computer, TV or console, and its four infrared LEDs
-            work TVs, Xbox consoles and receivers that only listen to a remote.</p>
-          <p class="hw-price">$49.99 · $5 deposit to hold one · in development</p>
+            sizes="(min-width: 860px) 360px, calc(100vw - 80px)" width="1400" height="870"
+            alt="Render of the Stick with IR showing USB-A, USB-C, status light, and 3.5 mm IR jack.">
+          <h3><a href="stick/#stick-ir">Stick with IR</a></h3>
+          <p>USB-A, USB-C, four IR LEDs, and 3.5 mm emitter jack.</p>
+          <p class="hw-price">$49.99 ($5 deposit)</p>
         </article>
         <article class="card glass hw-card">
           <img src="assets/ir-cable-980.webp" srcset="assets/ir-cable-980.webp 980w, assets/ir-cable.webp 1400w"
-            sizes="(min-width: 860px) 360px, calc(100vw - 80px)" width="1400" height="870" decoding="async"
-            alt="A render of the IR cable: a 3.5 mm plug, a black cable and a small emitter head with two infrared LEDs.">
-          <p class="eyebrow">Coming soon</p>
-          <h3><a href="stick/#ir-cable">The IR cable</a></h3>
-          <p>Two infrared LEDs on a 3.5 mm plug. Plug it into your phone, through Apple’s headphone adapter on an iPhone,
-            and your phone works the TV by infrared. Fits the Stick with IR’s jack too.</p>
-          <p class="hw-price">$9.99 · coming soon</p>
+            sizes="(min-width: 860px) 360px, calc(100vw - 80px)" width="1400" height="870"
+            alt="Render of the passive 3.5 mm IR cable with dual infrared emitter head.">
+          <h3><a href="stick/#ir-cable">IR cable</a></h3>
+          <p>Passive 3.5 mm dual-LED emitter for phones or Stick with IR.</p>
+          <p class="hw-price">$9.99 (in testing)</p>
         </article>
         <article class="card glass hw-card">
           <img src="assets/stick-3-connected-980.webp" srcset="assets/stick-3-connected-980.webp 980w, assets/stick-3-connected.webp 1400w"
-            sizes="(min-width: 860px) 360px, calc(100vw - 80px)" width="1400" height="870" decoding="async"
-            alt="A render of a beta Stick: LilyGO’s T-Dongle-S3, a clear USB stick with a small screen showing a phone connected to a Mac.">
-          <p class="eyebrow">Pre-order</p>
-          <h3><a href="stick/#beta">The Stick, beta units</a></h3>
-          <p>The first Sticks, for early testers: LilyGO’s T-Dongle-S3 running Handspan firmware, with a small screen
-            for the pairing code. USB-A keyboard, mouse and opt-in PC gamepad; no infrared.</p>
-          <p class="hw-price">$34.99 · ships February 2027</p>
+            sizes="(min-width: 860px) 360px, calc(100vw - 80px)" width="1400" height="870"
+            alt="Render of a beta Stick on LilyGO T-Dongle-S3 showing connected status on its screen.">
+          <h3><a href="stick/#beta">Stick, beta units</a></h3>
+          <p>LilyGO T-Dongle-S3: USB-A keyboard, mouse, and PC gamepad.</p>
+          <p class="hw-price">$34.99 (Feb 2027)</p>
         </article>
       </div>
-      <p class="fcc hw-fcc"><strong>The FCC:</strong> The Sticks are subject to the FCC’s rules, and none is sold or
-        delivered before it completes FCC equipment authorization. <a href="stick/">Prices, deposits and refunds</a>.</p>
+      <p class="fcc hw-fcc"><strong>The FCC:</strong> The Sticks are subject to the FCC’s rules, and none is sold or delivered before it completes FCC equipment authorization. <a href="stick/">Prices, deposits, and refunds</a>.</p>
     </section>
 
     <section class="section wrap" id="open" aria-labelledby="open-title">
       <div class="section-head">
-        <p class="eyebrow">Privacy &amp; open platform</p>
-        <h2 id="open-title">Local by architecture. Open by design.</h2>
-        <p>Nothing touches our servers because we don’t run any. Your devices speak directly on your desk and Wi-Fi—and
-          an open profile schema and upcoming local MCP bridge keep the platform yours.</p>
+        <h2 id="open-title">Local by architecture.</h2>
+        <p>Zero servers. Everything stays on your desk and local network.</p>
       </div>
 
       <figure class="arch-card glass">
-        <svg class="arch-svg" viewBox="0 0 960 216" role="img" aria-label="Handspan local architecture diagram: iPhone, Apple Watch, Android and physical grips connect directly over local Bluetooth, Wi-Fi, USB Stick and 38 kHz infrared to Macs, PCs, TVs, speakers and consoles, with zero cloud servers.">
-          <!-- Local-only dashed boundary -->
-          <rect x="8" y="8" width="944" height="200" rx="22" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1.2" stroke-dasharray="6 6"/>
-          <text x="480" y="34" text-anchor="middle" fill="currentColor" opacity=".68" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">STAYS ON YOUR LOCAL NETWORK &amp; BLUETOOTH · ZERO CLOUD SERVERS</text>
+        <svg class="arch-svg" viewBox="0 0 880 184" role="img" aria-label="Handspan local architecture diagram: iPhone, Apple Watch, Android and physical grips connect directly over local Bluetooth, Wi-Fi, USB Stick and 38 kHz infrared to Macs, PCs, TVs, speakers and consoles, with zero cloud servers.">
+          <rect x="6" y="6" width="868" height="172" rx="20" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1.4" stroke-dasharray="6 6"/>
+          <text x="440" y="34" text-anchor="middle" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">Direct local links only, zero cloud servers</text>
 
-          <!-- Column 1: Controllers -->
-          <rect x="36" y="54" width="224" height="128" rx="16" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".2" stroke-width="1"/>
-          <text x="54" y="80" fill="currentColor" opacity=".65" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11" font-weight="600">CONTROLLERS</text>
-          <text x="54" y="106" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="600">iPhone &amp; Apple Watch</text>
-          <text x="54" y="130" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="600">Android Phone</text>
-          <text x="54" y="154" fill="currentColor" opacity=".75" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="13">Kishi / Backbone Grips</text>
+          <rect x="24" y="50" width="236" height="110" rx="16" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".22" stroke-width="1.2"/>
+          <text x="42" y="81" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="17" font-weight="600">iPhone &amp; Watch</text>
+          <text x="42" y="109" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="17" font-weight="600">Android Phone</text>
+          <text x="42" y="137" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15">Kishi / Backbone</text>
 
-          <!-- Arrows 1 -> 2 -->
-          <path d="M268 118h54" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M316 112l7 6-7 6" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M266 105h40" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M300 98l8 7-8 7" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Column 2: Local Transports -->
-          <rect x="332" y="54" width="296" height="128" rx="16" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".25" stroke-width="1"/>
-          <text x="350" y="80" fill="currentColor" opacity=".65" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11" font-weight="600">LOCAL TRANSPORTS</text>
-          <text x="350" y="106" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">Bluetooth HID · Encrypted BLE</text>
-          <text x="350" y="130" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">Local Wi-Fi · USB Stick · 38 kHz IR</text>
-          <text x="350" y="154" fill="currentColor" opacity=".75" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="13">Open JSON Schema · Local MCP (in design)</text>
+          <rect x="312" y="50" width="256" height="110" rx="16" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".28" stroke-width="1.2"/>
+          <text x="330" y="81" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">Bluetooth HID &amp; BLE</text>
+          <text x="330" y="109" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">Wi-Fi, USB Stick, IR</text>
+          <text x="330" y="137" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15">JSON &amp; Local MCP</text>
 
-          <!-- Arrows 2 -> 3 -->
-          <path d="M636 118h54" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M684 112l7 6-7 6" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M574 105h40" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M608 98l8 7-8 7" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Column 3: Devices -->
-          <rect x="700" y="54" width="224" height="128" rx="16" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".2" stroke-width="1"/>
-          <text x="718" y="80" fill="currentColor" opacity=".65" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11" font-weight="600">YOUR DEVICES</text>
-          <text x="718" y="106" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="600">Mac, PC, Linux &amp; iPad</text>
-          <text x="718" y="130" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="600">Smart TVs &amp; Speakers</text>
-          <text x="718" y="154" fill="currentColor" opacity=".75" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="13">Consoles (USB / IR)</text>
+          <rect x="620" y="50" width="236" height="110" rx="16" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".22" stroke-width="1.2"/>
+          <text x="638" y="81" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="17" font-weight="600">Mac, PC, Linux, iPad</text>
+          <text x="638" y="109" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="17" font-weight="600">TVs &amp; Speakers</text>
+          <text x="638" y="137" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15">Consoles (USB / IR)</text>
         </svg>
-        <figcaption class="arch-caption">Direct local links only—no account sign-in, no cloud relay, no analytics.</figcaption>
+        <figcaption class="arch-caption">No sign-in, no relay, no analytics.</figcaption>
       </figure>
 
-      <div class="grid-3">
-        <article class="card glass">
-          <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l7.5 3v5.4c0 4.7-3.1 8.6-7.5 10-4.4-1.4-7.5-5.3-7.5-10V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span>
-          <h3>Your words go only to your device</h3>
-          <p>What you type, speak and tap travels strictly over Bluetooth, USB or your own Wi-Fi. iPhone settings sync
-            through your own end-to-end encrypted iCloud Keychain.</p>
+      <div class="pillar-grid pillar-grid-3">
+        <article>
+          <h3>Private links</h3>
+          <p>Bluetooth, USB, and Wi-Fi only; iPhone settings sync through iCloud Keychain.</p>
         </article>
-        <article class="card glass">
-          <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/></svg></span>
-          <h3>Open JSON profiles &amp; local SDK</h3>
-          <p>Custom Deck grids and controller presets use an open, documented JSON Schema Draft 2020-12 format you can
-            inspect, back up and share locally as plain files—no accounts, no cloud lock-in.</p>
-          <span class="tag">Open schema</span>
+        <article>
+          <h3>Open JSON</h3>
+          <p>JSON Schema Draft 2020-12 profiles you can version in Git and share locally.</p>
         </article>
-        <article class="card glass">
-          <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/><path d="M8.3 10.9l7.4-3.3M8.3 13.1l7.4 3.3"/></svg></span>
-          <h3>Local MCP-first bridge</h3>
-          <p>In design: an opt-in local MCP server (stdio / localhost only, off by default) so humans and authorized AI
-            agents share one universal input bus—with per-device scopes, a hard secret-field wall, rate limits and an
-            instant human kill switch.</p>
-          <span class="tag">In design</span>
+        <article>
+          <h3>Local MCP</h3>
+          <p>Opt-in localhost bus in design, with scoped permissions and an instant kill switch.</p>
         </article>
       </div>
     </section>
 
     <section class="section wrap" id="get" aria-labelledby="get-title">
       <div class="section-head">
-        <p class="eyebrow">Ready in under a minute</p>
-        <h2 id="get-title">Get Handspan</h2>
-        <p>Free forever, in public beta. Install on your phone, tap +, and pair your devices directly.</p>
+        <h2 id="get-title">Ready in thirty seconds.</h2>
+        <p>Install the public beta, tap +, and pair directly.</p>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="get/#iphone">Join the iPhone beta</a>
-        <a class="btn glass" href="get/#android">Get the Android beta</a>
+        <a class="btn btn-primary" href="get/#iphone">Join iPhone beta</a>
+        <a class="btn glass" href="get/#android">Get Android beta</a>
         <a class="btn glass" href="compare/">Why Handspan</a>
       </div>
-      <p class="note"><a href="get/#mac">How to pair a Mac, a PC or a TV</a> · <a href="privacy/">Read our privacy policy</a></p>
+      <p class="note"><a href="get/#mac">Pairing steps</a> and <a href="privacy/">privacy policy</a>.</p>
     </section>
   </main>
 

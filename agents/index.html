@@ -27,7 +27,7 @@
   <link rel="canonical" href="https://www.handspan.io/agents/">
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
-  <link rel="stylesheet" href="../assets/site.css?v=54a7cf6b">
+  <link rel="stylesheet" href="../assets/site.css?v=b0b616d9">
   <script src="../assets/site.js?v=abb7f24c" defer></script>
   <script type="application/ld+json">
   {
@@ -92,7 +92,7 @@
     <nav class="nav glass" aria-label="Main">
       <a class="brand" href="../"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
       <ul class="nav-links">
-        <li><a href="../#surfaces">Features</a></li>
+        <li><a href="../#surfaces">Surfaces</a></li>
         <li><a href="../stick/">The Stick</a></li>
         <li><a href="../compare/">Compare</a></li>
         <li><a href="../support/">Support</a></li>
@@ -103,23 +103,17 @@
 
   <main id="main" class="wrap">
     <div class="page-head">
-      <nav class="eyebrow" aria-label="Breadcrumb"><a href="../">Home</a> / Coding Agents Controller</nav>
-      <h1>Control Claude Code &amp; Codex from your phone or Apple Watch.</h1>
-      <p>Step away from your desk while an AI coding agent builds, tests, or refactors on your Mac, Linux, or Windows workstation. Handspan puts dedicated <strong>Approve</strong>, <strong>Stop</strong>, <strong>1 / 2 / 3</strong>, <strong>Control-C</strong>, and <strong>Mode</strong> keys on your Apple Watch, iPhone, and Android phone—plus hold-to-talk voice dictation over direct local Bluetooth with zero cloud relays.</p>
-      <div class="actions" style="margin-top: 28px">
+      <nav class="eyebrow" aria-label="Breadcrumb"><a href="../">Home</a> / Coding Agents</nav>
+      <h1>Control Claude Code and Codex from your phone or Watch.</h1>
+      <p>Tap Approve, Stop, 1, 2, 3, Control-C, and Mode from across the room, or dictate a follow-up over direct local Bluetooth with zero cloud relays.</p>
+      <div class="actions" style="margin-top: 26px">
         <a class="btn btn-primary" href="../get/#iphone">Get iPhone &amp; Watch beta</a>
         <a class="btn glass" href="../get/#android">Get Android beta</a>
       </div>
-      <ul class="promise-strip" aria-label="Core developer promises">
-        <li>Direct local Bluetooth</li>
-        <li>Zero cloud relays or SSH wrappers</li>
-        <li>On-device voice dictation</li>
-        <li>Free forever ($0)</li>
-      </ul>
       <ul class="jump-pills" aria-label="Page sections">
-        <li><a href="#wrist-keys">Watch &amp; phone keys</a></li>
-        <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#deck-mcp">Deck &amp; local MCP</a></li>
+        <li><a href="#wrist-keys">Wrist keys</a></li>
+        <li><a href="#how-it-works">Key mapping</a></li>
+        <li><a href="#deck-mcp">Deck &amp; MCP</a></li>
         <li><a href="#security">Security</a></li>
       </ul>
     </div>
@@ -127,124 +121,84 @@
     <div class="hw-list">
       <article class="showcase showcase-split glass" id="wrist-keys">
         <div class="showcase-copy">
-          <p class="eyebrow">Built for terminal coding agents</p>
-          <h2>Approve, Stop, 1 / 2 / 3, Control&#8209;C, and Mode right on your wrist</h2>
-          <p>Terminal coding agents like Claude Code and Codex pause constantly for one-key human decisions: approve a shell command, pick menu choice 1, 2, or 3, toggle plan/edit mode, interrupt a runaway loop with <kbd>^C</kbd>, or dictate a one-sentence redirect. Handspan turns your Apple Watch and phone into a calm, physical remote for those exact moments.</p>
+          <h2>Big physical keys right on your wrist.</h2>
+          <p>Terminal agents pause for one-key approvals. Handspan puts those exact keys on Apple Watch, iPhone, and Android so you can step away while builds run.</p>
           <ul class="showcase-list">
-            <li><strong>Approve (<kbd>↵</kbd>) &amp; Stop (<kbd>esc</kbd>):</strong> Confirm tool prompts or cancel an active generation from the couch or kitchen.</li>
-            <li><strong>Quick choices (<kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>):</strong> Select multi-option permission prompts without squinting at a miniature phone keyboard.</li>
-            <li><strong><kbd>^C</kbd> &amp; Mode (<kbd>⇧⇥</kbd>):</strong> Interrupt a stalled process instantly or switch agent modes in one tap.</li>
-            <li><strong>Hold-to-talk follow-ups:</strong> Speak your next instruction on your watch or phone—speech recognition stays on your device and types directly into your active terminal.</li>
+            <li><strong>Approve (<kbd>↵</kbd>) &amp; Stop (<kbd>esc</kbd>):</strong> Confirm tool calls or cancel turns immediately.</li>
+            <li><strong>1, 2, 3, <kbd>^C</kbd> &amp; Mode (<kbd>⇧⇥</kbd>):</strong> Pick numbered prompts, send SIGINT, or cycle modes.</li>
+            <li><strong>Hold-to-talk:</strong> On-device speech dictation straight into your active terminal.</li>
           </ul>
-          <div class="spec-row" aria-label="Agent remote keys">
-            <span class="spec-chip">Approve (Return)</span>
-            <span class="spec-chip">Stop (Esc)</span>
-            <span class="spec-chip">1 · 2 · 3</span>
-            <span class="spec-chip">Ctrl-C &amp; Mode</span>
-          </div>
         </div>
         <figure class="showcase-media">
           <div>
             <div class="frame-portrait" style="width: min(230px, 100%); border-radius: 44px">
               <img src="../assets/shot-watch.webp" width="422" height="514" fetchpriority="high"
-                alt="Handspan on Apple Watch controlling MacBook Pro with large buttons for Approve, Stop, 1, 2, 3, Control-C and Mode.">
+                alt="Handspan on Apple Watch controlling MacBook Pro with Approve, Stop, 1, 2, 3, Control-C, and Mode buttons.">
             </div>
-            <figcaption>Actual capture from Handspan’s Apple Watch coding-agent screen.</figcaption>
+            <figcaption>Apple Watch coding-agent screen.</figcaption>
           </div>
         </figure>
       </article>
 
       <section class="card glass hw-compare" id="how-it-works" aria-labelledby="how-title">
-        <p class="eyebrow">Works with every local agent</p>
-        <h2 id="how-title">Why direct Bluetooth HID works with Claude Code, Codex, and local AI Macs</h2>
-        <p>Remote-access apps and browser-based agent wrappers often require tunneling your terminal through third-party cloud relays, installing Node/Python sidecars, or keeping a SaaS subscription active. Handspan pairs to your workstation as a standard local Bluetooth keyboard (or optional free <strong>Handspan for Mac</strong> companion / <a href="../stick/">Handspan Stick</a> USB receiver), so it works with any terminal emulator, IDE, or local model runner immediately.</p>
+        <h2 id="how-title">Direct Bluetooth HID key mapping</h2>
+        <p>No SSH tunnels, cloud proxies, or sidecars. Works with any terminal, IDE, or local model runner on Mac, Linux, and Windows.</p>
         <div class="table-wrap"><table>
           <thead>
             <tr>
-              <th scope="col">Action on Phone / Watch</th>
-              <th scope="col">What your workstation receives</th>
-              <th scope="col">Typical coding-agent use</th>
+              <th scope="col">Button</th>
+              <th scope="col">Sent key</th>
+              <th scope="col">Agent action</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <th scope="row">Approve</th>
-              <td data-label="What your workstation receives"><kbd>Return</kbd></td>
-              <td data-label="Typical coding-agent use">Confirm tool execution, submit typed or dictated prompt</td>
-            </tr>
-            <tr>
-              <th scope="row">Stop</th>
-              <td data-label="What your workstation receives"><kbd>Esc</kbd></td>
-              <td data-label="Typical coding-agent use">Cancel current turn or dismiss prompt</td>
-            </tr>
-            <tr>
-              <th scope="row">1 / 2 / 3</th>
-              <td data-label="What your workstation receives"><kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd></td>
-              <td data-label="Typical coding-agent use">Choose numbered approval or tool-permission options</td>
-            </tr>
-            <tr>
-              <th scope="row">^C</th>
-              <td data-label="What your workstation receives"><kbd>Control-C</kbd></td>
-              <td data-label="Typical coding-agent use">Send SIGINT to stop a hung test runner or build</td>
-            </tr>
-            <tr>
-              <th scope="row">Mode</th>
-              <td data-label="What your workstation receives"><kbd>Shift-Tab</kbd></td>
-              <td data-label="Typical coding-agent use">Cycle agent planning, auto-accept, or edit modes</td>
-            </tr>
-            <tr>
-              <th scope="row">Hold-to-talk mic</th>
-              <td data-label="What your workstation receives">On-device speech → typed text</td>
-              <td data-label="Typical coding-agent use">Dictate a follow-up prompt or review comment hands-free</td>
-            </tr>
+            <tr><th scope="row">Approve</th><td data-label="Sent key"><kbd>Return</kbd></td><td data-label="Agent action">Confirm tool call or submit prompt</td></tr>
+            <tr><th scope="row">Stop</th><td data-label="Sent key"><kbd>Esc</kbd></td><td data-label="Agent action">Cancel current turn</td></tr>
+            <tr><th scope="row">1 / 2 / 3</th><td data-label="Sent key"><kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd></td><td data-label="Agent action">Pick permission choice</td></tr>
+            <tr><th scope="row">^C</th><td data-label="Sent key"><kbd>Control-C</kbd></td><td data-label="Agent action">Interrupt hung process</td></tr>
+            <tr><th scope="row">Mode</th><td data-label="Sent key"><kbd>Shift-Tab</kbd></td><td data-label="Agent action">Cycle plan / edit mode</td></tr>
+            <tr><th scope="row">Voice mic</th><td data-label="Sent key">Typed text</td><td data-label="Agent action">Dictate follow-up hands-free</td></tr>
           </tbody>
         </table></div>
-        <p class="fine">With the optional free <strong>Handspan for Mac</strong> companion, your iPhone also shows which app and field currently have focus (such as <code>Terminal</code> or <code>Safari · Address bar</code>) over the encrypted Bluetooth link before you speak or tap—never sending what is inside the field.</p>
+        <p class="fine">With the optional free <strong>Handspan for Mac</strong> companion, iPhone shows the focused app and field before you speak or tap.</p>
       </section>
 
       <section class="section" id="deck-mcp" aria-labelledby="deck-mcp-title">
         <div class="section-head">
-          <p class="eyebrow">Programmable workflows &amp; open roadmap</p>
-          <h2 id="deck-mcp-title">Custom Deck presets today; local MCP bridge in design</h2>
-          <p>Keep your developer workflow open, inspectable, and completely local.</p>
+          <h2 id="deck-mcp-title">Custom Deck and local MCP.</h2>
         </div>
         <div class="grid">
           <article class="card glass">
-            <h3>AI Agents Custom Deck preset</h3>
-            <p>Open the built-in <strong>Deck</strong> surface for a customizable grid of terminal snippets, shortcuts, and slash commands—free forever. Export and share layouts locally as plain JSON files conforming to Handspan’s open JSON Schema Draft 2020-12 format, with no cloud account. <a href="../alternatives/stream-deck/">Compare Custom Deck vs. Stream Deck Mobile</a>.</p>
-            <span class="tag">Included free</span>
+            <h3>AI Agents Deck preset</h3>
+            <p>Customize slash commands and terminal snippets in Deck, exported locally as JSON Schema Draft 2020-12 files. <a href="../alternatives/stream-deck/">Compare to Stream Deck</a>.</p>
           </article>
           <article class="card glass">
-            <h3>Local MCP-first bridge (in design)</h3>
-            <p>In design: an opt-in local MCP server (stdio / <code>127.0.0.1</code> localhost only, off by default) so user-authorized local agents and humans share one universal local input bus—built with per-device permission scopes, command rate limits, a hard secret-field wall, and an instant human kill switch on your phone or watch.</p>
-            <span class="tag">In design</span>
+            <h3>Local MCP bridge (in design)</h3>
+            <p>Opt-in localhost/stdio MCP server with per-device scopes, rate limits, a hard secret-field wall, and an instant human kill switch.</p>
           </article>
         </div>
       </section>
 
       <section class="card glass hw-compare hw-own" id="security" aria-labelledby="security-title">
-        <p class="eyebrow">Zero-trust local privacy</p>
-        <h2 id="security-title">Built for developers who audit their tools</h2>
+        <h2 id="security-title">Local-only security</h2>
         <ul class="showcase-list">
-          <li><strong>Zero cloud relays:</strong> Keystrokes and voice transcripts stay on your local Bluetooth link—nothing touches Handspan servers because we don’t run any.</li>
-          <li><strong>No telemetry or accounts:</strong> No login walls, no usage analytics, no ad SDKs, and no logs of what you type or speak.</li>
-          <li><strong>Secret boundary:</strong> Saved passwords and Face ID Code Words are typed directly as keystrokes, never pasted through the clipboard, never logged, and never exposed to external callers or TVs/consoles.</li>
-          <li><strong>Hardware option for air-gapped boxes:</strong> Need to approve prompts on a locked-down build machine or Linux server without Bluetooth? Plug in a <a href="../stick/">Handspan Stick</a> USB receiver.</li>
+          <li><strong>Zero cloud relays:</strong> Keystrokes and transcripts stay strictly on local Bluetooth or USB.</li>
+          <li><strong>Secret boundary:</strong> Saved passwords and Face ID Code Words type directly and never touch logs or clipboards.</li>
+          <li><strong>Air-gapped hosts:</strong> Use an optional <a href="../stick/">Handspan Stick</a> over USB where Bluetooth is disabled.</li>
         </ul>
-        <p class="fine">Read the full transport and encryption breakdown in our <a href="../privacy/">privacy policy</a>.</p>
+        <p class="fine">Full transport details in our <a href="../privacy/">privacy policy</a>.</p>
       </section>
 
       <section class="section" aria-labelledby="cta-title">
         <div class="card glass">
-          <p class="eyebrow">Ready in 30 seconds</p>
-          <h2 class="subhead" id="cta-title">Pair your workstation with Handspan</h2>
-          <p>Install Handspan on your iPhone (includes the Apple Watch app) or Android phone, pair over Bluetooth, and control your coding agents from anywhere in the room.</p>
-          <div class="actions" style="margin-top: 24px">
-            <a class="btn btn-primary" href="../get/#iphone">Join the iPhone &amp; Watch beta</a>
-            <a class="btn glass" href="../get/#android">Get the Android beta</a>
-            <a class="btn glass" href="../bluetooth-mouse/">Bluetooth setup guide</a>
+          <h2 class="subhead" id="cta-title">Pair your workstation.</h2>
+          <p>Install on iPhone (with Apple Watch) or Android and pair directly over Bluetooth.</p>
+          <div class="actions" style="margin-top: 22px">
+            <a class="btn btn-primary" href="../get/#iphone">Join iPhone &amp; Watch beta</a>
+            <a class="btn glass" href="../get/#android">Get Android beta</a>
+            <a class="btn glass" href="../bluetooth-mouse/">Bluetooth guide</a>
           </div>
-          <p class="note">Related guides: <a href="../alternatives/stream-deck/">Free Stream Deck Mobile alternative</a> · <a href="../gamepad/">Wireless game controller</a> · <a href="../compare/">Compare Handspan</a></p>
+          <p class="note">Related: <a href="../alternatives/stream-deck/">Stream Deck alternative</a>, <a href="../gamepad/">Gamepad</a>, <a href="../compare/">Compare</a>.</p>
         </div>
       </section>
     </div>
