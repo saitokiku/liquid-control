@@ -872,6 +872,7 @@ main { display: block; }
 }
 .demo-phone button { cursor: pointer; }
 .demo-keys [aria-disabled="true"] { opacity: .5; cursor: default; }
+.demo-keys [aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
 .demo-bar [aria-pressed="true"][data-mode="mac"] { background: var(--mac-fill); border-color: var(--mac-fill); color: #000; }
 .demo-bar [aria-pressed="true"][data-mode="tv"] { background: var(--tv-fill); border-color: var(--tv-fill); color: #000; }
 .demo-bar [aria-pressed="true"][data-mode="deck"] { background: var(--pc-fill); border-color: var(--pc-fill); color: #000; }
@@ -911,7 +912,7 @@ main { display: block; }
   line-height: 1.2;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .demo-deck button, .demo-keys button, .demo-bar button { transition: transform .12s ease, background-color .12s ease; }
+  .demo-deck button, .demo-keys button, .demo-bar button { transition: transform .12s ease; }
   .demo-deck button:active, .demo-keys button:active { transform: scale(.97); }
 }
 .demo-deck button span { font-size: 11px; color: var(--text-2); font-family: var(--mono); font-weight: 500; }
@@ -932,7 +933,7 @@ main { display: block; }
 .demo-pad:focus-visible, .demo-phone button:focus-visible, .demo-type input:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .demo-screen, .demo-phone, .mac-win, .tv-search, .tv-tile, .demo-stage { outline: 1px solid transparent; }
 .demo-pad { border: 1px solid transparent; }
-.demo-bar [aria-pressed="true"] { border-width: 3px; }
+.demo-bar [aria-pressed="true"], .demo-keys [aria-pressed="true"] { border-width: 3px; }
 .tv-tile.focus { outline-width: 3px; }
 
 @media (min-width: 560px) and (max-width: 959px) and (orientation: landscape) {
