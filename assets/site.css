@@ -1409,6 +1409,141 @@ main { display: block; }
 @keyframes demo-ripple { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.6); } }
 @keyframes demo-ring { from, to { opacity: 1; } }
 
+/* ---------- 50/50 Spotlights & 3-Game Blender Switcher ---------- */
+
+.spotlight {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+.spotlight-copy h2 {
+  font-size: clamp(30px, 2.3vw + 20px, 46px);
+  font-weight: 700;
+  letter-spacing: -.032em;
+  line-height: 1.05;
+}
+.spotlight-copy p {
+  margin-top: 14px;
+  color: var(--text-2);
+  font-size: clamp(16px, .35vw + 15px, 18px);
+  line-height: 1.55;
+  max-width: 34em;
+}
+.spotlight-points {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+.spotlight-points li {
+  padding-top: 12px;
+  border-top: .5px solid var(--divider);
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.48;
+  max-width: 36em;
+}
+.spotlight-points strong { color: var(--text); font-weight: 600; }
+
+.spotlight-stage {
+  border-radius: var(--radius-surface);
+  padding: clamp(22px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.spotlight-stage figcaption {
+  margin-top: 14px;
+  color: var(--text-2);
+  font-size: 13px;
+  text-align: center;
+}
+
+.game-stage {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.game-frames {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #090A0E;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 60px rgba(0, 0, 0, .34);
+}
+.game-frames img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.game-frames img.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-frames img { transition: opacity .28s ease; }
+}
+
+.game-tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: .5px solid var(--divider);
+}
+@media (min-width: 520px) {
+  .game-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: 999px;
+  }
+}
+.game-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: 600 13px/1.1 var(--font);
+  cursor: pointer;
+  min-width: 0;
+  text-align: center;
+}
+.game-tabs button:hover { color: var(--text); }
+.game-tabs button[aria-pressed="true"] {
+  background: var(--glass-solid);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .14), inset 0 0 0 .5px var(--hair);
+}
+.game-caption {
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.45;
+  min-height: 2.9em;
+}
+
+@media (min-width: 960px) {
+  .spotlight { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 52px; }
+  .spotlight-rev { grid-template-columns: minmax(0, .96fr) minmax(0, 1fr); }
+  .spotlight-rev .spotlight-media { order: -1; }
+}
+
 /* ---------- Editorial Showcases (Real Captures) ---------- */
 
 .showcase-stack { display: grid; gap: 24px; }

@@ -85,3 +85,33 @@
   });
   button.hidden = false;
 })();
+
+// Interactive 3-game Blender studio switcher (.game-stage on / and /gamepad/).
+// Progressive enhancement: scene 0 renders cleanly with zero JS, and tabs switch scenes cleanly when JS loads.
+(() => {
+  for (const stage of document.querySelectorAll(".game-stage")) {
+    const imgs = [...stage.querySelectorAll(".game-frames img")];
+    const buttons = [...stage.querySelectorAll(".game-tabs button")];
+    const caption = stage.querySelector(".game-caption");
+    if (!imgs.length || !buttons.length) continue;
+
+    const select = (idx) => {
+      imgs.forEach((img, i) => img.classList.toggle("is-active", i === idx));
+      buttons.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === idx)));
+      if (caption && buttons[idx]?.dataset.caption) {
+        caption.textContent = buttons[idx].dataset.caption;
+      }
+    };
+
+    buttons.forEach((btn, i) => {
+      btn.addEventListener("click", () => select(i));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        const next = (i + (e.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length;
+        select(next);
+        buttons[next].focus();
+      });
+    });
+  }
+})();

@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Handspan: Every device. One controller. Free forever.</title>
-  <meta name="description" content="Free universal controller for iPhone, Apple Watch &amp; Android: Bluetooth trackpad, keyboard, voice, TV remote, Custom Deck &amp; gamepad. No ads or subscriptions.">
+  <meta name="description" content="Free universal controller for iPhone, Apple Watch &amp; Android: wireless gamepad with Kishi grip pass-through, Quiet Second Display, Bluetooth trackpad, TV &amp; PJLink projector remote, and Custom Deck.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Handspan">
   <meta property="og:title" content="Handspan — Every device. One controller. Free forever.">
-  <meta property="og:description" content="Trackpad, keyboard, voice, TV remote, Air pointer, Custom Deck and gamepad for your Mac, PC, iPad, TVs, speakers and consoles. No ads, no subscriptions, no accounts.">
+  <meta property="og:description" content="Wireless game controller with Kishi/Backbone grip pass-through &amp; Quiet Second Display, driverless Bluetooth trackpad, TV/speaker/projector remote, and AI coding-agent keys. Free forever.">
   <meta property="og:url" content="https://www.handspan.io/">
   <meta property="og:image" content="https://www.handspan.io/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -21,16 +21,16 @@
   <meta property="og:image:alt" content="Handspan on an iPhone with the headline “Every device. One controller. Free forever.”">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Handspan — Every device. One controller. Free forever.">
-  <meta name="twitter:description" content="Trackpad, keyboard, voice, TV remote, Air pointer, Custom Deck and gamepad for your Mac, PC, iPad, TVs, speakers and consoles. Free forever.">
+  <meta name="twitter:description" content="Wireless gamepad &amp; Kishi grip bridge, Quiet Second Display, Bluetooth trackpad, voice, TV/projector remote, and Watch keys. Free forever.">
   <meta name="twitter:image" content="https://www.handspan.io/assets/og.png">
   <meta name="twitter:image:alt" content="Handspan on an iPhone with the headline “Every device. One controller. Free forever.”">
   <link rel="canonical" href="https://www.handspan.io/">
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
-  <link rel="stylesheet" href="assets/site.css?v=b0b616d9">
+  <link rel="stylesheet" href="assets/site.css?v=076f7fdc">
   <!-- demo.js runs first because it reveals #try, and site.js lights each piece of glass from where it sits. -->
   <script src="assets/demo.js?v=9cc0b522" defer></script>
-  <script src="assets/site.js?v=abb7f24c" defer></script>
+  <script src="assets/site.js?v=aeb0b90f" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,22 +70,24 @@
         "downloadUrl": "https://www.handspan.io/get/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "iOS 17+, watchOS 10+, Android 12+",
-        "description": "Free universal controller for iPhone, Apple Watch and Android: driverless Bluetooth trackpad, keyboard, on-device voice typing, Air pointer, Smart TV and speaker remote, Custom Deck macro pad, barcode/QR scanner, and wireless game controller.",
+        "description": "Free universal controller for iPhone, Apple Watch and Android: wireless game controller with Razer Kishi and Backbone pass-through, 6-DOF gyro aim, Quiet Second Display, driverless Bluetooth trackpad and keyboard, on-device voice typing, Smart TV, speaker and PJLink projector remote, Custom Deck, and Apple Watch coding-agent keys.",
         "image": "https://www.handspan.io/assets/og.png",
         "screenshot": [
+          "https://www.handspan.io/assets/game-arena-grip.webp",
+          "https://www.handspan.io/assets/game-racing-tilt.webp",
+          "https://www.handspan.io/assets/game-action-motion.webp",
           "https://www.handspan.io/assets/shot-more.webp",
           "https://www.handspan.io/assets/shot-gamepad-landscape.webp",
           "https://www.handspan.io/assets/shot-tv-android.webp",
           "https://www.handspan.io/assets/shot-watch.webp"
         ],
         "featureList": [
+          "Wireless game controller on glass or physical grip pass-through (Razer Kishi, Backbone) with 6-DOF gyro aim, tilt racing, and OLED Quiet Second Display",
           "Driverless Bluetooth HID trackpad and keyboard for Mac, Windows, Linux, ChromeOS and iPad",
-          "On-device voice dictation with Whisper mode and Code Words",
-          "Local Wi-Fi remote for Google TV, Android TV, Roku, LG webOS, Samsung TVs, Sonos and Google Cast",
-          "Landscape touch game controller and physical grip pass-through for Razer Kishi and Backbone",
-          "Air gyroscope pointer with zero-acceleration aim mode and wrist flicks",
-          "Programmable Custom Deck with open local JSON Schema Draft 2020-12 profiles",
-          "Apple Watch trackpad, voice mic, TV remote and coding-agent Approve/Stop keys",
+          "On-device voice dictation with Whisper mode, Code Words, and Face ID password typing without logging or clipboard",
+          "Local Wi-Fi remote for Google TV, Android TV, Roku, LG webOS, Samsung TVs, Sonos, Google Cast, and native PJLink Class 1/2 projectors",
+          "Programmable Custom Deck with open local JSON Schema Draft 2020-12 profiles on iPhone and Android",
+          "Apple Watch trackpad, voice mic, TV remote and coding-agent Approve/Stop/1/2/3/Control-C keys",
           "On-device barcode and QR code scan-to-type"
         ],
         "isAccessibleForFree": true,
@@ -119,30 +121,83 @@
   </header>
 
   <main id="main">
+    <!-- Act 1: Big Picture First -->
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Every device.<br>One controller.</h1>
-        <p class="lede">Trackpad, gamepad, TV remote, and coding-agent keys on iPhone, Apple Watch, and Android. Free forever, with no ads or accounts.</p>
+        <p class="lede">Wireless gamepad, Bluetooth trackpad, TV and projector remote, and AI agent keys on iPhone, Watch, and Android. Free forever, zero ads.</p>
         <div class="actions">
           <a class="btn btn-primary" href="get/#iphone">Join iPhone beta</a>
           <a class="btn glass" href="get/#android">Get Android beta</a>
         </div>
-        <p class="fine">Pairs directly over Bluetooth and local Wi-Fi. Nothing installed on your Mac or PC.</p>
+        <p class="fine">Direct Bluetooth and local Wi-Fi. Nothing installed on your Mac or PC.</p>
       </div>
 
       <div class="hero-art">
         <figure class="shots">
-          <div class="shot-phone"><img src="assets/shot-more.webp" width="720" height="1566" alt="Handspan on an iPhone connected to MacBook Pro showing the top device bar, active field indicator, and More sheet with Trackpad, Keys, Joystick, Air, Controller, Deck, shortcuts and Scan QR." fetchpriority="high"></div>
-          <div class="shot-watch"><img src="assets/shot-watch.webp" width="422" height="514" alt="Handspan on Apple Watch controlling MacBook Pro: Approve, Stop, 1, 2, 3, Control-C and Mode."></div>
+          <div class="shot-phone"><img src="assets/shot-more.webp" width="720" height="1566" alt="Handspan on iPhone connected to MacBook Pro showing the top device bar, active field indicator, and More sheet with Trackpad, Keys, Joystick, Air, Controller, Deck, shortcuts, and Scan QR." fetchpriority="high"></div>
+          <div class="shot-watch"><img src="assets/shot-watch.webp" width="422" height="514" alt="Handspan on Apple Watch controlling MacBook Pro with Approve, Stop, 1, 2, 3, Control-C, and Mode keys."></div>
         </figure>
       </div>
     </section>
 
+    <!-- Act 2: 50/50 Spotlight #1 — Universal Game Controller, Snap-In Grip Bridge & Quiet Second Display -->
+    <section class="section wrap" id="surfaces" aria-labelledby="spotlight-game-title">
+      <div class="spotlight">
+        <div class="spotlight-copy">
+          <h2 id="spotlight-game-title">Snap in a grip, or play on glass.</h2>
+          <p>Turn your phone into a low-latency wireless game controller over Bluetooth or a Handspan Stick, with physical pass-through for Razer Kishi and Backbone.</p>
+          <ul class="spotlight-points">
+            <li><strong>6-DOF gyro aim and tilt racing:</strong> Play on Windows, Mac, Linux, Steam Deck, Android TV, and Apple TV, plus USB menus, typing, and Xbox IR on PlayStation, Xbox, and Switch via Stick.</li>
+            <li><strong>Quiet Second Display:</strong> Dims to pure OLED black while your eyes stay on the TV, showing only peripheral L2/R2 trigger glow, tilt horizon, and blind-tap Recentre.</li>
+          </ul>
+          <p class="note"><a href="gamepad/">Wireless controller and grip guide</a></p>
+        </div>
+
+        <figure class="game-stage spotlight-media">
+          <div class="game-frames">
+            <img class="is-active" src="assets/game-arena-grip.webp" width="1400" height="788" alt="Living-room OLED TV playing boost-car arena sports controlled by an iPhone in a matte-black Razer Kishi grip running Handspan OLED Quiet Second Display with gyro aim and peripheral trigger glow.">
+            <img src="assets/game-racing-tilt.webp" width="1400" height="788" alt="Curved ultrawide OLED monitor showing a moonlit coastal hypercar drift controlled by a banked titanium iPhone running Handspan Controller 2.0 Racing with GAS 100 percent and BRAKE L2 pedals.">
+            <img src="assets/game-action-motion.webp" width="1400" height="788" alt="Frameless studio OLED monitor showing a twilight floating-islands adventure controlled by a titanium iPhone running Handspan Controller 2.0 6-DOF Motion with AIM and TILT horizon reticle.">
+          </div>
+          <div class="game-tabs" role="group" aria-label="Gameplay studio view">
+            <button type="button" aria-pressed="true" data-caption="Razer Kishi grip running OLED Quiet Second Display with peripheral L2/R2 glow and blind-tap Recentre.">Arena · Kishi Grip</button>
+            <button type="button" aria-pressed="false" data-caption="Controller 2.0 Racing with full-width tilt steering, analog throttle latch, and zero-overlap pedals.">Racing · Tilt Wheel</button>
+            <button type="button" aria-pressed="false" data-caption="Controller 2.0 Motion with 100 Hz 6-DOF gyro aim reticle, gravity horizon, and instant Recentre.">Action · 6-DOF Gyro</button>
+          </div>
+          <figcaption class="game-caption">Razer Kishi grip running OLED Quiet Second Display with peripheral L2/R2 glow and blind-tap Recentre.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Act 3: Reversed 50/50 Spotlight #2 — Driverless Trackpad, Keyboard & On-Device Voice -->
+    <section class="section wrap" id="trackpad" aria-labelledby="spotlight-pad-title">
+      <div class="spotlight spotlight-rev">
+        <div class="spotlight-copy">
+          <h2 id="spotlight-pad-title">Trackpad, keyboard, and voice. Nothing installed.</h2>
+          <p>Pairs over Bluetooth HID to Mac, Windows, Linux, ChromeOS, and iPad with zero desktop servers or firewall prompts. One tap jumps between screens.</p>
+          <ul class="spotlight-points">
+            <li><strong>On-device voice dictation:</strong> Hold the mic to speak locally with Whisper mode and Code Words.</li>
+            <li><strong>Private password typing:</strong> Fill credentials from Face ID AutoFill as direct keystrokes, never shown, copied, or logged.</li>
+          </ul>
+          <p class="note"><a href="bluetooth-mouse/">Bluetooth mouse and keyboard guide</a></p>
+        </div>
+
+        <figure class="spotlight-stage glass spotlight-media">
+          <div class="frame-portrait">
+            <img src="assets/shot-trackpad.webp" width="720" height="1564" alt="Handspan iOS trackpad connected to Mac showing the clean glass touch surface, Type bar, Click, blue voice microphone, and Right-click.">
+          </div>
+          <figcaption>Native Bluetooth HID trackpad on iOS.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Act 4, Beat 1: Interactive Living Playground -->
     <!-- Revealed synchronously by assets/demo.js before site.js calculates glass lighting. -->
     <section class="section wrap" id="try" aria-labelledby="try-title" hidden>
       <div class="section-head">
         <h2 id="try-title">Try every surface live.</h2>
-        <p>Glide and scroll the trackpad, steer the gamepad with touch or WASD, spin TV volume, or approve an agent prompt.</p>
+        <p>Glide and scroll the trackpad, steer with touch or WASD, spin TV volume, or approve an agent prompt.</p>
       </div>
 
       <div class="demo-tabs" role="group" aria-label="Interactive surface">
@@ -154,7 +209,6 @@
 
       <div class="demo" data-mode="mac">
         <div class="demo-screen" aria-hidden="true">
-          <!-- Screen 1: Trackpad / Mac -->
           <div class="demo-mac">
             <div class="mac-menu">
               <span>Notes</span>
@@ -178,7 +232,6 @@
             <span class="ripple"></span>
           </div>
 
-          <!-- Screen 2: Controller Telemetry -->
           <div class="demo-gamepad">
             <div class="gp-hud-top">
               <div class="gp-gauge">
@@ -207,7 +260,6 @@
             </div>
           </div>
 
-          <!-- Screen 3: TV & Speaker -->
           <div class="demo-tv">
             <div class="tv-top">
               <div class="tv-search">
@@ -233,7 +285,6 @@
             <div class="tv-play"><span>Playing</span><strong></strong><span class="tv-bar"></span></div>
           </div>
 
-          <!-- Screen 4: AI Agents / Deck -->
           <div class="demo-agents" data-sub="watch">
             <div class="agent-head">
               <span>claude</span>
@@ -255,7 +306,6 @@
             <span class="phone-bar-meta">Bluetooth</span>
           </div>
 
-          <!-- Face 1: Trackpad -->
           <div class="demo-face face-mac">
             <div class="demo-pad" tabindex="0" role="button" aria-label="Trackpad: drag to glide cursor, scroll to scroll Notes, tap to click, right-click for menu.">
               <span class="pad-glow" aria-hidden="true"></span>
@@ -273,7 +323,6 @@
             </div>
           </div>
 
-          <!-- Face 2: Controller -->
           <div class="demo-face face-gamepad">
             <div class="gp-triggers">
               <button type="button" class="gp-trig" data-trig="l2" aria-label="L2 analog brake trigger"><span class="gp-trig-fill"></span><span>L2</span><span>Q</span></button>
@@ -305,7 +354,6 @@
             </div>
           </div>
 
-          <!-- Face 3: TV & Speaker -->
           <div class="demo-face face-tv">
             <div class="tv-controls">
               <div class="tv-dpad" role="group" aria-label="TV directional pad">
@@ -333,7 +381,6 @@
             </div>
           </div>
 
-          <!-- Face 4: AI Agents Watch & Custom Deck -->
           <div class="demo-face face-agents">
             <div class="agent-switch" role="group" aria-label="Agent surface">
               <button type="button" data-sub="watch" aria-pressed="true">Watch</button>
@@ -372,136 +419,66 @@
       </div>
     </section>
 
-    <section class="section wrap" id="surfaces" aria-labelledby="surfaces-title">
+    <!-- Act 4, Beat 2: Living Room Unified -->
+    <section class="section wrap" id="living-room" aria-labelledby="living-title">
+      <article class="showcase showcase-split glass">
+        <div class="showcase-copy">
+          <h2 id="living-title">TVs, speakers, and projectors. Ad-free.</h2>
+          <p>Finds Google TV, Android TV, Roku, LG webOS, Samsung TVs, Sonos, and Google Cast on your Wi-Fi automatically, with zero $6.99/week remote traps.</p>
+          <ul class="showcase-list">
+            <li><strong>Native PJLink Wi-Fi projectors:</strong> Power, input, and AV mute on Epson, BenQ, Sony, and Panasonic with no Stick or companion app.</li>
+            <li><strong>Unified Speaker Surface &amp; Android IR:</strong> Tactile volume and playback for speakers, plus built-in Android infrared for older TVs and Xbox.</li>
+          </ul>
+          <p class="note"><a href="compare/">Compare against paid remote apps</a></p>
+        </div>
+        <figure class="showcase-media">
+          <div>
+            <div class="frame-portrait">
+              <img src="assets/shot-tv-android.webp" width="720" height="1602"
+                alt="Handspan on Android controlling Living Room TV in dark mode with D-pad, Search, playback, volume rocker, Back, mic, and Home.">
+            </div>
+            <figcaption>Android TV remote in dark mode.</figcaption>
+          </div>
+        </figure>
+      </article>
+    </section>
+
+    <!-- Act 4, Beat 3: AI Coding Agents, Custom Deck & Open Architecture -->
+    <section class="section wrap" id="agents" aria-labelledby="agents-title">
       <div class="section-head">
-        <h2 id="surfaces-title">One phone. Every surface.</h2>
-        <p>Move between trackpad, gamepad, TV remote, Air pointer, and Custom Deck in one tap.</p>
-      </div>
-
-      <div class="showcase-stack">
-        <article class="showcase showcase-wide glass">
-          <div class="showcase-copy">
-            <h3>Glass or physical grip.</h3>
-            <p>Rotate for dual sticks, analog triggers, and tilt steering, or snap on a Razer Kishi or Backbone to pass it wirelessly through a Stick.</p>
-            <p class="note"><a href="gamepad/">Gamepad guide</a></p>
-          </div>
-          <figure class="showcase-media">
-            <div>
-              <div class="frame-landscape">
-                <picture>
-                  <source srcset="assets/shot-gamepad-landscape-dark.webp" media="(prefers-color-scheme: dark)">
-                  <img src="assets/shot-gamepad-landscape.webp" width="1200" height="552"
-                    alt="Handspan landscape game controller on iPhone connected to MacBook Pro with triggers, D-pad, left and right analog sticks, and A B X Y buttons.">
-                </picture>
-              </div>
-              <figcaption>iOS landscape controller.</figcaption>
-            </div>
-          </figure>
-        </article>
-
-        <article class="showcase showcase-split glass">
-          <div class="showcase-copy">
-            <h3>TVs and speakers, ad-free.</h3>
-            <p>Finds Google TV, Roku, LG, Samsung, Sonos, and Cast on Wi-Fi automatically. Search by keyboard or voice, plus built-in Android infrared.</p>
-            <p class="note"><a href="compare/">Compare remote apps</a></p>
-          </div>
-          <figure class="showcase-media">
-            <div>
-              <div class="frame-portrait">
-                <img src="assets/shot-tv-android.webp" width="720" height="1602"
-                  alt="Handspan on Android controlling Living Room TV in dark mode with D-pad, Search, playback, volume rocker, Back, mic, and Home.">
-              </div>
-              <figcaption>Android TV remote.</figcaption>
-            </div>
-          </figure>
-        </article>
+        <h2 id="agents-title">Wait, it runs your workstation too.</h2>
+        <p>Keep builds moving from across the room, and export every layout as plain local JSON.</p>
       </div>
 
       <div class="pillar-grid" id="features">
         <article>
-          <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4"/></svg></span>
-          <h3>Voice, passwords, QR</h3>
-          <p>On-device dictation, Whisper mode, AutoFill keystrokes without logging, and Scan QR.</p>
+          <span class="icon-tile c-mac" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="6" width="11" height="12" rx="3.2"/><path d="M9 6l.7-3h4.6l.7 3M9 18l.7 3h4.6l.7-3"/></svg></span>
+          <h3>Claude Code &amp; Codex on Watch</h3>
+          <p>Tap Approve, Stop, 1, 2, 3, Control-C, and Mode from Apple Watch, iPhone, or Android over local Bluetooth. <a href="agents/">Agent guide</a>.</p>
         </article>
         <article>
-          <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg></span>
-          <h3>Air pointer</h3>
-          <p>Steer with the gyroscope, twist to scroll, or flick your wrist over standard Bluetooth.</p>
+          <span class="icon-tile c-pc" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
+          <h3>Open JSON Custom Deck</h3>
+          <p>Programmable macro grids on both iPhone and Android backed by JSON Schema Draft 2020-12 files. <a href="alternatives/stream-deck/">Compare to Stream Deck</a>.</p>
         </article>
         <article>
-          <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
-          <h3>Custom Deck</h3>
-          <p>Programmable grids stored as open local JSON files. <a href="alternatives/stream-deck/">Compare to Stream Deck</a>.</p>
+          <span class="icon-tile c-tv" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg></span>
+          <h3>Air pointer &amp; Scan QR</h3>
+          <p>Point to steer with the gyroscope, twist to scroll, or scan barcodes straight into any open text field.</p>
         </article>
         <article>
-          <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="6" width="11" height="12" rx="3.2"/><path d="M9 6l.7-3h4.6l.7 3M9 18l.7 3h4.6l.7-3"/></svg></span>
-          <h3>Apple Watch</h3>
-          <p>Approve, Stop, 1, 2, 3, Control-C, and voice right on your wrist. <a href="agents/">Agent guide</a>.</p>
+          <span class="icon-tile c-stick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l7.5 3v5.4c0 4.7-3.1 8.6-7.5 10-4.4-1.4-7.5-5.3-7.5-10V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span>
+          <h3>Local MCP &amp; zero servers</h3>
+          <p>Nothing touches cloud relays. An opt-in localhost MCP bus is in design with scoped permissions and an instant kill switch.</p>
         </article>
       </div>
     </section>
 
-    <section class="section wrap" id="works" aria-labelledby="works-title">
-      <div class="section-head">
-        <h2 id="works-title">Works with what you own.</h2>
-        <p>Native keys per host: <kbd>⌘</kbd> on Mac, <kbd>Win</kbd> on Windows, Back on TV.</p>
-      </div>
-      <div class="kinds">
-        <article>
-          <span class="icon-tile c-mac" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 18.5h19"/></svg></span>
-          <div>
-            <h3>Computers</h3>
-            <p class="brands">Mac, Windows, Linux, ChromeOS</p>
-            <p>Direct Bluetooth HID. <a href="bluetooth-mouse/">Setup guide</a>.</p>
-          </div>
-        </article>
-        <article>
-          <span class="icon-tile c-pc" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="12.5" height="17" rx="2"/><rect x="16.5" y="8.5" width="5" height="12" rx="1.4"/></svg></span>
-          <div>
-            <h3>Tablets</h3>
-            <p class="brands">iPad and Android</p>
-            <p>External Bluetooth keyboard and pointer.</p>
-          </div>
-        </article>
-        <article>
-          <span class="icon-tile c-tv" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 20.5h8"/><path d="M10.2 8.4v5.2l4.4-2.6z" fill="currentColor"/></svg></span>
-          <div>
-            <h3>Smart TVs</h3>
-            <p class="brands">Google TV, Roku, LG, Samsung</p>
-            <p>Automatic Wi-Fi discovery and Android IR.</p>
-          </div>
-        </article>
-        <article>
-          <span class="icon-tile c-tv" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="12" cy="14.5" r="3.5"/><path d="M12 7h.01"/></svg></span>
-          <div>
-            <h3>Speakers</h3>
-            <p class="brands">Sonos and Google Cast</p>
-            <p>Volume and playback over Wi-Fi (iPhone).</p>
-          </div>
-        </article>
-        <article>
-          <span class="icon-tile c-console" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10.5" rx="5.2"/><path d="M7.2 10.6v3.4M5.5 12.3h3.4"/><path d="M15.4 11.2h.01M17.9 13.4h.01"/></svg></span>
-          <div>
-            <h3>Consoles via Stick</h3>
-            <p class="brands">PlayStation, Xbox, Switch</p>
-            <p>USB typing, menus, Xbox IR. <a href="stick/#consoles">Limits</a>.</p>
-          </div>
-        </article>
-        <article>
-          <span class="icon-tile c-stick" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7.5" y="8.5" width="13.5" height="7" rx="3.5"/><path d="M7.5 10H3.5v4h4"/><path d="M16.5 12h.01"/></svg></span>
-          <div>
-            <h3>USB and IR</h3>
-            <p class="brands">Locked PCs, BIOS, legacy TVs</p>
-            <p>Add a <a href="stick/">Stick</a> where Bluetooth is absent.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
+    <!-- Act 4, Beat 4: The Handspan Stick Ecosystem -->
     <section class="section wrap" id="stick" aria-labelledby="stick-title">
       <div class="section-head">
-        <h2 id="stick-title">Optional hardware.</h2>
-        <p>Software stays free forever. Add USB or infrared only where needed.</p>
+        <h2 id="stick-title">The Handspan Stick.</h2>
+        <p>Optional USB-A/C bridge for instant hardware HID, wireless grip pass-through, unique multi-Stick pairing (<code>Handspan Stick XXXX</code>, 16 phones), console typing, and infrared.</p>
       </div>
       <div class="hw-grid">
         <article class="card glass hw-card">
@@ -509,7 +486,7 @@
             sizes="(min-width: 860px) 360px, calc(100vw - 80px)" width="1400" height="870"
             alt="Render of the Stick with IR showing USB-A, USB-C, status light, and 3.5 mm IR jack.">
           <h3><a href="stick/#stick-ir">Stick with IR</a></h3>
-          <p>USB-A, USB-C, four IR LEDs, and 3.5 mm emitter jack.</p>
+          <p>USB-A, USB-C, four IR LEDs, and a 3.5 mm emitter jack.</p>
           <p class="hw-price">$49.99 ($5 deposit)</p>
         </article>
         <article class="card glass hw-card">
@@ -535,58 +512,44 @@
     <section class="section wrap" id="open" aria-labelledby="open-title">
       <div class="section-head">
         <h2 id="open-title">Local by architecture.</h2>
-        <p>Zero servers. Everything stays on your desk and local network.</p>
+        <p>Direct links on your desk and Wi-Fi. No sign-in, no relay, no analytics.</p>
       </div>
 
       <figure class="arch-card glass">
-        <svg class="arch-svg" viewBox="0 0 880 184" role="img" aria-label="Handspan local architecture diagram: iPhone, Apple Watch, Android and physical grips connect directly over local Bluetooth, Wi-Fi, USB Stick and 38 kHz infrared to Macs, PCs, TVs, speakers and consoles, with zero cloud servers.">
+        <svg class="arch-svg" viewBox="0 0 880 184" role="img" aria-label="Handspan local architecture diagram: iPhone, Apple Watch, Android and physical grips connect directly over local Bluetooth, Wi-Fi, USB Stick and 38 kHz infrared to Macs, PCs, TVs, speakers, projectors and consoles, with zero cloud servers.">
           <rect x="6" y="6" width="868" height="172" rx="20" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1.4" stroke-dasharray="6 6"/>
           <text x="440" y="34" text-anchor="middle" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">Direct local links only, zero cloud servers</text>
 
-          <rect x="24" y="50" width="236" height="110" rx="16" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".22" stroke-width="1.2"/>
-          <text x="42" y="81" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="17" font-weight="600">iPhone &amp; Watch</text>
-          <text x="42" y="109" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="17" font-weight="600">Android Phone</text>
-          <text x="42" y="137" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15">Kishi / Backbone</text>
+          <rect x="24" y="50" width="232" height="110" rx="16" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".22" stroke-width="1.2"/>
+          <text x="42" y="81" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">iPhone &amp; Watch</text>
+          <text x="42" y="109" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">Android Phone</text>
+          <text x="42" y="137" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14.5">Kishi / Backbone</text>
 
-          <path d="M266 105h40" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
-          <path d="M300 98l8 7-8 7" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M262 105h38" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M294 98l8 7-8 7" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <rect x="312" y="50" width="256" height="110" rx="16" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".28" stroke-width="1.2"/>
-          <text x="330" y="81" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">Bluetooth HID &amp; BLE</text>
-          <text x="330" y="109" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">Wi-Fi, USB Stick, IR</text>
-          <text x="330" y="137" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15">JSON &amp; Local MCP</text>
+          <rect x="306" y="50" width="256" height="110" rx="16" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".28" stroke-width="1.2"/>
+          <text x="324" y="81" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">Bluetooth HID &amp; BLE</text>
+          <text x="324" y="109" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">Wi-Fi, PJLink, USB, IR</text>
+          <text x="324" y="137" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14.5">Open JSON &amp; Local MCP</text>
 
-          <path d="M574 105h40" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
-          <path d="M608 98l8 7-8 7" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M568 105h38" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M600 98l8 7-8 7" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <rect x="620" y="50" width="236" height="110" rx="16" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".22" stroke-width="1.2"/>
-          <text x="638" y="81" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="17" font-weight="600">Mac, PC, Linux, iPad</text>
-          <text x="638" y="109" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="17" font-weight="600">TVs &amp; Speakers</text>
-          <text x="638" y="137" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15">Consoles (USB / IR)</text>
+          <rect x="612" y="50" width="244" height="110" rx="16" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".22" stroke-width="1.2"/>
+          <text x="630" y="81" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">Mac, PC, Linux, iPad</text>
+          <text x="630" y="109" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15.5" font-weight="600">TVs, Speakers, Projectors</text>
+          <text x="630" y="137" fill="currentColor" opacity=".72" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14.5">Consoles (USB / IR)</text>
         </svg>
-        <figcaption class="arch-caption">No sign-in, no relay, no analytics.</figcaption>
+        <figcaption class="arch-caption">iPhone settings sync only through your own encrypted iCloud Keychain.</figcaption>
       </figure>
-
-      <div class="pillar-grid pillar-grid-3">
-        <article>
-          <h3>Private links</h3>
-          <p>Bluetooth, USB, and Wi-Fi only; iPhone settings sync through iCloud Keychain.</p>
-        </article>
-        <article>
-          <h3>Open JSON</h3>
-          <p>JSON Schema Draft 2020-12 profiles you can version in Git and share locally.</p>
-        </article>
-        <article>
-          <h3>Local MCP</h3>
-          <p>Opt-in localhost bus in design, with scoped permissions and an instant kill switch.</p>
-        </article>
-      </div>
     </section>
 
+    <!-- Act 4, Beat 5: Free Forever Finale -->
     <section class="section wrap" id="get" aria-labelledby="get-title">
       <div class="section-head">
-        <h2 id="get-title">Ready in thirty seconds.</h2>
-        <p>Install the public beta, tap +, and pair directly.</p>
+        <h2 id="get-title">Free forever. Ready in thirty seconds.</h2>
+        <p>Install the public beta on iPhone or Android, tap +, and pair your devices directly.</p>
       </div>
       <div class="actions">
         <a class="btn btn-primary" href="get/#iphone">Join iPhone beta</a>
