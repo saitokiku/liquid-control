@@ -276,6 +276,17 @@ body::before {
   z-index: 10;
   padding-top: 10px;
 }
+.site-header::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 86px;
+  background: linear-gradient(to bottom, var(--bg) 28%, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
 
 .nav {
   --glass: var(--glass-bar);
@@ -375,6 +386,19 @@ main { display: block; }
 }
 
 .note { margin-top: 20px; font-size: 15px; color: var(--text-2); }
+.note a, .pillar-grid a, .showcase-copy a, .fine a, p.fcc a {
+  text-decoration: none;
+  font-weight: 500;
+}
+.note a:hover, .pillar-grid a:hover, .showcase-copy a:hover, .fine a:hover, p.fcc a:hover {
+  text-decoration: underline;
+}
+.note > a:only-child::after {
+  content: " \203A";
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 600;
+}
 
 .jump-pills {
   display: flex;
@@ -1496,34 +1520,29 @@ main { display: block; }
 
 .game-tabs {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 6px;
-  padding: 5px;
-  border-radius: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
   background: var(--surface);
   border: .5px solid var(--divider);
-}
-@media (min-width: 520px) {
-  .game-tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-radius: 999px;
-  }
 }
 .game-tabs button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 12px;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 8px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--text-2);
-  font: 600 13px/1.1 var(--font);
+  font: 600 12.5px/1.1 var(--font);
   cursor: pointer;
   min-width: 0;
   text-align: center;
+  white-space: nowrap;
 }
 .game-tabs button:hover { color: var(--text); }
 .game-tabs button[aria-pressed="true"] {
@@ -1918,3 +1937,167 @@ body.one-window .site-footer p { margin-top: 8px; }
 }
 .footer-links a:hover { background: var(--hover); }
 .site-footer p { margin-top: 12px; }
+
+/* ---------- Mobile-First Craft & Compact Flow (< 960px / < 820px) ---------- */
+
+@media (max-width: 959px) {
+  .spotlight { gap: 22px; }
+  .spotlight-media { order: -1; }
+  .spotlight-stage { padding: 18px 16px; }
+  .spotlight-copy h2 { font-size: clamp(27px, 7.2vw, 36px); line-height: 1.07; }
+  .spotlight-copy p { margin-top: 10px; font-size: 15.5px; line-height: 1.48; }
+  .spotlight-points { margin-top: 14px; gap: 10px; }
+  .spotlight-points li { padding-top: 10px; font-size: 14.5px; line-height: 1.44; }
+  .game-frames { border-radius: 20px; }
+  .game-caption { font-size: 13px; min-height: 0; }
+}
+
+@media (max-width: 859px) {
+  /* Edge-bleed Apple-Store snap carousel for Stick lineup on phones */
+  .hw-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 4px var(--gutter) 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .hw-grid::-webkit-scrollbar { display: none; }
+  .hw-grid > * {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+    padding: 18px;
+  }
+  .hw-grid .hw-card img { max-height: 165px; width: auto; margin: 0 auto 10px; }
+}
+
+@media (max-width: 819px) {
+  .section { padding-top: 48px; }
+  .section-head { margin-bottom: 18px; }
+  .section-head h2 { font-size: clamp(27px, 7.2vw, 36px); line-height: 1.08; }
+  .section-head p { margin-top: 8px; font-size: 15.5px; line-height: 1.46; }
+
+  /* Compact Hero: headline, side-by-side CTAs, and dark-harmonized phone+watch visible right away */
+  .hero { gap: 22px; padding-top: 18px; }
+  .hero h1 { font-size: clamp(36px, 9.6vw, 44px); line-height: 1.03; }
+  .hero .lede { margin-top: 12px; font-size: 16px; line-height: 1.44; }
+  .hero .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .hero .actions .btn {
+    flex: none;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    font-size: 14.5px;
+  }
+  .hero .fine { margin-top: 10px; font-size: 13.5px; line-height: 1.4; }
+  .hero-art { padding: 4px 0 8px; }
+  .shots { padding: 6px 34px 16px 0; }
+  .shot-phone {
+    --w: min(214px, 58vw);
+    border-radius: calc(var(--w) * 60 / 402);
+    box-shadow:
+      0 0 0 calc(var(--w) * 9 / 402) #1B1C20,
+      0 0 0 calc(var(--w) * 10.5 / 402) #3A3B40,
+      0 18px 42px rgba(0, 0, 0, .34);
+  }
+  .shot-watch {
+    width: 40%;
+    box-shadow: 0 0 0 5px #1B1C20, 0 0 0 6.5px #3A3B40, 0 14px 30px rgba(0, 0, 0, .42);
+  }
+
+  /* Compact portrait frames across Trackpad & Living Room showcases */
+  .frame-portrait {
+    width: min(212px, 58vw);
+    border-radius: 32px;
+    box-shadow: 0 0 0 5px #1B1C20, 0 0 0 6.5px #3A3B40, 0 16px 36px rgba(0, 0, 0, .28);
+  }
+  .showcase { padding: 20px; gap: 18px; }
+  .showcase-copy h2, .showcase-copy h3 { font-size: clamp(24px, 6.6vw, 30px); }
+  .showcase-copy p { font-size: 15px; line-height: 1.46; }
+  .showcase-list { margin-top: 12px; font-size: 14.5px; }
+
+  /* One-screen Interactive #try Playground: live host output + full touch controls fit together */
+  .demo-tabs {
+    display: flex;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 4px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+  }
+  .demo-tabs button {
+    flex: 1 1 auto;
+    min-height: 38px;
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 11.5px;
+  }
+  .demo-tabs button .tab-dot { width: 6px; height: 6px; }
+  .demo { gap: 12px; }
+  .demo-screen {
+    aspect-ratio: 16 / 9;
+    max-height: 186px;
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px #32333A, 0 14px 32px rgba(0, 0, 0, .28);
+  }
+  .demo-mac, .demo-gamepad, .demo-tv, .demo-agents { inset: 7px; border-radius: 10px; }
+  .demo-phone {
+    width: 100%;
+    max-width: 358px;
+    padding: 10px 12px 12px;
+    gap: 8px;
+    border-radius: 28px;
+    box-shadow: 0 0 0 5px #1B1C20, 0 0 0 6px #3A3B40, 0 16px 36px rgba(0, 0, 0, .3);
+  }
+  .phone-bar { min-height: 32px; padding: 0 10px; font-size: 12px; }
+  .demo-face { height: 222px; gap: 8px; }
+  .demo-type input, .demo-type .send-btn { height: 36px; font-size: 14px; }
+  .pad-dock button { height: 40px; font-size: 12.5px; }
+  .demo-phone .gp-trig, .gp-tilt-dial { height: 32px; border-radius: 11px; }
+  .gp-stick { width: 80px; height: 80px; }
+  .gp-knob { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+  .gp-abxy { width: 92px; height: 92px; }
+  .gp-abxy button { width: 32px; height: 32px; font-size: 12px; }
+  .gp-abxy button[data-btn="Y"] { left: 30px; top: 0; }
+  .gp-abxy button[data-btn="X"] { left: 0; top: 30px; }
+  .gp-abxy button[data-btn="B"] { right: 0; top: 30px; }
+  .gp-abxy button[data-btn="A"] { left: 30px; bottom: 0; }
+
+  /* Tighter grids, Stick hero pause pill & Finale */
+  .pillar-grid { gap: 18px; margin-top: 22px; }
+  .pillar-grid article { padding-top: 16px; }
+  .icon-tile { width: 36px; height: 36px; margin-bottom: 10px; border-radius: 10px; }
+  .hw-hero-band { padding-top: 20px; gap: 14px; margin-bottom: 20px; }
+  .hw-hero-text h1 { font-size: clamp(34px, 9vw, 42px); }
+  .hw-hero-text .lead { margin-top: 12px; font-size: 16px; }
+  .hw-hero-text .actions { margin-top: 18px; }
+  .hw-pause {
+    top: auto;
+    bottom: 26px;
+    right: 4px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .section > .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .section > .actions .btn { flex: none; width: 100%; min-height: 46px; padding: 0 12px; font-size: 14.5px; }
+  .section > .actions .btn:nth-child(3) { grid-column: 1 / -1; }
+  .site-footer { margin-top: 56px; }
+}
+
+@media (max-width: 359px) {
+  .hero .actions, .section > .actions { grid-template-columns: 1fr; }
+  .demo-tabs button { font-size: 10.5px; padding: 0 4px; }
+  .game-tabs button { font-size: 11px; padding: 0 4px; }
+}
