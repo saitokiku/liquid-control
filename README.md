@@ -3,11 +3,14 @@
 The website of Handspan, at https://www.handspan.io/ (served by Vercel; handspan.io forwards to it). Its first
 address, https://saitokiku.github.io/liquid-control/, forwards there too: apps already installed open it.
 
-Handspan turns your iPhone, Apple Watch or Android phone into the trackpad, keyboard and remote for your Mac, PC,
-iPad and TV. This repository holds the site and, in its Releases, the downloads. The apps' source code is
-private.
+Handspan turns your iPhone, Apple Watch or Android phone into the trackpad, keyboard, voice mic, TV remote, Air
+pointer, Custom Deck and game controller for your Mac, PC, iPad, TVs, speakers and consoles—free forever, with no ads,
+no subscriptions and no accounts. This repository holds the site and, in its Releases, the downloads. The apps' source
+code is private.
 
 - Get it: https://www.handspan.io/get/
+- Compare: https://www.handspan.io/compare/
+- Hardware: https://www.handspan.io/stick/
 - Support and questions: https://github.com/saitokiku/liquid-control/issues/new/choose (issues are public)
 - Security problems: report them privately, as https://github.com/saitokiku/liquid-control/security/policy says
 - Privacy policy: https://www.handspan.io/privacy/

@@ -35,7 +35,7 @@ body:
     id: version
     attributes:
       label: App version
-      description: For an iPhone or Apple Watch, TestFlight shows it under WristPad, the app's working name for now. On Android, it's at the bottom of Settings → Apps → Handspan (Liquid Control on beta 3 and earlier).
+      description: On iPhone or Apple Watch, check Settings → About in Handspan (or TestFlight). On Android, check Settings → Apps → Handspan.
   - type: textarea
     id: steps
     attributes:

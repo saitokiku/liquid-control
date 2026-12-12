@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Privacy policy: Handspan</title>
   <meta name="description" content="Handspan collects nothing by itself: no account, no analytics, no advertising and no tracking. What you type and say goes only to the device you chose.">
   <meta name="color-scheme" content="light dark">
@@ -14,10 +16,14 @@
   <meta property="og:description" content="Handspan collects nothing by itself: no account, no analytics, no advertising and no tracking.">
   <meta property="og:url" content="https://www.handspan.io/privacy/">
   <meta property="og:image" content="https://www.handspan.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Handspan on an iPhone with the headline “Every device. One controller. Free forever.”">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.handspan.io/privacy/">
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
-  <link rel="stylesheet" href="../assets/site.css?v=916f70b4">
+  <link rel="stylesheet" href="../assets/site.css?v=9bc34619">
   <script src="../assets/site.js?v=abb7f24c" defer></script>
 </head>
 <body>
@@ -25,11 +31,11 @@
 
   <header class="site-header wrap">
     <nav class="nav glass" aria-label="Main">
-      <a class="brand" href="../"><img src="../assets/icon-180.png" width="30" height="30" alt="">Handspan</a>
+      <a class="brand" href="../"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
       <ul class="nav-links">
-        <li><a href="../#features">Features</a></li>
-        <li><a href="../#works">Works with</a></li>
+        <li><a href="../#surfaces">Features</a></li>
         <li><a href="../stick/">The Stick</a></li>
+        <li><a href="../compare/">Compare</a></li>
         <li><a href="../support/">Support</a></li>
       </ul>
       <a class="btn btn-primary btn-small" href="../get/">Get it</a>
@@ -41,114 +47,269 @@
       <div class="page-head">
         <p class="eyebrow">Privacy</p>
         <h1>Handspan privacy policy</h1>
-        <p><em>Effective December 10, 2026. Manan Bhardwaj ("we") makes Handspan: the app for iPhone, the app for Apple Watch, the app for Android, Handspan for Mac, and the Handspan Stick. Its earlier names were Liquid Control and WristPad; nothing about your data changed with the name.</em></p>
+        <p><em>Effective December 11, 2026. Manan Bhardwaj (“we”) makes Handspan: the app for iPhone, the app for Apple Watch, the app for Android, the optional Handspan for Mac companion app, and the Handspan Stick. Macs pair directly over Bluetooth with nothing installed; Handspan for Mac is an optional free desktop companion for extra features such as live field awareness and Mac-side dictation.</em></p>
       </div>
+
+      <nav class="toc card glass" aria-label="Policy contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#where-your-input-goes">Where your input goes</a></li>
+          <li><a href="#pairing">Pairing</a></li>
+          <li><a href="#your-other-iphones-and-ipads">Your other iPhones and iPads</a></li>
+          <li><a href="#your-voice">Your voice</a></li>
+          <li><a href="#text-passwords-and-code-words">Text, passwords and code words</a></li>
+          <li><a href="#roku-tv">Roku TV</a></li>
+          <li><a href="#google-tv-and-android-tv">Google TV and Android TV</a></li>
+          <li><a href="#lg-tvs">LG TVs</a></li>
+          <li><a href="#samsung-tvs">Samsung TVs</a></li>
+          <li><a href="#speakers">Speakers</a></li>
+          <li><a href="#bluetooth-devices">Bluetooth devices</a></li>
+          <li><a href="#control-center-siri-and-shortcuts">Control Center, Siri and Shortcuts</a></li>
+          <li><a href="#motion-camera-and-profiles">Motion, camera and Custom Deck profiles</a></li>
+          <li><a href="#logs-and-send-link-log">Logs and Send Link Log</a></li>
+          <li><a href="#other-options-on-your-mac">Other options on your Mac</a></li>
+          <li><a href="#handspan-for-android">Handspan for Android</a></li>
+          <li><a href="#the-handspan-stick">The Handspan Stick</a></li>
+          <li><a href="#pre-orders-of-the-stick">Pre-orders of the Stick</a></li>
+          <li><a href="#this-website-and-support">This website and support</a></li>
+          <li><a href="#what-we-collect">What we collect</a></li>
+          <li><a href="#permissions">Permissions</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#changes-and-contact">Changes and contact</a></li>
+        </ol>
+      </nav>
+
       <div class="prose">
-        <p><strong>Short version: Handspan collects nothing by itself.</strong> There's no account, no analytics, no advertising and no tracking, and the apps send nothing to us by themselves. What you do on your watch or phone goes to a device you chose: your Mac, a Handspan Stick, a computer or TV paired with your phone as a Bluetooth keyboard, a Roku, Google TV, Android TV, LG or Samsung TV on your Wi-Fi, or a Sonos or Google Cast speaker (iPhone). What you set up on one iPhone reaches your other iPhones and iPads through your own iCloud Keychain, end-to-end encrypted, never through us (see "Your other iPhones and iPads"). Nothing of yours reaches us unless you choose to send it: a link log you email us (see "Send Link Log"), an email, an issue on GitHub (see "This website and support"), TestFlight feedback, or crash reports you let Apple share with developers.</p>
+        <p><strong>Short version: Handspan collects nothing by itself.</strong> There’s no account, no analytics, no advertising and no tracking, and the apps send nothing to us by themselves. What you do on your watch or phone goes to a device you chose: your Mac, a Handspan Stick, a computer, tablet or TV paired with your phone as a Bluetooth keyboard, a Roku, Google TV, Android TV, LG or Samsung TV on your Wi-Fi, or a Sonos or Google Cast speaker (iPhone). What you set up on one iPhone reaches your other iPhones and iPads through your own iCloud Keychain, end-to-end encrypted, never through us (see <a href="#your-other-iphones-and-ipads">Your other iPhones and iPads</a>). Nothing of yours reaches us unless you choose to send it: a link log you email us (see <a href="#logs-and-send-link-log">Send Link Log</a>), an email, an issue on GitHub (see <a href="#this-website-and-support">This website and support</a>), TestFlight feedback, or crash reports you let Apple share with developers.</p>
+
         <h2 id="where-your-input-goes">Where your input goes</h2>
-        <p>The watch and the iPhone are remotes. Your touches, clicks, keys, the text you type and what you say go to the one device you're controlling, never to us:</p>
+        <p>The watch and the phone are remotes. Your touches, clicks, keys, gamepad inputs, the text you type and what you say go to the one device you’re controlling, never to us:</p>
         <div class="table-wrap"><table>
         <thead><tr><th scope="col">You use</th><th scope="col">Your input goes to</th><th scope="col">How</th></tr></thead>
         <tbody>
-        <tr><th scope="row" data-label="You use">Handspan for Mac</th><td data-label="Your input goes to">your Mac</td><td data-label="How">Bluetooth. Each watch or iPhone pairs once, with a code you check on both screens. After that, your input and voice, and your Mac's replies, are encrypted and signed. Only the handshake that starts each connection is plain: the protocol version, a short ID of each device's key, and, for a device that isn't paired yet or is out of date, a short status such as "Pairing…".</td></tr>
-        <tr><th scope="row" data-label="You use">A Bluetooth device (iPhone)</th><td data-label="Your input goes to">a computer, tablet, phone or TV that you added in Add a device and paired with "Handspan" in its Bluetooth settings</td><td data-label="How">Bluetooth, as a keyboard and mouse. The other device must pair before it can read your keys, so the link is encrypted by Bluetooth.</td></tr>
-        <tr><th scope="row" data-label="You use">A Roku (iPhone and Android)</th><td data-label="Your input goes to">a Roku on your Wi-Fi network</td><td data-label="How">Roku's remote commands over your local network. They are <strong>not</strong> encrypted (see "Roku TV").</td></tr>
-        <tr><th scope="row" data-label="You use">A Google TV or Android TV (iPhone and Android)</th><td data-label="Your input goes to">a TV on your Wi-Fi network that you paired with the code it showed</td><td data-label="How">Its own remote protocol over your local network, encrypted with TLS (see "Google TV and Android TV").</td></tr>
-        <tr><th scope="row" data-label="You use">An LG TV (iPhone and Android)</th><td data-label="Your input goes to">an LG TV on your Wi-Fi network that you allowed on its screen</td><td data-label="How">LG's own remote protocol over your local network, encrypted with TLS; an LG that doesn't answer on its encrypted port when you pair it, such as an older set, takes it <strong>unencrypted</strong> (see "LG TVs").</td></tr>
-        <tr><th scope="row" data-label="You use">A Samsung TV (iPhone and Android)</th><td data-label="Your input goes to">a Samsung TV on your Wi-Fi network that you allowed on its screen</td><td data-label="How">Samsung's own remote protocol over your local network, encrypted with TLS; 2016 and 2017 sets take it <strong>unencrypted</strong> (see "Samsung TVs").</td></tr>
-        <tr><th scope="row" data-label="You use">A speaker (iPhone)</th><td data-label="Your input goes to">a Sonos or Google Cast speaker on your Wi-Fi network</td><td data-label="How">Play, pause, skip and volume only, never what you type or say. Google Cast encrypts it with TLS; Sonos does <strong>not</strong> (see "Speakers").</td></tr>
-        <tr><th scope="row" data-label="You use">Handspan for Android</th><td data-label="Your input goes to">the device you chose: a Bluetooth device, a Roku, a Google TV or Android TV, an LG or Samsung TV, your Mac or a Handspan Stick</td><td data-label="How">The same ways as the iPhone, in the rows above (see "Handspan for Android").</td></tr>
+        <tr><th scope="row" data-label="You use">Handspan for Mac (optional companion)</th><td data-label="Your input goes to">your Mac</td><td data-label="How">Bluetooth. Each watch or iPhone pairs once, with a code you check on both screens. After that, your input and voice, and your Mac’s replies, are encrypted and signed. Only the handshake that starts each connection is plain: the protocol version, a short ID of each device’s key, and, for a device that isn’t paired yet or is out of date, a short status such as “Pairing…”.</td></tr>
+        <tr><th scope="row" data-label="You use">A Bluetooth device (iPhone)</th><td data-label="Your input goes to">a computer, tablet, phone or TV that you added in Add a device and paired with “Handspan” in its Bluetooth settings</td><td data-label="How">Bluetooth, as a keyboard and mouse. The other device must pair before it can read your keys, so the link is encrypted by Bluetooth.</td></tr>
+        <tr><th scope="row" data-label="You use">A Roku (iPhone and Android)</th><td data-label="Your input goes to">a Roku on your Wi-Fi network</td><td data-label="How">Roku’s remote commands over your local network. They are <strong>not</strong> encrypted (see <a href="#roku-tv">Roku TV</a>).</td></tr>
+        <tr><th scope="row" data-label="You use">A Google TV or Android TV (iPhone and Android)</th><td data-label="Your input goes to">a TV on your Wi-Fi network that you paired with the code it showed</td><td data-label="How">Its own remote protocol over your local network, encrypted with TLS (see <a href="#google-tv-and-android-tv">Google TV and Android TV</a>).</td></tr>
+        <tr><th scope="row" data-label="You use">An LG TV (iPhone and Android)</th><td data-label="Your input goes to">an LG TV on your Wi-Fi network that you allowed on its screen</td><td data-label="How">LG’s own remote protocol over your local network, encrypted with TLS; an LG that doesn’t answer on its encrypted port when you pair it, such as an older set, takes it <strong>unencrypted</strong> (see <a href="#lg-tvs">LG TVs</a>).</td></tr>
+        <tr><th scope="row" data-label="You use">A Samsung TV (iPhone and Android)</th><td data-label="Your input goes to">a Samsung TV on your Wi-Fi network that you allowed on its screen</td><td data-label="How">Samsung’s own remote protocol over your local network, encrypted with TLS; 2016 and 2017 sets take it <strong>unencrypted</strong> (see <a href="#samsung-tvs">Samsung TVs</a>).</td></tr>
+        <tr><th scope="row" data-label="You use">A speaker (iPhone)</th><td data-label="Your input goes to">a Sonos or Google Cast speaker on your Wi-Fi network</td><td data-label="How">Play, pause, skip and volume only, never what you type or say. Google Cast encrypts it with TLS; Sonos does <strong>not</strong> (see <a href="#speakers">Speakers</a>).</td></tr>
+        <tr><th scope="row" data-label="You use">Handspan for Android</th><td data-label="Your input goes to">the device you chose: a Bluetooth device, an infrared TV or Xbox, a Roku, a Google TV or Android TV, an LG or Samsung TV, your Mac or a Handspan Stick</td><td data-label="How">The same ways as the iPhone, in the rows above, plus infrared where the phone has an emitter (see <a href="#handspan-for-android">Handspan for Android</a>).</td></tr>
         <tr><th scope="row" data-label="You use">The watch through your iPhone</th><td data-label="Your input goes to">your iPhone, which passes it on to the device in use</td><td data-label="How">Bluetooth, encrypted by Handspan, then as above.</td></tr>
         </tbody></table></div>
-        <p>We don't run any servers. Your voice can also reach Apple, or a server you set up yourself: see "Your voice".</p>
+        <p>We don’t run any servers. Your voice can also reach Apple, or a server you set up yourself: see <a href="#your-voice">Your voice</a>.</p>
+
         <h2 id="pairing">Pairing</h2>
-        <ul><li>Each watch, Mac and Stick has its own pairing key, kept in its Keychain; the watch's never leaves it, not even in a backup. Your iPhones and iPads share one pairing key through your iCloud Keychain (end-to-end encrypted, under your Apple ID), so a Mac or Stick paired from one of them knows the others too.</li><li>Handspan for Mac keeps the public keys of the watches and iPhones paired with it, and an iPhone that passes watches' input on keeps theirs. The watch and the iPhone keep the public key, the kind (Mac, Stick, iPhone), the name and the time last seen of each device they're paired with. Your Mac tells paired remotes its computer name, over the encrypted link.</li><li><strong>Where text will go (Mac, on by default).</strong> While your iPhone is connected, Handspan for Mac tells it the name of the app in front and the kind of field that has the cursor (for example "Safari · Address bar"), over the encrypted link, so the iPhone can show where your words will land. Never what's in the field. Turn it off in Handspan for Mac's Settings ("Tell my iPhone where text will go"). Your watch isn't sent it.</li><li><strong>Your devices on your watch.</strong> Your iPhone sends your watch its list of devices (each one's name, kind and whether it's connected) over Apple's own watch-to-iPhone connection, so the watch can show and switch them.</li><li>Your watch and your iPhone exchange their public keys over Apple's own watch-to-iPhone connection, so the watch can work through the iPhone without a code. The iPhone keeps the watch's key until you unpair the watch or delete Handspan.</li><li>Nearby Bluetooth devices can see that Handspan is there: your Mac while Handspan for Mac runs, and your iPhone while it's passing a watch's input on, while Add a device is waiting for a Bluetooth device, and while a Bluetooth device you added needs it (see "Bluetooth devices"). Without pairing they can't do anything with it.</li><li><strong>Forget all</strong> (Mac Settings), <strong>Forget this Mac</strong> and <strong>Devices → Forget</strong> (watch and iPhone), and <strong>Forget other watches</strong> (iPhone, Watch relay) remove pairings.</li></ul>
+        <ul>
+          <li>Each watch, Mac and Stick has its own pairing key, kept in its Keychain; the watch’s never leaves it, not even in a backup. Your iPhones and iPads share one pairing key through your iCloud Keychain (end-to-end encrypted, under your Apple ID), so a Mac or Stick paired from one of them knows the others too.</li>
+          <li>Handspan for Mac keeps the public keys of the watches and iPhones paired with it, and an iPhone that passes watches’ input on keeps theirs. The watch and the iPhone keep the public key, the kind (Mac, Stick, iPhone), the name and the time last seen of each device they’re paired with. Your Mac tells paired remotes its computer name, over the encrypted link.</li>
+          <li><strong>Where text will go (Mac companion, on by default).</strong> While your iPhone is connected, Handspan for Mac tells it the name of the app in front and the kind of field that has the cursor (for example “Safari · Address bar”), over the encrypted link, so the iPhone can show where your words will land. Never what’s in the field. Turn it off in Handspan for Mac’s Settings (“Tell my iPhone where text will go”). Your watch isn’t sent it.</li>
+          <li><strong>Your devices on your watch.</strong> Your iPhone sends your watch its list of devices (each one’s name, kind and whether it’s connected) over Apple’s own watch-to-iPhone connection, so the watch can show and switch them.</li>
+          <li>Your watch and your iPhone exchange their public keys over Apple’s own watch-to-iPhone connection, so the watch can work through the iPhone without a code. The iPhone keeps the watch’s key until you unpair the watch or delete Handspan.</li>
+          <li>Nearby Bluetooth devices can see that Handspan is there: your Mac while Handspan for Mac runs, and your iPhone while it’s passing a watch’s input on, while Add a device is waiting for a Bluetooth device, and while a Bluetooth device you added needs it (see <a href="#bluetooth-devices">Bluetooth devices</a>). Without pairing they can’t do anything with it.</li>
+          <li><strong>Forget all</strong> (Mac Settings), <strong>Forget this Mac</strong> and <strong>Devices → Forget</strong> (watch and iPhone), and <strong>Forget other watches</strong> (iPhone, Watch relay) remove pairings.</li>
+        </ul>
+
         <h2 id="your-other-iphones-and-ipads">Your other iPhones and iPads</h2>
-        <p>What you set up on one iPhone or iPad syncs to your others through your iCloud Keychain: one small item per device, end-to-end encrypted by Apple, under your Apple ID. Handspan has no server and no account, and we can't read it. With iCloud Keychain off, nothing syncs.</p>
-        <ul><li><strong>What syncs:</strong> your devices (each one's name, kind, place in your list and Stay connected; a Mac's or Stick's public key and the name it said; what a Bluetooth device runs; your Roku's address, serial number, name, model and network hardware addresses; a Google TV's, an LG TV's or a Samsung TV's name, address, hardware address, device ID (LG and Samsung) and the fingerprint of its key; the key and certificate Handspan made for your Google TVs, the key an LG TV gave and the token a Samsung TV gave), your settings (pointer, scrolling, voice, Disconnect when idle, each device's surface), your code words and their secrets (see "Code words"), and your own shortcuts.</li><li><strong>What stays on each iPhone:</strong> the device in use, which Bluetooth device is which (each iPhone pairs a Bluetooth device itself), the watch's settings, the websites you opened, hints you've seen, and the logs.</li><li>Forget on one iPhone forgets on all of them.</li></ul>
+        <p>What you set up on one iPhone or iPad syncs to your others through your iCloud Keychain: one small item per device, end-to-end encrypted by Apple, under your Apple ID. Handspan has no server and no account, and we can’t read it. With iCloud Keychain off, nothing syncs.</p>
+        <ul>
+          <li><strong>What syncs:</strong> your devices (each one’s name, kind, place in your list and Stay connected; a Mac’s or Stick’s public key and the name it said; what a Bluetooth device runs; your Roku’s address, serial number, name, model and network hardware addresses; a Google TV’s, an LG TV’s or a Samsung TV’s name, address, hardware address, device ID (LG and Samsung) and the fingerprint of its key; the key and certificate Handspan made for your Google TVs, the key an LG TV gave and the token a Samsung TV gave), your settings (pointer, scrolling, voice, Disconnect when idle, each device’s surface), your code words and their secrets (see <a href="#text-passwords-and-code-words">Code words</a>), and your own shortcuts.</li>
+          <li><strong>What stays on each iPhone:</strong> the device in use, which Bluetooth device is which (each iPhone pairs a Bluetooth device itself), the watch’s settings, the websites you opened, hints you’ve seen, and the logs.</li>
+          <li>Forget on one iPhone forgets on all of them.</li>
+        </ul>
+
         <h2 id="your-voice">Your voice</h2>
-        <p><strong>Recording.</strong> Handspan records only while you hold a 🎤 button or key, after you start hands-free, or during a test dictation from the Mac's testing tools, and on the Mac for at most 3 minutes at a time. The recording is kept in memory until the words are typed, then dropped. It is never saved to a file, with one exception: the Whisper test below, which you turn on yourself.</p>
+        <p><strong>Recording.</strong> Handspan records only while you hold a 🎤 button or key, after you start hands-free, or during a test dictation from the Mac’s testing tools, and on the Mac for at most 3 minutes at a time. The recording is kept in memory until the words are typed, then dropped. It is never saved to a file, with one exception: the Whisper test below, which you turn on yourself.</p>
         <p><strong>On your Mac (Handspan for Mac).</strong></p>
-        <ul><li>The Mac records with its own microphone (or AirPods connected to it), or receives the watch's microphone over the encrypted link when the watch is connected straight to the Mac and "Watch mic" is on (off by default). Your iPhone never sends the Mac audio: it turns your words into text itself (below).</li><li>Handspan for Mac turns speech into text with Apple's speech recognition. On macOS 26 and later this runs on your Mac (the speech model downloads from Apple the first time). On macOS 14 and 15 it runs on your Mac when the Mac can recognise your language there; otherwise Apple's speech recognition does it on Apple's servers, under Apple's privacy policy.</li><li>If everything you said is a voice command (for example "press enter"), the Mac presses that key instead of typing.</li><li>The text is pasted where your cursor is (see "Text" for how), and your watch or iPhone shows it for a moment.</li></ul>
+        <ul>
+          <li>The Mac records with its own microphone (or AirPods connected to it), or receives the watch’s microphone over the encrypted link when the watch is connected straight to the Mac and “Watch mic” is on (off by default). Your iPhone never sends the Mac audio: it turns your words into text itself (below).</li>
+          <li>Handspan for Mac turns speech into text with Apple’s speech recognition. On macOS 26 and later this runs on your Mac (the speech model downloads from Apple the first time). On macOS 14 and 15 it runs on your Mac when the Mac can recognise your language there; otherwise Apple’s speech recognition does it on Apple’s servers, under Apple’s privacy policy.</li>
+          <li>If everything you said is a voice command (for example “press enter”), the Mac presses that key instead of typing.</li>
+          <li>The text is pasted where your cursor is (see <a href="#text-passwords-and-code-words">Text</a> for how), and your watch or iPhone shows it for a moment.</li>
+        </ul>
         <p><strong>On your iPhone (for every device, your Mac included, and the watch through the iPhone).</strong></p>
-        <ul><li>The words are recognised on the iPhone itself, with Apple's on-device speech recognition. Handspan never uses a server for this: if the iPhone can't recognise your language by itself, Handspan says so instead.</li><li>On iOS 26 and later, the speech model downloads from Apple when you tap to get it.</li><li>Through the iPhone, the watch's microphone streams over the encrypted link and the iPhone recognises it.</li><li>What leaves the iPhone is the typed text: key presses to the device you chose. The words show on screen while you talk, and neither the audio nor the text is kept. When you talk through the watch, the words, and a code word's label (never what it types), also go back to the watch over the encrypted link so it can show them.</li></ul>
-        <p><strong>Whisper mode (iPhone).</strong> When it's on, Handspan records with as little of the system's voice processing as it can, so whispers aren't filtered out, and uses your AirPods' microphone when they're connected. The sound is made louder before it's recognised. Nothing more is kept; the setting is all that's saved.</p>
+        <ul>
+          <li>The words are recognised on the iPhone itself, with Apple’s on-device speech recognition. Handspan never uses a server for this: if the iPhone can’t recognise your language by itself, Handspan says so instead.</li>
+          <li>On iOS 26 and later, the speech model downloads from Apple when you tap to get it.</li>
+          <li>Through the iPhone, the watch’s microphone streams over the encrypted link and the iPhone recognises it.</li>
+          <li>What leaves the iPhone is the typed text: key presses to the device you chose. The words show on screen while you talk, and neither the audio nor the text is kept. When you talk through the watch, the words, and a code word’s label (never what it types), also go back to the watch over the encrypted link so it can show them.</li>
+        </ul>
+        <p><strong>Whisper mode (iPhone).</strong> When it’s on, Handspan records with as little of the system’s voice processing as it can, so whispers aren’t filtered out, and uses your AirPods’ microphone when they’re connected. The sound is made louder before it’s recognised. Nothing more is kept; the setting is all that’s saved.</p>
         <p><strong>The Whisper test (iPhone, Settings → Advanced).</strong> An optional test of how well whispering works.</p>
-        <ul><li>It records only after you turn on "Record my voice for this test" on its screen, and only while you hold record: up to 30 seconds per sentence. Leaving the screen turns the test off.</li><li>Each recording is saved as an audio file in Handspan's own folder on this iPhone. The folder is excluded from backups and can't be read while the iPhone is locked.</li><li>With the recordings, Handspan keeps a list: your initials, which sentence each one was for (the test's sentences, and up to 10 of your code words' phrases), the setup, how long it was, when it was made, and the kind of microphone (never its name).</li><li><strong>Analyse</strong> runs on the iPhone and keeps only numbers (and an error message if a run failed), never what was heard.</li><li>The summary holds the results and your initials only: no audio, no sentences, no transcripts. It leaves the iPhone only if you share it yourself.</li><li>The recordings stay until you delete them: <strong>Delete all takes</strong> deletes every recording, the list and the summary at once.</li></ul>
+        <ul>
+          <li>It records only after you turn on “Record my voice for this test” on its screen, and only while you hold record: up to 30 seconds per sentence. Leaving the screen turns the test off.</li>
+          <li>Each recording is saved as an audio file in Handspan’s own folder on this iPhone. The folder is excluded from backups and can’t be read while the iPhone is locked.</li>
+          <li>With the recordings, Handspan keeps a list: your initials, which sentence each one was for (the test’s sentences, and up to 10 of your code words’ phrases), the setup, how long it was, when it was made, and the kind of microphone (never its name).</li>
+          <li><strong>Analyse</strong> runs on the iPhone and keeps only numbers (and an error message if a run failed), never what was heard.</li>
+          <li>The summary holds the results and your initials only: no audio, no sentences, no transcripts. It leaves the iPhone only if you share it yourself.</li>
+          <li>The recordings stay until you delete them: <strong>Delete all takes</strong> deletes every recording, the list and the summary at once.</li>
+        </ul>
         <p><strong>Optional servers on your Mac.</strong> Handspan for Mac has two settings, off by default and under Settings → Advanced, that send data to a server you set up:</p>
-        <ul><li>a Whisper-compatible transcription server: it receives each recording, your vocabulary hints and the model name;</li><li>an LLM server that tidies up transcripts: it receives the text, your vocabulary hints and Handspan's instructions.</li></ul>
-        <p>Those servers are run by you or by a provider you choose, under their terms. We never see what's sent. If a server's address starts with <code>http://</code>, what's sent to it isn't encrypted. The API keys you enter for them are kept in Handspan's settings on your Mac.</p>
+        <ul>
+          <li>a Whisper-compatible transcription server: it receives each recording, your vocabulary hints and the model name;</li>
+          <li>an LLM server that tidies up transcripts: it receives the text, your vocabulary hints and Handspan’s instructions.</li>
+        </ul>
+        <p>Those servers are run by you or by a provider you choose, under their terms. We never see what’s sent. If a server’s address starts with <code>http://</code>, what’s sent to it isn’t encrypted. The API keys you enter for them are kept in Handspan’s settings on your Mac.</p>
+
         <h2 id="text-passwords-and-code-words">Text, passwords and code words</h2>
         <p><strong>Text.</strong></p>
-        <ul><li>What you send from <strong>Type</strong> goes to the device you chose, and isn't kept: the field empties when it closes, when you switch devices and when the device drops. Kept in Handspan's settings: on the iPhone, the last five websites you opened on each computer; and your own shortcuts and text snippets. On the iPhone they're part of its backups, like other app settings, and your own shortcuts also sync to your other iPhones and iPads (see "Your other iPhones and iPads").</li><li>On your Mac, text from voice, <strong>Type</strong>, snippets and websites is pasted: Handspan puts it on the clipboard, presses ⌘V, and about a second later puts back what was there. For that second, other apps and Universal Clipboard can see it. If the clipboard was empty, the text stays on it; if another app copies in that second, its copy stays. Passwords and secrets never use the clipboard.</li><li>When you type with the iPhone's or watch's own keyboard or its dictation, that's Apple's keyboard, under Apple's privacy policy.</li></ul>
+        <ul>
+          <li>What you send from <strong>Type</strong> goes to the device you chose, and isn’t kept: the field empties when it closes, when you switch devices and when the device drops. Kept in Handspan’s settings: on the iPhone, the last five websites you opened on each computer; and your own shortcuts, Custom Deck layouts and text snippets. On the iPhone they’re part of its backups, like other app settings, and your own shortcuts also sync to your other iPhones and iPads (see <a href="#your-other-iphones-and-ipads">Your other iPhones and iPads</a>).</li>
+          <li>On your Mac, text from voice, <strong>Type</strong>, snippets and websites is pasted when using Handspan for Mac: it puts text on the clipboard, presses ⌘V, and about a second later puts back what was there. For that second, other apps and Universal Clipboard can see it. If the clipboard was empty, the text stays on it; if another app copies in that second, its copy stays. Passwords and secrets never use the clipboard.</li>
+          <li>When you type with the iPhone’s or watch’s own keyboard or its dictation, that’s Apple’s keyboard, under Apple’s privacy policy.</li>
+        </ul>
         <p><strong>Passwords.</strong></p>
-        <ul><li><strong>Sign in</strong> opens your Mac's own list of passkeys and passwords. macOS fills one in after Touch ID or your password; Handspan never sees it.</li><li>On iPhone, <strong>Type → Password</strong> takes a password from iOS AutoFill. Handspan holds it in memory only while it types it into the device you chose, then clears it. It is never stored, logged, pasted or sent anywhere else, and never sent to a TV.<ul><li><strong>A Bluetooth device:</strong> typed as key presses over the Bluetooth keyboard link. Never to a TV.</li><li><strong>Your Mac (Handspan for Mac 1.6 or later):</strong> sent over the encrypted link and typed as key presses: never through the clipboard, never written to a log or a file.</li><li><strong>A Handspan Stick:</strong> sent over the encrypted link and typed as USB key presses.</li></ul></li></ul>
-        <p><strong>Code words (iPhone).</strong> Say a word of your own, like "pineapple", and Handspan types or presses what you set up for it, so people nearby hear only "pineapple".</p>
-        <ul><li>Your code words (what you say, a label, and what each types or presses) are kept in Handspan's settings on your iPhone, are part of its backups, and sync to your other iPhones and iPads through your iCloud Keychain.</li><li>A <strong>secret</strong> (a password, a PIN) is typed once into a secure field and saved straight into the Keychain, as an iCloud Keychain item, so your other iPhones and iPads have it too (end-to-end encrypted; with iCloud Keychain off it stays on this iPhone). Handspan reads it only after Face ID or your passcode, each time it types it. It is typed as key presses, never pasted, shown or logged, and never sent to a TV. Deleting the code word deletes its secret.</li><li>Your speech is matched to your code words on the iPhone.</li><li><strong>Understand other phrasings</strong> (off by default, iOS 26 and later) asks Apple's on-device model on your iPhone, never Apple's servers, which code word you meant. It sees your code words' labels and phrases and what you said, never what a code word types, and you confirm its pick with a tap.</li></ul>
+        <ul>
+          <li><strong>Sign in</strong> opens your Mac’s own list of passkeys and passwords. macOS fills one in after Touch ID or your password; Handspan never sees it.</li>
+          <li>On iPhone, <strong>Type → Password</strong> takes a password from iOS AutoFill. Handspan holds it in memory only while it types it into the device you chose, then clears it. It is never stored, logged, pasted or sent anywhere else, and never sent to a TV or game console.
+            <ul>
+              <li><strong>A Bluetooth device:</strong> typed as key presses over the Bluetooth keyboard link. Never to a TV.</li>
+              <li><strong>Your Mac (Handspan for Mac 1.6 or later):</strong> sent over the encrypted link and typed as key presses: never through the clipboard, never written to a log or a file.</li>
+              <li><strong>A Handspan Stick:</strong> sent over the encrypted link and typed as USB key presses. Never to a TV or game console.</li>
+            </ul>
+          </li>
+        </ul>
+        <p><strong>Code words (iPhone).</strong> Say a word of your own, like “pineapple”, and Handspan types or presses what you set up for it, so people nearby hear only “pineapple”.</p>
+        <ul>
+          <li>Your code words (what you say, a label, and what each types or presses) are kept in Handspan’s settings on your iPhone, are part of its backups, and sync to your other iPhones and iPads through your iCloud Keychain.</li>
+          <li>A <strong>secret</strong> (a password, a PIN) is typed once into a secure field and saved straight into the Keychain, as an iCloud Keychain item, so your other iPhones and iPads have it too (end-to-end encrypted; with iCloud Keychain off it stays on this iPhone). Handspan reads it only after Face ID or your passcode, each time it types it. It is typed as key presses, never pasted, shown or logged, and never sent to a TV or game console. Deleting the code word deletes its secret.</li>
+          <li>Your speech is matched to your code words on the iPhone.</li>
+          <li><strong>Understand other phrasings</strong> (off by default, iOS 26 and later) asks Apple’s on-device model on your iPhone, never Apple’s servers, which code word you meant. It sees your code words’ labels and phrases and what you said, never what a code word types, and you confirm its pick with a tap.</li>
+        </ul>
+
         <h2 id="roku-tv">Roku TV (iPhone and Android)</h2>
-        <ul><li>To find your Roku, the phone asks the addresses on your Wi-Fi network whether they're a Roku; the iPhone asks iOS for Local Network access first.</li><li>It keeps the Roku you pick: its address on your network, serial number, name, model and network hardware addresses (Wi-Fi and Ethernet, for Turn on). Android doesn't back it up.</li><li>It sends Roku's own remote commands to that Roku, over your local network only. They are plain HTTP without encryption, so anyone on the same network could see the keys and the text you send it. That's why Handspan never sends a saved password (<strong>Type → Password</strong>) or a secret code word to a Roku. A password you type or say yourself goes like any other text, unencrypted.</li></ul>
+        <ul>
+          <li>To find your Roku, the phone asks the addresses on your Wi-Fi network whether they’re a Roku; the iPhone asks iOS for Local Network access first.</li>
+          <li>It keeps the Roku you pick: its address on your network, serial number, name, model and network hardware addresses (Wi-Fi and Ethernet, for Turn on). Android doesn’t back it up.</li>
+          <li>It sends Roku’s own remote commands to that Roku, over your local network only. They are plain HTTP without encryption, so anyone on the same network could see the keys and the text you send it. That’s why Handspan never sends a saved password (<strong>Type → Password</strong>) or a secret code word to a Roku. A password you type or say yourself goes like any other text, unencrypted.</li>
+        </ul>
+
         <h2 id="google-tv-and-android-tv">Google TV and Android TV (iPhone and Android)</h2>
-        <ul><li>To find your TV, the phone looks for the TV's remote service on your Wi-Fi network (Bonjour, also called mDNS); the iPhone asks iOS for Local Network access first.</li><li>To pair, you type the code the TV shows. Handspan makes a key and a certificate for you the first time, and the TV keeps that certificate. On an iPhone they're kept in your iCloud Keychain, so your other iPhones and iPads use the same; on Android, on that phone only (see "Handspan for Android").</li><li>It keeps each TV you pair: its name, its address on your network, the hardware address it gives (a MAC address, which tells your TVs apart), and the fingerprint of the key it showed, which every later connection must show again. Android doesn't back them up.</li><li>It sends the TV's own remote keys and the text you type to it, over your local network only, encrypted with TLS. It never sends a saved password or a secret code word to a TV.</li></ul>
+        <ul>
+          <li>To find your TV, the phone looks for the TV’s remote service on your Wi-Fi network (Bonjour, also called mDNS); the iPhone asks iOS for Local Network access first.</li>
+          <li>To pair, you type the code the TV shows. Handspan makes a key and a certificate for you the first time, and the TV keeps that certificate. On an iPhone they’re kept in your iCloud Keychain, so your other iPhones and iPads use the same; on Android, on that phone only (see <a href="#handspan-for-android">Handspan for Android</a>).</li>
+          <li>It keeps each TV you pair: its name, its address on your network, the hardware address it gives (a MAC address, which tells your TVs apart), and the fingerprint of the key it showed, which every later connection must show again. Android doesn’t back them up.</li>
+          <li>It sends the TV’s own remote keys and the text you type to it, over your local network only, encrypted with TLS. It never sends a saved password or a secret code word to a TV.</li>
+        </ul>
+
         <h2 id="lg-tvs">LG TVs (iPhone and Android)</h2>
-        <p>To find an LG TV, the phone looks for it on your Wi-Fi network (it asks the addresses on your network for the TV's remote service, and the iPhone also looks for its AirPlay name), or uses the address you type; the iPhone asks iOS for Local Network access first. You allow Handspan on the TV's screen once. Handspan keeps the TV's name, its address on your network, its device ID, its network hardware address (for Turn on), the fingerprint of the key it showed, and the key the TV gave it: on an iPhone in your iCloud Keychain, so your other iPhones and iPads can use the TV too; on Android, on the phone, not backed up. It sends the TV's remote buttons and the text you type to the TV only, over your local network, encrypted with TLS, and never anywhere else. If the TV doesn't answer on its encrypted port when you pair it (an older set may not have one), Handspan pairs on its plain port instead, and on that port the buttons, the text you type and the key the TV gave cross your network <strong>without encryption</strong>, so anyone on the same network could see them. It never sends a saved password or a secret code word to a TV.</p>
+        <p>To find an LG TV, the phone looks for it on your Wi-Fi network (it asks the addresses on your network for the TV’s remote service, and the iPhone also looks for its AirPlay name), or uses the address you type; the iPhone asks iOS for Local Network access first. You allow Handspan on the TV’s screen once. Handspan keeps the TV’s name, its address on your network, its device ID, its network hardware address (for Turn on), the fingerprint of the key it showed, and the key the TV gave it: on an iPhone in your iCloud Keychain, so your other iPhones and iPads can use the TV too; on Android, on the phone, not backed up. It sends the TV’s remote buttons and the text you type to the TV only, over your local network, encrypted with TLS, and never anywhere else. If the TV doesn’t answer on its encrypted port when you pair it (an older set may not have one), Handspan pairs on its plain port instead, and on that port the buttons, the text you type and the key the TV gave cross your network <strong>without encryption</strong>, so anyone on the same network could see them. It never sends a saved password or a secret code word to a TV.</p>
+
         <h2 id="samsung-tvs">Samsung TVs (iPhone and Android)</h2>
-        <p>To find a Samsung TV, the phone looks for it on your Wi-Fi network (its AirPlay name, and each address on your network for the TV's remote service), or uses the address you type; the iPhone asks iOS for Local Network access first. You allow Handspan on the TV's screen once. Handspan keeps the TV's name, its address on your network, its device ID, its network hardware address (for Turn on), the fingerprint of the key it showed, and the token the TV gave it: on an iPhone in your iCloud Keychain, so your other iPhones and iPads can use the TV too; on Android, on the phone, not backed up. It sends the TV's remote keys and the text you type to the TV only, over your local network, encrypted with TLS; Samsung's 2016 and 2017 sets take them without encryption. Turn on sends a wake-up packet to the TV, on your network. It never sends a saved password or a secret code word to a TV.</p>
+        <p>To find a Samsung TV, the phone looks for it on your Wi-Fi network (its AirPlay name, and each address on your network for the TV’s remote service), or uses the address you type; the iPhone asks iOS for Local Network access first. You allow Handspan on the TV’s screen once. Handspan keeps the TV’s name, its address on your network, its device ID, its network hardware address (for Turn on), the fingerprint of the key it showed, and the token the TV gave it: on an iPhone in your iCloud Keychain, so your other iPhones and iPads can use the TV too; on Android, on the phone, not backed up. It sends the TV’s remote keys and the text you type to the TV only, over your local network, encrypted with TLS; Samsung’s 2016 and 2017 sets take them without encryption. Turn on sends a wake-up packet to the TV, on your network. It never sends a saved password or a secret code word to a TV.</p>
+
         <h2 id="speakers">Speakers (iPhone)</h2>
-        <p>To find a speaker, the iPhone asks iOS for Local Network access, then looks for Sonos and Google Cast speakers on your Wi-Fi network (their Bonjour names, and each address on your network for a Sonos), or uses the address you type. A speaker needs no pairing. Handspan keeps its name, address, model and device ID on that iPhone, in its settings (part of the iPhone's backups); they don't sync to your other iPhones and iPads. It sends play, pause, skip and volume to the speaker and reads what's playing, over your local network only: encrypted with TLS for Google Cast, not encrypted for Sonos. Nothing you type or say reaches a speaker.</p>
+        <p>To find a speaker, the iPhone asks iOS for Local Network access, then looks for Sonos and Google Cast speakers on your Wi-Fi network (their Bonjour names, and each address on your network for a Sonos), or uses the address you type. A speaker needs no pairing. Handspan keeps its name, address, model and device ID on that iPhone, in its settings (part of the iPhone’s backups); they don’t sync to your other iPhones and iPads. It sends play, pause, skip and volume to the speaker and reads what’s playing, over your local network only: encrypted with TLS for Google Cast, not encrypted for Sonos. Nothing you type or say reaches a speaker.</p>
+
         <h2 id="bluetooth-devices">Bluetooth devices (iPhone)</h2>
-        <ul><li>The iPhone shows up as "Handspan" to nearby devices, as a Bluetooth keyboard and mouse, only while Add a device is waiting for a Bluetooth device, while a Bluetooth device you added is in use, and while one you added stays connected when not in use (Settings → the device; on for computers and TVs, off for an iPad or phone). Otherwise it stops two minutes after you switch away.</li><li>A device has to pair with it before it can read your keys or pointer, and your input goes only to the device you chose in Handspan. A device that connects without being added gets nothing: Handspan asks whether to add it. Without pairing, a nearby device can read only fixed details about the keyboard and the iPhone's battery level, as with any Bluetooth keyboard.</li><li>Handspan keeps, for each device you add, the name and kind you gave it, what it runs, and its Bluetooth ID.</li><li>To unpair, forget Handspan (or your iPhone) on the other device.</li></ul>
+        <ul>
+          <li>The iPhone shows up as “Handspan” to nearby devices, as a Bluetooth keyboard and mouse, only while Add a device is waiting for a Bluetooth device, while a Bluetooth device you added is in use, and while one you added stays connected when not in use (Settings → the device; on for computers and TVs, off for an iPad or phone). Otherwise it stops two minutes after you switch away.</li>
+          <li>A device has to pair with it before it can read your keys or pointer, and your input goes only to the device you chose in Handspan. A device that connects without being added gets nothing: Handspan asks whether to add it. Without pairing, a nearby device can read only fixed details about the keyboard and the iPhone’s battery level, as with any Bluetooth keyboard.</li>
+          <li>Handspan keeps, for each device you add, the name and kind you gave it, what it runs, and its Bluetooth ID.</li>
+          <li>To unpair, forget Handspan (or your iPhone) on the other device.</li>
+        </ul>
+
         <h2 id="control-center-siri-and-shortcuts">Control Center, Siri and Shortcuts (iPhone)</h2>
-        <ul><li>Handspan's Control Center controls, Siri ("Switch Handspan to Living Room TV") and Shortcuts can open the remote on one of your devices. For that, Handspan keeps each device's name and kind where its own controls can read them, and gives them to iOS so Siri and Shortcuts can offer them. Never an address, serial number, key or anything you type.</li><li>A control or Shortcut you set up keeps the device's name and a code for it, made on your iPhone, that says nothing else about it. Shortcuts sync through your iCloud account if you have that turned on.</li><li>The controls, "Open Handspan remote" and "Switch Handspan to …" only open Handspan and choose the device. They never send input.</li></ul>
-        <h2 id="motion">Motion</h2>
-        <p>In Air mode the watch or iPhone reads its gyroscope and accelerometer to move the pointer and recognise pinches and flicks, and only while Air mode is the pointer and the app is open. Only the resulting pointer moves, clicks, scrolls and shortcuts go out. Motion data isn't stored.</p>
+        <ul>
+          <li>Handspan’s Control Center controls, Siri (“Switch Handspan to Living Room TV”) and Shortcuts can open the remote on one of your devices. For that, Handspan keeps each device’s name and kind where its own controls can read them, and gives them to iOS so Siri and Shortcuts can offer them. Never an address, serial number, key or anything you type.</li>
+          <li>A control or Shortcut you set up keeps the device’s name and a code for it, made on your iPhone, that says nothing else about it. Shortcuts sync through your iCloud account if you have that turned on.</li>
+          <li>The controls, “Open Handspan remote” and “Switch Handspan to …” only open Handspan and choose the device. They never send input.</li>
+        </ul>
+
+        <h2 id="motion-camera-and-profiles">Motion, camera and Custom Deck profiles</h2>
+        <ul>
+          <li><strong>Air pointer and controller motion.</strong> In Air mode or when tilt steering is active on the controller, the phone reads its gyroscope and accelerometer only while the surface is open in front. Only the resulting pointer moves, clicks, scrolls, shortcuts or controller axes go out. Motion sensor data is never stored.</li>
+          <li><strong>Local motion feed (DSU, optional beta).</strong> If you turn on the local UDP motion feed for emulators in Settings, your phone serves gyroscope and accelerometer packets on your local network only, while Handspan is open in front. Nothing leaves your local network.</li>
+          <li><strong>Barcode and QR scanner.</strong> When you tap Scan QR, Handspan opens the camera solely to decode a barcode or QR code on the device itself and type the decoded text into your chosen computer. Camera frames are never saved, uploaded or logged.</li>
+          <li><strong>Custom Deck JSON profiles.</strong> Custom button layouts are stored locally on your device. Exporting or importing a JSON profile uses your phone’s own share sheet or file picker—no cloud service or account is involved.</li>
+        </ul>
+
         <h2 id="logs-and-send-link-log">Logs and Send Link Log</h2>
-        <p><strong>The link log on your Mac.</strong> Handspan for Mac keeps a log of its links to your watch and iPhone, so a dropped connection can be explained afterwards: <code>~/Library/Logs/Handspan/link.log</code>, with the older part in <code>link.1.log</code> (about 1 MB at most in all). It's always on. It holds:</p>
-        <ul><li>times; connections, drops, pairing and pausing; Bluetooth states; the apps' versions and build numbers; free memory; whether an app was in front;</li><li>short tags for the devices (4 characters of their Bluetooth or key IDs);</li><li>what the watch and iPhone noted since their last connection (below).</li></ul>
-        <p><strong>The watch's and iPhone's log.</strong> Each keeps its last 400 notes in Handspan's settings (on the iPhone, part of its backups). Each time it connects, and as they happen while it's connected, it sends the notes it hasn't sent yet to the device it connects to, a Stick included: your Mac adds them to its link log, and an iPhone that a watch connects through adds them to its own notes. The notes are the same kind of events, and also:</p>
-        <ul><li>how long you held 🎤, timings, how many characters were typed, the name of a key a voice command pressed, and a code word's random ID;</li><li>whisper mode on or off, the kind of microphone (never its name), and the Whisper test's steps;</li><li>error messages from iOS and watchOS, such as Bluetooth's;</li><li>the model of a Roku you pick (for example "Roku Ultra");</li><li>the name of a device you switch to in <strong>Devices</strong>, such as your Mac's name;</li><li>on the iPhone, the Bluetooth keyboard's state: whether it's visible to other devices, how many are connected, and their short IDs.</li></ul>
-        <p>The logs never hold what you type or say, a code word's phrase, label or value, a password, a pairing code or key, or audio. They stay on your devices unless you send them.</p>
-        <p><strong>Send Link Log.</strong> In Handspan for Mac's menu, <strong>Send Link Log…</strong> asks whether to open a new Mail message to us with the log attached (link.log, and link.1.log when there's an older part), or to show the files in Finder for the email app you use. You see the message and the files first, and nothing is sent unless you press Send. If Mail can't take them, Finder shows them instead. An email you send gives us the log, your email address and what you write. We use a link log only to find and fix connection problems, and delete it when you ask.</p>
-        <p><strong>Send diagnostics (iPhone).</strong> Settings → Help → <strong>Send diagnostics</strong> makes a text file and opens the share sheet: you choose where it goes (AirDrop, Mail, Files) or cancel. Nothing is sent by Handspan itself. The file holds Handspan's version, the iPhone's model (such as "iPhone18,1") and iOS version, the time it was made, the state of its links (each device's kind and status, never its name; a Roku's model; a Mac's or Stick's software version), and the iPhone's own notes: the same kinds of notes as above, never what you typed or said, a password or a code word's value.</p>
-        <p><strong>Record test log (Mac).</strong> A measuring tool, off by default, in the testing tools that Settings → Advanced can add to the menu. While it's on, it saves timings and counts in a file in <code>~/Library/Logs/Handspan/</code>, with the macOS version and the key a voice command pressed, never what you typed or said. The file stays until you delete it.</p>
-        <p><strong>From Apple.</strong> If you test Handspan with TestFlight, Apple gives us the crash reports and feedback you choose to send, and counts of sessions and crashes. Crash logs can also reach us from Apple when you've chosen to share analytics with app developers. That data comes from Apple, under Apple's privacy policy.</p>
+        <p><strong>The link log on your Mac.</strong> Handspan for Mac keeps a log of its links to your watch and iPhone, so a dropped connection can be explained afterwards: <code>~/Library/Logs/Handspan/link.log</code>, with the older part in <code>link.1.log</code> (about 1 MB at most in all). It’s always on. It holds:</p>
+        <ul>
+          <li>times; connections, drops, pairing and pausing; Bluetooth states; the apps’ versions and build numbers; free memory; whether an app was in front;</li>
+          <li>short tags for the devices (4 characters of their Bluetooth or key IDs);</li>
+          <li>what the watch and iPhone noted since their last connection (below).</li>
+        </ul>
+        <p><strong>The watch’s and iPhone’s log.</strong> Each keeps its last 400 notes in Handspan’s settings (on the iPhone, part of its backups). Each time it connects, and as they happen while it’s connected, it sends the notes it hasn’t sent yet to the device it connects to, a Stick included: your Mac adds them to its link log, and an iPhone that a watch connects through adds them to its own notes. The notes are the same kind of events, and also:</p>
+        <ul>
+          <li>how long you held 🎤, timings, how many characters were typed, the name of a key a voice command pressed, and a code word’s random ID;</li>
+          <li>whisper mode on or off, the kind of microphone (never its name), and the Whisper test’s steps;</li>
+          <li>error messages from iOS and watchOS, such as Bluetooth’s;</li>
+          <li>the model of a Roku you pick (for example “Roku Ultra”);</li>
+          <li>the name of a device you switch to in <strong>Devices</strong>, such as your Mac’s name;</li>
+          <li>on the iPhone, the Bluetooth keyboard’s state: whether it’s visible to other devices, how many are connected, and their short IDs.</li>
+        </ul>
+        <p>The logs never hold what you type or say, a code word’s phrase, label or value, a password, a pairing code or key, or audio. They stay on your devices unless you send them.</p>
+        <p><strong>Send Link Log.</strong> In Handspan for Mac’s menu, <strong>Send Link Log…</strong> asks whether to open a new Mail message to us with the log attached (<code>link.log</code>, and <code>link.1.log</code> when there’s an older part), or to show the files in Finder for the email app you use. You see the message and the files first, and nothing is sent unless you press Send. If Mail can’t take them, Finder shows them instead. An email you send gives us the log, your email address and what you write. We use a link log only to find and fix connection problems, and delete it when you ask.</p>
+        <p><strong>Send diagnostics (iPhone).</strong> Settings → Help → <strong>Send diagnostics</strong> makes a text file and opens the share sheet: you choose where it goes (AirDrop, Mail, Files) or cancel. Nothing is sent by Handspan itself. The file holds Handspan’s version, the iPhone’s model (such as “iPhone18,1”) and iOS version, the time it was made, the state of its links (each device’s kind and status, never its name; a Roku’s model; a Mac’s or Stick’s software version), and the iPhone’s own notes: the same kinds of notes as above, never what you typed or said, a password or a code word’s value.</p>
+        <p><strong>Record test log (Mac).</strong> A measuring tool, off by default, in the testing tools that Settings → Advanced can add to the menu. While it’s on, it saves timings and counts in a file in <code>~/Library/Logs/Handspan/</code>, with the macOS version and the key a voice command pressed, never what you typed or said. The file stays until you delete it.</p>
+        <p><strong>From Apple.</strong> If you test Handspan with TestFlight, Apple gives us the crash reports and feedback you choose to send, and counts of sessions and crashes. Crash logs can also reach us from Apple when you’ve chosen to share analytics with app developers. That data comes from Apple, under Apple’s privacy policy.</p>
+
         <h2 id="other-options-on-your-mac">Other options on your Mac</h2>
-        <p>These are off by default and under Settings → Advanced:</p>
-        <ul><li><strong>Keypad:</strong> Handspan watches key presses for the keys you assign to it (F13–F18 by default) and lets every other key through untouched.</li><li><strong>Count how often I use the Mac's own trackpad:</strong> Handspan notes only that the Mac's own keyboard or pointer was used, as a count it keeps in memory (and in the test log, with the time, while that's on). Never which key or where. Turning it off takes effect when Handspan next opens.</li><li><strong>AirPods:</strong> connects AirPods already paired with your Mac when your watch or iPhone connects.</li></ul>
-        <h2 id="liquid-control-for-android">Handspan for Android</h2>
-        <p>The Android app works like the iPhone app and collects nothing by itself: no account, no analytics, no crash reports, no advertising. Your input goes only to the device you chose (see "Where your input goes"). What it keeps (your devices, their pairing keys and tokens, your code words and settings) isn't backed up: Android's backup is off for the app. Its own pairing key, the key it made for your Google TVs, the keys and tokens your TVs gave and your code words' secrets are kept in files sealed with keys that Android's keystore holds and never lets out, so they can be opened only on that phone.</p>
-        <p>Voice typing runs on the phone, and the audio never leaves it. A speech model is downloaded once from GitHub, when you first ask for voice typing, and kept on the phone; GitHub sees that request as it sees any download (GitHub's privacy statement applies to it). Nothing of yours reaches us unless you choose to send it, such as an email.</p>
-        <h2 id="the-liquid-control-stick">The Handspan Stick</h2>
-        <p>The Stick (hardware, on pre-order) takes the same encrypted input as Handspan for Mac and types it as a USB keyboard and mouse. It keeps its own key and its paired remotes' public keys, has no network connection, and keeps no input.</p>
+        <p>These are off by default in Handspan for Mac under Settings → Advanced:</p>
+        <ul>
+          <li><strong>Keypad:</strong> Handspan watches key presses for the keys you assign to it (F13–F18 by default) and lets every other key through untouched.</li>
+          <li><strong>Count how often I use the Mac’s own trackpad:</strong> Handspan notes only that the Mac’s own keyboard or pointer was used, as a count it keeps in memory (and in the test log, with the time, while that’s on). Never which key or where. Turning it off takes effect when Handspan next opens.</li>
+          <li><strong>AirPods:</strong> connects AirPods already paired with your Mac when your watch or iPhone connects.</li>
+        </ul>
+
+        <h2 id="handspan-for-android">Handspan for Android</h2>
+        <p>The Android app works like the iPhone app and collects nothing by itself: no account, no analytics, no crash reports, no advertising. Your input goes only to the device you chose (see <a href="#where-your-input-goes">Where your input goes</a>). What it keeps (your devices, their pairing keys and tokens, your code words and settings) isn’t backed up: Android’s backup is off for the app. Its own pairing key, the key it made for your Google TVs, the keys and tokens your TVs gave and your code words’ secrets are kept in files sealed with keys that Android’s keystore holds and never lets out, so they can be opened only on that phone.</p>
+        <p>Voice typing runs on the phone, and the audio never leaves it. A speech model is downloaded once from GitHub, when you first ask for voice typing, and kept on the phone; GitHub sees that request as it sees any download (GitHub’s privacy statement applies to it). Nothing of yours reaches us unless you choose to send it, such as an email.</p>
+
+        <h2 id="the-handspan-stick">The Handspan Stick</h2>
+        <p>The Stick (hardware, on pre-order) takes the same encrypted input as Handspan for Mac and delivers it as a USB keyboard, mouse, or opt-in game controller (and, on the Stick with IR, infrared signals). It keeps its own key and its paired remotes’ public keys, has no network connection, and keeps no input.</p>
+
         <h2 id="pre-orders-of-the-stick">Pre-orders of the Stick</h2>
-        <p>If you pre-order a Stick, Stripe takes the payment for Kaizenedu.net, the business that sells it. We get your name, email address, shipping address and what you ordered; Stripe keeps your card details, which we never see. We use them only to ship your Stick, to cancel or refund your order and to tell you about it. To ship it, we give your name and shipping address to the service that makes the shipping label and the carrier that delivers it. We keep that record for five years, because FCC rules require one for each pre-order of a device not yet authorized (47 CFR 2.803). Stripe's own privacy policy applies to the payment.</p>
+        <p>If you pre-order a Stick, Stripe takes the payment for Kaizenedu.net, the business that sells it. We get your name, email address, shipping address and what you ordered; Stripe keeps your card details, which we never see. We use them only to ship your Stick, to cancel or refund your order and to tell you about it. To ship it, we give your name and shipping address to the service that makes the shipping label and the carrier that delivers it. We keep that record for five years, because FCC rules require one for each pre-order of a device not yet authorized (47 CFR 2.803). Stripe’s own privacy policy applies to the payment.</p>
+
         <h2 id="this-website-and-support">This website and support</h2>
-        <ul><li>GitHub (GitHub Pages) and Vercel host this website. Each receives a visitor's IP address with every request and may keep it in its logs for security, under its own privacy statement. The site sets no cookies, runs no analytics and loads nothing from other sites; its links to GitHub, Stripe and TestFlight take you to those sites, under their own privacy policies.</li><li>Questions, problem reports and the Stick's "Get notified" form are GitHub issues. Anyone can read an issue, with your GitHub user name and what you write, so don't put anything personal in one. GitHub's terms and privacy statement apply to them.</li><li>A security problem, or anything you'd rather not post, reaches us privately instead (see "Changes and contact").</li></ul>
+        <ul>
+          <li>GitHub (GitHub Pages) and Vercel host this website. Each receives a visitor’s IP address with every request and may keep it in its logs for security, under its own privacy statement. The site sets no cookies, runs no analytics and loads nothing from other sites; its links to GitHub, Stripe and TestFlight take you to those sites, under their own privacy policies.</li>
+          <li>Questions, problem reports and the Stick’s “Get notified” form are GitHub issues. Anyone can read an issue, with your GitHub user name and what you write, so don’t put anything personal in one. GitHub’s terms and privacy statement apply to them.</li>
+          <li>A security problem, or anything you’d rather not post, reaches us privately instead (see <a href="#changes-and-contact">Changes and contact</a>).</li>
+        </ul>
+
         <h2 id="what-we-collect">What we collect</h2>
-        <p>Nothing automatically. If you send us something (a link log, an issue, a message), we get what you send and use it only to answer you or fix the problem. If you pre-order a Stick, see "Pre-orders of the Stick". Handspan has:</p>
-        <ul><li>no accounts;</li><li>no analytics;</li><li>no advertising;</li><li>no tracking, and no third-party code that tracks you.</li></ul>
+        <p>Nothing automatically. If you send us something (a link log, an issue, a message), we get what you send and use it only to answer you or fix the problem. If you pre-order a Stick, see <a href="#pre-orders-of-the-stick">Pre-orders of the Stick</a>. Handspan has:</p>
+        <ul>
+          <li>no accounts;</li>
+          <li>no analytics;</li>
+          <li>no advertising;</li>
+          <li>no tracking, and no third-party code that tracks you.</li>
+        </ul>
         <p>The watch app in the public beta and on the App Store has no HealthKit. A test build that keeps the watch awake runs a workout session: it asks to save workouts, and saves or reads nothing.</p>
+
         <h2 id="permissions">Permissions</h2>
         <div class="table-wrap"><table>
         <thead><tr><th scope="col">Permission</th><th scope="col">App</th><th scope="col">Why</th></tr></thead>
         <tbody>
-        <tr><th scope="row" data-label="Permission">Bluetooth</th><td data-label="App">all three</td><td data-label="Why">The watch and iPhone talk to your Mac; the iPhone acts as a Bluetooth keyboard and mouse for the devices you add and passes the watch's input on</td></tr>
+        <tr><th scope="row" data-label="Permission">Bluetooth</th><td data-label="App">all three</td><td data-label="Why">The watch and iPhone talk to your Mac or Stick; the iPhone acts as a Bluetooth keyboard and mouse for the devices you add and passes the watch’s input on</td></tr>
         <tr><th scope="row" data-label="Permission">Microphone</th><td data-label="App">all three</td><td data-label="Why">Voice typing, only while you hold 🎤 or use hands-free; the Whisper test, only while you hold record</td></tr>
+        <tr><th scope="row" data-label="Permission">Camera</th><td data-label="App">iPhone, Android</td><td data-label="Why">Optional Barcode and QR scanner, only while Scan QR is open; decoded locally and never saved</td></tr>
         <tr><th scope="row" data-label="Permission">Speech Recognition</th><td data-label="App">Mac before macOS 26; iPhone before iOS 26</td><td data-label="Why">Turning speech into text</td></tr>
         <tr><th scope="row" data-label="Permission">Face ID</th><td data-label="App">iPhone</td><td data-label="Why">Before a secret code word is typed</td></tr>
-        <tr><th scope="row" data-label="Permission">Local Network</th><td data-label="App">iPhone; Mac</td><td data-label="Why">iPhone: finding and controlling your Roku, Google TV, Android TV, LG or Samsung TV, and your speakers. Mac: only if you use a Whisper or LLM server on your network</td></tr>
-        <tr><th scope="row" data-label="Permission">Accessibility</th><td data-label="App">Mac</td><td data-label="Why">Moving the pointer, clicking and typing for you; the optional keypad and trackpad count</td></tr>
-        <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">watch, iPhone</td><td data-label="Why">Air mode: aiming, pinches and flicks</td></tr>
+        <tr><th scope="row" data-label="Permission">Local Network</th><td data-label="App">iPhone; Mac</td><td data-label="Why">iPhone: finding and controlling your Roku, Google TV, Android TV, LG or Samsung TV, your speakers, and the optional local DSU motion feed. Mac: only if you use a Whisper or LLM server on your network</td></tr>
+        <tr><th scope="row" data-label="Permission">Accessibility</th><td data-label="App">Mac</td><td data-label="Why">Moving the pointer, clicking and typing for you in the optional Mac companion; the optional keypad and trackpad count</td></tr>
+        <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">watch, iPhone, Android</td><td data-label="Why">Air mode, tilt steering, wrist flicks, and optional local DSU motion feed</td></tr>
         <tr><th scope="row" data-label="Permission">Health (workouts)</th><td data-label="App">watch, test build only</td><td data-label="Why">A workout session that keeps the watch awake; nothing is saved or read</td></tr>
-        <tr><th scope="row" data-label="Permission">Nearby devices</th><td data-label="App">Android</td><td data-label="Why">Acting as a Bluetooth keyboard and mouse for the devices you add; the link to your Mac or Stick</td></tr>
+        <tr><th scope="row" data-label="Permission">Nearby devices</th><td data-label="App">Android</td><td data-label="Why">Acting as a Bluetooth keyboard, mouse or optional gamepad for the devices you add; the link to your Mac or Stick</td></tr>
         <tr><th scope="row" data-label="Permission">Microphone</th><td data-label="App">Android</td><td data-label="Why">Voice typing, only while you use it</td></tr>
         <tr><th scope="row" data-label="Permission">Notifications</th><td data-label="App">Android</td><td data-label="Why">The notice Android shows while Handspan keeps a device connected</td></tr>
         <tr><th scope="row" data-label="Permission">Fingerprint or face</th><td data-label="App">Android</td><td data-label="Why">Before a secret code word is typed</td></tr>
-        <tr><th scope="row" data-label="Permission">Internet and Wi-Fi (no prompt)</th><td data-label="App">Android</td><td data-label="Why">Finding and controlling TVs on your Wi-Fi; the speech model's one download</td></tr>
+        <tr><th scope="row" data-label="Permission">Internet and Wi-Fi (no prompt)</th><td data-label="App">Android</td><td data-label="Why">Finding and controlling TVs on your Wi-Fi; optional local DSU motion feed; the speech model’s one download</td></tr>
         </tbody></table></div>
+
         <h2 id="children">Children</h2>
-        <p>Handspan isn't directed at children and collects nothing by itself.</p>
+        <p>Handspan isn’t directed at children and collects nothing by itself.</p>
+
         <h2 id="changes-and-contact">Changes and contact</h2>
-        <ul><li>If this policy changes, the new version will be posted here with a new date.</li><li>Questions: open an issue from the <a href="../support/#report">Support page</a>. Issues are public, so don't include anything personal.</li><li>Something private, such as a question about information of yours that we have: open an issue that says only that you'd like to write privately, with no details, and we'll find a private way for you to send it. A security problem goes to GitHub's <a href="https://github.com/saitokiku/liquid-control/security/policy">private reporting</a>, not an issue. About a pre-order, reply to your receipt. To have a link log you sent deleted, reply to the email you sent it with.</li></ul>
+        <ul>
+          <li>If this policy changes, the new version will be posted here with a new date.</li>
+          <li>Questions: open an issue from the <a href="../support/#report">Support page</a>. Issues are public, so don’t include anything personal.</li>
+          <li>Something private, such as a question about information of yours that we have: open an issue that says only that you’d like to write privately, with no details, and we’ll find a private way for you to send it. A security problem goes to GitHub’s <a href="https://github.com/saitokiku/liquid-control/security/policy">private reporting</a>, not an issue. About a pre-order, reply to your receipt. To have a link log you sent deleted, reply to the email you sent it with.</li>
+        </ul>
       </div>
     </article>
   </main>
@@ -157,6 +318,8 @@
     <ul class="footer-links">
       <li><a href="../">Home</a></li>
       <li><a href="../get/">Get it</a></li>
+      <li><a href="../stick/">The Stick</a></li>
+      <li><a href="../compare/">Compare</a></li>
       <li><a href="../support/">Support</a></li>
       <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
     </ul>
