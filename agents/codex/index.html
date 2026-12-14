@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Control OpenAI Codex from iPhone &amp; Watch | Handspan</title>
+  <meta name="description" content="Approve Codex CLI commands, pick options 1/2/3, interrupt with Esc or Ctrl-C, and dictate prompts from Apple Watch, iPhone or Android—free over Bluetooth.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Handspan">
+  <meta property="og:title" content="Control Codex CLI from Your iPhone, Apple Watch or Android">
+  <meta property="og:description" content="Dedicated Approve, Stop, 1/2/3, Ctrl-C, and Mode keys plus local on-device voice dictation for Codex on Mac, Linux, and Windows. Free forever.">
+  <meta property="og:url" content="https://www.handspan.io/agents/codex/">
+  <meta property="og:image" content="https://www.handspan.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Handspan on an iPhone with the headline “Every device. One controller. Free forever.”">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Control OpenAI Codex from iPhone &amp; Watch | Handspan">
+  <meta name="twitter:description" content="Approve shell commands, interrupt runs, and dictate follow-ups into Codex CLI from your couch—direct local Bluetooth, zero cloud relay.">
+  <meta name="twitter:image" content="https://www.handspan.io/assets/og.png">
+  <meta name="twitter:image:alt" content="Handspan on an iPhone with the headline “Every device. One controller. Free forever.”">
+  <link rel="canonical" href="https://www.handspan.io/agents/codex/">
+  <link rel="icon" href="../../assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+  <link rel="stylesheet" href="../../assets/site.css?v=9724834a">
+  <script src="../../assets/site.js?v=aeb0b90f" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.handspan.io/agents/codex/#webpage",
+        "url": "https://www.handspan.io/agents/codex/",
+        "name": "Control OpenAI Codex from iPhone & Watch | Handspan",
+        "description": "Approve Codex CLI commands, pick options 1/2/3, interrupt with Esc or Ctrl-C, and dictate prompts from Apple Watch, iPhone or Android—free over Bluetooth.",
+        "isPartOf": { "@id": "https://www.handspan.io/#website" },
+        "about": { "@id": "https://www.handspan.io/#app" },
+        "breadcrumb": { "@id": "https://www.handspan.io/agents/codex/#breadcrumb" },
+        "dateModified": "2026-12-14",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.handspan.io/agents/codex/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.handspan.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Coding Agents",
+            "item": "https://www.handspan.io/agents/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Codex",
+            "item": "https://www.handspan.io/agents/codex/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.handspan.io/#app",
+        "name": "Handspan",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "iOS 17+, watchOS 10+, Android 12+",
+        "url": "https://www.handspan.io/",
+        "downloadUrl": "https://www.handspan.io/get/",
+        "image": "https://www.handspan.io/assets/shot-watch.webp",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.handspan.io/get/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.handspan.io/agents/codex/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Handspan work with Codex CLI on Linux and WSL as well as Mac?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Handspan pairs as a standard Bluetooth HID keyboard and mouse on macOS, Linux (BlueZ), and Windows/WSL—nothing needs to be installed on your workstation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Handspan require my OpenAI API key or a cloud bridge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Handspan sends local keyboard and trackpad input directly over Bluetooth or USB. It never accesses your API keys, repository files, or OpenAI account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I speak refactor prompts into Codex from Apple Watch or phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Hold the microphone button to dictate on-device and type your prompt straight into Codex CLI or the Codex app, then tap Approve (Return) to submit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I customize Codex slash commands on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open the built-in Custom Deck to add one-tap buttons for commands like /diff, /review, /compact, or test scripts, stored locally as plain JSON files."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <nav class="nav glass" aria-label="Main">
+      <a class="brand" href="../../"><img src="../../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
+      <ul class="nav-links">
+        <li><a href="../../#surfaces">Surfaces</a></li>
+        <li><a href="../../stick/">The Stick</a></li>
+        <li><a href="../../compare/">Compare</a></li>
+        <li><a href="../../support/">Support</a></li>
+      </ul>
+      <a class="btn btn-primary btn-small" href="../../get/">Get it</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <nav class="eyebrow" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Coding Agents</a> / Codex</nav>
+      <h1>Control Codex from your phone or Apple Watch.</h1>
+      <p>Approve shell commands, pick numbered options, interrupt long turns, scroll diffs, and dictate follow-ups into Codex CLI or desktop apps from across the room—over direct local Bluetooth, free forever.</p>
+      <div class="actions" style="margin-top: 26px">
+        <a class="btn btn-primary" href="https://testflight.apple.com/join/vBH1M13H">Join iPhone &amp; Watch TestFlight</a>
+        <a class="btn glass" href="../../get/#android">Get Android beta</a>
+        <a class="btn glass" href="../../get/">All downloads</a>
+      </div>
+      <ul class="jump-pills" aria-label="Page sections">
+        <li><a href="#setup">30-second setup</a></li>
+        <li><a href="#keys">Codex key map</a></li>
+        <li><a href="#deck">Deck &amp; Linux/Mac</a></li>
+        <li><a href="#questions">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="hw-list">
+      <article class="showcase showcase-split glass">
+        <div class="showcase-copy">
+          <h2>Keep Codex moving without staying chained to your keyboard.</h2>
+          <p>When Codex pauses to ask permission for a shell command or sandbox escalation, tap Approve or pick option 1, 2, or 3 right on your Apple Watch or phone. No remote-desktop lag, no SSH wrapper, and no cloud account.</p>
+          <ul class="showcase-list">
+            <li><strong>Instant approval &amp; interrupt:</strong> Big wrist keys for Approve (<kbd>↵</kbd>), Stop (<kbd>esc</kbd>), 1 / 2 / 3, and <kbd>^C</kbd>.</li>
+            <li><strong>Hands-free follow-ups:</strong> Hold the mic to dictate instructions on-device directly into Codex’s prompt box.</li>
+            <li><strong>Works across macOS, Linux, and Windows/WSL:</strong> Standard Bluetooth HID needs nothing installed on the host.</li>
+          </ul>
+        </div>
+        <figure class="showcase-media">
+          <div>
+            <div class="frame-portrait" style="width: min(230px, 100%); border-radius: 44px">
+              <img src="../../assets/shot-watch.webp" width="422" height="514" fetchpriority="high"
+                alt="Handspan on Apple Watch connected to MacBook Pro showing Approve, Stop, 1, 2, 3, Control-C, and Mode buttons.">
+            </div>
+            <figcaption>Apple Watch coding-agent controls.</figcaption>
+          </div>
+        </figure>
+      </article>
+
+      <section class="card glass hw-compare" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Pair with your Codex machine in thirty seconds.</h2>
+        <p>Works directly over Bluetooth HID—zero plugins, zero tokens, zero cloud proxy.</p>
+        <ol class="steps" style="margin-top: 16px">
+          <li>Install Handspan on <a href="https://testflight.apple.com/join/vBH1M13H">iPhone &amp; Apple Watch (TestFlight)</a> or <a href="../../get/#android">Android</a>.</li>
+          <li>Open Handspan, tap <strong>+</strong>, and pick <strong>Mac</strong>, <strong>Linux</strong>, or <strong>Windows</strong>.</li>
+          <li>Pair in Bluetooth settings (on Windows 11/WSL, switch <strong>Bluetooth devices discovery</strong> to <strong>Advanced</strong>—<a href="../../support/#windows">exact steps</a>).</li>
+          <li>Focus your Codex terminal or app window, open <strong>Keys</strong> on Watch or phone, and steer from anywhere in the room.</li>
+        </ol>
+        <p class="fine">Running Codex on a headless Linux box or work machine with Bluetooth locked down? Plug in an optional <a href="../../stick/">Handspan Stick</a> USB receiver.</p>
+      </section>
+
+      <section class="card glass hw-compare" id="keys" aria-labelledby="keys-title">
+        <h2 id="keys-title">Codex CLI &amp; app key mapping</h2>
+        <div class="table-wrap"><table>
+          <thead>
+            <tr>
+              <th scope="col">Handspan button</th>
+              <th scope="col">HID key sent</th>
+              <th scope="col">In Codex</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Approve</th><td data-label="HID key sent"><kbd>Return</kbd></td><td data-label="In Codex">Confirm command approval or submit prompt</td></tr>
+            <tr><th scope="row">1 / 2 / 3</th><td data-label="HID key sent"><kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd></td><td data-label="In Codex">Select numbered approval or sandbox options</td></tr>
+            <tr><th scope="row">Stop</th><td data-label="HID key sent"><kbd>Esc</kbd></td><td data-label="In Codex">Interrupt active agent turn cleanly</td></tr>
+            <tr><th scope="row">^C</th><td data-label="HID key sent"><kbd>Control-C</kbd></td><td data-label="In Codex">Stop hung build/test command</td></tr>
+            <tr><th scope="row">Mode</th><td data-label="HID key sent"><kbd>Shift-Tab</kbd></td><td data-label="In Codex">Switch input or approval modes</td></tr>
+            <tr><th scope="row">Voice mic</th><td data-label="HID key sent">Typed text</td><td data-label="In Codex">Dictate follow-up prompt locally on phone</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="section" id="deck" aria-labelledby="deck-title">
+        <div class="section-head">
+          <h2 id="deck-title">Built for serious local developer workflows.</h2>
+        </div>
+        <div class="pillar-grid">
+          <article>
+            <h3>Custom Deck for Codex commands</h3>
+            <p>Pin <code>/review</code>, <code>/diff</code>, <code>/compact</code>, and build commands in <a href="../../alternatives/stream-deck/">Custom Deck</a> using open local JSON files.</p>
+          </article>
+          <article>
+            <h3>Scroll diffs on glass</h3>
+            <p>Flip back to the <a href="../../bluetooth-mouse/">Bluetooth trackpad</a> to scroll long patches and switch terminal panes smoothly.</p>
+          </article>
+          <article>
+            <h3>Optional Mac focus indicator</h3>
+            <p>With the free <strong>Handspan for Mac</strong> companion, iPhone shows which app has focus before you approve or speak.</p>
+          </article>
+          <article>
+            <h3>Strict zero-server privacy</h3>
+            <p>No accounts, no cloud relays, no analytics, and no logged keystrokes. <a href="../../privacy/">Privacy policy</a>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="faq-group" id="questions" aria-labelledby="questions-title">
+        <h2 class="subhead" id="questions-title">Common questions</h2>
+        <div class="faq">
+          <article class="card glass">
+            <h3>Does Handspan work with Codex CLI on Linux and WSL as well as Mac?</h3>
+            <p>Yes. Handspan pairs as a standard Bluetooth HID keyboard and mouse on macOS, Linux (BlueZ), and Windows/WSL—nothing needs to be installed on your workstation.</p>
+          </article>
+          <article class="card glass">
+            <h3>Does Handspan require my OpenAI API key or a cloud bridge?</h3>
+            <p>No. Handspan sends local keyboard and trackpad input directly over Bluetooth or USB. It never accesses your API keys, repository files, or OpenAI account.</p>
+          </article>
+          <article class="card glass">
+            <h3>Can I speak refactor prompts into Codex from Apple Watch or phone?</h3>
+            <p>Yes. Hold the microphone button to dictate on-device and type your prompt straight into Codex CLI or the Codex app, then tap Approve (Return) to submit.</p>
+          </article>
+          <article class="card glass">
+            <h3>Can I customize Codex slash commands on my phone?</h3>
+            <p>Yes. Open the built-in Custom Deck to add one-tap buttons for commands like /diff, /review, /compact, or test scripts, stored locally as plain JSON files.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="cta-title">
+        <div class="card glass">
+          <h2 class="subhead" id="cta-title">Run Codex from your phone or wrist.</h2>
+          <p>Free forever on iPhone, Apple Watch, and Android—direct local Bluetooth, zero cloud relay.</p>
+          <div class="actions" style="margin-top: 22px">
+            <a class="btn btn-primary" href="https://testflight.apple.com/join/vBH1M13H">Join iPhone &amp; Watch TestFlight</a>
+            <a class="btn glass" href="../../get/#android">Get Android beta</a>
+            <a class="btn glass" href="../claude-code/">Control Claude Code</a>
+          </div>
+          <p class="note">Related: <a href="../">All coding agents</a>, <a href="../claude-code/">Claude Code guide</a>, <a href="../../keyboard/">Wireless keyboard</a>, <a href="../../alternatives/stream-deck/">Custom Deck</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <ul class="footer-links">
+      <li><a href="../../">Home</a></li>
+      <li><a href="../../get/">Get it</a></li>
+      <li><a href="../../stick/">The Stick</a></li>
+      <li><a href="../../compare/">Compare</a></li>
+      <li><a href="../../bluetooth-mouse/">Bluetooth Mouse</a></li>
+      <li><a href="../../gamepad/">Gamepad</a></li>
+      <li><a href="../">Coding Agents</a></li>
+      <li><a href="../../support/">Support</a></li>
+      <li><a href="../../privacy/">Privacy</a></li>
+      <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
+    </ul>
+    <p>This site sets no cookies and runs no analytics.</p>
+    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them.</p>
+    <p>iPhone, iPad, Mac, Apple Watch, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, Google TV, Android TV, ChromeOS, Google Cast and Google Play are trademarks of Google LLC. PlayStation is a trademark of Sony Interactive Entertainment Inc., Xbox of Microsoft, and Nintendo Switch of Nintendo. OpenAI and Codex are trademarks of OpenAI. Handspan isn’t affiliated with or endorsed by any of these companies.</p>
+    <p>© 2026 Manan Bhardwaj</p>
+  </footer>
+</body>
+</html>
