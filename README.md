@@ -27,8 +27,8 @@ another site; name every file within those characters. Vercel matches `/stick/` 
 each redirect is written for the path with its trailing slash. `.vercelignore` keeps this README, `.github`,
 Pages' `.nojekyll` and `CNAME` out of Vercel's copy.
 
-Browsers can keep a file for a while, so the pages load `assets/site.css`, `site.js` and
-`demo.js` with `?v=` set to the first 8 hex digits of the file's SHA-256 (`sha256sum assets/site.css | cut -c1-8`).
+Browsers can keep a file for a while, so the pages load `assets/site.css`, `site.js`, `demo.js` and `flash.js` with
+`?v=` set to the first 8 hex digits of the file's SHA-256 (`sha256sum assets/site.css | cut -c1-8`).
 When you change one of them, change its `?v=` on every page that loads it, so a changed page doesn't arrive with the
 old file.
 
@@ -43,11 +43,23 @@ before you commit, run them from its folder with this repository cloned beside i
 - `node --test Tests/site_tokens.test.mjs`: text stays readable on every background, in light and dark.
 - `node --test Tests/site_marks.test.mjs`: every page's footer has the App Store text's trademark and "not affiliated"
   line word for word (the last paragraph of docs/APP-STORE.md's Description), so the two change together.
-- `node --test Tests/site_claims.test.mjs Tests/site_final.test.mjs`: words the site never says, every maker's mark a
-  page names credited in its footer, claims held to passed bench rows, nothing that reads unfinished, no untried device
-  in a title or a meta tag, and the emulator beta on Support (and Privacy) only. `Tests/site_flash.test.mjs` tests the
-  flasher's `assets/flash-core.mjs`, which arrives with the flash page.
+- `node --test Tests/site_claims.test.mjs`: words the site never says, every maker's mark a page names credited in its
+  footer, and claims held to passed bench rows.
+- `node --test Tests/site_final.test.mjs`: an untried claim is hidden, groups and until-tried text follow their
+  claims, nothing unfinished is in sight, no untried device in a title or a meta tag, the emulator beta on Support (and
+  Privacy) only, and the flash page's files agree with its manifest.
+- `node --test Tests/site_flash.test.mjs`: the flasher's pure part, `assets/flash-core.mjs`: what it writes, where, in
+  what words.
 - `node tools/site-render.mjs ../liquid-control`: every page fits a 360 px wide screen. It needs Microsoft Edge or
   Google Chrome, where the system keeps them or at `EDGE_PATH`.
+
+A claim (`data-claim`, with the bench rows it rests on in `data-rows`) stays `hidden` until its rows have passed; the
+text after it in `class="until-tried"` says what's true until then, and goes when the claim shows.
+
+`flash/` puts the Stick's firmware on a board from Chrome or Edge. Its flasher and every link to it are claims, hidden
+until their rows have passed. `assets/vendor/esptool-js-0.7.1.mjs` is Espressif's esptool-js 0.7.1 as published
+(Apache-2.0, its licence beside it, with those of pako and atob-lite, which it bundles): never edit it. The firmware is
+published by hand: the files from a tagged run of the Stick firmware workflow go in `flash/firmware/<version>/`, and
+`flash/firmware/manifest.json` names each one's file, size and SHA-256.
 
 © 2026 Handspan
