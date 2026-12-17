@@ -1,40 +1,27 @@
 # Handspan
 
-> Handspan is a free universal controller app for iPhone, Apple Watch, and Android that turns your phone into a driverless Bluetooth trackpad, keyboard, voice dictation mic, Air gyro pointer, Smart TV and speaker remote, Custom Deck macro pad, barcode/QR scanner, and wireless game controller. All consumer software features are free forever with no ads, no subscriptions, no accounts, and zero telemetry.
+> Handspan turns an iPhone and an Apple Watch, or an Android phone, into the trackpad, keyboard and voice typing for the screens around you, one tap apart. It's free, with no ads and no account, and it collects nothing.
 
-Handspan works strictly over direct local links—Bluetooth HID, encrypted BLE, local Wi-Fi, optional USB hardware (Handspan Stick), and 38 kHz infrared—with zero cloud servers. Revenue comes from optional physical USB and infrared hardware rather than software paywalls or user data.
+The phone pairs with a computer over Bluetooth as a keyboard and mouse, so there's no Handspan program to run on the computer. Speech is turned into text on the phone itself. Handspan has no server of its own. The hardware, the Handspan Stick (a USB receiver) and the IR cable, is what it sells.
 
-## Core Pages
+Devices, consoles and games aren't named here until Handspan has tried them.
 
-- [Handspan Home](https://www.handspan.io/): Product overview, interactive try-it preview, surfaces, compatibility, hardware summary, and local-only architecture.
-- [Get Handspan](https://www.handspan.io/get/): Public beta downloads for iPhone and Apple Watch (TestFlight, iOS 17+ / watchOS 10+) and Android (signed arm64-v8a APK, Android 12+), pairing instructions for Mac/PC/iPad/TVs/speakers, and optional hardware links.
-- [Handspan Stick & IR Cable](https://www.handspan.io/stick/): Optional USB and infrared hardware—beta Stick ($34.99 pre-order, ships February 2027 after FCC authorization), Stick with IR ($49.99 target, $5 refundable deposit, in development with a March 31, 2027 go/no-go decision), passive IR Cable ($9.99 target, coming soon), honest console support table, PC gamepad bridge, and DIY ESP32-S3 board status.
-- [Compare Handspan](https://www.handspan.io/compare/): Architecture and pricing comparison against subscription TV remotes, desktop-server mouse apps, and paid macro decks, plus links to detailed guides and alternatives.
+## Pages
 
-## Guides and Comparisons
+- [Handspan](https://www.handspan.io/): What it is: the trackpad, typing and voice, the Apple Watch app with keys for coding agents, a demo you can try in the browser, the hardware, and privacy.
+- [Get Handspan](https://www.handspan.io/get/): The iPhone and Apple Watch app on TestFlight (iOS 17 or later, watchOS 10 or later), the Android app as a download (Android 12 or later, 64-bit ARM; the current version is 0.1.0 beta 4, with its SHA-256), how to add a Mac or a PC, and the hardware.
+- [The Sticks and the IR cable](https://www.handspan.io/stick/): The Stick beta units ($34.99 pre-order, ships February 2027; delivery depends on FCC equipment authorization), the Stick with IR ($49.99 when it's ready; a $5 refundable deposit; in development, it may never be made, and depositors hear whether it goes ahead by 31 March 2027), the IR cable ($9.99, coming soon), and the boards the firmware is being readied for.
+- [Your phone as a trackpad](https://www.handspan.io/bluetooth-mouse/): How the trackpad works and how to pair a Mac or a Windows PC.
+- [Your phone as a keyboard](https://www.handspan.io/keyboard/): Typing, voice typing, passwords from the iPhone's Passwords, and code words.
+- [The controller](https://www.handspan.io/gamepad/): A new surface in the app with two sticks, a D-pad, four face buttons, bumpers and triggers. It's new and not yet tried with games, so the page lists none.
+- [Keys for coding agents](https://www.handspan.io/agents/): Approve, Stop, 1, 2, 3, Control-C and Mode on the Apple Watch and the phone, and what each key presses; pages for [Claude Code](https://www.handspan.io/agents/claude-code/) and [Codex](https://www.handspan.io/agents/codex/).
+- [How Handspan compares](https://www.handspan.io/compare/): Plain facts about Handspan beside apps that need a program on the computer; pages for [Unified Remote](https://www.handspan.io/alternatives/unified-remote/) and [Remote Mouse](https://www.handspan.io/alternatives/remote-mouse/).
+- [Support](https://www.handspan.io/support/): Pairing answers (including Windows 11's Bluetooth discovery setting), the controller, the Stick, infrared, and how to report a problem.
+- [Privacy policy](https://www.handspan.io/privacy/): What goes where, what's kept, and each permission.
 
-- [Phone as Bluetooth Mouse & Keyboard](https://www.handspan.io/bluetooth-mouse/): How to use an iPhone or Android phone as a driverless Bluetooth trackpad, keyboard, and voice mic on Mac, Windows, Linux, ChromeOS, and iPad without installing desktop server software.
-- [Phone as Wireless Game Controller](https://www.handspan.io/gamepad/): Landscape touch gamepad (floating thumbstick, analog triggers, throttle latch, haptics, tilt steering), physical grip pass-through for Razer Kishi and Backbone via Handspan Stick, opt-in HID safety, and local UDP DSU motion feed (beta) for emulators.
-- [Control Claude Code & Codex from Phone or Watch](https://www.handspan.io/agents/): Approve prompts, hit Stop, send Ctrl-C, pick options 1/2/3, or dictate follow-ups to Claude Code, Codex, and local AI coding workstations from Apple Watch, iPhone, or Android—plus open JSON Custom Deck profiles and the local MCP-first bridge (in design).
-- [Unified Remote Alternative](https://www.handspan.io/alternatives/unified-remote/): Free, driverless Bluetooth HID alternative to Unified Remote with no mandatory desktop server, zero ads, and built-in TV, speaker, Custom Deck, and gamepad support.
-- [Remote Mouse Alternative](https://www.handspan.io/alternatives/remote-mouse/): Free, ad-free alternative to Remote Mouse across iPhone, Apple Watch, and Android with direct Bluetooth pairing and zero in-app unlock paywalls.
-- [Stream Deck Mobile Alternative](https://www.handspan.io/alternatives/stream-deck/): Free built-in Custom Deck macro pad with open JSON Schema Draft 2020-12 profiles—no monthly subscription or key-count paywall.
+## Key facts
 
-## Key Facts
-
-- **Pricing & Business Model:** Consumer apps (iPhone, Apple Watch, Android, and optional Handspan for Mac companion) are $0 USD and free forever. No ads, no subscriptions, no accounts, no analytics. Optional hardware (Handspan Stick beta $34.99, Stick with IR $49.99 / $5 refundable deposit, IR Cable $9.99 coming soon) is sold via Kaizenedu.net (US addresses only).
-- **Driverless Computer Support:** Pairs directly over Bluetooth as a standard keyboard and mouse on macOS, Windows, Linux, ChromeOS, and iPad—nothing installed on the target device. An optional free Handspan for Mac companion adds live focused-app/field status, Mac-side dictation, and macros.
-- **Smart TVs, Speakers & Projectors:** Discovered automatically on local Wi-Fi: Google TV, Android TV, Roku, LG webOS, Samsung TVs, Sonos and Google Cast speakers (Unified Speaker Surface on iPhone and Android), and native PJLink Class 1/2 Wi-Fi projectors (Epson, BenQ, Sony, Panasonic — zero Stick or companion app). Built-in infrared control works today on Android phones with IR emitters; iPhone IR is planned via the passive IR Cable and Stick with IR.
-- **Game Consoles (Honest Limits):** With a Handspan Stick plugged into USB, Handspan navigates menus and types into search/messages on PlayStation 5 & 4 and Xbox Series & One (plus Xbox infrared media keys/power), and types into open text boxes on Nintendo Switch. It is not a licensed console game controller and never spoofs licensed console chips.
-- **Game Controller, Physical Grips & Quiet Second Display:** Opt-in Controller 2.0 (`Touch` | `Grip + Gyro` | `Motion`, off by default so existing computer pairings never change) supports Windows PCs (plain USB HID today; XInput-compatible USB mode under Handspan's own USB identity in development), Linux, Steam Deck, ChromeOS, Android/Google TV boxes, Mac, and Apple TV. Physical grips (Razer Kishi, Backbone) pass through wirelessly via phone and Stick with optional 6-DOF phone gyro aim overlay and an opt-in OLED Quiet Second Display (pure black screen with peripheral L2/R2 trigger glow, horizon line, and blind-tap Recentre).
-- **Multi-Stick & Household Scale:** Each Handspan Stick advertises a unique BLE identity (`Handspan Stick XXXX`) and stores up to 16 household phones with LRU eviction and clean multi-phone input handoff.
-- **Custom Deck Parity:** Open JSON Schema Draft 2020-12 programmable decks run locally on both iPhone and Android with zero accounts or cloud sync.
-- **Privacy & Security:** Zero servers, zero accounts, zero analytics, zero ad SDKs, and zero cookies on the website. Speech recognition runs on-device on iPhone and Android. Saved passwords (iOS AutoFill / Face ID Code Words) are typed as keystrokes, never logged, never pasted through the clipboard, and never sent to TVs or game consoles.
-- **Open Ecosystem:** Custom Deck layouts and controller presets use an open JSON Schema Draft 2020-12 format exported and imported as local files. An opt-in local MCP-first bridge (stdio / localhost only, off by default, with per-device scopes, hard secret-field wall, rate limits, and instant human kill switch) is in design.
-- **Hardware Regulatory Notice:** Handspan Sticks are subject to FCC rules (47 CFR 2.803) and are not sold or delivered before completing FCC equipment authorization. Pre-orders and deposits are fully refundable at any time before shipment; Stick with IR deposits are refunded in full if the unit is not produced by March 31, 2027.
-
-## Optional
-
-- [Support & FAQ](https://www.handspan.io/support/): Pairing troubleshooting (including Windows 11 Advanced Bluetooth discovery), TVs, consoles, gamepad, DSU beta motion feed, hardware, and public/private issue reporting.
-- [Privacy Policy](https://www.handspan.io/privacy/): Detailed technical disclosure of local transports, pairing keys, iCloud Keychain sync, voice processing, permissions, and zero-collection guarantees.
-- [GitHub Repository](https://github.com/saitokiku/liquid-control): Public website source, signed Android beta APK releases, issue tracker, and private security policy.
+- Price: the apps are free, with no ads, no subscription and no account.
+- Privacy: no analytics and no server of Handspan's; what you type and say goes only to the device you chose. Saved passwords are typed as key presses, never stored, shown or logged, and never sent to a TV.
+- Hardware sales: through Stripe, billed as Kaizenedu.net, US addresses only. The Sticks are subject to the FCC's rules and none is sold or delivered before it completes FCC equipment authorization.
+- Source and issues: the site and the Android downloads are at https://github.com/saitokiku/liquid-control; questions and problem reports are public GitHub issues.

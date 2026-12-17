@@ -3,10 +3,10 @@
 The website of Handspan, at https://www.handspan.io/ (served by Vercel; handspan.io forwards to it). Its first
 address, https://saitokiku.github.io/liquid-control/, forwards there too: apps already installed open it.
 
-Handspan turns your iPhone, Apple Watch or Android phone into the trackpad, keyboard, voice mic, TV remote, Air
-pointer, Custom Deck and game controller for your Mac, PC, iPad, TVs, speakers and consoles—free forever, with no ads,
-no subscriptions and no accounts. This repository holds the site and, in its Releases, the downloads. The apps' source
-code is private.
+Handspan turns your iPhone and Apple Watch, or your Android phone, into the trackpad, keyboard and voice typing for
+the screens around you: free, with no ads and no account. This repository holds the site and, in its Releases, the
+downloads. The apps' source code is private. The site names a device, a console or a game only once Handspan's bench
+rows for it have passed (the apps' repository, `docs/TEST-PASS-*.md`).
 
 - Get it: https://www.handspan.io/get/
 - Compare: https://www.handspan.io/compare/
@@ -43,7 +43,11 @@ before you commit, run them from its folder with this repository cloned beside i
 - `node --test Tests/site_tokens.test.mjs`: text stays readable on every background, in light and dark.
 - `node --test Tests/site_marks.test.mjs`: every page's footer has the App Store text's trademark and "not affiliated"
   line word for word (the last paragraph of docs/APP-STORE.md's Description), so the two change together.
+- `node --test Tests/site_claims.test.mjs Tests/site_final.test.mjs`: words the site never says, every maker's mark a
+  page names credited in its footer, claims held to passed bench rows, nothing that reads unfinished, no untried device
+  in a title or a meta tag, and the emulator beta on Support (and Privacy) only. `Tests/site_flash.test.mjs` tests the
+  flasher's `assets/flash-core.mjs`, which arrives with the flash page.
 - `node tools/site-render.mjs ../liquid-control`: every page fits a 360 px wide screen. It needs Microsoft Edge or
   Google Chrome, where the system keeps them or at `EDGE_PATH`.
 
-© 2026 Manan Bhardwaj
+© 2026 Handspan
