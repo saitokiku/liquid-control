@@ -4,7 +4,7 @@
 
 The phone pairs with a computer over Bluetooth as a keyboard and mouse, so there's no Handspan program to run on the computer. Speech is turned into text on the phone itself. Handspan has no server of its own. The hardware, the Handspan Stick (a USB receiver) and the IR cable, is what it sells.
 
-Devices, consoles and games aren't named here until Handspan has tried them.
+It works with a Mac, a Windows or Linux PC, an iPad or an Android tablet; Google TV, LG, Samsung and Roku TVs; Sonos and Google Cast speakers; and, on Android, Apple TV and Fire TV. PlayStation, Xbox and Nintendo Switch are coming with the Handspan Stick.
 
 ## Pages
 
@@ -13,7 +13,7 @@ Devices, consoles and games aren't named here until Handspan has tried them.
 - [The Sticks and the IR cable](https://www.handspan.io/stick/): The Stick beta units ($34.99 pre-order, ships February 2027; delivery depends on FCC equipment authorization), the Stick with IR ($49.99 when it's ready; a $5 refundable deposit; in development, it may never be made, and depositors hear whether it goes ahead by 31 March 2027), the IR cable ($9.99, coming soon), and the boards the firmware is being readied for.
 - [Your phone as a trackpad](https://www.handspan.io/bluetooth-mouse/): How the trackpad works and how to pair a Mac or a Windows PC.
 - [Your phone as a keyboard](https://www.handspan.io/keyboard/): Typing, voice typing, passwords from the iPhone's Passwords, and code words.
-- [The controller](https://www.handspan.io/gamepad/): A new surface in the app with two sticks, a D-pad, four face buttons, bumpers and triggers. It's new and not yet tried with games, so the page lists none.
+- [The controller](https://www.handspan.io/gamepad/): The controller: full screen in landscape, five types (Standard, Racing, Retro, Arcade and Keyboard), your own controller passed through, and motion if you want it. Games that take any controller see it.
 - [Keys for coding agents](https://www.handspan.io/agents/): Approve, Stop, 1, 2, 3, Control-C and Mode on the Apple Watch and the phone, and what each key presses; pages for [Claude Code](https://www.handspan.io/agents/claude-code/) and [Codex](https://www.handspan.io/agents/codex/).
 - [How Handspan compares](https://www.handspan.io/compare/): Plain facts about Handspan beside apps that need a program on the computer; pages for [Unified Remote](https://www.handspan.io/alternatives/unified-remote/) and [Remote Mouse](https://www.handspan.io/alternatives/remote-mouse/).
 - [Support](https://www.handspan.io/support/): Pairing answers (including Windows 11's Bluetooth discovery setting), the controller, the Stick, infrared, and how to report a problem.
