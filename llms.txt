@@ -1,6 +1,6 @@
 # Handspan
 
-> Handspan turns an iPhone and an Apple Watch, or an Android phone, into the trackpad, keyboard and voice typing for the screens around you, one tap apart. It's free, with no ads and no account, and it collects nothing.
+> Every device. One hand. Handspan is the control between people and their tools. Every device already listens for something: a key, a click, a button, a remote's signal; Handspan makes the phone in your hand send all of them. Today that means the keyboard, trackpad and voice typing for your computer, from an iPhone and an Apple Watch or an Android phone, one tap apart. It's free, with no ads and no account, and it collects nothing.
 
 The phone pairs with a computer over Bluetooth as a keyboard and mouse, so there's no Handspan program to run on the computer. Speech is turned into text on the phone itself. Handspan has no server of its own. The hardware, the Handspan Stick (a USB receiver) and the IR cable, is what it sells.
 
@@ -8,7 +8,7 @@ Devices, consoles and games aren't named here until Handspan has tried them.
 
 ## Pages
 
-- [Handspan](https://www.handspan.io/): What it is: the trackpad, typing and voice, the Apple Watch app with keys for coding agents, a demo you can try in the browser, the hardware, and privacy.
+- [Handspan](https://www.handspan.io/): What it is, in this order: nothing to install; Keys, Trackpad and Controller; a demo you can try in the browser; the keys for coding agents on the Apple Watch and the phone; the Stick and the IR cable; and privacy.
 - [Get Handspan](https://www.handspan.io/get/): The iPhone and Apple Watch app on TestFlight (iOS 17 or later, watchOS 10 or later), the Android app as a download (Android 12 or later, 64-bit ARM; the current version is 0.1.0 beta 4, with its SHA-256), how to add a Mac or a PC, and the hardware.
 - [The Sticks and the IR cable](https://www.handspan.io/stick/): The Stick beta units ($34.99 pre-order, ships February 2027; delivery depends on FCC equipment authorization), the Stick with IR ($49.99 when it's ready; a $5 refundable deposit; in development, it may never be made, and depositors hear whether it goes ahead by 31 March 2027), the IR cable ($9.99, coming soon), and the boards the firmware is being readied for.
 - [Your phone as a trackpad](https://www.handspan.io/bluetooth-mouse/): How the trackpad works and how to pair a Mac or a Windows PC.
