@@ -2214,3 +2214,41 @@ body.one-window .site-footer p { margin-top: 8px; }
 .stick h3 { margin-top: 24px; color: var(--text); font-size: 18px; font-weight: 700; letter-spacing: -.012em; }
 .hw-own > .until-tried p { max-width: 44em; }
 .hw-own > .until-tried p + p { margin-top: 12px; }
+
+/* Render pairs: every app shot is shown on iPhone and on Android, side by side. Until the prototype's renders
+   arrive, each slot is a labelled placeholder (no fake screenshot); data-render names the files that replace it:
+   assets/render/<data-render>-light.webp and -dark.webp. */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); align-items: start; }
+.pair-shot { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.pair-shot figcaption { color: var(--text-2); font-size: 14px; text-align: center; }
+.shot-slot {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 9 / 19.5;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  padding: 14px;
+  border: 2px dashed var(--edge-strong);
+  border-radius: clamp(22px, 4vw, 36px);
+  background: var(--surface-2);
+  color: var(--text-2);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.shot-slot strong { color: var(--text); font-size: 15px; }
+.pair-wide .shot-slot { max-width: 520px; aspect-ratio: 19.5 / 9; border-radius: clamp(18px, 3vw, 30px); }
+@media (max-width: 599px) { .pair-wide { grid-template-columns: minmax(0, 1fr); } }
+.hero-art .pair { max-width: 520px; margin-inline: auto; }
+
+.types { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin-top: 18px; }
+.types li { padding: 8px 14px; border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 600; }
+.type-grid { display: grid; gap: 16px; margin-top: 24px; }
+@media (min-width: 900px) { .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.type-grid .card h3 { font-size: 20px; }
+.type-grid .pair { margin-top: 18px; }
+.agents-watch { margin: 28px 0 0; display: grid; justify-items: center; gap: 10px; }
+.agents-watch img { width: min(240px, 70vw); height: auto; }
+.agents-watch figcaption { color: var(--text-2); font-size: 14px; }

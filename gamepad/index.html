@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>The controller, new in Handspan</title>
-  <meta name="description" content="Handspan’s new controller puts two sticks, a D-pad, four face buttons, bumpers and triggers on your phone’s screen. What it is, and where it stands.">
+  <title>The controller in Handspan</title>
+  <meta name="description" content="Handspan’s controller fills your phone’s screen in landscape: five types (Standard, Racing, Retro, Arcade and Keyboard), your own controller passed through, and motion if you want it.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Handspan">
   <meta property="og:title" content="The controller, new in Handspan">
-  <meta property="og:description" content="Two sticks, a D-pad, four face buttons, bumpers and triggers on your phone’s screen. What it is, and where it stands.">
+  <meta property="og:description" content="Full screen in landscape, five types, your own controller passed through, and motion if you want it.">
   <meta property="og:url" content="https://www.handspan.io/gamepad/">
   <meta property="og:image" content="https://www.handspan.io/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <link rel="canonical" href="https://www.handspan.io/gamepad/">
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
-  <link rel="stylesheet" href="../assets/site.css?v=dcb44e67">
+  <link rel="stylesheet" href="../assets/site.css?v=203fdff8">
   <script src="../assets/site.js?v=aeb0b90f" defer></script>
   <script type="application/ld+json">
   {
@@ -72,49 +72,159 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <nav class="eyebrow" aria-label="Breadcrumb"><a href="../">Home</a> / The controller</nav>
-      <h1>A controller on your phone.</h1>
-      <p>New in Handspan: turn your phone sideways and it becomes a controller, with two sticks, a D-pad, four face
-        buttons, bumpers and triggers.</p>
+      <h1>A controller in your hand.</h1>
+      <p>Turn your phone sideways and it’s a controller: full screen, five types, and one small capsule to change it
+        or to leave. It’s new, and it’s being tried with games now.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="../get/#iphone">Get it for iPhone</a>
+        <a class="btn glass" href="../get/#android">Get it for Android</a>
+      </div>
+      <ul class="jump-pills" aria-label="On this page">
+        <li><a href="#types">Five types</a></li>
+        <li><a href="#capsule">One capsule</a></li>
+        <li><a href="#your-own">Your own controller</a></li>
+        <li><a href="#motion">Motion</a></li>
+        <li><a href="#connects">How it connects</a></li>
+      </ul>
     </div>
 
-    <div class="hw-list">
-      <article class="showcase showcase-split glass">
-        <div class="showcase-copy">
-          <h2>What it is.</h2>
-          <ul class="showcase-list">
-            <li><strong>Laid out for two thumbs.</strong> A stick and the D-pad on the left; the other stick and A, B,
-              X and Y on the right; bumpers and triggers along the top edge.</li>
-            <li><strong>One more surface.</strong> It sits beside the trackpad and the keys: in Handspan, open More and
-              choose Controller.</li>
-            <li><strong>Over the same link.</strong> On Android it travels over the same Bluetooth link as the trackpad
-              and the keyboard.</li>
-          </ul>
-        </div>
-        <figure class="showcase-media" aria-hidden="true">
-          <div class="pad-glyph">
-            <svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="5.2"/><path d="M7.2 10.6v3.4M5.5 12.3h3.4"/><path d="M15.4 11.2h.01M17.9 13.4h.01"/></svg>
+    <section class="section" id="types" aria-labelledby="types-title">
+      <div class="section-head">
+        <h2 id="types-title">Five types.</h2>
+        <p>Each is a layout for a kind of game. On any of them, Mirror swaps left and right, and Hold keeps a button
+          pressed until your next tap.</p>
+      </div>
+      <div class="type-grid">
+        <article class="card glass" id="type-standard">
+          <h3>Standard</h3>
+          <p>Two sticks, a D-pad, A, B, X and Y, bumpers and triggers, with Select, Home and Start. The left stick lands under your thumb.</p>
+          <p class="fine">Motion, if you turn it on: aim by moving your phone, tilt to steer or to move, or shake to press.</p>
+          <div class="pair pair-wide" role="group" aria-label="Controller, Standard, on iPhone and on Android">
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="iphone-controller-standard" aria-label="Placeholder for the iPhone render: Controller, Standard"><strong>iPhone</strong><span>Controller, Standard</span><span>Placeholder for the render</span></div><figcaption>iPhone</figcaption></figure>
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="pixel-controller-standard" aria-label="Placeholder for the Android render: Controller, Standard"><strong>Android</strong><span>Controller, Standard</span><span>Placeholder for the render</span></div><figcaption>Android</figcaption></figure>
           </div>
-        </figure>
-      </article>
+        </article>
+        <article class="card glass" id="type-racing">
+          <h3>Racing</h3>
+          <p>A steering track for your thumb, Brake and Gas that press as far as you push, A, B, X and Y, and bumpers.</p>
+          <p class="fine">Motion, if you turn it on: steer by tilting, or shake to press.</p>
+          <div class="pair pair-wide" role="group" aria-label="Controller, Racing, on iPhone and on Android">
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="iphone-controller-racing" aria-label="Placeholder for the iPhone render: Controller, Racing"><strong>iPhone</strong><span>Controller, Racing</span><span>Placeholder for the render</span></div><figcaption>iPhone</figcaption></figure>
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="pixel-controller-racing" aria-label="Placeholder for the Android render: Controller, Racing"><strong>Android</strong><span>Controller, Racing</span><span>Placeholder for the render</span></div><figcaption>Android</figcaption></figure>
+          </div>
+        </article>
+        <article class="card glass" id="type-retro">
+          <h3>Retro</h3>
+          <p>A big D-pad and big A, B, X and Y, with bumpers, Select, Start and Home.</p>
+          <p class="fine">Motion, if you turn it on: move by tilting, or shake to press.</p>
+          <div class="pair pair-wide" role="group" aria-label="Controller, Retro, on iPhone and on Android">
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="iphone-controller-retro" aria-label="Placeholder for the iPhone render: Controller, Retro"><strong>iPhone</strong><span>Controller, Retro</span><span>Placeholder for the render</span></div><figcaption>iPhone</figcaption></figure>
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="pixel-controller-retro" aria-label="Placeholder for the Android render: Controller, Retro"><strong>Android</strong><span>Controller, Retro</span><span>Placeholder for the render</span></div><figcaption>Android</figcaption></figure>
+          </div>
+        </article>
+        <article class="card glass" id="type-arcade">
+          <h3>Arcade</h3>
+          <p>A D-pad that lands under your thumb, eight ways, and six buttons in two rows.</p>
+          <p class="fine">Motion, if you turn it on: shake to press.</p>
+          <div class="pair pair-wide" role="group" aria-label="Controller, Arcade, on iPhone and on Android">
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="iphone-controller-arcade" aria-label="Placeholder for the iPhone render: Controller, Arcade"><strong>iPhone</strong><span>Controller, Arcade</span><span>Placeholder for the render</span></div><figcaption>iPhone</figcaption></figure>
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="pixel-controller-arcade" aria-label="Placeholder for the Android render: Controller, Arcade"><strong>Android</strong><span>Controller, Arcade</span><span>Placeholder for the render</span></div><figcaption>Android</figcaption></figure>
+          </div>
+        </article>
+        <article class="card glass" id="type-keyboard">
+          <h3>Keyboard</h3>
+          <p>Arrow keys or WASD, four keys, two shoulder keys, Esc and Enter, each labelled with the key it presses. With WASD, a Look pad can move the pointer.</p>
+          <p class="fine">Motion, if you turn it on: move by tilting.</p>
+          <div class="pair pair-wide" role="group" aria-label="Controller, Keyboard, on iPhone and on Android">
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="iphone-controller-keyboard" aria-label="Placeholder for the iPhone render: Controller, Keyboard"><strong>iPhone</strong><span>Controller, Keyboard</span><span>Placeholder for the render</span></div><figcaption>iPhone</figcaption></figure>
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="pixel-controller-keyboard" aria-label="Placeholder for the Android render: Controller, Keyboard"><strong>Android</strong><span>Controller, Keyboard</span><span>Placeholder for the render</span></div><figcaption>Android</figcaption></figure>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <section class="card glass hw-compare hw-own" id="where" aria-labelledby="where-title">
-        <h2 id="where-title">Where it stands</h2>
-        <p>It’s new, and it’s in Handspan for Android from beta 4. We haven’t tried it with games yet, so this page
-          doesn’t list any. As each computer and game is tried, it goes on this page.</p>
+    <section class="section" id="capsule" aria-labelledby="capsule-title">
+      <div class="section-head">
+        <h2 id="capsule-title">One small capsule.</h2>
+        <p>In play, the controller fills the screen in landscape. One small capsule at the top holds ⋯, for the type,
+          motion and the layout, and Done, back to the remote. On Android, Back twice leaves too.</p>
+      </div>
+      <div class="pillar-grid">
+        <article>
+          <h3>Your layout</h3>
+          <p>Edit layout lets you drag a control to move it, and tap one to make it smaller, bigger or held. Each
+            type keeps its layout on your phone.</p>
+        </article>
+        <article>
+          <h3>Nothing in the way</h3>
+          <p>The screen stays on while you play, and the remote waits underneath until you tap Done.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="your-own" aria-labelledby="your-own-title">
+      <div class="section-head">
+        <h2 id="your-own-title">Your own controller.</h2>
+        <p>Connect a game controller to your phone and Handspan passes it through: its sticks and buttons go to the
+          computer you chose. Back paddles, touchpads and extra buttons aren’t sent.</p>
+      </div>
+      <div class="pair pair-wide" role="group" aria-label="A game controller passed through, on iPhone and on Android">
+        <figure class="pair-shot"><div class="shot-slot" role="img" data-render="iphone-controller-passthrough" aria-label="Placeholder for the iPhone render: A game controller passed through"><strong>iPhone</strong><span>A game controller passed through</span><span>Placeholder for the render</span></div><figcaption>iPhone</figcaption></figure>
+        <figure class="pair-shot"><div class="shot-slot" role="img" data-render="pixel-controller-passthrough" aria-label="Placeholder for the Android render: A game controller passed through"><strong>Android</strong><span>A game controller passed through</span><span>Placeholder for the render</span></div><figcaption>Android</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section" id="motion" aria-labelledby="motion-title">
+      <div class="section-head">
+        <h2 id="motion-title">Motion, if you want it.</h2>
+        <p>Every motion option is off until you turn it on, and your phone’s motion never leaves it: only what the
+          controller sends does.</p>
+      </div>
+      <div class="pillar-grid pillar-grid-3">
+        <article>
+          <h3>Aim by moving your phone</h3>
+          <p>On Standard, the right stick follows your phone as you turn it.</p>
+        </article>
+        <article>
+          <h3>Tilt to steer or to move</h3>
+          <p>Tilt to steer on Racing, or to move on Standard, Retro and Keyboard.</p>
+        </article>
+        <article>
+          <h3>Shake to press</h3>
+          <p>A shake presses a button of your choice. The first time, Handspan asks you to hold on to your phone.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="connects" aria-labelledby="connects-title">
+      <div class="section-head">
+        <h2 id="connects-title">How it connects.</h2>
+        <p>It goes the way your phone already talks to the computer. Where it works, computer by computer and game by
+          game, is listed on <a href="../support/#gamepad">Support</a> as each place is tried.</p>
+      </div>
+      <div class="card glass hw-compare">
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Route</th><th scope="col">Reaches</th><th scope="col">Types</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="Route">Controller over Bluetooth</th><td data-label="Reaches">a computer paired with your phone, once you turn it on and pair again</td><td data-label="Types">Standard, Racing, Retro, Arcade</td></tr>
+            <tr><th scope="row" data-label="Route">Your phone’s Bluetooth keyboard</th><td data-label="Reaches">what your phone already types into</td><td data-label="Types">Keyboard</td></tr>
+            <tr><th scope="row" data-label="Route">The Handspan Stick</th><td data-label="Reaches">a computer the Stick is plugged into</td><td data-label="Types">Coming with the Handspan Stick</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cta-title">
+      <div class="card glass">
+        <h2 class="subhead" id="cta-title">Get Handspan.</h2>
+        <p>Free for iPhone and Apple Watch, and for Android, with no ads and no account.</p>
+        <div class="actions" style="margin-top: 22px">
+          <a class="btn btn-primary" href="../get/#iphone">Get it for iPhone</a>
+          <a class="btn glass" href="../get/#android">Get it for Android</a>
+        </div>
         <p class="fine">Questions about it, or something that didn’t work? <a href="../support/#report">Tell us</a>.</p>
-      </section>
-
-      <section class="section" aria-labelledby="cta-title">
-        <div class="card glass">
-          <h2 class="subhead" id="cta-title">Get Handspan.</h2>
-          <p>Free, with no ads and no account.</p>
-          <div class="actions" style="margin-top: 22px">
-            <a class="btn btn-primary" href="../get/#android">Get it for Android</a>
-            <a class="btn glass" href="../get/">All the downloads</a>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer wrap">

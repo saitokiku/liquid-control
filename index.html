@@ -23,7 +23,7 @@
   <link rel="canonical" href="https://www.handspan.io/">
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
-  <link rel="stylesheet" href="assets/site.css?v=dcb44e67">
+  <link rel="stylesheet" href="assets/site.css?v=203fdff8">
   <!-- demo.js runs first because it reveals #try, and site.js lights each piece of glass from where it sits. -->
   <script src="assets/demo.js?v=9399c911" defer></script>
   <script src="assets/site.js?v=aeb0b90f" defer></script>
@@ -66,8 +66,6 @@
         "description": "Every device. One hand. Handspan turns an iPhone and an Apple Watch, or an Android phone, into a keyboard, a trackpad and voice typing for your computer, one tap apart, with nothing to install on it. Free, with no ads and no account.",
         "image": "https://www.handspan.io/assets/og.png",
         "screenshot": [
-          "https://www.handspan.io/assets/shot-more.webp",
-          "https://www.handspan.io/assets/shot-trackpad.webp",
           "https://www.handspan.io/assets/shot-watch.webp"
         ],
         "featureList": [
@@ -127,10 +125,10 @@
       </div>
 
       <div class="hero-art">
-        <figure class="shots">
-          <div class="shot-phone"><picture><source srcset="assets/shot-more-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/shot-more.webp" width="720" height="1566" alt="Handspan on a phone with its More sheet open: copy, paste, undo and redo, then shortcuts such as Spotlight and Lock Screen." fetchpriority="high"></picture></div>
-          <div class="shot-watch"><img src="assets/shot-watch.webp" width="422" height="514" alt="Handspan on an Apple Watch with big keys for a coding agent: Approve, Stop, 1, 2, 3, Control-C and Mode."></div>
-        </figure>
+        <div class="pair" role="group" aria-label="Keys, with the agent keys, on iPhone and on Android">
+          <figure class="pair-shot"><div class="shot-slot" role="img" data-render="iphone-keys" aria-label="Placeholder for the iPhone render: Keys, with the agent keys"><strong>iPhone</strong><span>Keys, with the agent keys</span><span>Placeholder for the render</span></div><figcaption>iPhone</figcaption></figure>
+          <figure class="pair-shot"><div class="shot-slot" role="img" data-render="pixel-keys" aria-label="Placeholder for the Android render: Keys, with the agent keys"><strong>Android</strong><span>Keys, with the agent keys</span><span>Placeholder for the render</span></div><figcaption>Android</figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -158,31 +156,68 @@
     </section>
 
     <section class="section wrap" id="surfaces" aria-labelledby="surfaces-title">
-      <div class="spotlight">
-        <div class="spotlight-copy">
-          <h2 id="surfaces-title">Keys, Trackpad and Controller.</h2>
-          <p>Three things a device already listens for, each a surface in Handspan, under your thumb.</p>
-          <ul class="spotlight-points">
-            <li><strong>Keys, the keyboard.</strong> Type a line on your phone and it lands where you’re working, or
-              hold the mic and talk. Passwords come from your iPhone’s Passwords, typed for you and never stored,
-              shown or logged.</li>
-            <li><strong>Trackpad, the mouse.</strong> One finger moves the pointer, a tap clicks and two fingers
-              scroll.</li>
-            <li><strong>Controller, the controller.</strong> Hold your phone sideways for two sticks, a D-pad, four
-              face buttons, bumpers and triggers. It’s new, and not yet tried with games.</li>
-          </ul>
-          <p class="note">More on <a href="keyboard/">the keyboard</a>, <a href="bluetooth-mouse/">the trackpad</a>
-            and <a href="gamepad/">the controller</a>. We say a TV, a speaker or a game works only once we’ve tried it
-            on the real thing.</p>
-        </div>
-
-        <figure class="spotlight-stage glass spotlight-media">
-          <div class="frame-portrait">
-            <picture><source srcset="assets/shot-trackpad-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/shot-trackpad.webp" width="720" height="1564" loading="lazy" decoding="async" alt="Handspan’s trackpad on a phone: a wide touch surface that says “One finger moves · tap clicks · two fingers scroll”, then Type, Return and esc, and Click, the mic and Right-click."></picture>
-          </div>
-          <figcaption>The trackpad. Click, the mic and Right-click sit under your thumb.</figcaption>
-        </figure>
+      <div class="section-head">
+        <h2 id="surfaces-title">Keys, Trackpad and Controller.</h2>
+        <p>Three things a device already listens for, each a surface in Handspan, under your thumb.</p>
       </div>
+      <div class="type-grid">
+        <article class="card glass">
+          <h3>Keys, the keyboard.</h3>
+          <p>Type a line on your phone and it lands where you’re working, or hold the mic and talk. Keys come in sets:
+            the agent keys, keys for browsing, and your own. Passwords come from your iPhone’s Passwords, typed for you
+            and never stored, shown or logged.</p>
+          <figure class="agents-watch">
+            <img src="assets/shot-watch.webp" width="422" height="514" loading="lazy" decoding="async" alt="Handspan on an Apple Watch with big keys for a coding agent: Approve, Stop, 1, 2, 3, Control-C and Mode.">
+            <figcaption>The agent keys, on an Apple Watch too.</figcaption>
+          </figure>
+        </article>
+        <article class="card glass">
+          <h3>Trackpad, the mouse.</h3>
+          <p>One finger moves the pointer, a tap clicks and two fingers scroll. Click, the mic and Right-click sit
+            under your thumb.</p>
+          <div class="pair" role="group" aria-label="Trackpad, on iPhone and on Android">
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="iphone-trackpad" aria-label="Placeholder for the iPhone render: Trackpad"><strong>iPhone</strong><span>Trackpad</span><span>Placeholder for the render</span></div><figcaption>iPhone</figcaption></figure>
+            <figure class="pair-shot"><div class="shot-slot" role="img" data-render="pixel-trackpad" aria-label="Placeholder for the Android render: Trackpad"><strong>Android</strong><span>Trackpad</span><span>Placeholder for the render</span></div><figcaption>Android</figcaption></figure>
+          </div>
+        </article>
+      </div>
+      <p class="note">More on <a href="keyboard/">the keyboard</a> and <a href="bluetooth-mouse/">the trackpad</a>. We
+        say a TV, a speaker or a game works only once we’ve tried it on the real thing.</p>
+    </section>
+
+    <section class="section wrap" id="controller" aria-labelledby="controller-title">
+      <div class="section-head">
+        <h2 id="controller-title">Controller, the controller.</h2>
+        <p>Turn your phone sideways and the controller fills the screen, with one small capsule at the top to change
+          it or to leave. It’s new, and it’s being tried with games now.</p>
+      </div>
+      <ul class="types" aria-label="The controller’s five types">
+        <li>Standard</li>
+        <li>Racing</li>
+        <li>Retro</li>
+        <li>Arcade</li>
+        <li>Keyboard</li>
+      </ul>
+      <div class="pair pair-wide" role="group" aria-label="Controller, Standard, in play, on iPhone and on Android">
+        <figure class="pair-shot"><div class="shot-slot" role="img" data-render="iphone-controller-standard" aria-label="Placeholder for the iPhone render: Controller, Standard, in play"><strong>iPhone</strong><span>Controller, Standard, in play</span><span>Placeholder for the render</span></div><figcaption>iPhone</figcaption></figure>
+        <figure class="pair-shot"><div class="shot-slot" role="img" data-render="pixel-controller-standard" aria-label="Placeholder for the Android render: Controller, Standard, in play"><strong>Android</strong><span>Controller, Standard, in play</span><span>Placeholder for the render</span></div><figcaption>Android</figcaption></figure>
+      </div>
+      <div class="pillar-grid pillar-grid-3">
+        <article>
+          <h3>Five types</h3>
+          <p>Two sticks and triggers; a steering track with pedals; a big D-pad; six arcade buttons; or the keys a
+            game already knows.</p>
+        </article>
+        <article>
+          <h3>Your own controller</h3>
+          <p>Connect a game controller to your phone and its sticks and buttons go to the computer you chose.</p>
+        </article>
+        <article>
+          <h3>Motion, if you want it</h3>
+          <p>Aim by moving your phone, tilt to steer, shake to press. Each is off until you turn it on.</p>
+        </article>
+      </div>
+      <p class="note"><a href="gamepad/">The controller, type by type</a></p>
     </section>
 
     <!-- Revealed synchronously by assets/demo.js before site.js lights the glass. -->
