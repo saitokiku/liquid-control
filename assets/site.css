@@ -39,6 +39,11 @@
   --tv: #7C4DFF;
   --stick: #B27500;
   --console: #C2410C;
+  --type-standard: #0068A8;
+  --type-racing: #A03E0A;
+  --type-retro: #963C6E;
+  --type-arcade: #786400;
+  --type-keyboard: #006E50;
   --mac-fill: #4F8BFF;
   --pc-fill: #3DDC97;
   --tv-fill: #9E7AFF;
@@ -85,6 +90,11 @@
     --tv: #9E7AFF;
     --stick: #FFC24D;
     --console: #FF8A65;
+    --type-standard: #56B4E9;
+    --type-racing: #EC7034;
+    --type-retro: #CC79A7;
+    --type-arcade: #F0D642;
+    --type-keyboard: #26BE94;
     --well: #141418;
     --well-ring: rgba(255, 255, 255, .14);
     --cap: #2C2C32;
@@ -2238,3 +2248,19 @@ body.one-window .site-footer p { margin-top: 8px; }
 .agents-watch { margin: 28px 0 0; display: grid; justify-items: center; gap: 10px; }
 .agents-watch img { width: min(240px, 70vw); height: auto; }
 .agents-watch figcaption { color: var(--text-2); font-size: 14px; }
+
+/* The controller's types, each with its quiet accent (decision 26): a dot beside the type's name, never the text. */
+.types li[data-type], .type-grid [data-type] h3 { display: inline-flex; align-items: center; gap: 8px; }
+.types li[data-type]::before, .type-grid [data-type] h3::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--type, var(--text-2));
+  flex: none;
+}
+[data-type="standard"] { --type: var(--type-standard); }
+[data-type="racing"] { --type: var(--type-racing); }
+[data-type="retro"] { --type: var(--type-retro); }
+[data-type="arcade"] { --type: var(--type-arcade); }
+[data-type="keyboard"] { --type: var(--type-keyboard); }
