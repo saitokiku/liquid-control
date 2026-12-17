@@ -138,7 +138,9 @@
           <h2 id="mac-title">Add a Mac</h2>
         </div>
         <div class="get-body">
-          <p>Your Mac pairs with your phone over Bluetooth, like a PC, as a keyboard and trackpad.</p>
+          <p>Your Mac pairs with your phone over Bluetooth, like a PC, as a keyboard and trackpad.<span data-claim="get-mac"
+            data-rows="N4" data-tried="no" hidden> There’s nothing to install. <span class="tried">Not tried
+            yet</span></span></p>
           <ol class="steps">
             <li>In Handspan, tap +, then Mac.</li>
             <li>On the Mac, open System Settings → Bluetooth and connect your phone. An iPhone shows up as “Handspan”
@@ -152,8 +154,14 @@
           <h2 id="computers-title">Add a PC or another device</h2>
         </div>
         <div class="get-body">
-          <p>In Handspan, tap + and choose what you’re adding. Then, on that device, open its Bluetooth settings and
-            choose your phone.</p>
+          <p data-claim="get-bluetooth" data-rows="N2 WEB-K1 WEB-K3" data-tried="no" hidden>Computers, tablets and TVs
+            that take a Bluetooth keyboard pair with your phone over Bluetooth: add the device in Handspan, then choose
+            your phone in the device’s Bluetooth settings. <span class="tried">Not tried yet</span></p>
+          <p class="until-tried">In Handspan, tap + and choose what you’re adding. Then, on that device, open its
+            Bluetooth settings and choose your phone.</p>
+          <p data-claim="get-wifi-tvs" data-rows="GTV-1 ROKU-1 LG-1 SAM-1" data-tried="no" hidden>With the iPhone or
+            Android app, Google TV, Android TV, Roku, LG webOS and Samsung TVs are found on your Wi-Fi instead: tap +,
+            then Smart TV. <span class="tried">Not tried yet</span></p>
           <p>Windows doesn’t list your phone? <a href="../support/#windows">Here’s the fix.</a></p>
         </div>
       </section>
@@ -182,7 +190,9 @@
             February 2027. You’re charged in full when you order: Stripe takes the payment, and your receipt and card
             statement show Kaizenedu.net. To cancel, reply to your receipt. Not ready to pay? <a href="https://github.com/saitokiku/liquid-control/issues/new?template=stick.yml">Get notified</a> instead: a short form on GitHub,
             where your GitHub name is public.</p>
-          <p class="fine">Have an ESP32-S3 board already? The firmware is coming for <a href="../stick/#own-board">boards you buy yourself</a>.</p>
+          <p class="fine" data-claim="get-own-board" data-rows="WEB-4" data-tried="no" hidden>Have an ESP32-S3 board
+            already? <a href="../flash/">Make your own Stick</a>, free. <span class="tried">Not tried yet</span></p>
+          <p class="fine until-tried">Have an ESP32-S3 board already? The firmware is coming for <a href="../stick/#own-board">boards you buy yourself</a>.</p>
         </div>
       </section>
 
