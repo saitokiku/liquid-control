@@ -1885,15 +1885,12 @@ p.fcc { margin-top: 16px; max-width: 46em; padding: 10px 14px; border-left: 3px 
 .hw-figure figcaption { margin-top: 4px; color: var(--text-2); font-size: 13px; text-align: center; }
 @media (min-width: 900px) { .hw-hero-band { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; } }
 @media (prefers-reduced-motion: no-preference) {
-  .hw-hero-text, .hw-stage { animation: hw-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
-  .hw-stage { animation-delay: .12s; }
   .hw-stage.moving .hw-float { animation: hw-float 7s ease-in-out infinite; }
   .hw-stage.moving .hw-shadow { animation: hw-shadow 7s ease-in-out infinite; }
   .hw-stage.moving .hw-led { animation: hw-led 3.5s ease-in-out infinite; }
   .hw-stage.paused .hw-float, .hw-stage.paused .hw-shadow, .hw-stage.paused .hw-led { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) { .hw-pause { display: none; } }
-@keyframes hw-rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes hw-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.4%); } }
 @keyframes hw-shadow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .7; transform: scale(.975); } }
 @keyframes hw-led { 0%, 100% { opacity: .3; } 50% { opacity: .95; } }
@@ -2191,3 +2188,13 @@ body.one-window .site-footer p { margin-top: 8px; }
 }
 .flasher .flasher-warning { color: var(--text); }
 .flasher.no-serial .flasher-choices, .flasher.no-serial .flasher-go, .flasher.no-serial .flasher-status { display: none; }
+
+/* ---------- The Stick page: the Stick you can buy first ---------- */
+.hw-hero-art .stick-pause { top: 6px; right: 6px; }
+.hw-hero-art figcaption { margin-top: 8px; }
+.stick .stick-price { margin-top: 14px; color: var(--text); font-size: 16px; }
+.stick .stick-price strong { margin-right: 10px; font-size: 30px; font-weight: 700; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums; }
+.stick h3 { margin-top: 24px; color: var(--text); font-size: 18px; font-weight: 700; letter-spacing: -.012em; }
+.hw-own > .until-tried p { max-width: 44em; }
+.hw-own > .until-tried p + p { margin-top: 12px; }
