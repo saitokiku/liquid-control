@@ -1819,6 +1819,22 @@ p.fcc { margin-top: 16px; max-width: 46em; padding: 10px 14px; border-left: 3px 
 .toc a { display: block; padding: 8px 0; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
 
+.glance { max-width: 760px; margin-bottom: 20px; }
+.glance h2 { font-size: 16px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 14px; }
+.glance ul { display: grid; gap: 10px; list-style: none; padding: 0; }
+.glance li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.45; }
+.glance li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: .42em;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--pc);
+  border-bottom: 2px solid var(--pc);
+  transform: rotate(-45deg);
+}
+
 .prose { max-width: 760px; }
 .prose h2 { margin-top: 52px; font-size: clamp(24px, .8vw + 20px, 30px); font-weight: 700; }
 .prose p, .prose ul, .prose .table-wrap { margin-top: 14px; }

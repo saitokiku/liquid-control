@@ -23,7 +23,7 @@
   <link rel="canonical" href="https://www.handspan.io/privacy/">
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
-  <link rel="stylesheet" href="../assets/site.css?v=05987780">
+  <link rel="stylesheet" href="../assets/site.css?v=dcb44e67">
   <script src="../assets/site.js?v=aeb0b90f" defer></script>
   <script type="application/ld+json">
   {
@@ -86,6 +86,16 @@
         <p><em>Effective December 17, 2026. Manan Bhardwaj (“we”) makes Handspan: the app for iPhone, the app for Apple Watch, the app for Android, Handspan for Mac, and the Handspan Stick. Its earlier names were Liquid Control and WristPad; nothing about your data changed with the name.</em></p>
       </div>
 
+      <section class="glance card glass" aria-labelledby="at-a-glance">
+        <h2 id="at-a-glance">At a glance</h2>
+        <ul>
+          <li>No account, no ads, no analytics, no tracking.</li>
+          <li>What you type and say goes to the device you chose, never to us.</li>
+          <li>We run no servers, and the apps send us nothing by themselves.</li>
+          <li>This website sets no cookies and loads nothing from anywhere else.</li>
+        </ul>
+      </section>
+
       <nav class="toc card glass" aria-label="Policy contents">
         <h2>Contents</h2>
         <ol>
@@ -100,14 +110,17 @@
           <li><a href="#samsung-tvs">Samsung TVs</a></li>
           <li><a href="#speakers">Speakers</a></li>
           <li><a href="#bluetooth-devices">Bluetooth devices</a></li>
+          <li><a href="#the-gamepad">The controller</a></li>
           <li><a href="#control-center-siri-and-shortcuts">Control Center, Siri and Shortcuts</a></li>
           <li><a href="#motion-camera-and-profiles">Motion, camera and Deck layouts</a></li>
+          <li><a href="#motion-for-emulators">Motion input for emulators</a></li>
           <li><a href="#logs-and-send-link-log">Logs and Send Link Log</a></li>
           <li><a href="#other-options-on-your-mac">Other options on your Mac</a></li>
           <li><a href="#handspan-for-android">Handspan for Android</a></li>
           <li><a href="#the-handspan-stick">The Handspan Stick</a></li>
           <li><a href="#pre-orders-of-the-stick">Pre-orders of the Stick</a></li>
           <li><a href="#this-website-and-support">This website and support</a></li>
+          <li><a href="#the-flash-page">The flash page</a></li>
           <li><a href="#what-we-collect">What we collect</a></li>
           <li><a href="#permissions">Permissions</a></li>
           <li><a href="#children">Children</a></li>
@@ -119,7 +132,7 @@
         <p><strong>Short version: Handspan collects nothing by itself.</strong> There’s no account, no analytics, no advertising and no tracking, and the apps send nothing to us by themselves. What you do on your watch or phone goes to a device you chose: your Mac, a Handspan Stick, a computer, tablet or TV paired with your phone as a Bluetooth keyboard, a Roku, Google TV, Android TV, LG or Samsung TV on your Wi-Fi, or a Sonos or Google Cast speaker (iPhone). What you set up on one iPhone reaches your other iPhones and iPads through your own iCloud Keychain, end-to-end encrypted, never through us (see <a href="#your-other-iphones-and-ipads">Your other iPhones and iPads</a>). Nothing of yours reaches us unless you choose to send it: a link log you email us (see <a href="#logs-and-send-link-log">Send Link Log</a>), an email, an issue on GitHub (see <a href="#this-website-and-support">This website and support</a>), TestFlight feedback, or crash reports you let Apple share with developers.</p>
 
         <h2 id="where-your-input-goes">Where your input goes</h2>
-        <p>The watch and the phone are remotes. Your touches, clicks, keys, gamepad inputs, the text you type and what you say go to the one device you’re controlling, never to us:</p>
+        <p>The watch and the phone are remotes. Your touches, clicks, keys, the controller’s sticks and buttons, the text you type and what you say go to the device you’re controlling, never to us:</p>
         <div class="table-wrap"><table>
         <thead><tr><th scope="col">You use</th><th scope="col">Your input goes to</th><th scope="col">How</th></tr></thead>
         <tbody>
@@ -130,6 +143,8 @@
         <tr><th scope="row" data-label="You use">An LG TV (iPhone and Android)</th><td data-label="Your input goes to">an LG TV on your Wi-Fi network that you allowed on its screen</td><td data-label="How">LG’s own remote protocol over your local network, encrypted with TLS; an LG that doesn’t answer on its encrypted port when you pair it, such as an older set, takes it <strong>unencrypted</strong> (see <a href="#lg-tvs">LG TVs</a>).</td></tr>
         <tr><th scope="row" data-label="You use">A Samsung TV (iPhone and Android)</th><td data-label="Your input goes to">a Samsung TV on your Wi-Fi network that you allowed on its screen</td><td data-label="How">Samsung’s own remote protocol over your local network, encrypted with TLS; 2016 and 2017 sets take it <strong>unencrypted</strong> (see <a href="#samsung-tvs">Samsung TVs</a>).</td></tr>
         <tr><th scope="row" data-label="You use">A speaker (iPhone)</th><td data-label="Your input goes to">a Sonos or Google Cast speaker on your Wi-Fi network</td><td data-label="How">Play, pause, skip and volume only, never what you type or say. Google Cast encrypts it with TLS; Sonos does <strong>not</strong> (see <a href="#speakers">Speakers</a>).</td></tr>
+        <tr><th scope="row" data-label="You use">The controller</th><td data-label="Your input goes to">the device you chose</td><td data-label="How">Its sticks, buttons and triggers, over the same link as your other input: on Android, over Bluetooth as a game controller; to a Handspan Stick, over its encrypted link (see <a href="#the-gamepad">The controller</a>).</td></tr>
+        <tr><th scope="row" data-label="You use">Motion input for emulators (beta)</th><td data-label="Your input goes to">any device on your network that asks for it, while you have it on</td><td data-label="How">Your phone’s motion and the controller’s sticks and buttons, over your local network, <strong>not</strong> encrypted (see <a href="#motion-for-emulators">Motion input for emulators</a>).</td></tr>
         <tr><th scope="row" data-label="You use">Handspan for Android</th><td data-label="Your input goes to">the device you chose: a Bluetooth device, a TV by infrared, a Roku, a Google TV or Android TV, an LG or Samsung TV, your Mac or a Handspan Stick</td><td data-label="How">The same ways as the iPhone, in the rows above, plus infrared where the phone has an emitter (see <a href="#handspan-for-android">Handspan for Android</a>).</td></tr>
         <tr><th scope="row" data-label="You use">The watch through your iPhone</th><td data-label="Your input goes to">your iPhone, which passes it on to the device in use</td><td data-label="How">Bluetooth, encrypted by Handspan, then as above.</td></tr>
         </tbody></table></div>
@@ -245,6 +260,14 @@
           <li>To unpair, forget Handspan (or your iPhone) on the other device.</li>
         </ul>
 
+        <h2 id="the-gamepad">The controller</h2>
+        <ul>
+          <li>The controller reads your touches while it’s open. It reads the phone’s motion only while one of its motion settings is on, the phone’s pressure sensor only while its barometer squeeze is on or you test it (Android), and a controller or grip connected to your phone only while the controller is open. None of these readings is kept, and only what they add up to goes out: the controller’s sticks, buttons and triggers.</li>
+          <li>They go to the device you chose, over the same link as your other input: on Android, over Bluetooth as a game controller, to a computer or TV paired with your phone; or over the encrypted link to a Handspan Stick, which passes them on as a USB game controller once you’ve set it to be one.</li>
+          <li>The controller’s settings are kept in Handspan’s settings on that phone (on an iPhone, part of its backups). They don’t sync.</li>
+          <li>A vibe pack holds the controller’s settings and the name you gave it, nothing else, and goes only where you share it. A vibe pack’s link to this website carries the pack after the # sign, which your browser never sends, so this site never receives it.</li>
+        </ul>
+
         <h2 id="control-center-siri-and-shortcuts">Control Center, Siri and Shortcuts (iPhone)</h2>
         <ul>
           <li>Handspan’s Control Center controls, Siri (“Switch Handspan to Living Room TV”) and Shortcuts can open the remote on one of your devices. For that, Handspan keeps each device’s name and kind where its own controls can read them, and gives them to iOS so Siri and Shortcuts can offer them. Never an address, serial number, key or anything you type.</li>
@@ -255,10 +278,12 @@
         <h2 id="motion-camera-and-profiles">Motion, camera and Deck layouts</h2>
         <ul>
           <li><strong>Air and the controller's motion.</strong> In Air mode, or when the controller uses tilt or the phone's motion to aim or steer, the phone reads its gyroscope and accelerometer while that surface is open. Only the pointer moves, clicks, scrolls, keys or controller input that result go out, to the device you chose. Motion data isn't stored.</li>
-          <li><strong>Motion input for emulators (Android, beta, off by default).</strong> If you turn on DSU motion in the controller's settings, your phone sends its motion readings, and the controller's buttons and sticks, to any device on the network your phone is on that asks for them (UDP port 26760), while the setting is on and Handspan is open in front. It's meant for an emulator on your own computer; nothing goes to us. Turn it off on a network you don't trust.</li>
           <li><strong>Scan QR (iPhone).</strong> When you tap Scan QR, Handspan opens the camera only to read a barcode or QR code on the iPhone itself and type what it says into the device you chose. Camera frames are never saved, sent or logged.</li>
           <li><strong>Deck layouts.</strong> Buttons you lay out in Deck are kept in Handspan's settings on your phone. Exporting or importing a layout uses your phone's own share sheet or file picker; no account or service of ours is involved.</li>
         </ul>
+
+        <h2 id="motion-for-emulators">Motion input for emulators (beta)</h2>
+        <p>Off until you turn it on in the controller’s settings. While it’s on and Handspan is open in front, your phone answers any device that asks for it on a network your phone is on (UDP port 26760), and sends that device the phone’s motion (gyroscope and accelerometer) and the controller’s sticks and buttons, <strong>not</strong> encrypted: the format emulators read has none. It’s meant for an emulator on your own computer, and nothing goes to us. Nothing else is sent, and nothing is kept. Turn it off on a network you don’t trust.</p>
 
         <h2 id="logs-and-send-link-log">Logs and Send Link Log</h2>
         <p><strong>The link log on your Mac.</strong> Handspan for Mac keeps a log of its links to your watch and iPhone, so a dropped connection can be explained afterwards: <code>~/Library/Logs/Handspan/link.log</code>, with the older part in <code>link.1.log</code> (about 1 MB at most in all). It’s always on. It holds:</p>
@@ -307,6 +332,9 @@
           <li>A security problem, or anything you’d rather not post, reaches us privately instead (see <a href="#changes-and-contact">Changes and contact</a>).</li>
         </ul>
 
+        <h2 id="the-flash-page">The flash page</h2>
+        <p>If you use the flash page to put the Stick’s firmware on a board you plug into your computer, your browser asks you to choose the board, and the page talks to it over USB through the browser, and to no other device. The page downloads the firmware from this site only, checks it, and writes it to the board. Asking this site for the firmware is a request like any other here (see <a href="#this-website-and-support">This website and support</a>); the page sends nothing else about you or the board anywhere, and keeps nothing.</p>
+
         <h2 id="what-we-collect">What we collect</h2>
         <p>Nothing automatically. If you send us something (a link log, an issue, a message), we get what you send and use it only to answer you or fix the problem. If you pre-order a Stick, see <a href="#pre-orders-of-the-stick">Pre-orders of the Stick</a>. Handspan has:</p>
         <ul>
@@ -326,15 +354,17 @@
         <tr><th scope="row" data-label="Permission">Camera</th><td data-label="App">iPhone</td><td data-label="Why">Scan QR, only while it's open; read on the iPhone and never saved</td></tr>
         <tr><th scope="row" data-label="Permission">Speech Recognition</th><td data-label="App">Mac before macOS 26; iPhone before iOS 26</td><td data-label="Why">Turning speech into text</td></tr>
         <tr><th scope="row" data-label="Permission">Face ID</th><td data-label="App">iPhone</td><td data-label="Why">Before a secret code word is typed</td></tr>
-        <tr><th scope="row" data-label="Permission">Local Network</th><td data-label="App">iPhone; Mac</td><td data-label="Why">iPhone: finding and controlling your Roku, Google TV, Android TV, LG or Samsung TV, your speakers, and the optional local DSU motion feed. Mac: only if you use a Whisper or LLM server on your network</td></tr>
+        <tr><th scope="row" data-label="Permission">Local Network</th><td data-label="App">iPhone; Mac</td><td data-label="Why">iPhone: finding and controlling your Roku, Google TV, Android TV, LG or Samsung TV, your speakers, and motion input for emulators while it’s on. Mac: only if you use a Whisper or LLM server on your network</td></tr>
         <tr><th scope="row" data-label="Permission">Accessibility</th><td data-label="App">Mac</td><td data-label="Why">Moving the pointer, clicking and typing for you in the optional Mac companion; the optional keypad and trackpad count</td></tr>
-        <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">watch, iPhone, Android</td><td data-label="Why">Air mode, tilt steering, wrist flicks, and optional local DSU motion feed</td></tr>
+        <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">watch, iPhone, Android</td><td data-label="Why">Air mode, the controller’s motion settings, wrist flicks, and motion input for emulators while it’s on</td></tr>
+        <tr><th scope="row" data-label="Permission">Pressure sensor (no prompt)</th><td data-label="App">Android</td><td data-label="Why">The controller’s barometer squeeze, while it’s on or you test it</td></tr>
         <tr><th scope="row" data-label="Permission">Health (workouts)</th><td data-label="App">watch, test build only</td><td data-label="Why">A workout session that keeps the watch awake; nothing is saved or read</td></tr>
         <tr><th scope="row" data-label="Permission">Nearby devices</th><td data-label="App">Android</td><td data-label="Why">Acting as a Bluetooth keyboard, mouse or optional gamepad for the devices you add; the link to your Mac or Stick</td></tr>
         <tr><th scope="row" data-label="Permission">Microphone</th><td data-label="App">Android</td><td data-label="Why">Voice typing, only while you use it</td></tr>
         <tr><th scope="row" data-label="Permission">Notifications</th><td data-label="App">Android</td><td data-label="Why">The notice Android shows while Handspan keeps a device connected</td></tr>
         <tr><th scope="row" data-label="Permission">Fingerprint or face</th><td data-label="App">Android</td><td data-label="Why">Before a secret code word is typed</td></tr>
-        <tr><th scope="row" data-label="Permission">Internet and Wi-Fi (no prompt)</th><td data-label="App">Android</td><td data-label="Why">Finding and controlling TVs on your Wi-Fi; optional local DSU motion feed; the speech model’s one download</td></tr>
+        <tr><th scope="row" data-label="Permission">Internet and Wi-Fi (no prompt)</th><td data-label="App">Android</td><td data-label="Why">Finding and controlling TVs on your Wi-Fi; motion input for emulators while it’s on; the speech model’s one download</td></tr>
+        <tr><th scope="row" data-label="Permission">Vibration (no prompt)</th><td data-label="App">Android</td><td data-label="Why">The controller’s touch feedback</td></tr>
         </tbody></table></div>
 
         <h2 id="children">Children</h2>
