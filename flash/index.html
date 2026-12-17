@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Make your own Handspan Stick</title>
+  <meta name="description" content="Handspan’s Stick firmware is free to install on an ESP32-S3 board you already own. What you need, and where each board stands.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Handspan">
+  <meta property="og:title" content="Make your own Handspan Stick">
+  <meta property="og:description" content="Handspan’s Stick firmware is free to install on an ESP32-S3 board you already own.">
+  <meta property="og:url" content="https://www.handspan.io/flash/">
+  <meta property="og:image" content="https://www.handspan.io/assets/og-stick.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A render of the Handspan Stick with IR: a dark USB stick with a USB-A plug at one end, a USB-C plug at the other and a blue status light, with the IR cable plugged into its side.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.handspan.io/flash/">
+  <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="stylesheet" href="../assets/site.css?v=68b86b6e">
+  <!-- flash.js runs first, so the page is settled before site.js lights the glass. -->
+  <script type="module" src="../assets/flash.js?v=81fa5ff7"></script>
+  <script src="../assets/site.js?v=aeb0b90f" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <nav class="nav glass" aria-label="Main">
+      <a class="brand" href="../"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
+      <ul class="nav-links">
+        <li><a href="../#features">Features</a></li>
+        <li><a href="../stick/">The Stick</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+      </ul>
+      <a class="btn btn-primary btn-small" href="../get/">Get it</a>
+    </nav>
+  </header>
+
+  <!-- The installer (#flasher) and the files (#files) stay hidden until launch step 3: our own USB product ID, the
+       firmware's licence, build attestation, and rows WEB-4 to WEB-7 (website-final rulings 1 and 8). -->
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Make your own Stick.</h1>
+      <p data-claim="flash-lede" data-rows="WEB-4" data-tried="no" hidden>Put Handspan’s firmware on an ESP32-S3 board you
+        already own, straight from this page. It’s free, and there’s nothing to install. <span class="tried">Not tried
+        yet</span></p>
+      <p class="until-tried">Handspan’s firmware is free to install on an ESP32-S3 board you already own. This page will
+        put it there from Chrome or Edge on a computer. Until it does, here’s what you’ll need, and where each board
+        stands.</p>
+      <div class="actions" data-claim="flash-start" data-rows="WEB-4" data-tried="no" hidden>
+        <a class="btn btn-primary" href="#flasher">Start</a> <span class="tried">Not tried yet</span>
+      </div>
+    </div>
+
+    <div class="hw-list">
+      <section class="section" id="need" aria-labelledby="need-title">
+        <div class="section-head">
+          <h2 id="need-title">What you need.</h2>
+        </div>
+        <div class="pillar-grid pillar-grid-3">
+          <article>
+            <h3>A computer and a browser</h3>
+            <p>A Mac or a Windows PC with Chrome or Edge. Safari, Firefox and phones can’t reach a USB board.</p>
+          </article>
+          <article>
+            <h3>A board and a cable</h3>
+            <p>One of the boards below, and a USB cable that carries data if the board has a socket.</p>
+          </article>
+          <article>
+            <h3>A few minutes</h3>
+            <p>With the board plugged in until it’s done.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="boards" aria-labelledby="boards-title">
+        <div class="section-head">
+          <h2 id="boards-title">The boards.</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card glass board">
+            <h3>Waveshare ESP32-S3-GEEK</h3>
+            <p>A USB-A stick with a small screen for the pairing code.</p>
+            <p data-claim="flash-geek" data-rows="WEB-4" data-tried="no" hidden class="board-status runs">Runs our
+              firmware, installed from this page. <span class="tried">Not tried yet</span></p>
+            <p class="until-tried board-status runs">Runs our firmware today.</p>
+          </article>
+          <article class="card glass board">
+            <h3>LilyGO T-Dongle-S3</h3>
+            <p>The board the first Handspan Sticks are made from: USB-A, with a small screen.</p>
+            <p data-claim="flash-tdongle" data-rows="WEB-5" data-tried="no" hidden class="board-status runs">Runs our
+              firmware, installed from this page. <span class="tried">Not tried yet</span></p>
+            <p class="until-tried board-status">Built for it, not yet run on one.</p>
+          </article>
+          <article class="card glass board">
+            <h3>Seeed Studio XIAO ESP32S3</h3>
+            <p>A thumbnail-sized board with a USB-C socket and no screen: it types the pairing code into the computer.
+              Attach its antenna first.</p>
+            <p data-claim="flash-xiao" data-rows="WEB-6" data-tried="no" hidden class="board-status runs">Runs our
+              firmware, installed from this page. <span class="tried">Not tried yet</span></p>
+            <p class="until-tried board-status">Built for it, not yet run on one.</p>
+          </article>
+        </div>
+        <p class="fine boards-fine">Buying a board for this? Choose one whose line says the firmware runs on it. We don’t
+          sell these boards and earn nothing from them. Not ready? <a href="https://github.com/saitokiku/liquid-control/issues/new?template=stick.yml">Get notified</a>:
+          a short form on GitHub, where your GitHub name is public.</p>
+      </section>
+
+      <section class="section" id="flasher" aria-labelledby="flasher-title" data-claim-group="flash-tool" hidden>
+        <div class="section-head">
+          <h2 id="flasher-title">Install.</h2>
+        </div>
+        <form class="flasher glass" data-flasher>
+          <div class="flasher-choices">
+            <fieldset>
+              <legend>Your board</legend>
+              <label data-claim="flash-geek-pick" data-rows="WEB-4" data-tried="no" hidden><input type="radio" name="board"
+                value="geek" required> Waveshare ESP32-S3-GEEK <span class="tried">Not tried yet</span></label>
+              <label data-claim="flash-tdongle-pick" data-rows="WEB-5" data-tried="no" hidden><input type="radio"
+                name="board" value="tdongle"> LilyGO T-Dongle-S3 <span class="tried">Not tried yet</span></label>
+              <label data-claim="flash-xiao-pick" data-rows="WEB-6" data-tried="no" hidden><input type="radio" name="board"
+                value="xiao"> Seeed Studio XIAO ESP32S3 <span class="tried">Not tried yet</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>What to do</legend>
+              <label><input type="radio" name="mode" value="fresh" checked> <span>Fresh install<small>Erases the board, then
+                installs Handspan. For a new board.</small></span></label>
+              <label data-claim="flash-update" data-rows="WEB-7" data-tried="no" hidden><input type="radio" name="mode"
+                value="update"> <span>Update<small>Installs the new firmware and keeps the board’s pairings. For a Stick
+                you already use.</small></span> <span class="tried">Not tried yet</span></label>
+            </fieldset>
+          </div>
+          <div class="flasher-run">
+            <p>Hold the board’s BOOT button while you plug it into the computer, then choose Connect and install, and pick
+              it in the list.</p>
+            <div class="actions flasher-go">
+              <button class="btn btn-primary" type="submit">Connect and install</button>
+            </div>
+            <p class="flasher-status" data-flasher-status aria-live="polite">Ready when you are.</p>
+            <div class="flasher-bar" role="progressbar" aria-label="Installing" aria-valuemin="0" aria-valuemax="100"
+              aria-valuenow="0" hidden><span></span></div>
+            <p class="flasher-warning" data-flasher-warning aria-live="polite" hidden></p>
+            <p data-flasher-unsupported hidden>This browser can’t reach a USB board. Open this page in Chrome or Edge on a
+              computer.</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="section" id="about-flashing" aria-labelledby="about-flashing-title">
+        <div class="section-head">
+          <h2 id="about-flashing-title">Before you start.</h2>
+        </div>
+        <div class="pillar-grid pillar-grid-3">
+          <article>
+            <h3>What happens to the board</h3>
+            <p>A fresh install erases everything on the board, the maker’s demo included, and writes Handspan in its place.
+              The board then starts as a Handspan Stick with an identity of its own: pair it with your phone as the app
+              shows you. An update writes only the new firmware and keeps the board’s pairings.</p>
+          </article>
+          <article>
+            <h3>Going back</h3>
+            <p>Nothing here locks the board. Its chip’s own loader can’t be erased, so you can always hold BOOT while you
+              plug it in and put the maker’s firmware, or any other, back on it with their tools.</p>
+          </article>
+          <article>
+            <h3>An open board</h3>
+            <p>A board you flash yourself stays open: anyone holding it can put other firmware on it by cable, or read its
+              pairings off it. Keep it as you would a key, and if you lose it, forget it in Handspan.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card glass hw-compare" id="files" aria-labelledby="files-title" data-claim-group="flash-files" hidden>
+        <h2 id="files-title">The files.</h2>
+        <p>Version to be published, built by GitHub Actions from its tag. This page checks each file’s SHA-256 before it
+          writes anything.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Board</th><th scope="col">File</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr></thead>
+          <tbody>
+          <tr data-claim="flash-file-geek" data-rows="WEB-4" data-tried="no" hidden><th scope="row">Waveshare ESP32-S3-GEEK</th><td data-label="File">to be published</td><td data-label="Size">to be published</td><td data-label="SHA-256">to be published <span class="tried">Not tried yet</span></td></tr>
+          <tr data-claim="flash-file-tdongle" data-rows="WEB-5" data-tried="no" hidden><th scope="row">LilyGO T-Dongle-S3</th><td data-label="File">to be published</td><td data-label="Size">to be published</td><td data-label="SHA-256">to be published <span class="tried">Not tried yet</span></td></tr>
+          <tr data-claim="flash-file-xiao" data-rows="WEB-6" data-tried="no" hidden><th scope="row">Seeed Studio XIAO ESP32S3</th><td data-label="File">to be published</td><td data-label="Size">to be published</td><td data-label="SHA-256">to be published <span class="tried">Not tried yet</span></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <ul class="footer-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="../get/">Get it</a></li>
+      <li><a href="../stick/">The Stick</a></li>
+      <li><a href="../bluetooth-mouse/">Trackpad</a></li>
+      <li><a href="../keyboard/">Keyboard</a></li>
+      <li><a href="../gamepad/">Controller</a></li>
+      <li><a href="../agents/">Coding agents</a></li>
+      <li><a href="../compare/">Compare</a></li>
+      <li><a href="../support/">Support</a></li>
+      <li><a href="../privacy/">Privacy</a></li>
+      <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
+    </ul>
+    <p>This site sets no cookies and runs no analytics.</p>
+    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them.</p>
+    <p>iPhone, iPad, Mac, MacBook Pro, Apple Watch, TestFlight, Safari and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, Google TV, Android TV, ChromeOS, Chrome, Google Cast and Google Play are trademarks of Google LLC. PlayStation is a trademark of Sony Interactive Entertainment Inc., Xbox and Microsoft Edge of Microsoft, and Nintendo Switch of Nintendo. Bluetooth is a trademark of Bluetooth SIG, Inc., and GitHub of GitHub, Inc. The other makers’ names on this site, such as Firefox, ESP32-S3, Waveshare, LilyGO, T-Dongle, Seeed Studio and XIAO, are trademarks of their owners. Handspan isn’t affiliated with or endorsed by any of these companies.</p>
+    <p>© 2026 Handspan</p>
+  </footer>
+</body>
+</html>

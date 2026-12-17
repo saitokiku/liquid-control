@@ -2121,3 +2121,73 @@ body.one-window .site-footer p { margin-top: 8px; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* ---------- Claims not yet tried (docs/superpowers/plans/2026-12-11-website-final.md) ---------- */
+/* A claim not yet tried, and a group with nothing tried in it, are hidden: !important, because display: grid and the
+   like would otherwise show them. */
+[hidden] { display: none !important; }
+/* What stands after a claim while it's hidden: gone once the claim shows. */
+[data-claim]:not([hidden]) + .until-tried { display: none; }
+
+/* ---------- The flash page ---------- */
+.board p { margin-top: 8px; }
+.board-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px !important;
+  color: var(--text) !important;
+  font-size: 15px !important;
+  font-weight: 600;
+}
+/* A ring for "Built for it", a filled dot for "Runs": the words always say it too. */
+.board-status::before {
+  content: "";
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.board-status.runs::before { background: currentColor; }
+.boards-fine { margin-top: 16px; color: var(--text-2); font-size: 14px; }
+
+.flasher {
+  display: grid;
+  gap: 28px;
+  border-radius: var(--radius-surface);
+  padding: clamp(22px, 3vw, 40px);
+}
+@media (min-width: 900px) { .flasher { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; } }
+.flasher fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.flasher fieldset + fieldset { margin-top: 22px; }
+.flasher legend { margin-bottom: 10px; padding: 0; color: var(--text); font-size: 15px; font-weight: 600; }
+.flasher label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.flasher label + label { margin-top: 8px; }
+.flasher label small { display: block; margin-top: 2px; color: var(--text-2); font-size: 14px; font-weight: 400; }
+.flasher input[type="radio"] { flex-shrink: 0; width: 20px; height: 20px; margin: 0; accent-color: var(--link); }
+.flasher-run > p { margin-top: 12px; color: var(--text-2); }
+.flasher-run > p:first-child { margin-top: 0; }
+.flasher-go { margin-top: 18px; }
+.flasher .flasher-status { margin-top: 18px; color: var(--text); font-size: 19px; }
+.flasher-bar { height: 6px; margin-top: 14px; overflow: hidden; border-radius: 999px; background: var(--surface); }
+.flasher-bar span {
+  display: block;
+  height: 100%;
+  background: var(--link);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+}
+.flasher .flasher-warning { color: var(--text); }
+.flasher.no-serial .flasher-choices, .flasher.no-serial .flasher-go, .flasher.no-serial .flasher-status { display: none; }
