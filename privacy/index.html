@@ -37,7 +37,7 @@
         "description": "Handspan collects nothing by itself: no account, no analytics, no advertising and no tracking. What you type and say goes only to the device you chose.",
         "isPartOf": { "@id": "https://www.handspan.io/#website" },
         "breadcrumb": { "@id": "https://www.handspan.io/privacy/#breadcrumb" },
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-18",
         "inLanguage": "en"
       },
       {
@@ -83,7 +83,7 @@
       <div class="page-head">
         <p class="eyebrow">Privacy</p>
         <h1>Handspan privacy policy</h1>
-        <p><em>Effective December 11, 2026. This policy covers Handspan ("we"): the app for iPhone, the app for Apple Watch, the app for Android, Handspan for Mac, and the Handspan Stick. Its earlier names were Liquid Control and WristPad; nothing about your data changed with the name.</em></p>
+        <p><em>Effective December 18, 2026. This policy covers Handspan ("we"): the app for iPhone, the app for Apple Watch, the app for Android, Handspan for Mac, and the Handspan Stick. Its earlier names were Liquid Control and WristPad; nothing about your data changed with the name.</em></p>
       </div>
 
       <section class="glance card glass" aria-labelledby="at-a-glance">
@@ -112,6 +112,7 @@
           <li><a href="#speakers">Speakers (iPhone)</a></li>
           <li><a href="#bluetooth-devices">Bluetooth devices (iPhone)</a></li>
           <li><a href="#control-center-siri-and-shortcuts">Control Center, Siri and Shortcuts (iPhone)</a></li>
+          <li><a href="#the-controller">The Controller (iPhone and Android)</a></li>
           <li><a href="#motion">Motion</a></li>
           <li><a href="#logs-and-send-link-log">Logs and Send Link Log</a></li>
           <li><a href="#other-options-on-your-mac">Other options on your Mac</a></li>
@@ -142,7 +143,7 @@
 
         <tr><th scope="row" data-label="You use">Handspan for Mac</th><td data-label="Your input goes to">your Mac</td><td data-label="How">Bluetooth. Each watch or iPhone pairs once, with a code you check on both screens. After that, your input and voice, and your Mac's replies, are encrypted and signed. Only the handshake that starts each connection is plain: the protocol version, a short ID of each device's key, and, for a device that isn't paired yet or is out of date, a short status such as "Pairing…".</td></tr>
 
-        <tr><th scope="row" data-label="You use">A Bluetooth device (iPhone)</th><td data-label="Your input goes to">a computer, tablet, phone or TV that you added in Add a device and paired with "Handspan" in its Bluetooth settings</td><td data-label="How">Bluetooth, as a keyboard and mouse. The other device must pair before it can read your keys, so the link is encrypted by Bluetooth.</td></tr>
+        <tr><th scope="row" data-label="You use">A Bluetooth device (iPhone)</th><td data-label="Your input goes to">a computer, tablet, phone or TV that you added in Add a device and paired with "Handspan" in its Bluetooth settings</td><td data-label="How">Bluetooth, as a keyboard and mouse, and as a game controller too with Controller over Bluetooth on (see <a href="#bluetooth-devices">Bluetooth devices</a>). The other device must pair before it can read your keys, so the link is encrypted by Bluetooth.</td></tr>
 
         <tr><th scope="row" data-label="You use">A Roku (iPhone and Android)</th><td data-label="Your input goes to">a Roku on your Wi-Fi network</td><td data-label="How">Roku's remote commands over your local network. They are <strong>not</strong> encrypted (see <a href="#roku-tv">Roku TV</a>).</td></tr>
 
@@ -179,8 +180,8 @@
         <p>What you set up on one iPhone or iPad syncs to your others through your iCloud Keychain: one small item per device, end-to-end encrypted by Apple, under your Apple ID. Handspan has no server and no account, and we can't read it. With iCloud Keychain off, nothing syncs.</p>
 
         <ul>
-          <li><strong>What syncs:</strong> your devices (each one's name, kind, place in your list and Stay connected; a Mac's or Stick's public key and the name it said; what a Bluetooth device runs; your Roku's address, serial number, name, model and network hardware addresses; a Google TV's, an LG TV's or a Samsung TV's name, address, hardware address, device ID (LG and Samsung) and the fingerprint of its key; the key and certificate Handspan made for your Google TVs, the key an LG TV gave and the token a Samsung TV gave), your settings (pointer, scrolling, voice, Disconnect when idle, each device's surface), your code words and their secrets (see <a href="#text-passwords-and-code-words">Code words</a>), and your own shortcuts.</li>
-          <li><strong>What stays on each iPhone:</strong> the device in use, which Bluetooth device is which (each iPhone pairs a Bluetooth device itself), the watch's settings, the websites you opened, hints you've seen, and the logs.</li>
+          <li><strong>What syncs:</strong> your devices (each one's name, kind, place in your list and Stay connected; a Mac's or Stick's public key and the name it said; what a Bluetooth device runs; your Roku's address, serial number, name, model and network hardware addresses; a Google TV's, an LG TV's or a Samsung TV's name, address, hardware address, device ID (LG and Samsung) and the fingerprint of its key; the key and certificate Handspan made for your Google TVs, the key an LG TV gave and the token a Samsung TV gave), your settings (pointer, scrolling, voice, Disconnect when idle, and each device's surface, Trackpad style and Keys set), your code words and their secrets (see <a href="#text-passwords-and-code-words">Code words</a>), your Keys sets (see <a href="#text-passwords-and-code-words">Text</a>), and your own shortcuts.</li>
+          <li><strong>What stays on each iPhone:</strong> the device in use, which Bluetooth device is which (each iPhone pairs a Bluetooth device itself), the watch's settings, the Controller's types, layouts and settings (see <a href="#the-controller">The Controller</a>), Hold agent keys, the websites you opened, hints you've seen, and the logs.</li>
           <li>Forget on one iPhone forgets on all of them.</li>
         </ul>
 
@@ -234,6 +235,7 @@
 
         <ul>
           <li>What you send from <strong>Type</strong> goes to the device you chose, and isn't kept: the field empties when it closes, when you switch devices and when the device drops. Kept in Handspan's settings: on the iPhone, the last five websites you opened on each computer; and your own shortcuts and text snippets. On the iPhone they're part of its backups, like other app settings, and your own shortcuts also sync to your other iPhones and iPads (see <a href="#your-other-iphones-and-ipads">Your other iPhones and iPads</a>).</li>
+          <li><strong>Keys</strong> keeps its sets in Handspan's settings: Agent and Browse as you changed them, and your own sets, each key with its name and what it types or opens (text, a key combo, an app's name or a web address), and which keys start a slideshow on each device. The shortcuts and text snippets you made before Keys became your set "My keys". A key goes only to the device you chose, when you press it. On an iPhone the sets are part of its backups and sync to your other iPhones and iPads (see <a href="#your-other-iphones-and-ipads">Your other iPhones and iPads</a>); on Android they stay on the phone, not backed up. They never go to your watch.</li>
           <li>On your Mac, text from voice, <strong>Type</strong>, snippets and websites is pasted: Handspan puts it on the clipboard, presses ⌘V, and about a second later puts back what was there. For that second, other apps and Universal Clipboard can see it. If the clipboard was empty, the text stays on it; if another app copies in that second, its copy stays. Passwords and secrets never use the clipboard.</li>
           <li>When you type with the iPhone's or watch's own keyboard or its dictation, that's Apple's keyboard, under Apple's privacy policy.</li>
         </ul>
@@ -301,6 +303,7 @@
         <ul>
           <li>The iPhone shows up as "Handspan" to nearby devices, as a Bluetooth keyboard and mouse, only while Add a device is waiting for a Bluetooth device, while a Bluetooth device you added is in use, and while one you added stays connected when not in use (Settings → the device; on for computers and TVs, off for an iPad or phone). Otherwise it stops two minutes after you switch away.</li>
           <li>A device has to pair with it before it can read your keys or pointer, and your input goes only to the device you chose in Handspan. A device that connects without being added gets nothing: Handspan asks whether to add it. Without pairing, a nearby device can read only fixed details about the keyboard and the iPhone's battery level, as with any Bluetooth keyboard.</li>
+          <li><strong>Controller over Bluetooth</strong> (Settings → Controller, off by default) adds a game controller to that keyboard: a paired device then sees your iPhone as a game controller as well as a keyboard and mouse, and the Controller's input goes to it that way (see <a href="#the-controller">The Controller</a>). As with your keys, only a paired device can read it. Turning it on or off restarts the keyboard for a moment, and your devices reconnect. A device that paired before keeps the keyboard it knew: to get the controller, forget Handspan (or your iPhone) in its Bluetooth settings, then pair again. The setting stays on this iPhone.</li>
           <li>Handspan keeps, for each device you add, the name and kind you gave it, what it runs, and its Bluetooth ID.</li>
           <li>To unpair, forget Handspan (or your iPhone) on the other device.</li>
         </ul>
@@ -313,11 +316,22 @@
           <li>The controls, "Open Handspan remote" and "Switch Handspan to …" only open Handspan and choose the device. They never send input.</li>
         </ul>
 
+        <h2 id="the-controller">The Controller (iPhone and Android)</h2>
+
+        <p>The Controller makes your phone a game controller. What you press on it goes only to the device you chose: through a Handspan Stick with its controller on (see <a href="#the-handspan-stick">The Handspan Stick</a>), or over your phone's own Bluetooth keyboard with Controller over Bluetooth on (see <a href="#bluetooth-devices">Bluetooth devices</a> and <a href="#handspan-for-android">Handspan for Android</a>).</p>
+
+        <ul>
+          <li><strong>A game controller of yours.</strong> Handspan notices when a game controller connects to your phone, to offer it. While the Controller is open, your phone reads that controller's buttons and sticks and sends them to the device you chose: as a game controller, or as keys with <strong>Send as › Keyboard keys</strong>. Handspan never reads the controller's name and keeps nothing about it. Its back paddles, touchpads and extra buttons aren't sent.</li>
+          <li><strong>Held keys.</strong> The Keyboard type, and Send as › Keyboard keys, hold keys down on the device for as long as you press them, over your phone's own Bluetooth keyboard only: never through a Stick, to your Mac or to a TV. With the Keyboard type's Look pad on, your finger on it moves the pointer, over the same link.</li>
+          <li><strong>Rumble.</strong> A game's rumble comes back only from a Handspan Stick, over its encrypted link, and plays on your phone or on your game controller while the Controller is open (Settings → Controller → Rumble). It isn't kept.</li>
+          <li><strong>What's kept, on that phone only:</strong> for each type, its layout (where you moved each control, its size, Mirror and Hold), its motion options and the Keyboard type's keys; the type each device uses; a count of your plays, and whether you've played on each device, for the first-time hints; and Settings → Controller. They're in Handspan's settings: on an iPhone, part of its backups, like other app settings; on Android, not backed up. They don't sync to your other iPhones and iPads, and none of it goes to your watch.</li>
+        </ul>
+
         <h2 id="motion">Motion</h2>
 
-        <p>In Air mode the watch or iPhone reads its gyroscope and accelerometer to move the pointer and recognise pinches and flicks, and only while Air mode is the pointer and the app is open. Only the resulting pointer moves, clicks, scrolls and shortcuts go out. Motion data isn't stored.</p>
+        <p>In Air mode the watch or iPhone reads its gyroscope and accelerometer to move the pointer and recognise pinches and flicks, and only while Air mode is the pointer and the app is open. <strong>Slides</strong> (iPhone and Android), the Trackpad's style for a talk, reads the same sensors while it's on screen and the app is in front, and moves the pointer only while you hold a finger on it. Only the resulting pointer moves, clicks, scrolls and shortcuts go out. Motion data isn't stored.</p>
 
-        <p><strong>Gamepad motion (iPhone and Android).</strong> When Tilt to steer or Aim with motion is turned on in Gamepad settings, your phone reads its gyroscope and accelerometer while the gamepad is open, and sends only the resulting stick position to the device you chose. Motion data isn't stored.</p>
+        <p><strong>The Controller's motion (iPhone and Android).</strong> Aim by moving your phone, Tilt to steer or move, Steer by tilting, Move by tilting and Shake to press are each off until you turn them on, for each type, in the Controller's ⋯ menu. While one is on, your phone reads its gyroscope and accelerometer, only while the Controller is open and in front and not in Edit layout. It sends only what they move to the device you chose: a stick, the D-pad, the Keyboard type's move keys, or the button a shake presses. On iPhone, while the Controller is open, it also reads the sensors at least four times a second, even with every option off, only to know which way round the phone is held and turn the screen; that isn't sent. Motion data isn't stored. The Look pad reads your finger, not a sensor.</p>
 
         <p id="motion-for-emulators"><strong>Motion for emulators (beta).</strong> When you open Motion for emulators (Settings → Advanced), your phone listens on your local Wi-Fi network (UDP) for a computer running an emulator that reads DSU motion. Only the first computer on your Wi-Fi that asks receives your phone's gyroscope and accelerometer readings while that screen stays open. Nothing else is sent, no traffic crosses the internet, and no motion data is stored.</p>
 
@@ -339,10 +353,10 @@
           <li>error messages from iOS and watchOS, such as Bluetooth's;</li>
           <li>the model of a Roku you pick (for example "Roku Ultra");</li>
           <li>the name of a device you switch to in <strong>Devices</strong>, such as your Mac's name;</li>
-          <li>on the iPhone, the Bluetooth keyboard's state: whether it's visible to other devices, how many are connected, and their short IDs.</li>
+          <li>on the iPhone, the Bluetooth keyboard's state: whether it's visible to other devices, whether Controller over Bluetooth is on, how many are connected, and their short IDs.</li>
         </ul>
 
-        <p>The logs never hold what you type or say, a code word's phrase, label or value, a password, a pairing code or key, or audio. They stay on your devices unless you send them.</p>
+        <p>The logs never hold what you type or say, the buttons and keys you press on the Controller, a code word's phrase, label or value, a password, a pairing code or key, or audio. They stay on your devices unless you send them.</p>
 
         <p><strong>Send Link Log.</strong> In Handspan for Mac's menu, <strong>Send Link Log…</strong> asks whether to open a new Mail message to us with the log attached (link.log, and link.1.log when there's an older part), or to show the files in Finder for the email app you use. You see the message and the files first, and nothing is sent unless you press Send. If Mail can't take them, Finder shows them instead. An email you send gives us the log, your email address and what you write. We use a link log only to find and fix connection problems, and delete it when you ask.</p>
 
@@ -364,13 +378,15 @@
 
         <h2 id="handspan-for-android">Handspan for Android</h2>
 
-        <p>The Android app works like the iPhone app and collects nothing by itself: no account, no analytics, no crash reports, no advertising. Your input goes only to the device you chose (see <a href="#where-your-input-goes">Where your input goes</a>). What it keeps (your devices, their pairing keys and tokens, your code words and settings) isn't backed up: Android's backup is off for the app. Its own pairing key, the key it made for your Google TVs, the keys and tokens your TVs gave and your code words' secrets are kept in files sealed with keys that Android's keystore holds and never lets out, so they can be opened only on that phone.</p>
+        <p>The Android app works like the iPhone app and collects nothing by itself: no account, no analytics, no crash reports, no advertising. Your input goes only to the device you chose (see <a href="#where-your-input-goes">Where your input goes</a>). What it keeps (your devices, their pairing keys and tokens, your code words, your Keys sets, the Controller's layouts and your settings) isn't backed up: Android's backup is off for the app. Its own pairing key, the key it made for your Google TVs, the keys and tokens your TVs gave and your code words' secrets are kept in files sealed with keys that Android's keystore holds and never lets out, so they can be opened only on that phone.</p>
+
+        <p><strong>Controller over Bluetooth</strong> (Settings → Controller, off by default) adds a game controller to the phone's Bluetooth keyboard, as on iPhone (see <a href="#bluetooth-devices">Bluetooth devices</a>), on standard Bluetooth only, not Bluetooth LE. A device that paired before must pair again to get it, and the app notes which of your devices still need to, until each does.</p>
 
         <p>Voice typing runs on the phone, and the audio never leaves it. A speech model is downloaded once from GitHub, when you first ask for voice typing, and kept on the phone; GitHub sees that request as it sees any download (GitHub's privacy statement applies to it). Nothing of yours reaches us unless you choose to send it, such as an email.</p>
 
         <h2 id="the-handspan-stick">The Handspan Stick</h2>
 
-        <p>The Stick (hardware, on pre-order) takes the same encrypted input as Handspan for Mac and types it as a USB keyboard and mouse. When Gamepad is turned on, it also acts as a USB game controller for the computer it's plugged into, passing controller inputs over the same encrypted Bluetooth link. It keeps its own key and its paired remotes' public keys, has no network connection, and keeps no input.</p>
+        <p>The Stick (hardware, on pre-order) takes the same encrypted input as Handspan for Mac and types it as a USB keyboard and mouse. With its controller turned on (Settings → the Stick → Controller), it is also a USB game controller for the computer it's plugged into: the Controller's input reaches it over the same encrypted Bluetooth link, and it sends a game's rumble back the same way. It keeps its own key, its paired remotes' public keys and its settings (such as whether its controller is on), has no network connection, and keeps no input.</p>
 
         <h2 id="pre-orders-of-the-stick">Pre-orders of the Stick</h2>
 
@@ -409,7 +425,7 @@
 
         <tbody>
 
-        <tr><th scope="row" data-label="Permission">Bluetooth</th><td data-label="App">all three</td><td data-label="Why">The watch and iPhone talk to your Mac; the iPhone acts as a Bluetooth keyboard and mouse for the devices you add and passes the watch's input on</td></tr>
+        <tr><th scope="row" data-label="Permission">Bluetooth</th><td data-label="App">all three</td><td data-label="Why">The watch and iPhone talk to your Mac; the iPhone acts as a Bluetooth keyboard and mouse (and, with Controller over Bluetooth on, a game controller) for the devices you add and passes the watch's input on</td></tr>
 
         <tr><th scope="row" data-label="Permission">Microphone</th><td data-label="App">all three</td><td data-label="Why">Voice typing, only while you hold 🎤 or use hands-free; the Whisper test, only while you hold record</td></tr>
 
@@ -421,11 +437,11 @@
 
         <tr><th scope="row" data-label="Permission">Accessibility</th><td data-label="App">Mac</td><td data-label="Why">Moving the pointer, clicking and typing for you; the optional keypad and trackpad count</td></tr>
 
-        <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">watch, iPhone</td><td data-label="Why">Air mode (aiming, pinches and flicks), Gamepad motion, and Motion for emulators (beta)</td></tr>
+        <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">watch, iPhone</td><td data-label="Why">Air mode (aiming, pinches and flicks) and Slides; the Controller's motion options, and which way round iPhone is held while it's open; Motion for emulators (beta)</td></tr>
 
         <tr><th scope="row" data-label="Permission">Health (workouts)</th><td data-label="App">watch, test build only</td><td data-label="Why">A workout session that keeps the watch awake; nothing is saved or read</td></tr>
 
-        <tr><th scope="row" data-label="Permission">Nearby devices</th><td data-label="App">Android</td><td data-label="Why">Acting as a Bluetooth keyboard, mouse and gamepad for the devices you add; the link to your Mac or Stick</td></tr>
+        <tr><th scope="row" data-label="Permission">Nearby devices</th><td data-label="App">Android</td><td data-label="Why">Acting as a Bluetooth keyboard and mouse (and, with Controller over Bluetooth on, a game controller) for the devices you add; the link to your Mac or Stick</td></tr>
 
         <tr><th scope="row" data-label="Permission">Microphone</th><td data-label="App">Android</td><td data-label="Why">Voice typing, only while you use it</td></tr>
 
@@ -433,9 +449,15 @@
 
         <tr><th scope="row" data-label="Permission">Fingerprint or face</th><td data-label="App">Android</td><td data-label="Why">Before a secret code word is typed</td></tr>
 
-        <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">Android</td><td data-label="Why">Air mode, Gamepad motion, and Motion for emulators (beta)</td></tr>
+        <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">Android</td><td data-label="Why">Air mode and Slides, the Controller's motion options, and Motion for emulators (beta)</td></tr>
 
         <tr><th scope="row" data-label="Permission">Internet and Wi-Fi (no prompt)</th><td data-label="App">Android</td><td data-label="Why">Finding and controlling TVs on your Wi-Fi; Motion for emulators (beta); the speech model's one download</td></tr>
+
+        <tr><th scope="row" data-label="Permission">Vibration (no prompt)</th><td data-label="App">Android</td><td data-label="Why">A game's rumble while the Controller is open, on your phone or on a game controller that has motors</td></tr>
+
+        <tr><th scope="row" data-label="Permission">Infrared (no prompt)</th><td data-label="App">Android</td><td data-label="Why">Controlling a TV with the phone's own IR blaster, where it has one</td></tr>
+
+        <tr><th scope="row" data-label="Permission">Keep awake (no prompt)</th><td data-label="App">Android</td><td data-label="Why">Motion for emulators (beta): keeps Wi-Fi awake, only while it sends your phone's motion</td></tr>
 
         </tbody></table></div>
 
