@@ -4,13 +4,13 @@
 
 The phone pairs with a computer over Bluetooth as a keyboard and mouse, so there's no Handspan program to run on the computer. Speech is turned into text on the phone itself. Handspan has no server of its own. The hardware, the Handspan Stick (a USB receiver) and the IR cable, is what it sells.
 
-It works with a Mac, a Windows or Linux PC, an iPad or an Android tablet; Google TV, LG, Samsung and Roku TVs; Sonos and Google Cast speakers; and, on Android, Apple TV and Fire TV. PlayStation, Xbox and Nintendo Switch are coming with the Handspan Stick.
+It works with a Mac, a Windows or Linux PC, an iPad or an Android tablet; Google TV, LG, Samsung and Roku TVs; Sonos and Google Cast speakers; and, on Android, Apple TV and Fire TV.
 
 ## Pages
 
 - [Handspan](https://www.handspan.io/): What it is, in this order: nothing to install; Keys, Trackpad and Controller; a demo you can try in the browser; the keys for coding agents on the Apple Watch and the phone; the Stick and the IR cable; and privacy.
 - [Get Handspan](https://www.handspan.io/get/): The iPhone and Apple Watch app on TestFlight (iOS 17 or later, watchOS 10 or later), the Android app as a download (Android 12 or later, 64-bit ARM; the current version is 0.1.0 beta 4, with its SHA-256), how to add a Mac or a PC, and the hardware.
-- [The Sticks and the IR cable](https://www.handspan.io/stick/): The Stick beta units ($34.99 pre-order, ships February 2027; delivery depends on FCC equipment authorization), the Stick with IR ($49.99 when it's ready; a $5 refundable deposit; in development, it may never be made, and depositors hear whether it goes ahead by 31 March 2027), the IR cable ($9.99, coming soon), and the boards the firmware is being readied for.
+- [The Sticks and the IR cable](https://www.handspan.io/stick/): The Stick beta units (pre-orders paused; none is sold or delivered before FCC equipment authorization), the Stick with IR (in development, and it may never be made; deposits paused, and depositors hear whether it goes ahead by 31 March 2027), the IR cable ($9.99, coming soon), and the boards the firmware is being readied for.
 - [Your phone as a trackpad](https://www.handspan.io/bluetooth-mouse/): How the trackpad works and how to pair a Mac or a Windows PC.
 - [Your phone as a keyboard](https://www.handspan.io/keyboard/): Typing, voice typing, passwords from the iPhone's Passwords, and code words.
 - [The controller](https://www.handspan.io/gamepad/): The controller: full screen in landscape, five types (Standard, Racing, Retro, Arcade and Keyboard), your own controller passed through, and motion if you want it. Games that take any controller see it.
@@ -23,5 +23,5 @@ It works with a Mac, a Windows or Linux PC, an iPad or an Android tablet; Google
 
 - Price: the apps are free, with no ads, no subscription and no account.
 - Privacy: no analytics and no server of Handspan's; what you type and say goes only to the device you chose. Saved passwords are typed as key presses, never stored, shown or logged, and never sent to a TV.
-- Hardware sales: through Stripe, billed as Kaizenedu.net, US addresses only. The Sticks are subject to the FCC's rules and none is sold or delivered before it completes FCC equipment authorization.
+- Hardware: pre-orders and deposits are paused. The Sticks are subject to the FCC's rules and none is sold or delivered before it completes FCC equipment authorization.
 - Source and issues: the site and the Android downloads are at https://github.com/saitokiku/liquid-control; questions and problem reports are public GitHub issues.
