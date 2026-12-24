@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cdn.vercel-insights.com; connect-src 'self' https://cdn.vercel-insights.com https://*.vercel-insights.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>The Handspan Stick</title>
   <meta name="description" content="The hardware for Handspan: the Stick, a USB receiver for computers that can’t pair over Bluetooth (pre-orders paused); our own Stick with IR, in development, with infrared for TVs that only take a remote (deposits paused); and the IR cable, for infrared straight from your phone (coming soon). Delivery of the Sticks depends on FCC authorization.">
