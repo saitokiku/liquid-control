@@ -9,7 +9,7 @@ It works with a Mac, a Windows or Linux PC, an iPad or an Android tablet; Google
 ## Pages
 
 - [Handspan](https://www.handspan.io/): What it is, in this order: nothing to install; Keys, Trackpad and Controller; a demo you can try in the browser; the keys for coding agents on the Apple Watch and the phone; the Stick and the IR cable; and privacy.
-- [Get Handspan](https://www.handspan.io/get/): The iPhone and Apple Watch app on TestFlight (iOS 17 or later, watchOS 10 or later), the Android app as a download (Android 12 or later, 64-bit ARM; the current version is 0.1.0 beta 4, with its SHA-256), how to add a Mac or a PC, and the hardware.
+- [Get Handspan](https://www.handspan.io/get/): The iPhone and Apple Watch app on TestFlight (iOS 17 or later, watchOS 10 or later), the Android app as a download (Android 12 or later, 64-bit ARM; the current version is 0.1.0 beta 5, with its SHA-256), how to add a Mac or a PC, and the hardware.
 - [The Sticks and the IR cable](https://www.handspan.io/stick/): The Stick beta units (pre-orders paused; none is sold or delivered before FCC equipment authorization), the Stick with IR (in development, and it may never be made; deposits paused, and depositors hear whether it goes ahead by 31 March 2027), the IR cable ($9.99, coming soon), and the boards the firmware is being readied for.
 - [Your phone as a trackpad](https://www.handspan.io/bluetooth-mouse/): How the trackpad works and how to pair a Mac or a Windows PC.
 - [Your phone as a keyboard](https://www.handspan.io/keyboard/): Typing, voice typing, passwords from the iPhone's Passwords, and code words.
