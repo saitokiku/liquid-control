@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cdn.vercel-insights.com; connect-src 'self' https://cdn.vercel-insights.com https://*.vercel-insights.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Handspan: Every device. One hand.</title>
   <meta name="description" content="Every device. One hand. Every device already listens for something: a key, a click, a button, a remote’s signal. Handspan makes the phone in your hand send all of them. Free, with nothing to install on your computer.">
