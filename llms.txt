@@ -1,6 +1,6 @@
 # Handspan
 
-> Every device. One hand. Handspan is the control between people and their tools. Every device already listens for something: a key, a click, a button, a remote's signal; Handspan makes the phone in your hand send all of them. Today that means the keyboard, trackpad and voice typing for your computer, from an iPhone and an Apple Watch or an Android phone, one tap apart. It's free, with no ads and no account, and it collects nothing.
+> Every device. One hand. Handspan is the control between people and their tools. Every device already listens for something: a key, a click, a button, a remote's signal; Handspan makes the phone in your hand send all of them. Today that means the keyboard, trackpad and voice typing for your computer, from an iPhone and an Apple Watch or an Android phone, one tap apart. It's free, with no ads and no account, and the apps collect nothing.
 
 The phone pairs with a computer over Bluetooth as a keyboard and mouse, so there's no Handspan program to run on the computer. Speech is turned into text on the phone itself. Handspan has no server of its own. The hardware, the Handspan Stick (a USB receiver) and the IR cable, is what it sells.
 
