@@ -115,3 +115,12 @@
     });
   }
 })();
+
+// Visit counts: Vercel Web Analytics, from this site's own address and without cookies (Privacy, "This website and
+// support"). The file exists only where Vercel serves the site with Web Analytics on; anywhere else this does nothing.
+(() => {
+  const script = document.createElement("script");
+  script.src = "/_vercel/insights/script.js";
+  script.defer = true;
+  document.head.append(script);
+})();

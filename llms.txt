@@ -22,6 +22,6 @@ It works with a Mac, a Windows or Linux PC, an iPad or an Android tablet; Google
 ## Key facts
 
 - Price: the apps are free, with no ads, no subscription and no account.
-- Privacy: no analytics and no server of Handspan's; what you type and say goes only to the device you chose. Saved passwords are typed as key presses, never stored, shown or logged, and never sent to a TV.
+- Privacy: no analytics in the apps and no server of Handspan's; what you type and say goes only to the device you chose. Saved passwords are typed as key presses, never stored, shown or logged, and never sent to a TV.
 - Hardware: pre-orders and deposits are paused. The Sticks are subject to the FCC's rules and none is sold or delivered before it completes FCC equipment authorization.
 - Source and issues: the site and the Android downloads are at https://github.com/saitokiku/liquid-control; questions and problem reports are public GitHub issues.

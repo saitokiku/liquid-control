@@ -16,7 +16,8 @@ supports, plainly, and never says tested, certified, official or endorsed (the o
 - Privacy policy: https://www.handspan.io/privacy/
 
 The site is plain HTML and CSS with a few lines of JavaScript, served with no build step by Vercel at the root of
-handspan.io. It has no analytics and no cookies, and loads nothing from anywhere else. The `CNAME` file names the
+handspan.io. It has no cookies and loads nothing from anywhere else. `assets/site.js` loads Vercel Web
+Analytics from the site's own address (`/_vercel/insights/`, there once it's on in the Vercel project) to count visits. The `CNAME` file names the
 domain to GitHub Pages, which then forwards every `saitokiku.github.io/liquid-control/…` address to it: **don't
 delete that file, or rename this repository or its account**, because installed apps open those addresses for the
 privacy policy and support. `vercel.json` sends a `/liquid-control/…` link on to the root as well, adds the trailing
