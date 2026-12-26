@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Handspan: remote, keyboard and trackpad on your phone</title>
+  <meta name="description" content="A remote on your phone for your TV and computers. Type, point and switch between your Mac, PC and TV. Free. Nothing to install on the computer or the TV.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Handspan">
+  <meta property="og:title" content="Handspan: remote, keyboard and trackpad on your phone">
+  <meta property="og:description" content="Type, point and switch between your Mac, PC and TV. Free. Nothing to install on the computer or the TV.">
+  <meta property="og:url" content="https://www.handspan.io/">
+  <meta property="og:image" content="https://www.handspan.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.handspan.io/">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/site.css?v=5875e06d">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/site.js?v=0d764ef2" defer></script>
+  <script type="module" src="motion/home-pieces.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.handspan.io/#organization",
+        "name": "Handspan",
+        "url": "https://www.handspan.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.handspan.io/assets/icon-180.png",
+          "width": 180,
+          "height": 180
+        },
+        "sameAs": [
+          "https://github.com/saitokiku/liquid-control"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.handspan.io/#website",
+        "name": "Handspan",
+        "url": "https://www.handspan.io/",
+        "publisher": { "@id": "https://www.handspan.io/#organization" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.handspan.io/#app",
+        "name": "Handspan",
+        "url": "https://www.handspan.io/",
+        "downloadUrl": "https://www.handspan.io/get/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "iOS 17+, watchOS 10+, Android 12+",
+        "description": "A remote on your phone for your TV and computers. Type, point and switch between your Mac, PC and TV. Free, with no ads and no account.",
+        "isAccessibleForFree": true,
+        "publisher": { "@id": "https://www.handspan.io/#organization" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <nav class="nav glass" aria-label="Main">
+      <a class="brand" href="./" aria-current="page"><img src="assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
+      <ul class="nav-links">
+        <li><a href="#works">Works with</a></li>
+        <li><a href="stick/">The Stick</a></li>
+        <li><a href="support/">Support</a></li>
+        <li><a href="privacy/">Privacy</a></li>
+      </ul>
+      <a class="btn btn-primary btn-small" href="get/">Get it</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero: Centered editorial opener + wide live motion stage -->
+    <section class="h-hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="h-hero-top">
+        <div class="h-hero-head">
+          <h1 id="hero-title">A remote on your phone for your TV and computers</h1>
+          <p class="h-hero-lede">Type, point and switch between your Mac, PC and TV. Free. Nothing to install on the computer or the TV.</p>
+        </div>
+        <div class="h-hero-bar">
+          <div class="actions" data-os-actions>
+            <a class="btn btn-primary" data-os="iphone" href="get/#iphone">Get it for iPhone</a>
+            <a class="btn glass" data-os="android" href="get/#android">Get it for Android</a>
+          </div>
+          <p class="h-trust">Free app. No ads. No account.</p>
+        </div>
+      </div>
+
+      <figure class="stage-wrap h-hero-stage">
+        <div data-motion="opening"></div>
+        <figcaption class="stage-cap"><strong>Slide, talk, switch.</strong> Move the pointer on your computer to click Reply, hold the mic to type by voice, then tap Living Room TV to browse and play.</figcaption>
+      </figure>
+    </section>
+
+    <!-- TV Search: Split shape (words left, motion stage right) -->
+    <section class="section wrap" id="tv" aria-labelledby="tv-title">
+      <div class="h-split">
+        <div class="h-split-copy">
+          <h2 id="tv-title">Search your TV with a real keyboard</h2>
+          <p>Swipe to browse, tap OK, adjust volume, or type straight into TV search from your phone. Works over Wi-Fi with Google TV, LG, Samsung, and Roku.</p>
+        </div>
+        <figure class="stage-wrap">
+          <div data-motion="tv"></div>
+          <figcaption class="stage-cap visually-hidden"><strong>Type straight into TV search.</strong> Every letter tapped on your phone lands live in the TV search bar, then Return opens the first result.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Switch Bar: Wide stage + touchable device row underneath -->
+    <section class="section wrap" id="works" aria-labelledby="works-title">
+      <div class="h-wide-head">
+        <h2 id="works-title">Your Mac, PC, and TV, one tap apart</h2>
+        <p>Add your Mac, Windows or Linux PC, iPad, smart TV, and Wi-Fi speakers once. Tap any icon at the top to switch, or control from Apple Watch.</p>
+      </div>
+      <figure class="stage-wrap">
+        <div data-motion="switch"></div>
+        <div class="switch-controls">
+          <div class="switch-bar" role="group" aria-label="Switch the preview device">
+            <button type="button" class="switch-pill glass" data-pick="mac" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19h20"/></svg>
+              <span>Mac</span>
+            </button>
+            <button type="button" class="switch-pill glass" data-pick="pc" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <span>Work PC</span>
+            </button>
+            <button type="button" class="switch-pill glass" data-pick="tv" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 20.5h8"/></svg>
+              <span>Living Room TV</span>
+            </button>
+          </div>
+          <p class="switch-meta" aria-live="polite">Windows and Linux PCs connect over Bluetooth with nothing to install.</p>
+        </div>
+        <figcaption class="stage-cap visually-hidden"><strong>Jump screens in one tap.</strong> Tap Mac, Work PC, or Living Room TV in the bar, or press a button above, to switch the screen on the left.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Keys and Slides: Reversed split (stage left, words right) -->
+    <section class="section wrap" id="keys" aria-labelledby="keys-title">
+      <div class="h-split is-rev">
+        <div class="h-split-copy">
+          <h2 id="keys-title">One-tap keys and a remote for slides</h2>
+          <p>Ready sets for everyday shortcuts, media, browsing, slides, and coding agents pop up when tapped, then fold away. Build your own custom keys too.</p>
+          <div class="beat-pills" role="group" aria-label="Jump to Keys or Slides">
+            <button type="button" class="beat-pill" data-ks-jump="keys" aria-pressed="true">Keys: Copy and Paste</button>
+            <button type="button" class="beat-pill" data-ks-jump="slides" aria-pressed="false">Slides: Next and Point</button>
+          </div>
+        </div>
+        <figure class="stage-wrap">
+          <div data-motion="keys"></div>
+          <figcaption class="stage-cap visually-hidden"><strong>Copy, paste, and run a deck.</strong> Tap Copy to mark a line and Paste to drop it below, then switch to Slides to advance and hold to point.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Game Pads: Full-width landscape showcase -->
+    <section class="section wrap" id="play" aria-labelledby="play-title">
+      <div class="h-wide-head">
+        <h2 id="play-title">Turn sideways for five clear game pads</h2>
+        <p>Play PC games over Bluetooth with Standard, Racing, Retro, Arcade, or Keyboard layouts. On a Mac or iPad, use the Keyboard pad.</p>
+        <a class="h-link" href="support/#controller">Controller setup and limits</a>
+      </div>
+      <figure class="stage-wrap">
+        <div data-motion="game"></div>
+        <figcaption class="stage-cap visually-hidden"><strong>Turn sideways and play.</strong> Steer with the left thumb stick and press A on a full-screen clear game pad over Bluetooth.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Private and Local: One still, very calm section (moves once and rests) -->
+    <section class="h-calm wrap" id="private" aria-labelledby="private-title">
+      <div class="h-calm-head">
+        <h2 id="private-title">Stays in your room</h2>
+        <p>Voice turns into text on your phone. Input goes straight over Bluetooth or home Wi-Fi to your device. We run no servers, so it keeps working even without us.</p>
+      </div>
+      <figure class="stage-wrap">
+        <div data-motion="private"></div>
+        <figcaption class="stage-cap visually-hidden"><strong>Direct local signal.</strong> One calm wave goes from your phone straight to your TV while cloud servers stay untouched.</figcaption>
+      </figure>
+      <div class="h-calm-foot">
+        <details class="h-exceptions glass">
+          <summary>The exceptions</summary>
+          <p>Logs or messages you choose to send us; Apple crash reports, TestFlight feedback, speech models, or Siri (and macOS 14 or 15 dictation if your Mac uses Apple servers); Android's one-time speech model download from GitHub; your own iCloud Keychain sync between Apple devices; and local Wi-Fi protocols that do not encrypt traffic on Roku, Sonos, projectors, and older LG or Samsung TVs. Handspan never sends saved passwords to TVs.</p>
+        </details>
+        <a class="h-link" href="privacy/">Read the privacy policy</a>
+      </div>
+    </section>
+
+    <!-- Free for good: Quiet single card -->
+    <section class="section wrap" id="free" aria-labelledby="free-title">
+      <div class="section-head">
+        <h2 id="free-title">Free for good</h2>
+        <p>Trackpad, keyboard, voice typing and the basic remotes stay free. Optional extras come later.</p>
+      </div>
+      <div class="card glass h-free-card">
+        <ul class="h-free-lines">
+          <li>No ads, no account, no tracking.</li>
+          <li>Today: iPhone and Apple Watch through TestFlight, Android from GitHub.</li>
+          <li>Coming: Handspan for Mac, and your computer's screen on your phone.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The Stick bridge: Full-width glass card -->
+    <section class="section wrap" id="stick" aria-labelledby="stick-title">
+      <!-- STICK PICTURE -->
+      <div class="card glass h-stick-card">
+        <div class="h-stick-main">
+          <h2 id="stick-title">For when the TV is off, or the computer won't pair</h2>
+          <p>A small USB stick with infrared and a small battery, planned for TVs that are off and computers without Bluetooth. Kickstarter planned June 8, 2027.</p>
+          <div class="actions">
+            <a class="btn glass" href="stick/">See the Stick</a>
+          </div>
+        </div>
+        <p class="fcc h-stick-fcc">This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>
+      </div>
+    </section>
+
+    <!-- Final close: Quiet glass card + desktop scannable QR -->
+    <section class="section wrap" id="get" aria-labelledby="get-title">
+      <div class="h-close-card glass">
+        <div class="h-close-copy">
+          <h2 id="get-title">Try it on your phone tonight</h2>
+          <p>Free app. No ads. No account. Available on iPhone through TestFlight and on Android from GitHub, with pairing steps on the next page.</p>
+          <div class="actions" data-os-actions>
+            <a class="btn btn-primary" data-os="iphone" href="get/#iphone">Get it for iPhone</a>
+            <a class="btn glass" data-os="android" href="get/#android">Get it for Android</a>
+          </div>
+          <p class="note"><a href="support/">Pairing steps and Support</a></p>
+        </div>
+        <div class="qr-panel">
+          <div data-qr-url="https://handspan.io/get"></div>
+          <div>
+            <strong>Scan on your phone</strong>
+            <span>handspan.io/get</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <ul class="footer-links">
+      <li><a href="./" aria-current="page">Home</a></li>
+      <li><a href="get/">Get it</a></li>
+      <li><a href="stick/">The Stick</a></li>
+      <li><a href="support/">Support</a></li>
+      <li><a href="privacy/">Privacy</a></li>
+      <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
+    </ul>
+    <p>This site sets no cookies. It counts visits with Vercel Web Analytics.</p>
+    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them. That goes for every company named here. iPhone, iPad, Mac, MacBook Pro, Apple Watch, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, ChromeOS, Google Play and the other Google names here are trademarks of Google LLC. PlayStation is a trademark of Sony Interactive Entertainment Inc., Xbox of Microsoft, and Nintendo Switch of Nintendo. Fire TV is a trademark of Amazon.com, Inc. or its affiliates. Bluetooth is a trademark of Bluetooth SIG, Inc., and GitHub of GitHub, Inc.</p>
+    <p>© 2026 Handspan</p>
+  </footer>
+</body>
+</html>

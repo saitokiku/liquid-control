@@ -24,7 +24,9 @@
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
   <link rel="stylesheet" href="../assets/site.css?v=5875e06d">
+  <link rel="stylesheet" href="../assets/home.css">
   <script src="../assets/site.js?v=0d764ef2" defer></script>
+  <script type="module" src="../motion/support-pieces.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,18 +49,20 @@
 
   <header class="site-header wrap">
     <nav class="nav glass" aria-label="Main">
-      <a class="brand" href="../support/"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
+      <a class="brand" href="../"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
       <ul class="nav-links">
+        <li><a href="../#works">Works with</a></li>
+        <li><a href="../stick/">The Stick</a></li>
         <li><a href="../support/">Support</a></li>
         <li><a href="./" aria-current="page">Privacy</a></li>
       </ul>
+      <a class="btn btn-primary btn-small" href="../get/">Get it</a>
     </nav>
   </header>
 
-  <main id="main" class="wrap">
+  <main id="main" class="wrap privacy-page">
     <article>
       <div class="page-head">
-        <p class="eyebrow">Privacy</p>
         <h1>Handspan privacy policy</h1>
         <p><em>Effective December 25, 2026. This policy covers Handspan ("we"): the app for iPhone, the app for Apple Watch, the app for Android, Handspan for Mac, and the Handspan Stick. Its earlier names were Liquid Control and WristPad; nothing about your data changed with the name.</em></p>
       </div>
@@ -73,37 +77,59 @@
         </ul>
       </section>
 
-      <nav class="toc card glass" aria-label="Policy contents">
-        <h2>Contents</h2>
-        <ol>
-          <li><a href="#where-your-input-goes">Where your input goes</a></li>
-          <li><a href="#pairing">Pairing</a></li>
-          <li><a href="#your-other-iphones-and-ipads">Your other iPhones and iPads</a></li>
-          <li><a href="#your-voice">Your voice</a></li>
-          <li><a href="#text-passwords-and-code-words">Text, passwords and code words</a></li>
-          <li><a href="#roku-tv">Roku TV (iPhone and Android)</a></li>
-          <li><a href="#google-tv-and-android-tv">Google TV and Android TV (iPhone and Android)</a></li>
-          <li><a href="#lg-tvs">LG TVs (iPhone and Android)</a></li>
-          <li><a href="#samsung-tvs">Samsung TVs (iPhone and Android)</a></li>
-          <li><a href="#fire-tv">Fire TV and Apple TV (Android)</a></li>
-          <li><a href="#speakers">Speakers (iPhone and Android)</a></li>
-          <li><a href="#projectors">Projectors (from the next version on)</a></li>
-          <li><a href="#bluetooth-devices">Bluetooth devices (iPhone)</a></li>
-          <li><a href="#control-center-siri-and-shortcuts">Control Center, Siri and Shortcuts (iPhone)</a></li>
-          <li><a href="#the-controller">The Controller (iPhone and Android)</a></li>
-          <li><a href="#motion">Motion</a></li>
-          <li><a href="#logs-and-send-link-log">Logs and Send Link Log</a></li>
-          <li><a href="#other-options-on-your-mac">Other options on your Mac</a></li>
-          <li><a href="#handspan-for-android">Handspan for Android</a></li>
-          <li><a href="#the-handspan-stick">The Handspan Stick</a></li>
-          <li><a href="#pre-orders-of-the-stick">Past orders of the Stick</a></li>
-          <li><a href="#this-website-and-support">This website and support</a></li>
-          <li><a href="#what-we-collect">What we collect</a></li>
-          <li><a href="#permissions">Permissions</a></li>
-          <li><a href="#deleting">Deleting what Handspan keeps</a></li>
-          <li><a href="#children">Children</a></li>
-          <li><a href="#changes-and-contact">Changes and contact</a></li>
-        </ol>
+      <figure class="stage-wrap sub-visual">
+        <div data-motion="privacy-lanes"></div>
+        <figcaption class="stage-cap visually-hidden"><strong>See where each signal goes.</strong> Computers and modern TVs use encrypted local links, plain local Wi-Fi devices never receive saved passwords, and voice turns into text on your phone alone.</figcaption>
+      </figure>
+
+      <nav class="toc-grid" aria-label="Policy contents">
+        <div class="toc-card glass">
+          <h2>Input and voice</h2>
+          <ul>
+            <li><a href="#where-your-input-goes">Where your input goes</a></li>
+            <li><a href="#pairing">Pairing</a></li>
+            <li><a href="#your-other-iphones-and-ipads">Your other iPhones and iPads</a></li>
+            <li><a href="#your-voice">Your voice</a></li>
+            <li><a href="#text-passwords-and-code-words">Text, passwords and code words</a></li>
+            <li><a href="#control-center-siri-and-shortcuts">Control Center, Siri and Shortcuts (iPhone)</a></li>
+            <li><a href="#the-controller">The Controller (iPhone and Android)</a></li>
+          </ul>
+        </div>
+        <div class="toc-card glass">
+          <h2>TVs, speakers and Bluetooth</h2>
+          <ul>
+            <li><a href="#roku-tv">Roku TV (iPhone and Android)</a></li>
+            <li><a href="#google-tv-and-android-tv">Google TV and Android TV (iPhone and Android)</a></li>
+            <li><a href="#lg-tvs">LG TVs (iPhone and Android)</a></li>
+            <li><a href="#samsung-tvs">Samsung TVs (iPhone and Android)</a></li>
+            <li><a href="#fire-tv">Fire TV and Apple TV (Android)</a></li>
+            <li><a href="#speakers">Speakers (iPhone and Android)</a></li>
+            <li><a href="#projectors">Projectors (from the next version on)</a></li>
+            <li><a href="#bluetooth-devices">Bluetooth devices (iPhone)</a></li>
+          </ul>
+        </div>
+        <div class="toc-card glass">
+          <h2>Logs, sync and deleting</h2>
+          <ul>
+            <li><a href="#motion">Motion</a></li>
+            <li><a href="#logs-and-send-link-log">Logs and Send Link Log</a></li>
+            <li><a href="#other-options-on-your-mac">Other options on your Mac</a></li>
+            <li><a href="#handspan-for-android">Handspan for Android</a></li>
+            <li><a href="#permissions">Permissions</a></li>
+            <li><a href="#deleting">Deleting what Handspan keeps</a></li>
+          </ul>
+        </div>
+        <div class="toc-card glass">
+          <h2>Website, Stick and contact</h2>
+          <ul>
+            <li><a href="#the-handspan-stick">The Handspan Stick</a></li>
+            <li><a href="#pre-orders-of-the-stick">Past orders of the Stick</a></li>
+            <li><a href="#this-website-and-support">This website and support</a></li>
+            <li><a href="#what-we-collect">What we collect</a></li>
+            <li><a href="#children">Children</a></li>
+            <li><a href="#changes-and-contact">Changes and contact</a></li>
+          </ul>
+        </div>
       </nav>
 
       <div class="prose">
@@ -488,7 +514,11 @@
 
   <footer class="site-footer wrap">
     <ul class="footer-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="../get/">Get it</a></li>
+      <li><a href="../stick/">The Stick</a></li>
       <li><a href="../support/">Support</a></li>
+      <li><a href="./" aria-current="page">Privacy</a></li>
       <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
     </ul>
     <p>This site sets no cookies. It counts visits with Vercel Web Analytics.</p>

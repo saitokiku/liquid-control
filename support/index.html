@@ -24,7 +24,9 @@
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
   <link rel="stylesheet" href="../assets/site.css?v=5875e06d">
+  <link rel="stylesheet" href="../assets/home.css">
   <script src="../assets/site.js?v=0d764ef2" defer></script>
+  <script type="module" src="../motion/support-pieces.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,11 +49,14 @@
 
   <header class="site-header wrap">
     <nav class="nav glass" aria-label="Main">
-      <a class="brand" href="./"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
+      <a class="brand" href="../"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
       <ul class="nav-links">
+        <li><a href="../#works">Works with</a></li>
+        <li><a href="../stick/">The Stick</a></li>
         <li><a href="./" aria-current="page">Support</a></li>
         <li><a href="../privacy/">Privacy</a></li>
       </ul>
+      <a class="btn btn-primary btn-small" href="../get/">Get it</a>
     </nav>
   </header>
 
@@ -69,7 +74,19 @@
 
     <section class="faq-group" id="faq" aria-labelledby="faq-title">
       <h2 class="subhead" id="faq-title">Pairing</h2>
+      <figure class="stage-wrap sub-visual">
+        <div data-motion="support-pair"></div>
+        <figcaption class="stage-cap visually-hidden"><strong>Pair Mac or Windows fast.</strong> Choose Mac or Windows PC in Add a device, pick Handspan 3F2A in Bluetooth settings, then press Caps Lock on Mac or use Advanced discovery on Windows 11.</figcaption>
+      </figure>
       <div class="faq">
+        <article class="card glass" id="mac">
+          <h3>How do I use it with a Mac?</h3>
+          <p>Pair them over Bluetooth, like a PC. On your phone, tap Get started (or +), then Mac, and keep that screen
+            open. On the Mac, open System Settings → Bluetooth and connect your phone. Then press Caps Lock on the Mac,
+            so Handspan knows which computer it is, and tap the Add button on your phone. There’s nothing to install on
+            the Mac.</p>
+          <p>No Add button yet? Tap “Or pick it from the connected devices”.</p>
+        </article>
         <article class="card glass" id="windows">
           <h3>Windows doesn’t list my phone</h3>
           <p>At first, Windows 11 lists only common kinds of device. Open Settings → Bluetooth &amp; devices →
@@ -83,19 +100,12 @@
             Settings → General → About → Name: iOS gives that name, and apps can’t change it.</p>
           <p>An Android phone shows up under its own Bluetooth name, which the app shows while you add the device.</p>
         </article>
-        <article class="card glass" id="mac">
-          <h3>How do I use it with a Mac?</h3>
-          <p>Pair them over Bluetooth, like a PC. On your phone, tap Get started (or +), then Mac, and keep that screen
-            open. On the Mac, open System Settings → Bluetooth and connect your phone. Then press Caps Lock on the Mac,
-            so Handspan knows which computer it is, and tap the Add button on your phone. There’s nothing to install on
-            the Mac.</p>
-          <p>No Add button yet? Tap “Or pick it from the connected devices”.</p>
-        </article>
         <article class="card glass" id="android">
           <h3>Is there an Android app?</h3>
           <p>Yes, for Android 12 or newer on a 64-bit ARM phone, as a download from
             <a href="https://github.com/saitokiku/liquid-control/releases">our releases on GitHub</a>. Open the newest one
             named Handspan for Android, and take the file that ends in .apk. Google Play comes later.</p>
+          <p>Voice typing on Android uses English and a US keyboard layout for now.</p>
         </article>
         <article class="card glass" id="new-android-phone">
           <h3>I have a new Android phone</h3>
@@ -113,6 +123,10 @@
 
     <section class="faq-group" id="controller" aria-labelledby="controller-title">
       <h2 class="subhead" id="controller-title">The controller and motion</h2>
+      <figure class="stage-wrap sub-visual">
+        <div data-motion="support-controller"></div>
+        <figcaption class="stage-cap visually-hidden"><strong>Reset Bluetooth for game pads.</strong> Turn on Controller over Bluetooth, forget the old pairing on your PC, then pair again; Mac and iPad use the Keyboard pad.</figcaption>
+      </figure>
       <div class="faq">
         <!-- The apps' "Not working in a game?" (Settings → Controller) is to open #controller: this card stays first. -->
         <article class="card glass" id="games">
@@ -188,7 +202,8 @@
         <p>Found a security problem, like a way into pairing or the passwords Handspan types? Don’t put it in an issue:
           <a href="https://github.com/saitokiku/liquid-control/security/policy">report it privately</a>.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/saitokiku/liquid-control/issues/new/choose">Report a problem</a>
+          <a class="btn btn-primary" href="https://github.com/saitokiku/liquid-control/issues/new/choose">Open a public GitHub issue</a>
+          <a class="btn glass" href="https://github.com/saitokiku/liquid-control/security/policy">Report a security issue privately</a>
         </div>
       </div>
     </section>
@@ -196,6 +211,10 @@
 
   <footer class="site-footer wrap">
     <ul class="footer-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="../get/">Get it</a></li>
+      <li><a href="../stick/">The Stick</a></li>
+      <li><a href="./" aria-current="page">Support</a></li>
       <li><a href="../privacy/">Privacy</a></li>
       <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
     </ul>
