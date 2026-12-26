@@ -118,7 +118,9 @@
 
 // Visit counts: Vercel Web Analytics, from this site's own address and without cookies (Privacy, "This website and
 // support"). The file exists only where Vercel serves the site with Web Analytics on; anywhere else this does nothing.
+// Not on /vibe: the setup someone shared is in that page's address, after #, and stays on the phone.
 (() => {
+  if (/\/vibe\b/.test(location.pathname)) return;
   const script = document.createElement("script");
   script.src = "/_vercel/insights/script.js";
   script.defer = true;

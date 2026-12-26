@@ -9,7 +9,6 @@ downloads. The apps' source code is private. The site names the devices Handspan
 supports, plainly, and never says tested, certified, official or endorsed (the owner's decision 20).
 
 - Get it: https://www.handspan.io/get/
-- Compare: https://www.handspan.io/compare/
 - Hardware: https://www.handspan.io/stick/
 - Support and questions: https://github.com/saitokiku/liquid-control/issues/new/choose (issues are public)
 - Security problems: report them privately, as https://github.com/saitokiku/liquid-control/security/policy says
@@ -25,7 +24,8 @@ slash, and sets the security headers (a Content-Security-Policy that allows only
 `style=` for the TV tiles and the Stick's LED). Only a path of lowercase letters,
 digits and `._/-` is sent on, so a made-up address such as `/liquid-control//example.com` can't send a visitor to
 another site; name every file within those characters. Vercel matches `/stick/` and `/stick` as different paths, so
-each redirect is written for the path with its trailing slash. `.vercelignore` keeps this README, `.github`,
+each redirect is written for the path with its trailing slash. The old Compare pages (`/compare/`, `/alternatives/…/`)
+lead to the home page and the Trackpad page. `.vercelignore` keeps this README, `.github`,
 Pages' `.nojekyll` and `CNAME` out of Vercel's copy.
 
 Browsers can keep a file for a while, so the pages load `assets/site.css`, `site.js`, `demo.js` and `flash.js` with

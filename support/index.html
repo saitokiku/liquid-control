@@ -24,7 +24,7 @@
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
   <link rel="stylesheet" href="../assets/site.css?v=5875e06d">
-  <script src="../assets/site.js?v=fb859207" defer></script>
+  <script src="../assets/site.js?v=0d764ef2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,19 +35,8 @@
         "url": "https://www.handspan.io/support/",
         "name": "Support: Handspan",
         "description": "Answers to common questions about Handspan, pairing, the Stick, and how to report a problem.",
-        "isPartOf": { "@id": "https://www.handspan.io/#website" },
-        "about": { "@id": "https://www.handspan.io/#app" },
-        "breadcrumb": { "@id": "https://www.handspan.io/support/#breadcrumb" },
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-25",
         "inLanguage": "en"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.handspan.io/support/#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.handspan.io/" },
-          { "@type": "ListItem", "position": 2, "name": "Support", "item": "https://www.handspan.io/support/" }
-        ]
       }
     ]
   }
@@ -58,14 +47,11 @@
 
   <header class="site-header wrap">
     <nav class="nav glass" aria-label="Main">
-      <a class="brand" href="../"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
+      <a class="brand" href="./"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
       <ul class="nav-links">
-        <li><a href="../#features">Features</a></li>
-        <li><a href="../stick/">The Stick</a></li>
-        <li><a href="../compare/">Compare</a></li>
         <li><a href="./" aria-current="page">Support</a></li>
+        <li><a href="../privacy/">Privacy</a></li>
       </ul>
-      <a class="btn btn-primary btn-small" href="../get/">Get it</a>
     </nav>
   </header>
 
@@ -99,13 +85,23 @@
         </article>
         <article class="card glass" id="mac">
           <h3>How do I use it with a Mac?</h3>
-          <p>Pair them over Bluetooth, like a PC. On your phone, tap +, then Mac; then on the Mac open System
-            Settings → Bluetooth and connect your phone.</p>
+          <p>Pair them over Bluetooth, like a PC. On your phone, tap Get started (or +), then Mac, and keep that screen
+            open. On the Mac, open System Settings → Bluetooth and connect your phone. Then press Caps Lock on the Mac,
+            so Handspan knows which computer it is, and tap the Add button on your phone. There’s nothing to install on
+            the Mac.</p>
+          <p>No Add button yet? Tap “Or pick it from the connected devices”.</p>
         </article>
         <article class="card glass" id="android">
           <h3>Is there an Android app?</h3>
-          <p>Yes, for Android 12 or newer, as a download from <a href="../get/#android">Get it</a>. Google Play comes
-            later.</p>
+          <p>Yes, for Android 12 or newer on a 64-bit ARM phone, as a download from
+            <a href="https://github.com/saitokiku/liquid-control/releases">our releases on GitHub</a>. Open the newest one
+            named Handspan for Android, and take the file that ends in .apk. Google Play comes later.</p>
+        </article>
+        <article class="card glass" id="new-android-phone">
+          <h3>I have a new Android phone</h3>
+          <p>A new phone starts fresh. Your devices, keys and layouts stay on the old one: a backup or a copy from phone
+            to phone doesn’t bring them, so your pairings and code words stay on one phone. Install Handspan on the new
+            phone, then pair your devices again.</p>
         </article>
         <article class="card glass" id="private">
           <h3>What stays private?</h3>
@@ -118,17 +114,33 @@
     <section class="faq-group" id="controller" aria-labelledby="controller-title">
       <h2 class="subhead" id="controller-title">The controller and motion</h2>
       <div class="faq">
+        <!-- The apps' "Not working in a game?" (Settings → Controller) is to open #controller: this card stays first. -->
+        <article class="card glass" id="games">
+          <h3>Not working in a game?</h3>
+          <p>Games that take any controller see it. Some games only take controllers they know. Try these in order:</p>
+          <ol class="steps">
+            <li>In Handspan, turn on Settings → Controller → Controller over Bluetooth.</li>
+            <li>If the computer was paired before that, forget your phone in its Bluetooth settings, then pair again.
+              Until then it sees only a keyboard and mouse.</li>
+            <li>If the game starts from a launcher, turn on support for other controllers in the launcher’s settings. In
+              a browser game, press a button once, so the page notices the controller.</li>
+            <li>Still nothing, or it’s on a Mac or an iPad? Use the Keyboard type. It presses keys, like the arrow keys
+              or WASD, so the game needs no controller support.</li>
+          </ol>
+        </article>
         <article class="card glass" id="gamepad">
           <h3>What’s the controller?</h3>
-          <p>Turn your phone sideways and it’s a controller, full screen, in five types: Standard, Racing, Retro,
-            Arcade and Keyboard. Games that take any controller see it, on a Mac, a Windows or Linux PC, an Android tablet or a TV
-            box on Android; an iPad takes the Keyboard type. <a href="../gamepad/">The controller</a>.</p>
+          <p>On the remote, choose Controller, then tap Play. Held sideways, your phone is a controller, full screen, in
+            five types: Standard, Racing, Retro, Arcade and Keyboard. Games that take any controller see it on a Windows
+            or Linux PC, an Android tablet or, from an Android phone, a TV box on Android. A Mac or an iPad takes the
+            Keyboard type.</p>
         </article>
         <article class="card glass" id="emulators">
           <h3>Motion input for emulators (beta)</h3>
           <p>A beta for an emulator on your computer that reads DSU motion. Open Motion for emulators in Settings →
-            Advanced, then point the emulator at your phone’s address on your Wi-Fi, port 26760. While that screen is
-            open, the first computer on your Wi-Fi that asks gets your phone’s motion, and nothing else.</p>
+            Advanced and turn it on, then give the emulator the address it shows, port 26760. While it’s on and that
+            screen is open, the first computer on your Wi-Fi that asks gets your phone’s motion, and nothing else. It
+            turns itself off when no emulator has asked for five minutes.</p>
         </article>
       </div>
     </section>
@@ -140,30 +152,26 @@
           <h3>How do I pair a Stick?</h3>
           <p>Plug it in and add it as a device in Handspan: the app walks you through pairing. A Stick with a screen
             shows its code there; one without types it into a text box on the computer.</p>
-          <p>We’ve paired, typed and switched
-            with it on each board the flash page lists as running our firmware.</p>
-          <p>Pre-orders of the Sticks are paused, and none is sold or delivered before it completes FCC equipment
-            authorization. <a href="../stick/">All the Sticks</a>.</p>
+          <p>So far its firmware has run on one board, Waveshare’s ESP32-S3-GEEK, where we’ve paired it, typed and
+            switched devices.</p>
+          <p>The Stick isn’t on sale, and none is sold or delivered before it completes FCC equipment authorization.</p>
         </article>
         <article class="card glass" id="infrared">
           <h3>Can it work a TV by infrared?</h3>
           <p>Handspan for Android can send a TV’s remote codes by infrared from a phone that has an emitter built in:
             tap +, then TV by IR. We haven’t had such a phone to try it on yet.</p>
-          <p>An iPhone has no emitter. The IR cable will give it one, and the Stick with IR will send infrared itself;
-            neither is on sale yet. <a href="../stick/">All the hardware</a>.</p>
+          <p>An iPhone has no emitter. We’re working on an IR cable for it, and on a Stick that sends infrared itself.
+            Neither has been built yet, and neither is on sale.</p>
         </article>
         <article class="card glass" id="own-board">
           <h3>Can I put the Stick’s firmware on my own board?</h3>
-          <p data-claim="support-own-board" data-rows="WEB-4" data-tried="no" hidden>Yes, on the boards the flash page
-            lists, from Chrome or Edge on a computer. <a href="../flash/">Make your own Stick</a>. <span class="tried">Not
-            tried yet</span></p>
-          <p class="until-tried">Not yet. We’re getting it ready for a few ESP32-S3 boards you can buy from their makers,
-            to install from a page on this site. <a href="../stick/#own-board">Which boards, and where each stands</a>.</p>
+          <p>Not yet. We’re getting it ready for a few ESP32-S3 boards you can buy from their makers. When you can install
+            it, this page will say how.</p>
         </article>
         <article class="card glass" id="update">
           <h3>Handspan says “Update the Stick”</h3>
           <p>Something you turned on needs newer firmware than that Stick has. It still types as before.
-            <a href="../stick/#update">Updating a Stick</a>.</p>
+            There’s no update to install yet. When there is, this page will say how.</p>
         </article>
       </div>
     </section>
@@ -172,7 +180,11 @@
       <div class="card glass">
         <h2 class="subhead" id="report-title">Report a problem</h2>
         <p>Tell us what happened, on which phone or watch, with which device, and the app version. Reports are GitHub
-          issues, and issues are public: don’t include passwords, emails or anything personal.</p>
+          issues, so you need a GitHub account (it’s free). Issues are public: don’t include passwords, emails or anything
+          personal.</p>
+        <p>Rather tell us privately? If your iPhone app came from TestFlight, open TestFlight, tap the app, then Send Beta
+          Feedback: only we and Apple see it. Add your email address there if you’d like an answer. On Android, open an
+          issue that says only that you’d like to write privately, with no details, and we’ll find a private way.</p>
         <p>Found a security problem, like a way into pairing or the passwords Handspan types? Don’t put it in an issue:
           <a href="https://github.com/saitokiku/liquid-control/security/policy">report it privately</a>.</p>
         <div class="actions">
@@ -184,20 +196,11 @@
 
   <footer class="site-footer wrap">
     <ul class="footer-links">
-      <li><a href="../">Home</a></li>
-      <li><a href="../get/">Get it</a></li>
-      <li><a href="../stick/">The Stick</a></li>
-      <li><a href="../bluetooth-mouse/">Trackpad</a></li>
-      <li><a href="../keyboard/">Keyboard</a></li>
-      <li><a href="../gamepad/">Controller</a></li>
-      <li><a href="../agents/">Coding agents</a></li>
-      <li><a href="../compare/">Compare</a></li>
       <li><a href="../privacy/">Privacy</a></li>
       <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
     </ul>
     <p>This site sets no cookies. It counts visits with Vercel Web Analytics.</p>
-    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them.</p>
-    <p>iPhone, iPad, Mac, MacBook Pro, Apple Watch, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, Google TV, Android TV, ChromeOS, Google Cast and Google Play are trademarks of Google LLC. PlayStation is a trademark of Sony Interactive Entertainment Inc., Xbox of Microsoft, and Nintendo Switch of Nintendo. Bluetooth is a trademark of Bluetooth SIG, Inc., and GitHub of GitHub, Inc. Chrome is a trademark of Google LLC, and Microsoft Edge of Microsoft. The other makers’ names on this site, such as ESP32-S3 and T-Dongle, are trademarks of their owners. Handspan isn’t affiliated with or endorsed by any of these companies.</p>
+    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them. That goes for every company named here. iPhone, iPad, Mac, MacBook Pro, Apple Watch, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, ChromeOS, Google Play and the other Google names here are trademarks of Google LLC. PlayStation is a trademark of Sony Interactive Entertainment Inc., Xbox of Microsoft, and Nintendo Switch of Nintendo. Bluetooth is a trademark of Bluetooth SIG, Inc., and GitHub of GitHub, Inc. Chrome is a trademark of Google LLC, and Microsoft Edge of Microsoft. The other makers’ names on this site, such as ESP32-S3 and T-Dongle, are trademarks of their owners.</p>
     <p>© 2026 Handspan</p>
   </footer>
 </body>
