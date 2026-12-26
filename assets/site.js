@@ -49,71 +49,12 @@
   button.addEventListener("click", () => open(!nav.classList.contains("open")));
   links.addEventListener("click", (e) => { if (e.target.closest("a")) open(false); });
   document.addEventListener("click", (e) => { if (!nav.contains(e.target)) open(false); });
-  // Tabbing on past the header closes it; a click elsewhere is the listener above.
   nav.addEventListener("focusout", (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) open(false); });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || !nav.classList.contains("open")) return;
     open(false);
     button.focus();
   });
-})();
-
-// The Stick's renders on the home page cycle only once this script starts them, with a button that pauses them
-// (site.css). Without it, the Connected screen shows, still, and the button stays hidden.
-(() => {
-  const renders = document.querySelector(".stick-renders");
-  const button = renders && renders.parentElement.querySelector(".stick-pause");
-  if (!renders || !button) return;
-  renders.classList.add("cycling");
-  button.addEventListener("click", () => {
-    const paused = renders.classList.toggle("paused");
-    button.textContent = paused ? "Play" : "Pause";
-  });
-  button.hidden = false;
-})();
-
-// The Stick page's hero floats the Stick and lets its light breathe only once this script starts it, with a button
-// that stops it (site.css). Without it, the Stick stands still and the button stays hidden.
-(() => {
-  const stage = document.querySelector(".hw-stage");
-  const button = stage && stage.querySelector(".hw-pause");
-  if (!stage || !button) return;
-  stage.classList.add("moving");
-  button.addEventListener("click", () => {
-    const paused = stage.classList.toggle("paused");
-    button.textContent = paused ? "Play" : "Pause";
-  });
-  button.hidden = false;
-})();
-
-// Interactive 3-game Blender studio switcher (.game-stage on / and /gamepad/).
-// Progressive enhancement: scene 0 renders cleanly with zero JS, and tabs switch scenes cleanly when JS loads.
-(() => {
-  for (const stage of document.querySelectorAll(".game-stage")) {
-    const imgs = [...stage.querySelectorAll(".game-frames img")];
-    const buttons = [...stage.querySelectorAll(".game-tabs button")];
-    const caption = stage.querySelector(".game-caption");
-    if (!imgs.length || !buttons.length) continue;
-
-    const select = (idx) => {
-      imgs.forEach((img, i) => img.classList.toggle("is-active", i === idx));
-      buttons.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === idx)));
-      if (caption && buttons[idx]?.dataset.caption) {
-        caption.textContent = buttons[idx].dataset.caption;
-      }
-    };
-
-    buttons.forEach((btn, i) => {
-      btn.addEventListener("click", () => select(i));
-      btn.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-        e.preventDefault();
-        const next = (i + (e.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length;
-        select(next);
-        buttons[next].focus();
-      });
-    });
-  }
 })();
 
 // Visit counts: Vercel Web Analytics, from this site's own address and without cookies (Privacy, "This website and

@@ -6,16 +6,17 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Handspan Stick: planned USB remote and infrared</title>
-  <meta name="description" content="A small USB stick in design for TVs that are off and computers without Bluetooth. Kickstarter planned June 8, 2027.">
+  <meta name="description" content="A small USB stick in ten colors with infrared and a small battery, planned for TVs that are off and computers that won’t pair.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://www.handspan.io/stick/">
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
-  <link rel="stylesheet" href="../assets/site.css?v=5875e06d">
+  <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/home.css">
-  <script src="../assets/site.js?v=0d764ef2" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script type="module" src="../motion/stick-pieces.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,48 +35,128 @@
   </header>
 
   <main id="main" class="wrap">
-    <div class="page-head">
-      <h1>For when the TV is off, or the computer won't pair</h1>
-      <p>A small USB stick in design for TVs that are off, startup typing, and computers without Bluetooth.</p>
+    <!-- 1. First view: headline, large Stick render, 7 round color buttons, FCC notice near top -->
+    <section class="stick-hero" aria-labelledby="stick-title">
+      <div class="stick-hero-head">
+        <h1 id="stick-title">For when the TV is off, or the computer won’t pair</h1>
+        <p>A small USB stick with built-in infrared, a small battery, and a screen for pairing codes.</p>
+      </div>
+
+      <div class="stick-stage-card">
+        <div class="stick-render-frame">
+          <img id="stick-hero-img" src="../assets/stick-berry.webp" width="1600" height="900" alt="Handspan Stick in Berry, rendered from our design files, showing pairing code 472 913 on its small screen">
+        </div>
+        <div class="stick-color-bar">
+          <div class="color-group" role="radiogroup" aria-label="Stick color" data-stick-colors>
+            <button type="button" class="color-swatch" role="radio" aria-checked="true" aria-label="Berry" tabindex="0" style="--swatch:#7B2948"></button>
+            <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Rust" tabindex="-1" style="--swatch:#B14F2B"></button>
+            <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Tangerine" tabindex="-1" style="--swatch:#EC7420"></button>
+            <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Marigold" tabindex="-1" style="--swatch:#F0AE1C"></button>
+            <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Stone" tabindex="-1" style="--swatch:#A8A49B"></button>
+            <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Mint" tabindex="-1" style="--swatch:#AEDCC4"></button>
+            <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Forest" tabindex="-1" style="--swatch:#23503E"></button>
+            <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Sky" tabindex="-1" style="--swatch:#4C8DE0"></button>
+            <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Slate" tabindex="-1" style="--swatch:#566371"></button>
+            <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Lilac" tabindex="-1" style="--swatch:#B8A2E6"></button>
+          </div>
+          <span class="color-name" id="stick-color-name" aria-live="polite">Berry</span>
+        </div>
+      </div>
+
+      <p class="stick-caption">Rendered from our design files. Not built yet, and the shape can still change.</p>
       <p class="fcc">This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>
-    </div>
+    </section>
 
-    <div class="draft-stack">
-      <section class="card glass" aria-labelledby="jobs-title">
-        <h2 id="jobs-title">Two jobs your phone cannot reach alone</h2>
-        <p>The free Handspan app handles most computers and smart TVs without extra hardware. The planned Stick covers the remaining two cases:</p>
-        <ul>
-          <li><strong>Computers that will not pair over Bluetooth.</strong> Acts as a plain USB keyboard, mouse, and game pad from power-on, with nothing installed on the computer.</li>
-          <li><strong>TVs that are fully off.</strong> Built-in infrared lights, a small battery, and a jack for a stick-on infrared cable are planned to wake off TVs.</li>
-        </ul>
-      </section>
+    <!-- 2. How it works: one TV people can switch on, two close looks -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="sec-head">
+        <h2 id="how-title">How it works</h2>
+      </div>
 
-      <section class="card glass" id="games" aria-labelledby="inside-title">
-        <h2 id="inside-title">Small screen, local link, and good to know</h2>
-        <p>Planned with a small colour screen for its six-digit pairing code and app QR code, memory for 16 paired phones, and an encrypted local Bluetooth link with no Wi-Fi.</p>
-        <ul>
-          <li>Carries no video input.</li>
-          <li>Cannot turn on a shut-down computer.</li>
-          <li>The small battery is planned for waking TVs by infrared, not powering a computer.</li>
-        </ul>
-      </section>
+      <article class="how-tv" data-how="ir">
+        <div class="how-tv-picture">
+          <img src="../assets/scene-tv-off.webp" width="1200" height="900" loading="lazy" alt="A TV on a stone wall in a dim room">
+          <img class="how-tv-on" src="../assets/scene-tv-on.webp" width="1200" height="900" loading="lazy" alt="">
+        </div>
+        <div class="how-tv-words">
+          <h3>Turn on a TV that is off</h3>
+          <p>Many TVs stop answering Wi&#8209;Fi and Bluetooth once they’re off. They still answer infrared, the light most remotes use. Press power on your phone, and four infrared lights in the Stick flash at once.</p>
+          <p>TV in a cabinet? The infrared cable plugs into the side of the Stick and puts the light where the TV can see it.</p>
+          <div class="how-foot">
+            <button type="button" class="how-power" aria-pressed="false" aria-label="TV power">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.6 6.8a8 8 0 1 0 10.8 0"/></svg>
+            </button>
+            <span class="how-status" aria-live="polite">Press power. The TV is off.</span>
+          </div>
+        </div>
+      </article>
 
-      <section class="card glass" id="list" aria-labelledby="list-title">
-        <h2 id="list-title">Planned for Kickstarter, June 8, 2027</h2>
-        <p>The Stick is planned and may never be made. Packs, prices and dates can change.</p>
-        <p>Kickstarter opens its own notify button on March 30, 2027.</p>
-        <p>Not CE-authorized or available in the EU.</p>
-      </section>
+      <div class="how-pair">
+        <article class="how-look" id="games">
+          <div class="how-look-picture"><img src="../assets/stick-plug.webp" width="1200" height="900" loading="lazy" alt="The Stick’s USB plug, close up"></div>
+          <h3>Control a computer that won’t pair</h3>
+          <p>Plug it in. The computer sees an ordinary USB keyboard, mouse, and game pad, with nothing to install. It works from the start&#8209;up screen on.</p>
+        </article>
+        <article class="how-look">
+          <div class="how-look-picture"><img src="../assets/stick-code.webp" width="1200" height="900" loading="lazy" alt="The Stick’s small screen showing the code 472 913"></div>
+          <h3>Pair by code</h3>
+          <p>The Stick shows six digits, and so does your phone. If they match, press the button on the Stick. After that they connect on their own.</p>
+        </article>
+      </div>
+    </section>
 
-      <section class="card glass" id="status" aria-labelledby="status-title">
-        <h2 id="status-title">Where it stands</h2>
-        <ul>
-          <li>Next steps are prototypes, battery and infrared bench measurements, and radio approvals.</li>
-          <li id="update">Firmware updates are planned over encrypted Bluetooth on USB power.</li>
-        </ul>
-        <p id="refunds">Ordered one already? You can cancel for a full refund any time before it ships: reply to your receipt.</p>
-      </section>
-    </div>
+    <!-- 3. The facts: 3 balanced clusters + what it doesn't do -->
+    <section class="section" id="facts" aria-labelledby="facts-title">
+      <div class="sec-head">
+        <h2 id="facts-title">The facts</h2>
+      </div>
+
+      <div class="facts-grid">
+        <div class="fact-cluster">
+          <h3>Size and plug</h3>
+          <ul>
+            <li><strong>About 56 × 18 × 12 mm</strong> without its plug.</li>
+            <li><strong>USB&#8209;C and USB&#8209;A</strong> fit computers and TVs alike.</li>
+            <li><strong>One button</strong> and a <strong>0.96 inch color screen</strong> that goes dark after 10 seconds.</li>
+          </ul>
+        </div>
+
+        <div class="fact-cluster">
+          <h3>Link</h3>
+          <ul>
+            <li><strong>Encrypted Bluetooth</strong> straight from your phone, with no Wi&#8209;Fi.</li>
+            <li><strong>Remembers 16 phones</strong> so everyone in the room can use it.</li>
+            <li><strong>107 pointer updates a second</strong> measured in our prototype.</li>
+          </ul>
+        </div>
+
+        <div class="fact-cluster">
+          <h3>Power</h3>
+          <ul>
+            <li><strong>Powered from USB</strong> whenever the port is on.</li>
+            <li><strong>Small battery</strong> kept only for waking a TV by infrared, about <strong>45 days</strong> planned.</li>
+            <li id="update"><strong>Firmware updates</strong> are planned over encrypted Bluetooth on USB power.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="facts-limits"><strong>What it doesn’t do:</strong> it carries no picture, and it can’t turn on a computer that is shut down.</p>
+    </section>
+
+    <!-- 4. When: dates, disclaimer, EU note, refund sentence -->
+    <section class="section" id="list" aria-labelledby="when-title">
+      <div class="when-card" id="status">
+        <div class="when-col">
+          <h2 id="when-title">Planned for Kickstarter, June 8, 2027</h2>
+          <p>Kickstarter opens its own notify button on March 30, 2027.</p>
+          <p>Not available in the EU yet.</p>
+        </div>
+        <div class="when-col">
+          <p class="when-key">The Stick is planned and may never be made. Packs, prices and dates can change.</p>
+          <p id="refunds">Ordered one already? You can cancel for a full refund any time before it ships: reply to your receipt.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer wrap">
@@ -89,6 +170,7 @@
     </ul>
     <p>This site sets no cookies. It counts visits with Vercel Web Analytics.</p>
     <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them. That goes for every company named here. iPhone, iPad, Mac, Apple Watch, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, ChromeOS, Google Play and the other Google names here are trademarks of Google LLC. Bluetooth is a trademark of Bluetooth SIG, Inc., and GitHub of GitHub, Inc.</p>
+    <p>Picture on the TV: NASA, ESA, CSA, STScI.</p>
     <p>© 2026 Handspan</p>
   </footer>
 </body>
