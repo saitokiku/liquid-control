@@ -1,7 +1,7 @@
 // Handspan Home & Get interactive module.
-// Powers the 4-mode live workbench (TV, Work PC Trackpad, Keys, Slides),
-// pressable sideways Game Pad, Home 10-color Stick switcher, OS-aware button ordering, and local SVG QR code.
-// Zero external requests.
+// Powers the 5-mode live workbench (TV, Work PC Trackpad, Glance, Keys, Slides),
+// the 6-domain Interactive Feature Explorer, dual-view Glance/Full-Screen toggle,
+// pressable sideways Game Pad, Home 10-color Stick switcher, OS-aware buttons, and local SVG QR code.
 
 import { createTimeline } from './timeline.js';
 
@@ -12,38 +12,20 @@ const isDark = () => darkMQ.matches;
 const PAUSE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/></svg>';
 const PLAY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.6c0-.6.65-.95 1.15-.65l8.1 5.4c.45.3.45 1 0 1.3l-8.1 5.4c-.5.3-1.15-.05-1.15-.65V2.6z"/></svg>';
 
-// Exact hotspot geometry (% of phone face) for top device bar across screens
 const BAR_SLOTS = {
-  tv: {
-    keys: { left: 4, width: 13 },
-    pc: { left: 17.5, width: 12.5 },
-    tv: { left: 44, width: 52 }
-  },
-  pc: {
-    keys: { left: 4, width: 13 },
-    pc: { left: 18, width: 49 },
-    tv: { left: 83, width: 13 }
-  },
-  keys: {
-    keys: { left: 4, width: 49 },
-    pc: { left: 56, width: 13 },
-    tv: { left: 83, width: 13 }
-  },
-  slides: {
-    keys: { left: 4, width: 49 },
-    pc: { left: 56, width: 13 },
-    tv: { left: 83, width: 13 }
-  }
+  tv: { keys: { left: 4, width: 13 }, pc: { left: 17.5, width: 12.5 }, tv: { left: 44, width: 52 } },
+  pc: { keys: { left: 4, width: 13 }, pc: { left: 18, width: 49 }, tv: { left: 83, width: 13 } },
+  glance: { keys: { left: 4, width: 52 }, pc: { left: 68, width: 13 }, tv: { left: 83, width: 13 } },
+  keys: { keys: { left: 4, width: 49 }, pc: { left: 56, width: 13 }, tv: { left: 83, width: 13 } },
+  slides: { keys: { left: 4, width: 49 }, pc: { left: 56, width: 13 }, tv: { left: 83, width: 13 } }
 };
 
-// Clickable phone keyboard coordinates (% of s-composer-tv-{light,dark}.webp face)
 const KB_ROWS = [
   { top: 68.5, h: 5.5, keys: ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'], left: 1.5, step: 9.7, w: 8.8 },
   { top: 75.0, h: 5.5, keys: ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'], left: 6.2, step: 9.7, w: 8.8 },
   { top: 81.3, h: 5.5, keys: ['z', 'x', 'c', 'v', 'b', 'n', 'm'], left: 15.8, step: 9.7, w: 8.8 }
 ];
 
-// Measured button hotspots (% of s-keys-everyday-{light,dark}.webp)
 const KEYS_BUTTONS = [
   { id: 'copy', label: 'Copy', left: 7, top: 35.8, w: 27, h: 6.2 },
   { id: 'paste', label: 'Paste', left: 36.5, top: 35.8, w: 27, h: 6.2 },
@@ -59,7 +41,6 @@ const KEYS_BUTTONS = [
   { id: 'ctrlc', label: 'Control C', left: 66, top: 59.1, w: 27, h: 6.2 }
 ];
 
-// Measured button hotspots (% of s-slides-{light,dark}.webp)
 const SLIDES_BUTTONS = [
   { id: 'start', label: 'Start show', left: 6, top: 14.5, w: 34, h: 5.4 },
   { id: 'timer', label: 'Reset timer', left: 45, top: 14.5, w: 13, h: 5.4 },
@@ -119,7 +100,168 @@ const PAD_DESCRIPTIONS = {
   racing: 'Racing pad: tilt steering with wide gas and brake paddles.',
   retro: 'Retro pad: crisp D-pad and classic face buttons with extra room around every press.',
   arcade: 'Arcade pad: large stick and six-button layout.',
+  motion: 'Motion pad: aim by moving your phone, with a smooth edge slider trigger.',
   keyboard: 'Keyboard pad: sends arrow and letter keys over Bluetooth for Mac and iPad.'
+};
+
+// Interactive 6-domain Feature Explorer data (all real unretouched captures)
+const EXPLORER_DOMAINS = {
+  input: {
+    platforms: ['iPhone', 'Android', 'Mac', 'Windows', 'Linux', 'Tablets'],
+    transport: 'Direct Bluetooth with zero software installed. Optional helper adds universal Unicode typing.',
+    views: [
+      {
+        label: 'Device switcher',
+        frame: 'portrait',
+        light: 'assets/s-menu-light.webp',
+        dark: 'assets/s-menu-dark.webp',
+        alt: 'Handspan device menu listing Mac, Work PC, iPad, and Living Room TV',
+        caption: 'Tap any device at the top bar to move your trackpad, keyboard, and voice over to it.'
+      },
+      {
+        label: 'Saved logins',
+        frame: 'portrait',
+        light: 'assets/s-password-pc-light.webp',
+        dark: 'assets/s-password-pc-dark.webp',
+        alt: 'Handspan password sheet typing saved logins straight to Work PC',
+        caption: 'Type saved logins from AutoFill directly as key presses into a computer, never stored and never sent to TVs.'
+      },
+      {
+        label: 'Slides remote',
+        frame: 'portrait',
+        light: 'assets/s-slides-light.webp',
+        dark: 'assets/s-slides-dark.webp',
+        alt: 'Handspan Slides remote with Start show, timer, touch pad, Previous, Black screen, and Next',
+        caption: 'Tap anywhere on the pad for the next slide, hold to shine a pointer, or black out the room screen.'
+      }
+    ]
+  },
+  keys: {
+    platforms: ['iPhone', 'Android', 'Apple Watch', 'Mac', 'Windows', 'Linux'],
+    transport: 'Works over Bluetooth, desktop helper, or Stick. Live SSH terminal runs over your own local network.',
+    views: [
+      {
+        label: 'Coding agents',
+        frame: 'portrait',
+        light: 'assets/s-keys-agent-light.webp',
+        dark: 'assets/s-keys-agent-dark.webp',
+        alt: 'Handspan coding agent key pad with 1, 2, 3, Control C, Mode, Send, Yes, Stop, and Approve',
+        caption: 'Big hold-to-press keys built for coding agents: Approve, Stop, Yes, Send, Mode, Control C, and 1 2 3.'
+      },
+      {
+        label: 'Everyday keys',
+        frame: 'portrait',
+        light: 'assets/s-keys-everyday-light.webp',
+        dark: 'assets/s-keys-everyday-dark.webp',
+        alt: 'Handspan Everyday shortcut keys with Copy, Paste, Cut, Undo, Redo, Save, Find, and agent row',
+        caption: 'Eleven ready sets including Everyday, Browse, Media, Slides, Mac, Windows, and Numbers.'
+      },
+      {
+        label: 'Customize keys',
+        frame: 'portrait',
+        light: 'assets/s-keys-customize-light.webp',
+        dark: 'assets/s-keys-customize-dark.webp',
+        alt: 'Handspan Customize key set sheet to add keys, change key size, and reorder shortcuts',
+        caption: 'Build your own key sets that type text, press combos, or open apps and websites, and share them as files.'
+      }
+    ]
+  },
+  screen: {
+    platforms: ['iPhone', 'Android', 'Mac', 'Windows', 'Linux'],
+    transport: 'Encrypted local Wi-Fi through the optional Mac, Windows, or Linux helper. Nothing leaves your network.',
+    views: [
+      {
+        label: 'Glance',
+        frame: 'portrait',
+        light: 'assets/s-glance-light.webp',
+        dark: 'assets/s-glance-light.webp',
+        alt: 'Glance live magnified view inside the Handspan trackpad showing a Reply button under the pointer',
+        caption: 'Glance shows the live area right around your pointer on the trackpad so small buttons are easy to hit.'
+      },
+      {
+        label: 'Full screen',
+        frame: 'landscape',
+        light: 'assets/s-see-screen.webp',
+        dark: 'assets/s-see-screen.webp',
+        alt: 'Full computer screen viewed inside Handspan on iPhone with Close, Type, voice, Keys, and Touch controls',
+        caption: 'Turn sideways to see the whole screen, touch, pinch to zoom, type, copy files, or sign documents.'
+      }
+    ]
+  },
+  rooms: {
+    platforms: ['iPhone', 'Android', 'Apple Watch', 'Home Wi-Fi'],
+    transport: 'Finds TVs, speakers, and projectors directly on your home Wi-Fi with zero cloud accounts.',
+    views: [
+      {
+        label: 'Swipe pad',
+        frame: 'portrait',
+        light: 'assets/s-tv-light.webp',
+        dark: 'assets/s-tv-dark.webp',
+        alt: 'Handspan TV remote with swipe pad, power, input, search, mute, volume, voice, Back, and Home',
+        caption: 'Swipe pad with power, input, search, and mute pinned in the corners, plus full keyboard and voice search.'
+      },
+      {
+        label: 'Arrow buttons',
+        frame: 'portrait',
+        light: 'assets/s-tv-buttons-light.webp',
+        dark: 'assets/s-tv-buttons-dark.webp',
+        alt: 'Handspan TV remote switched to classic directional arrow buttons and OK center button',
+        caption: 'Prefer classic clicks? Switch the TV pad to tactile directional arrow buttons with one tap.'
+      },
+      {
+        label: 'Living room',
+        frame: 'scene',
+        light: 'assets/scene-tv-on.webp',
+        dark: 'assets/scene-tv-on.webp',
+        alt: 'A living room television showing the Carina Nebula',
+        caption: 'Works with Google TV, Android TV, LG, Samsung, Roku, Sonos, Google speakers, and Wi-Fi projectors.'
+      }
+    ]
+  },
+  games: {
+    platforms: ['iPhone', 'Android', 'Windows', 'Linux', 'Mac', 'Stick'],
+    transport: 'Pairs to Windows and Linux PCs as a Bluetooth controller with nothing installed, or via Stick.',
+    views: [
+      {
+        label: 'Six pad cards',
+        frame: 'portrait',
+        light: 'assets/s-controller-card-light.webp',
+        dark: 'assets/s-controller-card-dark.webp',
+        alt: 'Handspan Controller layout picker showing Standard, Racing, Retro, Arcade, Motion, and Keyboard pads',
+        caption: 'Pick from six visual layouts: Standard, Racing, Retro, Arcade, Motion, and Keyboard, then drag or resize any control.'
+      },
+      {
+        label: 'Real controller',
+        frame: 'portrait',
+        light: 'assets/s-pass-through-dark.webp',
+        dark: 'assets/s-pass-through-dark.webp',
+        alt: 'Handspan hardware game controller passthrough screen showing live sticks and buttons',
+        caption: 'Connect or clip on a physical game controller and pass its sticks and buttons straight through Handspan.'
+      }
+    ]
+  },
+  watch: {
+    platforms: ['iPhone', 'Apple Watch', 'Android', 'Home Assistant'],
+    transport: 'Works from your wrist, Lock Screen, Control Center, Siri, and local Home Assistant.',
+    views: [
+      {
+        label: 'Add any device',
+        frame: 'portrait',
+        light: 'assets/s-add-light.webp',
+        dark: 'assets/s-add-dark.webp',
+        alt: 'Handspan Add a device sheet listing Mac, Windows PC, Linux, iPad, Android tablet, Smart TV, and Apple TV',
+        caption: 'Add computers, tablets, TVs, speakers, projectors, and smart home rooms in one clean guided flow.'
+      },
+      {
+        label: 'Quick switch',
+        frame: 'portrait',
+        light: 'assets/s-menu-light.webp',
+        dark: 'assets/s-menu-dark.webp',
+        alt: 'Handspan device menu showing synced devices across phone and Apple Watch',
+        caption: 'Devices sync straight to your Apple Watch and widgets, so volume, playback, Talk, and keys stay one tap away.'
+      }
+    ]
+  }
 };
 
 function initTryWorkbench(root) {
@@ -155,6 +297,11 @@ function initTryWorkbench(root) {
   const lightboxTitle = lightbox.querySelector('.try-lightbox-title');
   const lightboxSub = lightbox.querySelector('.try-lightbox-sub');
   const lightboxClose = lightbox.querySelector('[data-pc-close]');
+
+  // Glance refs
+  const glanceLoupe = root.querySelector('[data-glance-loupe]');
+  const glanceReply = root.querySelector('[data-glance-reply]');
+  const glanceStatus = root.querySelector('[data-glance-status]');
 
   // Living Room TV refs
   const tvSearchBox = root.querySelector('.try-tv-search');
@@ -193,9 +340,9 @@ function initTryWorkbench(root) {
   let tvPlaying = null;
   let pcOpenId = null;
   let ptrX = 0.54;
-  let ptrY = 0.48;
+  let ptrY = 0.54;
+  let glanceReplied = false;
 
-  // Keys state
   const baseLines = ['Handspan beta notes', 'Ship free beta to testers', 'Verify Bluetooth and TV Wi-Fi'];
   let docHistory = [[...baseLines]];
   let docHistIdx = 0;
@@ -205,7 +352,6 @@ function initTryWorkbench(root) {
   let docFind = false;
   let keysFocus = 'doc';
 
-  // Slides state
   let slideIdx = 0;
   let slideBlack = false;
   let slideSeconds = 0;
@@ -214,7 +360,6 @@ function initTryWorkbench(root) {
 
   let userEngaged = false;
   let demoRunning = false;
-  let demoDone = false;
   let demoTl = null;
 
   function coachForMode() {
@@ -225,6 +370,7 @@ function initTryWorkbench(root) {
         : 'Drag the swipe pad to pick a scene, or tap Type to search.';
     }
     if (mode === 'pc') return 'Drag on the phone trackpad to move the pointer, then tap to open a photo.';
+    if (mode === 'glance') return 'Drag on the Glance trackpad to pan the magnified window around your pointer.';
     if (mode === 'keys') return 'Tap Copy, Save, Undo, or Approve right on the phone.';
     return 'Tap Next or the pad to advance slides. Press and hold the pad to point.';
   }
@@ -237,6 +383,7 @@ function initTryWorkbench(root) {
     const theme = isDark() ? 'dark' : 'light';
     if (mode === 'tv') return tvKeyboard ? `assets/s-composer-tv-${theme}.webp` : `assets/s-tv-${theme}.webp`;
     if (mode === 'pc') return `assets/s-pc-${theme}.webp`;
+    if (mode === 'glance') return 'assets/s-glance-light.webp';
     if (mode === 'keys') return `assets/s-keys-everyday-${theme}.webp`;
     return `assets/s-slides-${theme}.webp`;
   }
@@ -247,7 +394,7 @@ function initTryWorkbench(root) {
       const btn = devBtns[key];
       btn.style.left = `${slots[key].left}%`;
       btn.style.width = `${slots[key].width}%`;
-      btn.setAttribute('aria-pressed', String(mode === key || (mode === 'slides' && key === 'keys')));
+      btn.setAttribute('aria-pressed', String(mode === key || ((mode === 'slides' || mode === 'glance') && key === 'keys')));
     }
     const isTvKb = mode === 'tv' && tvKeyboard;
     kbLayer.classList.toggle('is-open', isTvKb);
@@ -256,7 +403,7 @@ function initTryWorkbench(root) {
 
     padZone.hidden = isTvKb || mode === 'keys';
     padZone.classList.toggle('is-slides', mode === 'slides');
-    clickBtn.hidden = mode !== 'pc';
+    clickBtn.hidden = mode !== 'pc' && mode !== 'glance';
     typeBtn.hidden = mode !== 'tv' || isTvKb;
     searchBtn.hidden = mode !== 'tv' || isTvKb;
     for (const t of tabBtns) t.hidden = mode === 'tv';
@@ -283,42 +430,62 @@ function initTryWorkbench(root) {
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-selected', String(active));
     }
-    pointerEl.hidden = mode !== 'pc';
+    pointerEl.hidden = mode !== 'pc' && mode !== 'glance';
     if (mode !== 'slides') laserEl.classList.remove('is-on');
     syncHotspots();
     renderPointer();
   }
 
-  function getPcTargets() {
-    if (pcOpenId) return [{ el: lightboxClose, act: () => closePcPhoto() }];
-    return pcCards.map((el) => ({ el, act: () => openPcPhoto(el.dataset.photo) }));
+  function getPointerTargets() {
+    if (mode === 'pc') {
+      if (pcOpenId) return [{ el: lightboxClose, act: () => closePcPhoto() }];
+      return pcCards.map((el) => ({ el, act: () => openPcPhoto(el.dataset.photo) }));
+    }
+    if (mode === 'glance') {
+      return [{ el: glanceReply, act: () => triggerGlanceReply() }];
+    }
+    return [];
   }
 
   function findTargetAtPointer() {
-    if (mode !== 'pc') return null;
+    if (mode !== 'pc' && mode !== 'glance') return null;
     const vr = viewport.getBoundingClientRect();
     if (!vr.width || !vr.height) return null;
     const px = vr.left + ptrX * vr.width;
     const py = vr.top + ptrY * vr.height;
-    for (const t of getPcTargets()) {
+    for (const t of getPointerTargets()) {
       const r = t.el.getBoundingClientRect();
-      if (px >= r.left - 6 && px <= r.right + 6 && py >= r.top - 6 && py <= r.bottom + 6) return t;
+      if (px >= r.left - 8 && px <= r.right + 8 && py >= r.top - 8 && py <= r.bottom + 8) return t;
     }
     return null;
   }
 
   function renderPointer() {
-    if (mode !== 'pc') return;
+    if (mode !== 'pc' && mode !== 'glance') return;
     pointerEl.style.left = `${(ptrX * 100).toFixed(2)}%`;
     pointerEl.style.top = `${(ptrY * 100).toFixed(2)}%`;
+    if (mode === 'glance' && glanceLoupe) {
+      const lx = Math.max(20, Math.min(80, ptrX * 100));
+      const ly = Math.max(26, Math.min(76, ptrY * 100));
+      glanceLoupe.style.left = `${lx.toFixed(1)}%`;
+      glanceLoupe.style.top = `${ly.toFixed(1)}%`;
+    }
     const hit = findTargetAtPointer();
-    for (const el of [...pcCards, lightboxClose]) {
+    for (const el of [...pcCards, lightboxClose, glanceReply]) {
       el.classList.toggle('is-hover', !!(hit && hit.el === el));
     }
   }
 
+  function triggerGlanceReply() {
+    glanceReplied = !glanceReplied;
+    glanceReply.textContent = glanceReplied ? 'Reply opened' : 'Reply';
+    glanceStatus.textContent = glanceReplied
+      ? 'Tapped Reply right through Glance on your trackpad.'
+      : 'Drag on the phone trackpad to move the Glance window, or tap Reply.';
+  }
+
   function popRipple() {
-    if (mode !== 'pc') return;
+    if (mode !== 'pc' && mode !== 'glance') return;
     rippleEl.style.left = `${(ptrX * 100).toFixed(2)}%`;
     rippleEl.style.top = `${(ptrY * 100).toFixed(2)}%`;
     rippleEl.classList.remove('is-pop');
@@ -531,6 +698,9 @@ function initTryWorkbench(root) {
     mode = next;
     if (next === 'tv') {
       tvPlaying = null;
+    } else if (next === 'glance') {
+      ptrX = 0.56;
+      ptrY = 0.65;
     } else if (next === 'slides' && !slideRunning && fromUser) {
       startSlideTimer();
     }
@@ -565,10 +735,13 @@ function initTryWorkbench(root) {
       if (hit) hit.act();
       else if (pcOpenId) closePcPhoto();
       else openPcPhoto('nebula');
+    } else if (mode === 'glance') {
+      const hit = findTargetAtPointer();
+      if (hit) hit.act();
+      else triggerGlanceReply();
     } else if (mode === 'tv') {
-      if (tvPlaying) {
-        tvPlaying = null;
-      } else {
+      if (tvPlaying) tvPlaying = null;
+      else {
         const matches = matchingTvIndices();
         if (matches.length) tvPlaying = TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]];
       }
@@ -582,14 +755,12 @@ function initTryWorkbench(root) {
     if (demoRunning && demoTl) {
       demoTl.pause();
       demoRunning = false;
-      demoDone = true;
       touchDot.style.opacity = '0';
       syncPlayBtn();
     }
     userEngaged = true;
   }
 
-  // Build phone keyboard overlay
   function buildPhoneKeyboard() {
     const frag = document.createDocumentFragment();
     for (const row of KB_ROWS) {
@@ -629,14 +800,12 @@ function initTryWorkbench(root) {
   }
   buildPhoneKeyboard();
 
-  // Build Keys hotspots overlay
   function buildKeysOverlay() {
     const frag = document.createDocumentFragment();
     for (const k of KEYS_BUTTONS) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'try-hot-btn';
-      b.dataset.keyId = k.id;
       b.style.left = `${k.left}%`;
       b.style.top = `${k.top}%`;
       b.style.width = `${k.w}%`;
@@ -654,7 +823,6 @@ function initTryWorkbench(root) {
   }
   buildKeysOverlay();
 
-  // Build Slides hotspots overlay
   function buildSlidesOverlay() {
     const frag = document.createDocumentFragment();
     for (const s of SLIDES_BUTTONS) {
@@ -678,29 +846,10 @@ function initTryWorkbench(root) {
   }
   buildSlidesOverlay();
 
-  // Mode buttons & phone top/bottom tabs
-  modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      takeControl();
-      setMode(btn.dataset.mode, true);
-    });
-  });
+  modeBtns.forEach((btn) => btn.addEventListener('click', () => { takeControl(); setMode(btn.dataset.mode, true); }));
+  for (const key of ['keys', 'pc', 'tv']) devBtns[key].addEventListener('click', () => { takeControl(); setMode(key, true); });
+  tabBtns.forEach((btn) => btn.addEventListener('click', () => { takeControl(); setMode(btn.dataset.tryTab, true); }));
 
-  for (const key of ['keys', 'pc', 'tv']) {
-    devBtns[key].addEventListener('click', () => {
-      takeControl();
-      setMode(key, true);
-    });
-  }
-
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      takeControl();
-      setMode(btn.dataset.tryTab, true);
-    });
-  });
-
-  // Pad drag, tap, and slides hold-to-point
   let dragId = null;
   let lastX = 0;
   let lastY = 0;
@@ -787,8 +936,8 @@ function initTryWorkbench(root) {
     const zr = padZone.getBoundingClientRect();
     const scaleX = zr.width ? 1.35 / zr.width : 0.005;
     const scaleY = zr.height ? 1.25 / zr.height : 0.004;
-    ptrX = Math.max(0.03, Math.min(0.95, ptrX + dx * scaleX));
-    ptrY = Math.max(0.04, Math.min(0.94, ptrY + dy * scaleY));
+    ptrX = Math.max(0.05, Math.min(0.94, ptrX + dx * scaleX));
+    ptrY = Math.max(0.12, Math.min(0.92, ptrY + dy * scaleY));
     renderPointer();
   });
 
@@ -828,10 +977,10 @@ function initTryWorkbench(root) {
       return;
     }
     const step = 0.07;
-    if (e.key === 'ArrowLeft') ptrX = Math.max(0.04, ptrX - step);
+    if (e.key === 'ArrowLeft') ptrX = Math.max(0.05, ptrX - step);
     if (e.key === 'ArrowRight') ptrX = Math.min(0.94, ptrX + step);
-    if (e.key === 'ArrowUp') ptrY = Math.max(0.05, ptrY - step);
-    if (e.key === 'ArrowDown') ptrY = Math.min(0.93, ptrY + step);
+    if (e.key === 'ArrowUp') ptrY = Math.max(0.12, ptrY - step);
+    if (e.key === 'ArrowDown') ptrY = Math.min(0.92, ptrY + step);
     renderPointer();
   });
 
@@ -842,11 +991,11 @@ function initTryWorkbench(root) {
 
   pcCards.forEach((c) => c.addEventListener('click', () => { takeControl(); openPcPhoto(c.dataset.photo); }));
   lightboxClose.addEventListener('click', () => { takeControl(); closePcPhoto(); });
+  glanceReply.addEventListener('click', () => { takeControl(); triggerGlanceReply(); });
   tvTiles.forEach((t, i) => t.addEventListener('click', () => { takeControl(); tvSelectedIdx = i; tvPlaying = TV_ITEMS[i]; syncTvView(); }));
   tvNowBack.addEventListener('click', () => { takeControl(); tvPlaying = null; syncTvView(); });
   tvSearchBox.addEventListener('click', () => { takeControl(); tvKeyboard = true; syncViews(); syncTvView(); updateCoach(); });
 
-  // Visitor's own keyboard types straight into TV search whenever TV mode is active
   document.addEventListener('keydown', (e) => {
     if (mode !== 'tv') return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -861,7 +1010,6 @@ function initTryWorkbench(root) {
     }
   });
 
-  // One-shot guided preview (TV typing -> Work PC trackpad -> Keys Approve)
   const WORD = 'mountain';
   function syncPlayBtn() {
     playBtn.innerHTML = demoRunning
@@ -872,14 +1020,15 @@ function initTryWorkbench(root) {
   function runOneShotDemo() {
     if (demoTl) demoTl.pause();
     demoRunning = true;
-    demoDone = false;
     mode = 'tv';
     tvKeyboard = true;
     tvPlaying = null;
     tvQuery = '';
     pcOpenId = null;
-    ptrX = 0.68;
-    ptrY = 0.64;
+    glanceReplied = false;
+    glanceReply.textContent = 'Reply';
+    ptrX = 0.66;
+    ptrY = 0.42;
     agentPill.textContent = 'Waiting';
     agentPill.className = 'try-agent-pill';
     agentMsg.textContent = 'Ready to run 43 checks. Tap Approve or Stop on the phone.';
@@ -912,70 +1061,50 @@ function initTryWorkbench(root) {
           const idx = Math.floor((t - 250) / 240);
           const count = Math.max(0, Math.min(WORD.length, idx + 1));
           const want = WORD.slice(0, count);
-          if (tvQuery !== want) {
-            tvQuery = want;
-            syncTvView();
-          }
+          if (tvQuery !== want) { tvQuery = want; syncTvView(); }
           const pt = keyPts[Math.min(keyPts.length - 1, Math.max(0, idx))];
           setTouch(pt[0], pt[1], t > 200 && t < 2250 ? 1 : 0);
-        } else if (t < 3050) {
-          const u = (t - 2450) / 600;
-          setTouch(0.70 + (0.24 - 0.70) * u, 0.80 + (0.105 - 0.80) * u, 1);
         } else if (t < 4750) {
-          const u = Math.min(1, (t - 3150) / 1350);
+          const u = Math.min(1, (t - 2750) / 1450);
           const e = u < 0.5 ? 2 * u * u : 1 - ((-2 * u + 2) ** 2) / 2;
-          ptrX = 0.68 + (0.31 - 0.68) * e;
-          ptrY = 0.64 + (0.48 - 0.64) * e;
+          ptrX = 0.66 + (0.50 - 0.66) * e;
+          ptrY = 0.42 + (0.68 - 0.42) * e;
           renderPointer();
-          setTouch(0.62 - 0.24 * e, 0.52 - 0.14 * e, t > 3150 ? 1 : 0);
-        } else if (t < 5550) {
-          setTouch(0.38, 0.38, t < 5100 ? 1 : 0);
-        } else if (t < 6150) {
-          const u = (t - 5550) / 600;
-          setTouch(0.38 + (0.50 - 0.38) * u, 0.38 + (0.768 - 0.38) * u, 1);
+          setTouch(0.58 - 0.14 * e, 0.36 + 0.12 * e, t > 2750 && t < 4450 ? 1 : 0);
         } else if (t < 7000) {
-          setTouch(0.20, 0.62, t > 6350 && t < 6850 ? 1 : 0);
+          setTouch(0.20, 0.62, t > 5850 && t < 6450 ? 1 : 0);
         } else {
           touchDot.style.opacity = '0';
         }
       },
       onComplete: () => {
         demoRunning = false;
-        demoDone = true;
         touchDot.style.opacity = '0';
         mode = 'tv';
         tvKeyboard = true;
         tvQuery = 'mountain';
-        pcOpenId = null;
-        closePcPhoto();
         syncViews();
         syncTvView();
         syncPlayBtn();
-        coachEl.textContent = 'Your turn. Type a TV search, or pick Trackpad, Keys, or Slides.';
+        coachEl.textContent = 'Your turn. Type a TV search, or try Trackpad, Glance, Keys, or Slides.';
       }
     });
 
     demoTl
-      .call(() => { mode = 'pc'; syncViews(); }, 3050)
-      .call(() => { popRipple(); openPcPhoto('nebula'); }, 4750)
-      .call(() => { mode = 'keys'; syncViews(); renderKeysDoc(); }, 6150)
-      .call(() => { triggerKeyAction('approve'); }, 6550)
-      .add({}, { duration: 1 }, 7500);
+      .call(() => { mode = 'glance'; syncViews(); }, 2700)
+      .call(() => { popRipple(); triggerGlanceReply(); }, 4350)
+      .call(() => { mode = 'keys'; syncViews(); renderKeysDoc(); }, 5500)
+      .call(() => { triggerKeyAction('approve'); }, 6050)
+      .add({}, { duration: 1 }, 7400);
 
     demoTl.play();
   }
 
   playBtn.addEventListener('click', () => {
-    if (demoRunning) {
-      takeControl();
-      updateCoach();
-    } else {
-      userEngaged = false;
-      runOneShotDemo();
-    }
+    if (demoRunning) { takeControl(); updateCoach(); }
+    else { userEngaged = false; runOneShotDemo(); }
   });
 
-  // Start once when visible (never under reduced motion)
   let startedOnScroll = false;
   if (!reduceMQ.matches) {
     const io = new IntersectionObserver((entries) => {
@@ -995,7 +1124,6 @@ function initTryWorkbench(root) {
 
   darkMQ.addEventListener('change', () => { screenImg.src = phoneAssetFor(); });
 
-  // Clean initial state (also used verbatim when reduced motion is on)
   syncViews();
   syncTvView();
   renderKeysDoc();
@@ -1003,15 +1131,112 @@ function initTryWorkbench(root) {
   syncPlayBtn();
   updateCoach();
 
-  // Optional mode inspection hook for local screenshots (?mode=keys|slides|pc|tv)
   const reqMode = new URLSearchParams(location.search).get('mode');
-  if (reqMode && ['tv', 'pc', 'keys', 'slides'].includes(reqMode)) {
+  if (reqMode && ['tv', 'pc', 'glance', 'keys', 'slides'].includes(reqMode)) {
     takeControl();
     setMode(reqMode, true);
   }
 }
 
-// Pressable sideways Game Pad + 5-layout switcher
+// 6-Domain Interactive Feature Explorer
+function initFeatureExplorer(root) {
+  const tabs = [...root.querySelectorAll('.exp-tab')];
+  const subPills = root.querySelector('[data-exp-subpills]');
+  const platformsEl = root.querySelector('[data-exp-platforms]');
+  const frameEl = root.querySelector('[data-exp-frame]');
+  const imgEl = root.querySelector('[data-exp-img]');
+  const captionEl = root.querySelector('[data-exp-caption]');
+  const transportEl = root.querySelector('[data-exp-transport]');
+  if (!tabs.length || !imgEl) return;
+
+  let curKey = 'input';
+  let curViewIdx = 0;
+
+  function renderView() {
+    const domain = EXPLORER_DOMAINS[curKey] || EXPLORER_DOMAINS.input;
+    const view = domain.views[curViewIdx] || domain.views[0];
+    frameEl.dataset.expFrame = view.frame;
+    imgEl.src = isDark() ? view.dark : view.light;
+    imgEl.alt = view.alt;
+    captionEl.textContent = view.caption;
+    transportEl.textContent = domain.transport;
+
+    for (const btn of subPills.querySelectorAll('.exp-sub-btn')) {
+      const active = Number(btn.dataset.idx) === curViewIdx;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    }
+  }
+
+  function selectDomain(key) {
+    curKey = key;
+    curViewIdx = 0;
+    const domain = EXPLORER_DOMAINS[key] || EXPLORER_DOMAINS.input;
+
+    tabs.forEach((t) => {
+      const on = t.dataset.exp === key;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+
+    subPills.innerHTML = '';
+    domain.views.forEach((v, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'exp-sub-btn';
+      b.dataset.idx = String(i);
+      b.textContent = v.label;
+      b.addEventListener('click', () => {
+        curViewIdx = i;
+        renderView();
+      });
+      subPills.appendChild(b);
+    });
+
+    platformsEl.innerHTML = '';
+    for (const p of domain.platforms) {
+      const span = document.createElement('span');
+      span.className = 'exp-plat-tag';
+      span.textContent = p;
+      platformsEl.appendChild(span);
+    }
+
+    renderView();
+  }
+
+  tabs.forEach((t) => {
+    t.addEventListener('click', () => selectDomain(t.dataset.exp));
+  });
+
+  darkMQ.addEventListener('change', renderView);
+  selectDomain('input');
+
+  const reqExp = new URLSearchParams(location.search).get('exp');
+  if (reqExp && EXPLORER_DOMAINS[reqExp]) selectDomain(reqExp);
+}
+
+// Glance vs Full Screen showcase toggle
+function initScreenToggle(root) {
+  const pills = [...root.querySelectorAll('[data-scr]')];
+  const panels = [...root.querySelectorAll('[data-scr-panel]')];
+  if (!pills.length) return;
+
+  function show(id) {
+    pills.forEach((p) => {
+      const on = p.dataset.scr === id;
+      p.classList.toggle('is-active', on);
+      p.setAttribute('aria-selected', String(on));
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.scrPanel !== id;
+    });
+  }
+
+  pills.forEach((p) => p.addEventListener('click', () => show(p.dataset.scr)));
+  show('glance');
+}
+
+// Pressable sideways Game Pad + 6-layout switcher
 function initGamePad(root) {
   const layer = root.querySelector('.pad-hotspots');
   const readout = root.querySelector('[data-pad-readout]');
@@ -1198,6 +1423,10 @@ function initPageHelpers() {
 
 const workbench = document.querySelector('[data-try-workbench]');
 if (workbench) initTryWorkbench(workbench);
+const explorer = document.querySelector('[data-feature-explorer]');
+if (explorer) initFeatureExplorer(explorer);
+const screenToggle = document.querySelector('[data-screen-toggle]');
+if (screenToggle) initScreenToggle(screenToggle);
 const gamePad = document.querySelector('[data-game-pad]');
 if (gamePad) initGamePad(gamePad);
 const homeStick = document.querySelector('[data-home-stick]');
