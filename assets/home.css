@@ -1529,7 +1529,7 @@
   .stick-showcase { background: var(--surface); }
 }
 
-.stick-home-stage {
+.stick-showcase .stick-home-stage {
   margin-top: 0;
   border-radius: 0;
   box-shadow: none;
