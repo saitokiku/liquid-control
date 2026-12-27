@@ -1026,7 +1026,7 @@ function initTryWorkbench(root) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const ae = document.activeElement;
     if (ae && ae !== document.body && ae !== document.documentElement) {
-      if (ae.matches('a, button, input, textarea, select, summary, [contenteditable], [role="tab"], [role="button"], [role="radio"], [role="link"]')) return;
+      if (ae.matches('a, button, input, textarea, select, summary, [contenteditable], [role="tab"], [role="button"], [role="radio"], [role="link"], [role="application"]')) return;
       if (!root.contains(ae)) return;
     }
     if (e.key === ' ' && (!ae || !root.contains(ae))) return;
