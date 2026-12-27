@@ -1,0 +1,19 @@
+{
+  "version": "0.4",
+  "tag": "stick-v0.4",
+  "built": "2026-12-26",
+  "until": null,
+  "nvs": [36864, 61440],
+  "boards": {
+    "geek": {
+      "file": "0.4/handspan-stick-geek-0.4.bin",
+      "size": 713984,
+      "sha256": "15d346817983bd239b7f7f1ad12a1a9cde92c1e51827b1b35b1c00bf645b0e61"
+    },
+    "tdongle": {
+      "file": "0.4/handspan-stick-tdongle-0.4.bin",
+      "size": 714240,
+      "sha256": "f663d29b1f4d7f54f566b0d6b39e3d12b5b0645ba74eef00e7efbc8fc65ffd67"
+    }
+  }
+}

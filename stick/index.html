@@ -3,19 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Handspan Stick: planned USB remote and infrared</title>
-  <meta name="description" content="A small USB stick in ten colors with infrared and a small battery, planned for TVs that are off and computers that won’t pair.">
+  <meta name="description" content="A small USB stick in ten colors with infrared and a small battery, planned for TVs that are off and computers without Bluetooth.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Handspan">
+  <meta property="og:title" content="Handspan Stick: for the TV that’s off and the PC that won’t pair">
+  <meta property="og:description" content="A small USB stick in ten colors with infrared and a small battery, planned for TVs that are off and computers without Bluetooth.">
+  <meta property="og:url" content="https://www.handspan.io/stick/">
+  <meta property="og:image" content="https://www.handspan.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Handspan on iPhone beside the Sky blue Handspan Stick, with the line The remote you’re already holding.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.handspan.io/stick/">
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/home.css">
   <script src="../assets/site.js" defer></script>
+  <script type="module" src="../assets/signup.js"></script>
   <script type="module" src="../motion/stick-pieces.js"></script>
 </head>
 <body>
@@ -25,26 +36,27 @@
     <nav class="nav glass" aria-label="Main">
       <a class="brand" href="../"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
       <ul class="nav-links">
+        <li><a href="../#everything">Features</a></li>
         <li><a href="../#works">Works with</a></li>
         <li><a href="./" aria-current="page">The Stick</a></li>
         <li><a href="../support/">Support</a></li>
         <li><a href="../privacy/">Privacy</a></li>
       </ul>
-      <a class="btn btn-primary btn-small" href="../get/">Get it</a>
+      <a class="btn btn-primary btn-small" href="../get/">Get beta</a>
     </nav>
   </header>
 
   <main id="main" class="wrap">
-    <!-- 1. First view: headline, large Stick render, 7 round color buttons, FCC notice near top -->
+    <!-- 1. First view: headline, large Stick render, all 10 colors, render note & FCC notice -->
     <section class="stick-hero" aria-labelledby="stick-title">
       <div class="stick-hero-head">
-        <h1 id="stick-title">For when the TV is off, or the computer won’t pair</h1>
-        <p>A small USB stick with built-in infrared, a small battery, and a screen for pairing codes.</p>
+        <h1 id="stick-title">For the TV that’s off and the PC that won’t pair</h1>
+        <p>A small USB stick in ten colors with built-in infrared, a small battery, and a screen for pairing codes.</p>
       </div>
 
       <div class="stick-stage-card">
         <div class="stick-render-frame">
-          <img id="stick-hero-img" src="../assets/stick-berry.webp" width="1600" height="900" alt="Handspan Stick in Berry, rendered from our design files, showing pairing code 472 913 on its small screen">
+          <img id="stick-hero-img" src="../assets/stick-berry.webp" width="1920" height="1080" alt="Handspan Stick in Berry, rendered from our design files, showing pairing code 472 913 on its small screen">
         </div>
         <div class="stick-color-bar">
           <div class="color-group" role="radiogroup" aria-label="Stick color" data-stick-colors>
@@ -63,11 +75,11 @@
         </div>
       </div>
 
-      <p class="stick-caption">Rendered from our design files. Not built yet, and the shape can still change.</p>
+      <p class="stick-caption">Rendered from our design files. Not built yet.</p>
       <p class="fcc">This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>
     </section>
 
-    <!-- 2. How it works: one TV people can switch on, two close looks -->
+    <!-- 2. How it works: 4:3 TV power toggle + two whole Stick renders -->
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="sec-head">
         <h2 id="how-title">How it works</h2>
@@ -75,8 +87,8 @@
 
       <article class="how-tv" data-how="ir">
         <div class="how-tv-picture">
-          <img src="../assets/scene-tv-off.webp" width="1200" height="900" loading="lazy" alt="A TV on a stone wall in a dim room">
-          <img class="how-tv-on" src="../assets/scene-tv-on.webp" width="1200" height="900" loading="lazy" alt="">
+          <img src="../assets/scene-tv-off.webp" width="1600" height="1200" loading="lazy" alt="A TV on a stone wall in a dim room, switched off">
+          <img class="how-tv-on" src="../assets/scene-tv-on.webp" width="1600" height="1200" loading="lazy" alt="">
         </div>
         <div class="how-tv-words">
           <h3>Turn on a TV that is off</h3>
@@ -88,24 +100,59 @@
             </button>
             <span class="how-status" aria-live="polite">Press power. The TV is off.</span>
           </div>
+          <p class="try-sim-note">Simulated on this page.</p>
         </div>
       </article>
 
       <div class="how-pair">
         <article class="how-look" id="games">
-          <div class="how-look-picture"><img src="../assets/stick-plug.webp" width="1200" height="900" loading="lazy" alt="The Stick’s USB plug, close up"></div>
-          <h3>Control a computer that won’t pair</h3>
+          <div class="how-look-picture"><img src="../assets/stick-plug.webp" width="1600" height="1200" loading="lazy" alt="The whole Handspan Stick showing its USB plug end, rendered from our design files"></div>
+          <h3>Control a computer without Bluetooth</h3>
           <p>Plug it in. The computer sees an ordinary USB keyboard, mouse, and game pad, with nothing to install. It works from the start&#8209;up screen on.</p>
         </article>
         <article class="how-look">
-          <div class="how-look-picture"><img src="../assets/stick-code.webp" width="1200" height="900" loading="lazy" alt="The Stick’s small screen showing the code 472 913"></div>
+          <div class="how-look-picture"><img src="../assets/stick-code.webp" width="1600" height="1200" loading="lazy" alt="The whole Handspan Stick showing pairing code 472 913 on its small screen, rendered from our design files"></div>
           <h3>Pair by code</h3>
           <p>The Stick shows six digits, and so does your phone. If they match, press the button on the Stick. After that they connect on their own.</p>
         </article>
       </div>
     </section>
 
-    <!-- 3. The facts: 3 balanced clusters + what it doesn't do -->
+    <!-- 3. Inline Waitlist (204-gated) + Beta Stick firmware card -->
+    <section class="section" id="waitlist" aria-labelledby="beta-title">
+      <div class="stick-mid-grid">
+        <div class="stick-mid-card" data-signup-box hidden>
+          <h2>Join the Stick waitlist</h2>
+          <p>One email when Kickstarter opens on June 8, 2027. No newsletter, no spam.</p>
+          <form method="post" action="/api/signup/" novalidate>
+            <input type="hidden" name="list" value="stick">
+            <div class="visually-hidden" aria-hidden="true">
+              <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <label class="signup-label" for="stick-wait-email-1">Email address</label>
+            <div class="signup-row">
+              <input id="stick-wait-email-1" class="signup-input" name="email" type="email" autocomplete="email" required>
+              <button type="submit" class="btn btn-primary">Join the Stick waitlist</button>
+            </div>
+            <div class="signup-foot">
+              <p class="signup-status" data-signup-status aria-live="polite"></p>
+              <button type="button" class="signup-leave" data-signup-leave>Leave the list</button>
+            </div>
+            <p class="signup-fine">We keep your email only for this. Leave any time with the same form.</p>
+          </form>
+        </div>
+
+        <div class="stick-mid-card" id="beta">
+          <h2 id="beta-title">Try beta Stick firmware on your own board</h2>
+          <p>Have an ESP32&#8209;S3 USB board? See how Handspan’s open beta Stick firmware runs on Waveshare ESP32&#8209;S3&#8209;GEEK and LilyGO T&#8209;Dongle&#8209;S3 while we finish the real hardware.</p>
+          <div class="actions">
+            <a class="btn btn-secondary" href="beta/">See beta Stick firmware</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. The facts: 3 balanced clusters + honest limits & Pro Stick note -->
     <section class="section" id="facts" aria-labelledby="facts-title">
       <div class="sec-head">
         <h2 id="facts-title">The facts</h2>
@@ -116,7 +163,7 @@
           <h3>Size and plug</h3>
           <ul>
             <li><strong>About 56 × 18 × 12 mm</strong> without its plug.</li>
-            <li><strong>USB&#8209;C and USB&#8209;A</strong> fit computers and TVs alike.</li>
+            <li><strong>USB plug</strong> fits computers and TVs alike.</li>
             <li><strong>One button</strong> and a <strong>0.96 inch color screen</strong> that goes dark after 10 seconds.</li>
           </ul>
         </div>
@@ -140,16 +187,36 @@
         </div>
       </div>
 
-      <p class="facts-limits"><strong>What it doesn’t do:</strong> it carries no picture, and it can’t turn on a computer that is shut down.</p>
+      <p class="facts-limits"><strong>What it doesn’t do:</strong> it carries no video picture, and it can’t turn on a computer that is shut down. Pro Stick with video capture is coming soon.</p>
     </section>
 
-    <!-- 4. When: dates, disclaimer, EU note, refund sentence -->
+    <!-- 5. When: dates, disclaimer, EU note, refund sentence & second 204-gated waitlist -->
     <section class="section" id="list" aria-labelledby="when-title">
       <div class="when-card" id="status">
         <div class="when-col">
           <h2 id="when-title">Planned for Kickstarter, June 8, 2027</h2>
           <p>Kickstarter opens its own notify button on March 30, 2027.</p>
           <p>Not available in the EU yet.</p>
+
+          <div class="signup-box" data-signup-box hidden>
+            <p class="signup-sub">One email when Kickstarter opens on June 8, 2027. No newsletter, no spam.</p>
+            <form method="post" action="/api/signup/" novalidate>
+              <input type="hidden" name="list" value="stick">
+              <div class="visually-hidden" aria-hidden="true">
+                <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <label class="signup-label" for="stick-wait-email-2">Email address</label>
+              <div class="signup-row">
+                <input id="stick-wait-email-2" class="signup-input" name="email" type="email" autocomplete="email" required>
+                <button type="submit" class="btn btn-primary">Join the Stick waitlist</button>
+              </div>
+              <div class="signup-foot">
+                <p class="signup-status" data-signup-status aria-live="polite"></p>
+                <button type="button" class="signup-leave" data-signup-leave>Leave the list</button>
+              </div>
+              <p class="signup-fine">We keep your email only for this. Leave any time with the same form.</p>
+            </form>
+          </div>
         </div>
         <div class="when-col">
           <p class="when-key">The Stick is planned and may never be made. Packs, prices and dates can change.</p>
@@ -162,8 +229,9 @@
   <footer class="site-footer wrap">
     <ul class="footer-links">
       <li><a href="../">Home</a></li>
-      <li><a href="../get/">Get it</a></li>
+      <li><a href="../get/">Get beta</a></li>
       <li><a href="./" aria-current="page">The Stick</a></li>
+      <li><a href="beta/">Beta Stick</a></li>
       <li><a href="../support/">Support</a></li>
       <li><a href="../privacy/">Privacy</a></li>
       <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>

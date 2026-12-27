@@ -17,12 +17,17 @@
   }
 
   place();
+  addEventListener("load", place);
   if (!still) {
     let frame = 0;
-    addEventListener("resize", () => {
+    const schedule = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(place);
-    });
+    };
+    addEventListener("resize", schedule);
+    if (typeof ResizeObserver === "function" && document.body) {
+      new ResizeObserver(schedule).observe(document.body);
+    }
   }
 })();
 

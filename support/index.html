@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://www.handspan.io/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Handspan’s agent keys on an iPhone and an Android phone, beside the line “Every device. One hand.”">
+  <meta property="og:image:alt" content="Handspan on iPhone beside the Sky blue Handspan Stick, with the line The remote you’re already holding.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.handspan.io/support/">
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
@@ -37,7 +37,7 @@
         "url": "https://www.handspan.io/support/",
         "name": "Support: Handspan",
         "description": "Answers to common questions about Handspan, pairing, the Stick, and how to report a problem.",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-27",
         "inLanguage": "en"
       }
     ]
@@ -51,12 +51,13 @@
     <nav class="nav glass" aria-label="Main">
       <a class="brand" href="../"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
       <ul class="nav-links">
+        <li><a href="../#everything">Features</a></li>
         <li><a href="../#works">Works with</a></li>
         <li><a href="../stick/">The Stick</a></li>
         <li><a href="./" aria-current="page">Support</a></li>
         <li><a href="../privacy/">Privacy</a></li>
       </ul>
-      <a class="btn btn-primary btn-small" href="../get/">Get it</a>
+      <a class="btn btn-primary btn-small" href="../get/">Get beta</a>
     </nav>
   </header>
 
@@ -91,6 +92,17 @@
           <h3>Windows doesn’t list my phone</h3>
           <p>At first, Windows 11 lists only common kinds of device. Open Settings → Bluetooth &amp; devices →
             Devices → Bluetooth devices discovery → Advanced, then add the device again.</p>
+        </article>
+        <article class="card glass" id="vpn">
+          <h3>Screen view or Glance won’t connect with a VPN on</h3>
+          <p>A VPN on your phone or computer can block local Wi&#8209;Fi connections, stopping Glance, screen view, and
+            TV discovery. Turn off the VPN or allow local network traffic in your VPN app, then reconnect.</p>
+        </article>
+        <article class="card glass" id="locked-pc">
+          <h3>Controlling a locked Windows PC</h3>
+          <p>While Windows is on the lock screen or showing an administrator prompt, the optional desktop helper pauses
+            for security. A Bluetooth keyboard pairing or a Handspan Stick can still type your PIN or password to
+            unlock it.</p>
         </article>
         <article class="card glass" id="which">
           <h3>Which entry in the Bluetooth list is my phone?</h3>
@@ -145,7 +157,7 @@
         <article class="card glass" id="gamepad">
           <h3>What’s the controller?</h3>
           <p>On the remote, choose Controller, then tap Play. Held sideways, your phone is a controller, full screen, in
-            five types: Standard, Racing, Retro, Arcade and Keyboard. Games that take any controller see it on a Windows
+            six types: Standard, Racing, Retro, Arcade, Motion and Keyboard. Games that take any controller see it on a Windows
             or Linux PC, an Android tablet or, from an Android phone, a TV box on Android. A Mac or an iPad takes the
             Keyboard type.</p>
         </article>
@@ -179,8 +191,9 @@
         </article>
         <article class="card glass" id="own-board">
           <h3>Can I put the Stick’s firmware on my own board?</h3>
-          <p>Not yet. We’re getting it ready for a few ESP32-S3 boards you can buy from their makers. When you can install
-            it, this page will say how.</p>
+          <p>Yes, on two ESP32&#8209;S3 USB boards: Waveshare ESP32&#8209;S3&#8209;GEEK and LilyGO T&#8209;Dongle&#8209;S3.
+            See the <a href="../stick/beta/">beta Stick firmware page</a> for requirements, limits, firmware hashes, and
+            when the browser installer turns on.</p>
         </article>
         <article class="card glass" id="update">
           <h3>Handspan says “Update the Stick”</h3>
@@ -212,8 +225,9 @@
   <footer class="site-footer wrap">
     <ul class="footer-links">
       <li><a href="../">Home</a></li>
-      <li><a href="../get/">Get it</a></li>
+      <li><a href="../get/">Get beta</a></li>
       <li><a href="../stick/">The Stick</a></li>
+      <li><a href="../stick/beta/">Beta Stick</a></li>
       <li><a href="./" aria-current="page">Support</a></li>
       <li><a href="../privacy/">Privacy</a></li>
       <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
