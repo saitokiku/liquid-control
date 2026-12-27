@@ -33,6 +33,7 @@ export const ERRORS = {
   badDownload: "The firmware didn’t arrive whole, so nothing was written. Reload the page and try again.",
   stopped: "Installing stopped part way. The board isn’t harmed: unplug it, hold BOOT while you plug it back in, and " +
     "start again.",
+  ended: "Beta Stick firmware downloads have ended.",
 };
 
 const sameNvs = (nvs) => Array.isArray(nvs) && nvs.length === 2 && nvs[0] === NVS[0] && nvs[1] === NVS[1];
@@ -169,6 +170,7 @@ export function errorFor(stage, error) {
     case "open":
     case "connect": return busy(error) ? ERRORS.inUse : ERRORS.noAnswer;
     case "chip": return ERRORS.wrongChip;
+    case "ended": return ERRORS.ended;
     case "download":
     case "check": return ERRORS.badDownload;
     default: return ERRORS.stopped;

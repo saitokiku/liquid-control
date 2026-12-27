@@ -96,13 +96,29 @@ const PAD_HOTSPOTS = [
 ];
 
 const PAD_DESCRIPTIONS = {
-  standard: 'Standard pad: twin sticks, triggers, bumpers, D-pad, and four face buttons.',
-  racing: 'Racing pad: tilt steering with wide gas and brake paddles.',
-  retro: 'Retro pad: crisp D-pad and classic face buttons with extra room around every press.',
-  arcade: 'Arcade pad: large stick and six-button layout.',
-  motion: 'Motion pad: aim by moving your phone, with a smooth edge slider trigger.',
-  keyboard: 'Keyboard pad: sends arrow and letter keys over Bluetooth for Mac and iPad.'
+  standard: 'Standard pad: twin sticks, triggers, bumpers, D-pad, and four face buttons. Tap any button above.',
+  racing: 'Racing layout: tilt steering with wide gas and brake paddles (Standard pad preview shown above).',
+  retro: 'Retro layout: crisp D-pad and classic face buttons with extra room around every press (Standard pad preview shown above).',
+  arcade: 'Arcade layout: large stick and six-button layout (Standard pad preview shown above).',
+  motion: 'Motion layout: aim by moving your phone, with a smooth edge slider trigger (Standard pad preview shown above).',
+  keyboard: 'Keyboard layout: sends arrow and letter keys over Bluetooth for Mac and iPad (Standard pad preview shown above).'
 };
+
+function wireTablistKeys(items, activate, vertical = false) {
+  items.forEach((item, idx) => {
+    item.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight' || (vertical && e.key === 'ArrowDown')) next = (idx + 1) % items.length;
+      else if (e.key === 'ArrowLeft' || (vertical && e.key === 'ArrowUp')) next = (idx - 1 + items.length) % items.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = items.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      activate(items[next]);
+      items[next].focus();
+    });
+  });
+}
 
 // Interactive 6-domain Feature Explorer data (all real unretouched captures)
 const EXPLORER_DOMAINS = {
@@ -229,6 +245,14 @@ const EXPLORER_DOMAINS = {
         dark: 'assets/s-controller-card-dark.webp',
         alt: 'Handspan Controller layout picker showing Standard, Racing, Retro, Arcade, Motion, and Keyboard pads',
         caption: 'Pick from six visual layouts: Standard, Racing, Retro, Arcade, Motion, and Keyboard, then drag or resize any control.'
+      },
+      {
+        label: 'Standard pad',
+        frame: 'landscape',
+        light: 'assets/s-play-light.webp',
+        dark: 'assets/s-play-dark.webp',
+        alt: 'Handspan Standard game pad held sideways on iPhone with twin sticks, D-pad, triggers, bumpers, and A B X Y buttons',
+        caption: 'Turn sideways for a full-screen game pad over Bluetooth with custom button placement and haptics.'
       },
       {
         label: 'Real controller',
@@ -700,7 +724,7 @@ function initTryWorkbench(root) {
       tvPlaying = null;
     } else if (next === 'glance') {
       ptrX = 0.56;
-      ptrY = 0.65;
+      ptrY = 0.48;
     } else if (next === 'slides' && !slideRunning && fromUser) {
       startSlideTimer();
     }
@@ -847,6 +871,7 @@ function initTryWorkbench(root) {
   buildSlidesOverlay();
 
   modeBtns.forEach((btn) => btn.addEventListener('click', () => { takeControl(); setMode(btn.dataset.mode, true); }));
+  wireTablistKeys(modeBtns, (btn) => { takeControl(); setMode(btn.dataset.mode, true); });
   for (const key of ['keys', 'pc', 'tv']) devBtns[key].addEventListener('click', () => { takeControl(); setMode(key, true); });
   tabBtns.forEach((btn) => btn.addEventListener('click', () => { takeControl(); setMode(btn.dataset.tryTab, true); }));
 
@@ -999,8 +1024,12 @@ function initTryWorkbench(root) {
   document.addEventListener('keydown', (e) => {
     if (mode !== 'tv') return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const ae = document.activeElement;
+    if (ae && ae !== document.body && ae !== document.documentElement) {
+      if (ae.matches('a, button, input, textarea, select, summary, [contenteditable], [role="tab"], [role="button"], [role="radio"], [role="link"]')) return;
+      if (!root.contains(ae)) return;
+    }
+    if (e.key === ' ' && (!ae || !root.contains(ae))) return;
     if (e.key === 'Backspace' || e.key === 'Enter' || (e.key.length === 1 && /[a-z0-9 ]/i.test(e.key))) {
       const rect = root.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > innerHeight) return;
@@ -1065,7 +1094,7 @@ function initTryWorkbench(root) {
           const pt = keyPts[Math.min(keyPts.length - 1, Math.max(0, idx))];
           setTouch(pt[0], pt[1], t > 200 && t < 2250 ? 1 : 0);
         } else if (t < 4750) {
-          const u = Math.min(1, (t - 2750) / 1450);
+          const u = Math.max(0, Math.min(1, (t - 2750) / 1450));
           const e = u < 0.5 ? 2 * u * u : 1 - ((-2 * u + 2) ** 2) / 2;
           ptrX = 0.66 + (0.50 - 0.66) * e;
           ptrY = 0.42 + (0.68 - 0.42) * e;
@@ -1207,6 +1236,7 @@ function initFeatureExplorer(root) {
   tabs.forEach((t) => {
     t.addEventListener('click', () => selectDomain(t.dataset.exp));
   });
+  wireTablistKeys(tabs, (t) => selectDomain(t.dataset.exp), true);
 
   darkMQ.addEventListener('change', renderView);
   selectDomain('input');
@@ -1233,6 +1263,7 @@ function initScreenToggle(root) {
   }
 
   pills.forEach((p) => p.addEventListener('click', () => show(p.dataset.scr)));
+  wireTablistKeys(pills, (p) => show(p.dataset.scr));
   show('glance');
 }
 
@@ -1258,24 +1289,23 @@ function initGamePad(root) {
     b.addEventListener('click', () => {
       b.classList.add('is-pressed');
       setTimeout(() => b.classList.remove('is-pressed'), 180);
-      const padName = activePad.charAt(0).toUpperCase() + activePad.slice(1);
-      readout.textContent = `${padName} pad: ${spot.label} pressed.`;
+      readout.textContent = `Standard pad: ${spot.label} pressed.`;
     });
     frag.appendChild(b);
   }
   layer.appendChild(frag);
 
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      activePad = chip.dataset.pad;
-      chips.forEach((c) => {
-        const on = c === chip;
-        c.classList.toggle('is-active', on);
-        c.setAttribute('aria-selected', String(on));
-      });
-      readout.textContent = PAD_DESCRIPTIONS[activePad] || PAD_DESCRIPTIONS.standard;
+  const selectChip = (chip) => {
+    activePad = chip.dataset.pad;
+    chips.forEach((c) => {
+      const on = c === chip;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-selected', String(on));
     });
-  });
+    readout.textContent = PAD_DESCRIPTIONS[activePad] || PAD_DESCRIPTIONS.standard;
+  };
+  chips.forEach((chip) => chip.addEventListener('click', () => selectChip(chip)));
+  wireTablistKeys(chips, selectChip);
 }
 
 // Home 10-color Stick switcher

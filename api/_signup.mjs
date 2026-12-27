@@ -6,9 +6,14 @@ const LISTS = { stick: [""], test: ["iphone", "android"] };
 const say = (status, body) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const file = (list, email) => `${list}/${createHash("sha256").update(email).digest("hex")}.json`;
 
+const originHost = (raw) => {
+  if (!raw) return null;
+  try { return new URL(raw).host; } catch { return null; }
+};
+
 export async function signup(request, store, now = new Date()) {
-  const from = request.headers.get("origin");
-  if (!from || new URL(from).host !== new URL(request.url).host) return say(403, { error: "Open handspan.io and try again." });
+  const host = originHost(request.headers.get("origin"));
+  if (!host || host !== new URL(request.url).host) return say(403, { error: "Open handspan.io and try again." });
   if (Number(request.headers.get("content-length") ?? 0) > 2000) return say(413, { error: "That is too long." });
   const form = await request.formData().catch(() => null);
   const get = (name) => String(form?.get(name) ?? "").trim();

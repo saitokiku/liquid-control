@@ -69,7 +69,10 @@ if (form) {
       stage = "download";
       say(STATUS.downloading);
       const manifest = parseManifest(await (await fetchOk("firmware/manifest.json")).json());
-      if (ended(manifest.until)) throw new Error("Beta Stick downloads have ended.");
+      if (ended(manifest.until)) {
+        stage = "ended";
+        throw new Error("Beta Stick downloads have ended.");
+      }
       const entry = manifest.boards[board];
       if (!entry) throw new Error(`No firmware for ${board} in the manifest.`);
       const bytes = new Uint8Array(await (await fetchOk(`firmware/${entry.file}`)).arrayBuffer());

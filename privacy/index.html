@@ -148,7 +148,7 @@
 
         <tbody>
 
-        <tr><th scope="row" data-label="You use">Handspan for Mac</th><td data-label="Your input goes to">your Mac</td><td data-label="How">Bluetooth. Each watch or iPhone pairs once, with a code you check on both screens. After that, your input and voice, and your Mac's replies, are encrypted and signed. Only the handshake that starts each connection is plain: the protocol version, a short ID of each device's key, and, for a device that isn't paired yet or is out of date, a short status such as "Pairing…".</td></tr>
+        <tr><th scope="row" data-label="You use">Handspan for Mac, Windows, or Linux</th><td data-label="Your input goes to">your Mac, Windows PC, or Linux desktop</td><td data-label="How">Bluetooth or your own local Wi&#8209;Fi. Each watch or phone pairs once with a code you check on both screens. After that, your input, voice, clipboard, file transfers, and live Glance or full-screen pictures are encrypted and signed on your local network. Glance and screen viewing pause automatically on password fields and locked screens. Only the handshake that starts each connection is plain: the protocol version, a short ID of each device's key, and a short status such as "Pairing…".</td></tr>
 
         <tr><th scope="row" data-label="You use">A Bluetooth device (iPhone)</th><td data-label="Your input goes to">a computer, tablet, phone or TV that you added in Add a device and paired with "Handspan" in its Bluetooth settings</td><td data-label="How">Bluetooth, as a keyboard and mouse, and as a game controller too with Controller over Bluetooth on (see <a href="#bluetooth-devices">Bluetooth devices</a>). The other device must pair before it can read your keys, so the link is encrypted by Bluetooth.</td></tr>
 
@@ -392,7 +392,7 @@
         <p>These are off by default and under Settings → Advanced:</p>
 
         <ul>
-          <li><strong>Keypad:</strong> Handspan watches key presses for the keys you assign to it (F13–F18 by default) and lets every other key through untouched.</li>
+          <li><strong>Keypad:</strong> Handspan watches key presses for the keys you assign to it (F13 to F18 by default) and lets every other key through untouched.</li>
           <li><strong>Count how often I use the Mac's own trackpad:</strong> Handspan notes only that the Mac's own keyboard or pointer was used, as a count it keeps in memory (and in the test log, with the time, while that's on). Never which key or where. Turning it off takes effect when Handspan next opens.</li>
           <li><strong>AirPods:</strong> connects AirPods already paired with your Mac when your watch or iPhone connects.</li>
         </ul>
@@ -419,7 +419,7 @@
 
         <ul>
           <li>Vercel hosts this website, and GitHub (GitHub Pages) forwards its old address here. Each receives a visitor's IP address with every request it gets and may keep it in its logs for security, under its own privacy statement. The site sets no cookies and loads nothing from other sites; its links to GitHub take you there, under GitHub's privacy statement.</li>
-          <li>This website counts visits with Vercel Web Analytics: to this page, to Support, and to the page you see when the one you asked for is away (but not when you open a link to a Controller setup). For each page view, Vercel may store the time, the page's address, the page that linked to it, an approximate location (country, region and city), and the type of device, its system and its browser. It uses no cookies: it tells visitors apart by a hash made from the request, which it discards after 24 hours. We see totals, not who you are.</li>
+          <li>This website counts visits with Vercel Web Analytics across the pages of this website (but not when you open a link to a Controller setup). For each page view, Vercel may store the time, the page's address, the page that linked to it, an approximate location (country, region and city), and the type of device, its system and its browser. It uses no cookies: it tells visitors apart by a hash made from the request, which it discards after 24 hours. We see totals, not who you are.</li>
           <li><strong>Optional waitlist and beta tester lists.</strong> If you choose to sign up on this website for the Handspan Stick waitlist or the beta tester list, we store only your email address, which list you joined, your phone kind (iPhone or Android, for the tester list), and the date. We use it only to send the Kickstarter or beta release notice you asked for. The list is kept privately in Vercel Blob storage (never public, never shared or sold), kept until the notice is sent and for at most 730 days, and removed immediately whenever you choose <strong>Leave the list</strong> in the same form.</li>
           <li>Questions and problem reports are GitHub issues. Anyone can read an issue, with your GitHub user name and what you write, so don't put anything personal in one. GitHub's terms and privacy statement apply to them.</li>
           <li>A security problem, or anything you'd rather not post, reaches us privately instead (see <a href="#changes-and-contact">Changes and contact</a>).</li>
@@ -458,6 +458,8 @@
 
         <tr><th scope="row" data-label="Permission">Accessibility</th><td data-label="App">Mac</td><td data-label="Why">Moving the pointer, clicking and typing for you; the optional keypad and trackpad count</td></tr>
 
+        <tr><th scope="row" data-label="Permission">Screen Recording / screen capture</th><td data-label="App">Mac, Windows, Linux helpers</td><td data-label="Why">Sending live Glance zoom and full-screen view to your paired phone over your own encrypted local Wi&#8209;Fi, only while you turn Glance or screen view on; pauses on password fields and locked screens</td></tr>
+
         <tr><th scope="row" data-label="Permission">Notifications</th><td data-label="App">Mac</td><td data-label="Why">One notice, when a watch or iPhone asks to pair while another app is in front</td></tr>
 
         <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">watch, iPhone</td><td data-label="Why">Air mode (aiming, pinches and flicks) and Slides; the Controller's motion options, and which way round iPhone is held while it's open; Motion for emulators (beta); on iPhone, the light on its glass buttons</td></tr>
@@ -494,7 +496,7 @@
           <li><strong>In the app.</strong> <strong>Devices → Forget</strong> deletes a device's name and address, and the key or token it gave or the password you typed for it. For a device that syncs between your iPhones and iPads, a mark with its ID stays in your iCloud Keychain, so the others forget it too. Deleting a code word deletes its secret.</li>
           <li><strong>The iPhone and watch apps.</strong> Deleting the app deletes its settings, its log and any recordings of the Whisper test. What's in the Keychain (pairing keys, the keys and tokens of your TVs, a projector's password, code words' secrets, and what syncs through your iCloud Keychain) can stay after the app is gone, so forget your devices and delete your code words first.</li>
           <li><strong>The Android app.</strong> Deleting it deletes everything it kept on the phone.</li>
-          <li><strong>Handspan for Mac.</strong> <strong>Forget all</strong> in its Settings removes its pairings, and you can delete its logs in <code>~/Library/Logs/Handspan/</code>. Its settings, and what it keeps in the Keychain, stay on your Mac when you move the app to the Trash.</li>
+          <li><strong>Handspan for Mac, Windows, and Linux.</strong> <strong>Forget all</strong> in Settings removes pairings, and you can delete local logs (on Mac, <code>~/Library/Logs/Handspan/</code>) or uninstall the helper to remove its local settings. On Mac, settings and Keychain entries stay until you forget devices or remove them.</li>
           <li><strong>A permission</strong> can be taken back at any time: on a phone, on Handspan's page in Settings; on a watch or Mac, in Settings → Privacy &amp; Security. What needs it then stops working, and Handspan gets nothing more from it.</li>
           <li><strong>Waitlist or beta tester list.</strong> Enter your address in the same form on Home, Stick, or Get and choose <strong>Leave the list</strong> to remove it from every list at once.</li>
           <li><strong>What you sent us</strong> we delete when you ask (see <a href="#changes-and-contact">Changes and contact</a>), except the record of a pre-order, which we have to keep (see <a href="#pre-orders-of-the-stick">Past orders of the Stick</a>).</li>
@@ -526,7 +528,7 @@
       <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
     </ul>
     <p>This site sets no cookies. It counts visits with Vercel Web Analytics.</p>
-    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them. That goes for every company named here. iPhone, iPad, Mac, Apple Watch, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, ChromeOS, Google Play and the other Google names here are trademarks of Google LLC. PlayStation is a trademark of Sony Interactive Entertainment Inc., Xbox of Microsoft, and Nintendo Switch of Nintendo. Fire TV is a trademark of Amazon.com, Inc. or its affiliates. Bluetooth is a trademark of Bluetooth SIG, Inc., and GitHub of GitHub, Inc. The other makers’ names on this site, such as Stripe, Vercel and AirPods, are trademarks of their owners.</p>
+    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them. That goes for every company named here. iPhone, iPad, Mac, Apple Watch, Apple TV, Safari, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, ChromeOS, Google Play and the other Google names here are trademarks of Google LLC. Fire TV is a trademark of Amazon.com, Inc. or its affiliates. Bluetooth is a trademark of Bluetooth SIG, Inc., and GitHub of GitHub, Inc. The other makers’ names on this site, such as Stripe, Vercel and AirPods, are trademarks of their owners.</p>
     <p>© 2026 Handspan</p>
   </footer>
 </body>
