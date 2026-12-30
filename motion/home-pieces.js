@@ -1,6 +1,6 @@
 // Handspan Home & Get interactive physics module (Anime.js v4.5.0).
-// Powers all signature set-pieces + Phase 9 Centered Collapse + Watch, 50/50 Dual Studio & Kishi Info Deck:
-// 1. Hero Kinetic Workbench (#try): calm 1.4s TV intro, full 26-key + live phone controls, Voice Code Words, Keys, Slides.
+// Powers all signature set-pieces + Phase 10 Whole-Stack Hero Live Convenience Flow:
+// 1. Hero Kinetic Workbench (#try): Whole-Stack strip sync, 2px progress rail, looping 5-beat Live Convenience Flow + instant human takeover.
 // 2. TBWA Six Remotes Collapse (#collapse): centered viewport 950ms hold -> smooth collapse into Phone + 49mm Apple Watch + hover previews.
 // 3. 6-Plate Parallel Hardware Showcase (#everything): 2x3 real hardware plinths with 3D tilt & instant chassis morph.
 // 4. 50/50 Obsidian Dual Studio (#screen + #play): Glance/Full/Sign left + Clip-on Razer Kishi Live Minimap/Telemetry Info Deck & Touch Pad right.
@@ -51,6 +51,14 @@ const MODE_META = {
   keys: { color: 'var(--mac)', dev: 'Mac', via: 'Bluetooth' },
   slides: { color: 'var(--edge-strong)', dev: 'Room screen', via: 'Bluetooth' }
 };
+
+const FLOW_BEATS = [
+  { mode: 'tv', duration: 3400, cue: 'Type TV searches in two seconds instead of pecking arrow keys.' },
+  { mode: 'pc', duration: 3500, cue: 'Glide straight onto your Mac, Windows, or Linux PC over Bluetooth with nothing installed.' },
+  { mode: 'voice', duration: 3800, cue: 'Say "pineapple" out loud: Face ID types your secret while people nearby hear only "pineapple".' },
+  { mode: 'keys', duration: 3400, cue: 'Approve coding agents or fire ready shortcut sets right from the couch.' },
+  { mode: 'slides', duration: 3500, cue: 'Shine a live pointer on slides, or flip sideways for a PC game pad.' }
+];
 
 const KB_ROWS = [
   { top: 68.5, h: 5.5, keys: ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'], left: 1.5, step: 9.7, w: 8.8 },
@@ -290,6 +298,7 @@ function initTryWorkbench(root) {
   const modeList = root.querySelector('.try-modes');
   const modePill = root.querySelector('[data-try-pill], .try-mode-pill');
   const modeBtns = [...root.querySelectorAll('[data-try-mode], .try-mode-btn')];
+  const stackNodes = [...(root.closest('#top') || root).querySelectorAll('[data-stack-node]')];
   const views = [...root.querySelectorAll('[data-try-view], .try-view')];
   const linkPulse = root.querySelector('[data-try-link-pulse]');
   const linkLabel = root.querySelector('[data-try-link-label]');
@@ -304,6 +313,15 @@ function initTryWorkbench(root) {
   const swapPhoneScreen = createImageCrossfader(screenImgA, screenImgB);
   const modeOfBtn = (b) => b.dataset.tryMode || b.dataset.mode;
   const modeOfView = (v) => v.dataset.tryView || v.dataset.view;
+  const progBarsByMode = new Map();
+  for (const btn of modeBtns) {
+    const bar = btn.querySelector('[data-try-prog]');
+    if (bar) {
+      bar.style.transformOrigin = 'left center';
+      bar.style.transform = 'scaleX(0)';
+      progBarsByMode.set(modeOfBtn(btn), bar);
+    }
+  }
 
   // TV refs
   const tvSearchBox = root.querySelector('.try-tv-search, [data-tv-search]');
@@ -397,8 +415,12 @@ function initTryWorkbench(root) {
   let slideTick = null;
 
   let userEngaged = false;
-  let demoRunning = false;
-  let demoTl = null;
+  let flowRunning = false;
+  let flowInView = false;
+  let flowPausedOffscreen = false;
+  let flowBeatIdx = 0;
+  let flowTl = null;
+  let flowSession = 0;
   let lastPhoneSrc = '';
 
   function pulseLink(customMode, customColor) {
@@ -457,7 +479,10 @@ function initTryWorkbench(root) {
   }
 
   function coachForMode() {
-    if (demoRunning) return 'Playing demo. Touch the phone any time to take over.';
+    if (flowRunning || !userEngaged) {
+      const beat = FLOW_BEATS.find((b) => b.mode === mode) || FLOW_BEATS[0];
+      return beat.cue;
+    }
     if (mode === 'tv') {
       return tvKeyboard
         ? 'Type on your keyboard or tap keys on the phone to search the TV.'
@@ -559,6 +584,11 @@ function initTryWorkbench(root) {
       const active = modeOfBtn(b) === mode;
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-selected', String(active));
+    }
+    for (const node of stackNodes) {
+      const active = node.dataset.stackNode === mode;
+      node.classList.toggle('is-active', active);
+      node.setAttribute('aria-pressed', String(active));
     }
     if (pointerEl) pointerEl.hidden = mode !== 'pc';
     if (mode !== 'slides' && laserEl) laserEl.classList.remove('is-on');
@@ -909,7 +939,7 @@ function initTryWorkbench(root) {
     }
   }
 
-  function triggerVoiceStage(phraseKey) {
+  function triggerVoiceStage(phraseKey, { preserveCoach = false, listenMs = 480 } = {}) {
     const key = VOICE_SCENARIOS[phraseKey] ? phraseKey : voiceKeys[voiceStageStep % voiceKeys.length];
     voiceStageStep = (voiceKeys.indexOf(key) + 1) % voiceKeys.length;
     const sc = VOICE_SCENARIOS[key];
@@ -960,11 +990,11 @@ function initTryWorkbench(root) {
         animate(voiceOutcomeEl, { opacity: [0.4, 1], y: [6, 0], duration: 240, ease: 'out(3)' });
       }
       pulseLink('voice', sc.color);
-      if (coachEl) coachEl.textContent = `Processed ${sc.heard} locally on your phone.`;
+      if (coachEl && !preserveCoach) coachEl.textContent = `Processed ${sc.heard} locally on your phone.`;
     };
 
     if (isReduced()) finishStage();
-    else voiceListenTimer = setTimeout(finishStage, 480);
+    else voiceListenTimer = setTimeout(finishStage, listenMs);
   }
 
   function triggerVoiceDictation() {
@@ -1142,13 +1172,28 @@ function initTryWorkbench(root) {
     touchDot.style.opacity = String(opacity);
   }
 
-  function takeControl() {
-    if (demoRunning && demoTl) {
-      demoTl.pause();
-      demoRunning = false;
-      if (touchDot) touchDot.style.opacity = '0';
-      syncPlayBtn();
+  function resetProgressBars() {
+    for (const bar of progBarsByMode.values()) {
+      bar.style.transform = 'scaleX(0)';
     }
+  }
+
+  function stopFlow() {
+    flowSession++;
+    if (flowTl) {
+      flowTl.pause();
+      flowTl = null;
+    }
+    flowRunning = false;
+    flowPausedOffscreen = false;
+    if (touchDot) touchDot.style.opacity = '0';
+    if (laserEl) laserEl.classList.remove('is-on');
+    resetProgressBars();
+    syncPlayBtn();
+  }
+
+  function takeControl() {
+    if (flowRunning || flowTl) stopFlow();
     userEngaged = true;
   }
 
@@ -1253,9 +1298,18 @@ function initTryWorkbench(root) {
   }
   buildSlidesOverlay();
 
-  // Wire tabs, device pills, voice chips, SSH terminal tabs/commands, and ALL phone buttons
+  // Wire tabs, Whole-Stack nodes, device pills, voice chips, and ALL phone buttons
   modeBtns.forEach((btn) => btn.addEventListener('click', () => { takeControl(); setMode(modeOfBtn(btn), true); }));
   wireTablistKeys(modeBtns, (btn) => { takeControl(); setMode(modeOfBtn(btn), true); });
+
+  stackNodes.forEach((node) => {
+    node.addEventListener('click', () => {
+      takeControl();
+      pulseTap(node);
+      const target = node.dataset.stackNode;
+      if (MODE_META[target]) setMode(target, true);
+    });
+  });
 
   for (const key of ['keys', 'pc', 'tv']) {
     devBtns[key]?.addEventListener('click', () => { takeControl(); setMode(key, true); });
@@ -1616,173 +1670,351 @@ function initTryWorkbench(root) {
 
   function syncPlayBtn() {
     if (!playBtn) return;
-    playBtn.innerHTML = demoRunning
-      ? PAUSE_ICON + '<span>Stop</span>'
-      : PLAY_ICON + '<span>Show me</span>';
+    const active = flowRunning && !flowPausedOffscreen;
+    playBtn.innerHTML = active
+      ? PAUSE_ICON + '<span>Pause flow</span>'
+      : PLAY_ICON + '<span>Play flow</span>';
+    playBtn.setAttribute('aria-pressed', String(active));
+    playBtn.setAttribute('aria-label', active ? 'Pause live feature flow' : 'Play live feature flow');
+    root.classList.toggle('is-flowing', active);
   }
 
-  // Calm 1.4s 1-shot TV-only intro on first view (NEVER yanks tabs away from user!)
-  function runCalmTvIntro() {
-    if (demoTl) demoTl.pause();
+  // Seamless 5-beat Live Convenience Flow (loops calmly while in view, pauses off-screen, stops on first touch)
+  function runFlowBeat(beatIdx) {
+    if (!flowRunning || userEngaged) return;
+    const mySession = ++flowSession;
+    if (flowTl) {
+      flowTl.pause();
+      flowTl = null;
+    }
+
+    flowBeatIdx = ((beatIdx % FLOW_BEATS.length) + FLOW_BEATS.length) % FLOW_BEATS.length;
+    const beat = FLOW_BEATS[flowBeatIdx];
+    const dur = beat.duration;
+    const reduced = isReduced();
+
     cancelVoiceDictation();
-    demoRunning = true;
-    mode = 'tv';
-    tvKeyboard = true;
-    tvStandby = false;
-    tvPlaying = null;
-    tvQuery = '';
-    syncViews();
-    syncTvView();
-    syncPlayBtn();
+    clearApproveCascade();
+    if (touchDot) touchDot.style.opacity = '0';
+    if (laserEl) laserEl.classList.remove('is-on');
+    resetProgressBars();
 
+    const activeProg = progBarsByMode.get(beat.mode);
     const faceRect = () => padZone.parentElement.getBoundingClientRect();
-    const state = { t: 0 };
-    let lastPulseCount = 0;
-
-    demoTl = createTimeline({
-      loop: false,
-      autoplay: false,
-      onComplete: () => {
-        demoRunning = false;
-        if (touchDot) touchDot.style.opacity = '0';
-        tvQuery = WORD;
-        syncTvView();
-        syncPlayBtn();
-        updateCoach();
-      }
-    });
-
-    demoTl.add(state, {
-      t: [0, 1400],
-      duration: 1400,
-      ease: 'linear',
-      onUpdate: () => {
-        const idx = Math.floor((state.t - 100) / 145);
-        const count = utils.clamp(idx + 1, 0, WORD.length);
-        const want = WORD.slice(0, count);
-        if (tvQuery !== want) {
-          tvQuery = want;
-          syncTvView();
-          if (count > lastPulseCount) {
-            lastPulseCount = count;
-            pulseLink('tv');
-          }
-        }
-        const pt = keyPts[utils.clamp(idx, 0, keyPts.length - 1)];
-        const r = faceRect();
-        setTouchDot(pt[0] * r.width, pt[1] * r.height, state.t > 80 && state.t < 1300 ? 1 : 0, 0.86);
-      }
-    }, 0);
-
-    demoTl.play();
-  }
-
-  // Explicit multi-mode guided tour (runs ONLY when user clicks "Show me")
-  function runFullGuidedDemo() {
-    cancelVoiceDictation();
-    if (demoTl) demoTl.pause();
-    demoRunning = true;
-    mode = 'tv';
-    tvKeyboard = true;
-    tvStandby = false;
-    tvPlaying = null;
-    tvQuery = '';
-    pcOpenId = null;
-    if (agentPill) { agentPill.textContent = 'Waiting'; agentPill.className = 'try-agent-pill'; }
-    if (agentMsg) agentMsg.textContent = 'Ready to run checks. Tap Approve or Stop on the phone.';
-    closePcPhoto();
-    syncViews();
-    syncTvView();
-    renderKeysDoc();
-    syncPlayBtn();
-    updateCoach();
-
-    const faceRect = () => padZone.parentElement.getBoundingClientRect();
-    const placeDemoTouch = (fx, fy, op = 1, sc = 0.9) => {
+    const placeFaceTouch = (fx, fy, op = 1, sc = 0.88) => {
+      if (reduced) return;
       const r = faceRect();
-      setTouchDot(fx * r.width, fy * r.height, op, sc);
+      if (r.width && r.height) setTouchDot(fx * r.width, fy * r.height, op, sc);
+    };
+    const updateProg = (t) => {
+      if (!activeProg) return;
+      const frac = reduced ? 1 : utils.clamp(t / dur, 0, 1);
+      activeProg.style.transform = `scaleX(${frac.toFixed(4)})`;
     };
 
-    const state = { t: 0 };
-    let lastPulseCount = 0;
+    if (coachEl) coachEl.textContent = beat.cue;
 
-    demoTl = createTimeline({
+    const state = { t: 0 };
+    flowTl = createTimeline({
       loop: false,
       autoplay: false,
       onComplete: () => {
-        demoRunning = false;
-        if (touchDot) touchDot.style.opacity = '0';
-        mode = 'tv';
-        tvKeyboard = true;
-        tvQuery = WORD;
-        syncViews(true);
-        syncTvView();
-        syncPlayBtn();
-        if (coachEl) coachEl.textContent = 'Your turn. Search the TV, try Voice, Trackpad, Keys, or Slides.';
+        if (mySession !== flowSession || !flowRunning || userEngaged) return;
+        runFlowBeat(flowBeatIdx + 1);
       }
     });
 
-    demoTl
-      .add(state, {
-        t: [0, 6200],
-        duration: 6200,
+    if (beat.mode === 'tv') {
+      closePcPhoto();
+      mode = 'tv';
+      tvKeyboard = true;
+      tvStandby = false;
+      tvPlaying = null;
+      tvSelectedIdx = 0;
+      tvQuery = reduced ? WORD : '';
+      syncViews(true);
+      syncTvView();
+
+      let lastCount = 0;
+      flowTl.add(state, {
+        t: [0, dur],
+        duration: dur,
         ease: 'linear',
         onUpdate: () => {
           const t = state.t;
-          if (t < 2000) {
-            const idx = Math.floor((t - 180) / 200);
+          updateProg(t);
+          if (reduced) return;
+          if (t < 1640) {
+            const idx = Math.floor((t - 140) / 170);
             const count = utils.clamp(idx + 1, 0, WORD.length);
             const want = WORD.slice(0, count);
             if (tvQuery !== want) {
               tvQuery = want;
               syncTvView();
-              if (count > lastPulseCount) { lastPulseCount = count; pulseLink('tv'); }
+              if (count > lastCount) {
+                lastCount = count;
+                pulseLink('tv');
+              }
             }
             const pt = keyPts[utils.clamp(idx, 0, keyPts.length - 1)];
-            placeDemoTouch(pt[0], pt[1], t > 160 && t < 1850 ? 1 : 0, 0.86);
-          } else if (t < 4000) {
-            placeDemoTouch(0.50, 0.91, t > 2450 && t < 3100 ? 1 : 0, 0.88);
-          } else if (t < 5800) {
-            placeDemoTouch(0.20, 0.62, t > 4650 && t < 5250 ? 1 : 0, 0.84);
-          } else if (touchDot) {
+            placeFaceTouch(pt[0], pt[1], t > 110 && t < 1560 ? 1 : 0, 0.85);
+          } else {
+            if (tvQuery !== WORD) {
+              tvQuery = WORD;
+              syncTvView();
+            }
+            if (touchDot) touchDot.style.opacity = '0';
+          }
+        }
+      }, 0);
+    } else if (beat.mode === 'pc') {
+      mode = 'pc';
+      closePcMenu();
+      closePcPhoto();
+      ptrX = 0.20;
+      ptrY = 0.74;
+      syncViews(true);
+      renderPointer(true);
+      pulseLink('pc');
+
+      let targetX = 0.34;
+      let targetY = 0.48;
+      const leadCard = pcCards[0];
+      const vr = viewport.getBoundingClientRect();
+      if (leadCard && vr.width && vr.height) {
+        const cr = leadCard.getBoundingClientRect();
+        if (cr.width && cr.height) {
+          targetX = utils.clamp((cr.left + cr.width * 0.52 - vr.left) / vr.width, 0.16, 0.84);
+          targetY = utils.clamp((cr.top + cr.height * 0.52 - vr.top) / vr.height, 0.22, 0.82);
+        }
+      }
+      if (reduced) {
+        ptrX = targetX;
+        ptrY = targetY;
+        renderPointer(true);
+        openPcPhoto('nebula');
+      }
+
+      let clickedPhoto = reduced;
+      flowTl.add(state, {
+        t: [0, dur],
+        duration: dur,
+        ease: 'linear',
+        onUpdate: () => {
+          const t = state.t;
+          updateProg(t);
+          if (reduced) return;
+          if (t >= 180 && t <= 1180) {
+            const raw = utils.clamp((t - 180) / 1000, 0, 1);
+            const u = 1 - Math.pow(1 - raw, 3);
+            ptrX = 0.20 + (targetX - 0.20) * u;
+            ptrY = 0.74 + (targetY - 0.74) * u;
+            renderPointer(false);
+            placeFaceTouch(0.36 + 0.20 * u, 0.58 - 0.14 * u, 1, 0.90);
+          } else if (t > 1180 && t < 1520) {
+            if (!clickedPhoto && t >= 1260) {
+              clickedPhoto = true;
+              ptrX = targetX;
+              ptrY = targetY;
+              renderPointer(true);
+              popRipple();
+              pulseLink('pc');
+              openPcPhoto('nebula');
+            }
+            placeFaceTouch(0.56, 0.44, 1, t >= 1260 && t < 1420 ? 0.76 : 0.90);
+          } else if (t >= 1520 && touchDot) {
             touchDot.style.opacity = '0';
           }
         }
-      }, 0)
-      .call(() => { mode = 'voice'; syncViews(true); pulseLink('voice'); }, 2200)
-      .call(() => { triggerVoiceStage('codeword'); }, 2550)
-      .call(() => { mode = 'keys'; syncViews(true); renderKeysDoc(); pulseLink('keys'); }, 4350)
-      .call(() => { triggerKeyAction('approve'); }, 4750);
+      }, 0);
+    } else if (beat.mode === 'voice') {
+      closePcPhoto();
+      mode = 'voice';
+      syncViews(true);
+      pulseLink('voice');
+      if (reduced) triggerVoiceStage('codeword', { preserveCoach: true, listenMs: 0 });
 
-    demoTl.play();
+      let triggered = reduced;
+      flowTl.add(state, {
+        t: [0, dur],
+        duration: dur,
+        ease: 'linear',
+        onUpdate: () => {
+          const t = state.t;
+          updateProg(t);
+          if (reduced) return;
+          if (t >= 140 && t < 780) {
+            placeFaceTouch(0.50, 0.91, 1, t >= 200 && t < 420 ? 0.80 : 0.92);
+          } else if (t >= 780 && touchDot) {
+            touchDot.style.opacity = '0';
+          }
+          if (!triggered && t >= 220) {
+            triggered = true;
+            triggerVoiceStage('codeword', { preserveCoach: true, listenMs: 880 });
+          }
+        }
+      }, 0);
+    } else if (beat.mode === 'keys') {
+      mode = 'keys';
+      keysFocus = 'doc';
+      if (agentPill) { agentPill.textContent = 'Waiting'; agentPill.className = 'try-agent-pill'; }
+      if (agentMsg) agentMsg.textContent = 'Ready to run checks. Tap Approve or Stop on the phone.';
+      renderKeysDoc();
+      syncViews(true);
+      pulseLink('keys');
+      if (reduced) triggerKeyAction('approve');
+
+      const approveBtn = keysLayer?.querySelector('[aria-label="Approve"]');
+      let approved = reduced;
+      flowTl.add(state, {
+        t: [0, dur],
+        duration: dur,
+        ease: 'linear',
+        onUpdate: () => {
+          const t = state.t;
+          updateProg(t);
+          if (reduced) return;
+          if (t >= 300 && t < 960) {
+            placeFaceTouch(0.205, 0.622, 1, t >= 520 && t < 740 ? 0.78 : 0.92);
+          } else if (t >= 960 && touchDot) {
+            touchDot.style.opacity = '0';
+          }
+          if (!approved && t >= 540) {
+            approved = true;
+            if (approveBtn) {
+              approveBtn.classList.add('is-hit');
+              setTimeout(() => approveBtn.classList.remove('is-hit'), 220);
+              pulseTap(approveBtn);
+            }
+            triggerKeyAction('approve');
+          }
+        }
+      }, 0);
+    } else {
+      mode = 'slides';
+      slideIdx = 0;
+      slideBlack = false;
+      syncSlides();
+      syncViews(true);
+      pulseLink('slides');
+      if (reduced) triggerSlideAction('next');
+
+      let laserStarted = false;
+      let advanced = reduced;
+      flowTl.add(state, {
+        t: [0, dur],
+        duration: dur,
+        ease: 'linear',
+        onUpdate: () => {
+          const t = state.t;
+          updateProg(t);
+          if (reduced) return;
+          if (t >= 260 && t < 1760) {
+            const p = utils.clamp((t - 260) / 1500, 0, 1);
+            const vr = viewport.getBoundingClientRect();
+            const fx = 0.22 + 0.54 * p + Math.sin(p * Math.PI * 2) * 0.04;
+            const fy = 0.56 - Math.sin(p * Math.PI) * 0.18 + Math.cos(p * Math.PI * 2) * 0.03;
+            if (laserEl && vr.width && vr.height) {
+              const lx = fx * vr.width;
+              const ly = fy * vr.height;
+              if (!laserStarted) {
+                laserStarted = true;
+                if (laserAnim) { laserAnim.x(lx, 0); laserAnim.y(ly, 0); }
+                else laserEl.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
+                laserEl.classList.add('is-on');
+                pulseLink('slides');
+              } else if (laserAnim) {
+                laserAnim.x(lx);
+                laserAnim.y(ly);
+              } else {
+                laserEl.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
+              }
+            }
+            placeFaceTouch(0.28 + 0.44 * p, 0.52 - Math.sin(p * Math.PI) * 0.12, 1, 0.88);
+          } else if (t >= 1760 && t < 2160) {
+            if (laserEl) laserEl.classList.remove('is-on');
+            placeFaceTouch(0.825, 0.917, 1, t >= 1860 && t < 2040 ? 0.78 : 0.90);
+            if (!advanced && t >= 1880) {
+              advanced = true;
+              triggerSlideAction('next');
+            }
+          } else if (t >= 2160) {
+            if (laserEl) laserEl.classList.remove('is-on');
+            if (touchDot) touchDot.style.opacity = '0';
+          }
+        }
+      }, 0);
+    }
+
+    if (flowInView && !document.hidden && !flowPausedOffscreen) {
+      flowTl.play();
+    } else {
+      flowPausedOffscreen = true;
+    }
+    syncPlayBtn();
+  }
+
+  function pauseFlowForVisibility() {
+    if (!flowRunning || flowPausedOffscreen) return;
+    flowPausedOffscreen = true;
+    if (flowTl) flowTl.pause();
+    if (touchDot) touchDot.style.opacity = '0';
+    if (laserEl) laserEl.classList.remove('is-on');
+    syncPlayBtn();
+  }
+
+  function resumeFlowForVisibility() {
+    if (!flowRunning || !flowPausedOffscreen || userEngaged || !flowInView || document.hidden) return;
+    flowPausedOffscreen = false;
+    if (flowTl) flowTl.play();
+    else runFlowBeat(flowBeatIdx);
+    syncPlayBtn();
   }
 
   playBtn?.addEventListener('click', () => {
     pulseTap(playBtn);
-    if (demoRunning) { takeControl(); updateCoach(); }
-    else { userEngaged = false; runFullGuidedDemo(); }
+    if (flowRunning && !flowPausedOffscreen) {
+      takeControl();
+      updateCoach();
+    } else {
+      userEngaged = false;
+      flowRunning = true;
+      flowPausedOffscreen = false;
+      flowInView = true;
+      const curIdx = FLOW_BEATS.findIndex((b) => b.mode === mode);
+      const nextIdx = curIdx >= 0 ? (curIdx + 1) % FLOW_BEATS.length : 0;
+      runFlowBeat(nextIdx);
+    }
   });
 
   let startedOnScroll = false;
-  if (!isReduced()) {
-    observeInView(root, {
-      threshold: 0.25,
-      onEnter: () => {
-        if (!startedOnScroll && !userEngaged) {
-          startedOnScroll = true;
-          runCalmTvIntro();
-        }
-      },
-      onLeave: () => {
-        if (demoRunning && demoTl) {
-          demoTl.pause();
-          demoRunning = false;
-          if (touchDot) touchDot.style.opacity = '0';
-          syncPlayBtn();
-        }
+  observeInView(root, {
+    threshold: 0.2,
+    onEnter: () => {
+      flowInView = true;
+      if (!startedOnScroll && !userEngaged && !isReduced()) {
+        startedOnScroll = true;
+        flowRunning = true;
+        flowPausedOffscreen = false;
+        runFlowBeat(0);
+      } else {
+        resumeFlowForVisibility();
       }
-    });
-  }
+    },
+    onLeave: () => {
+      flowInView = false;
+      pauseFlowForVisibility();
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseFlowForVisibility();
+    else resumeFlowForVisibility();
+  });
+
+  REDUCE_MQ.addEventListener('change', () => {
+    if (isReduced() && flowRunning) stopFlow();
+  });
 
   if (typeof ResizeObserver === 'function') {
     const ro = new ResizeObserver(() => {

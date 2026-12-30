@@ -96,7 +96,7 @@
           <h1 id="hero-title" class="display-hero">The remote you’re already holding</h1>
         </div>
         <div class="hero-cta">
-          <p class="hero-lede">Control your TV, Mac, Windows PC, and Linux desktop from your phone. Free beta, with nothing to install to start.</p>
+          <p class="hero-lede">One calm app for your TV, Mac, Windows PC, Linux desktop, Apple Watch, and Stick. Free beta, zero servers, nothing to install to start.</p>
           <div class="hero-btn-row">
             <div class="actions" data-os-actions data-os-ctas>
               <a class="btn btn-primary" data-os="iphone" href="https://testflight.apple.com/join/vBH1M13H">Get iPhone beta</a>
@@ -108,23 +108,62 @@
       </div>
 
       <div class="try-workbench" id="try" data-try-workbench>
+        <div class="hero-stack-strip" data-stack-strip aria-label="The Handspan stack">
+          <span class="stack-origin">
+            <svg class="stack-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="1.5" width="7.5" height="13" rx="2"/><rect x="11.5" y="6" width="3.5" height="5" rx="1"/></svg>
+            Your phone &amp; Watch
+          </span>
+          <span class="stack-sep" aria-hidden="true"></span>
+          <div class="stack-nodes" role="group" aria-label="Jump to feature in live flow">
+            <button type="button" class="stack-node is-active" data-stack-node="tv" style="--node-accent:var(--tv)" aria-pressed="true">
+              <svg class="stack-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3" width="13" height="8.5" rx="1.5"/><line x1="5.5" y1="13.5" x2="10.5" y2="13.5"/></svg>
+              <span>TVs &amp; speakers</span>
+            </button>
+            <button type="button" class="stack-node" data-stack-node="pc" style="--node-accent:var(--pc)" aria-pressed="false">
+              <svg class="stack-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.5"/><line x1="1" y1="13" x2="15" y2="13"/></svg>
+              <span>Mac, Windows, Linux</span>
+            </button>
+            <button type="button" class="stack-node" data-stack-node="voice" style="--node-accent:var(--stick)" aria-pressed="false">
+              <svg class="stack-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.75" y="2" width="4.5" height="7.5" rx="2.25"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5"/></svg>
+              <span>Code words</span>
+            </button>
+            <button type="button" class="stack-node" data-stack-node="keys" style="--node-accent:var(--mac)" aria-pressed="false">
+              <svg class="stack-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M5 6.5L7.2 8.2 5 10M8.5 10h2.5"/></svg>
+              <span>Coding agents</span>
+            </button>
+            <button type="button" class="stack-node" data-stack-node="slides" style="--node-accent:var(--edge-strong)" aria-pressed="false">
+              <svg class="stack-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="12" height="7.5" rx="2.5"/><path d="M5 8.25h2M6 7.25v2"/><circle cx="10.5" cy="7.75" r="0.7" fill="currentColor" stroke="none"/><circle cx="11.75" cy="9" r="0.7" fill="currentColor" stroke="none"/></svg>
+              <span>Slides &amp; game pads</span>
+            </button>
+          </div>
+          <a class="stack-node-link" href="#stick">
+            <svg class="stack-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="5" width="9.5" height="6" rx="1.5"/><path d="M11 6.5h3.5v3H11"/></svg>
+            <span>USB&#8209;C Stick</span>
+          </a>
+        </div>
+
         <div class="try-mode-bar">
           <div class="try-modes" role="tablist" aria-label="Try Handspan modes">
             <span class="try-mode-pill" data-try-pill aria-hidden="true"></span>
             <button type="button" role="tab" class="try-mode-btn is-active" data-mode="tv" data-try-mode="tv" aria-selected="true" aria-label="Living Room TV search and remote">
               <i class="mode-dot" style="--dot:var(--tv)" aria-hidden="true"></i>TV
+              <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
             <button type="button" role="tab" class="try-mode-btn" data-mode="pc" data-try-mode="pc" aria-selected="false" aria-label="Work PC trackpad and pointer">
               <i class="mode-dot" style="--dot:var(--pc)" aria-hidden="true"></i>Trackpad
+              <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
             <button type="button" role="tab" class="try-mode-btn" data-mode="voice" data-try-mode="voice" aria-selected="false" aria-label="On-device voice typing and custom spoken code words">
               <i class="mode-dot" style="--dot:var(--stick)" aria-hidden="true"></i>Voice
+              <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
             <button type="button" role="tab" class="try-mode-btn" data-mode="keys" data-try-mode="keys" aria-selected="false" aria-label="Everyday and coding agent shortcut keys">
               <i class="mode-dot" style="--dot:var(--mac)" aria-hidden="true"></i>Keys
+              <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
             <button type="button" role="tab" class="try-mode-btn" data-mode="slides" data-try-mode="slides" aria-selected="false" aria-label="Slides presentation remote and pointer">
               <i class="mode-dot" style="--dot:var(--edge-strong)" aria-hidden="true"></i>Slides
+              <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -373,14 +412,14 @@
 
           <div class="try-mobile-rail try-footer">
             <div class="try-footer-copy">
-              <p class="try-coach" data-try-coach aria-live="polite">Type on your keyboard or tap keys on the phone to search the TV.</p>
+              <p class="try-coach" data-try-coach aria-live="polite">Type TV searches in two seconds instead of pecking arrow keys.</p>
               <p class="try-sim-note">Simulated on this page with real app screens.</p>
             </div>
             <div class="try-bar-actions">
               <button type="button" class="try-input-btn" data-try-tv-toggle>Show swipe pad</button>
               <button type="button" class="round-ctrl" data-try-demo>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.6c0-.6.65-.95 1.15-.65l8.1 5.4c.45.3.45 1 0 1.3l-8.1 5.4c-.5.3-1.15-.05-1.15-.65V2.6z"/></svg>
-                <span>Show me</span>
+                <span>Play flow</span>
               </button>
             </div>
           </div>
