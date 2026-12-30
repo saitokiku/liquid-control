@@ -221,23 +221,23 @@
               <!-- Mode 3: On-device Voice typing & custom spoken code words -->
               <div class="try-view try-voice" data-view="voice" data-try-view="voice">
                 <div class="try-view-bar">
-                  <span class="try-view-title">On-device voice</span>
+                  <span class="try-view-title">Voice and code words</span>
                   <span class="try-view-tag"><i style="--dot:#FFC24D"></i>Runs on phone</span>
                 </div>
                 <div class="try-voice-stage">
                   <div class="try-voice-wave-box" data-voice-box>
                     <span class="try-voice-wave" data-voice-wave aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                    <p class="try-voice-heard" data-voice-heard>Tap the mic on the phone, or pick a spoken phrase below.</p>
+                    <p class="try-voice-heard" data-voice-heard>Tap the mic on the phone, or try a spoken code word below.</p>
                   </div>
-                  <div class="try-voice-phrases" role="group" aria-label="Try spoken phrases">
-                    <button type="button" class="try-voice-chip" data-voice-phrase="tv">Search mountain trail</button>
-                    <button type="button" class="try-voice-chip" data-voice-phrase="agent">Approve checks</button>
-                    <button type="button" class="try-voice-chip" data-voice-phrase="home">Dim living room lights</button>
+                  <div class="try-voice-phrases" role="group" aria-label="Try spoken code words and phrases">
+                    <button type="button" class="try-voice-chip is-active" data-voice-phrase="codeword">Code word: Pineapple</button>
+                    <button type="button" class="try-voice-chip" data-voice-phrase="agent">Code word: Approve checks</button>
+                    <button type="button" class="try-voice-chip" data-voice-phrase="tv">Dictate: Mountain trail</button>
                   </div>
                   <div class="try-voice-outcome" data-voice-outcome aria-live="polite">
-                    <span class="try-voice-target" data-voice-target>Living Room TV</span>
-                    <strong data-voice-result>Ready for speech or custom code words</strong>
-                    <span class="try-voice-meta" data-voice-meta>Audio turns into text locally on your phone. Nothing goes to a cloud server.</span>
+                    <span class="try-voice-target" data-voice-target>Work PC</span>
+                    <strong data-voice-result>Face ID confirmed. Saved secret typed as key presses.</strong>
+                    <span class="try-voice-meta" data-voice-meta>People nearby hear only "pineapple". Matched on device, never pasted or logged, never sent to TVs.</span>
                   </div>
                 </div>
               </div>
@@ -531,22 +531,22 @@
       </div>
     </section>
 
-    <!-- 3. Unified 2-Tier Parallel Showcase: 3 Hardware Plinths + 4-Col Payoff Strip -->
+    <!-- 3. Complete 6-Plate Parallel Showcase (2x3 Swiss Rails) + 4-Col WOW Payoff Strip -->
     <section class="section wrap parallel-studio" id="everything" data-parallel-studio aria-labelledby="everything-title">
       <div class="sec-head">
-        <h2 id="everything-title">Start with your TV. Uncover the rest.</h2>
-        <p>Every mode lives inside one calm app. Start with a TV or computer; switch surfaces side by side whenever you need more.</p>
+        <h2 id="everything-title">Start with your TV. Uncover everything else.</h2>
+        <p>Every surface lives inside one calm app. Start with one TV or computer, then see every capability side by side with nothing hidden away.</p>
       </div>
 
       <div class="parallel-grid">
         <article class="parallel-plate" data-plate="rooms" style="--plate-accent:var(--tv)">
           <div class="plate-head">
-            <h3><i class="mode-dot" style="--dot:var(--tv)" aria-hidden="true"></i>TVs, trackpad, and speakers</h3>
-            <div class="plate-pills" data-plate-pills role="tablist" aria-label="TV, trackpad, and speaker views">
-              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-tv-light.webp" data-src-dark="assets/s-tv-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan TV remote with swipe pad, power, input, search, mute, volume, voice, Back, and Home" data-caption="Swipe to browse with power, input, search, and mute pinned in the corners." aria-selected="true">Swipe</button>
+            <h3><i class="mode-dot" style="--dot:var(--tv)" aria-hidden="true"></i>TVs, speakers, and projectors</h3>
+            <div class="plate-pills" data-plate-pills role="tablist" aria-label="TV, speaker, and projector views">
+              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-tv-light.webp" data-src-dark="assets/s-tv-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan TV remote with swipe pad, power, input, search, mute, volume, voice, Back, and Home" data-caption="Google TV, Android TV, LG, Samsung, Roku, Sonos, and projectors on home Wi-Fi with corner power and mute." aria-selected="true">Swipe</button>
               <button type="button" role="tab" class="plate-pill" data-plate-pill="1" data-src-light="assets/s-tv-buttons-light.webp" data-src-dark="assets/s-tv-buttons-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan TV remote switched to directional arrow buttons and OK center button" data-caption="Switch to classic directional arrow buttons and an OK center button in one tap." aria-selected="false">Arrows</button>
-              <button type="button" role="tab" class="plate-pill" data-plate-pill="2" data-src-light="assets/s-trackpad-light.webp" data-src-dark="assets/s-trackpad-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan iPhone trackpad connected to Gaming PC with Trackpad, Keys, Controller, Type, voice, Click, and Right-click" data-caption="Glide with one finger, tap to click, or dictate straight to Mac, Windows, and Linux." aria-selected="false">Trackpad</button>
-              <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-menu-light.webp" data-src-dark="assets/s-menu-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan device menu listing Mac, Work PC, iPad, and Living Room TV" data-caption="Jump across TVs, computers, and tablets from the top bar in one tap." aria-selected="false">Devices</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="2" data-src-light="assets/s-composer-tv-light.webp" data-src-dark="assets/s-composer-tv-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan TV keyboard typing searches straight from your phone" data-caption="Type TV searches from your phone keyboard or voice instead of pecking arrow keys." aria-selected="false">Search</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-menu-light.webp" data-src-dark="assets/s-menu-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan device menu listing Mac, Work PC, iPad, and Living Room TV" data-caption="Jump across TVs, speakers, projectors, and computers from the top bar in one tap." aria-selected="false">Devices</button>
             </div>
           </div>
           <div class="plate-stage">
@@ -559,8 +559,8 @@
             </div>
           </div>
           <div class="plate-foot">
-            <p class="plate-caption" data-plate-caption aria-live="polite">Swipe to browse with power, input, search, and mute pinned in the corners.</p>
-            <ul class="plate-tags" aria-label="Room and pointing highlights">
+            <p class="plate-caption" data-plate-caption aria-live="polite">Google TV, Android TV, LG, Samsung, Roku, Sonos, and projectors on home Wi&#8209;Fi with corner power and mute.</p>
+            <ul class="plate-tags" aria-label="TV and room highlights">
               <li>Smart TVs on Wi&#8209;Fi</li>
               <li>Sonos and projectors</li>
               <li>Android IR</li>
@@ -569,14 +569,44 @@
           </div>
         </article>
 
+        <article class="parallel-plate" data-plate="voice" style="--plate-accent:var(--pc)">
+          <div class="plate-head">
+            <h3><i class="mode-dot" style="--dot:var(--pc)" aria-hidden="true"></i>Trackpad, voice, code words</h3>
+            <div class="plate-pills" data-plate-pills role="tablist" aria-label="Trackpad, voice, code words, and login views">
+              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-trackpad-light.webp" data-src-dark="assets/s-trackpad-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan iPhone trackpad connected to Gaming PC with Trackpad, Keys, Controller, Type, voice, Click, and Right-click" data-caption="Four pointing styles, private dictation, and spoken code words: say 'pineapple' for Face ID secrets." aria-selected="true">Trackpad</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="1" data-src-light="assets/s-slides-light.webp" data-src-dark="assets/s-slides-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Slides remote with Start show, timer, touch pad, Previous, Black screen, and Next" data-caption="Tap anywhere for the next slide, hold to shine a live pointer, or blank the screen." aria-selected="false">Slides</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="2" data-src-light="assets/s-password-pc-light.webp" data-src-dark="assets/s-password-pc-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan password sheet typing saved logins straight to Work PC" data-caption="Type saved AutoFill passwords straight to computers as key presses, never stored or sent to TVs." aria-selected="false">Logins</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-pc-light.webp" data-src-dark="assets/s-pc-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan connected to Windows PC over Bluetooth with trackpad, keyboard, and quick actions" data-caption="Control Mac, Windows, Linux, and tablets over Bluetooth with nothing installed." aria-selected="false">PC</button>
+            </div>
+          </div>
+          <div class="plate-stage">
+            <div class="plate-device" data-plate-frame="portrait">
+              <div class="plate-face">
+                <img data-plate-img-a src="assets/s-trackpad-light.webp" width="654" height="1422" loading="lazy" alt="Handspan iPhone trackpad connected to Gaming PC with Trackpad, Keys, Controller, Type, voice, Click, and Right-click">
+                <img class="plate-img-b" data-plate-img-b src="assets/s-trackpad-light.webp" width="654" height="1422" loading="lazy" alt="" aria-hidden="true">
+              </div>
+              <span class="studio-sheen" data-studio-sheen aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="plate-foot">
+            <p class="plate-caption" data-plate-caption aria-live="polite">Four pointing styles, private dictation, and spoken code words: say “pineapple” for Face ID secrets.</p>
+            <ul class="plate-tags" aria-label="Voice and pointing highlights">
+              <li>Spoken code words</li>
+              <li>4 pointing styles</li>
+              <li>Slides pointer</li>
+              <li>AutoFill logins</li>
+            </ul>
+          </div>
+        </article>
+
         <article class="parallel-plate" data-plate="keys" style="--plate-accent:var(--mac)">
           <div class="plate-head">
-            <h3><i class="mode-dot" style="--dot:var(--mac)" aria-hidden="true"></i>Coding agents, SSH, and logins</h3>
-            <div class="plate-pills" data-plate-pills role="tablist" aria-label="Coding agent, shortcut, and login views">
-              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-keys-agent-light.webp" data-src-dark="assets/s-keys-agent-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan coding agent key pad with 1, 2, 3, Control C, Mode, Send, Yes, Stop, and Approve" data-caption="Hold-to-press Approve, Stop, Yes, Send, and Control C built for coding agents." aria-selected="true">Agents</button>
-              <button type="button" role="tab" class="plate-pill" data-plate-pill="1" data-src-light="assets/s-keys-browse-light.webp" data-src-dark="assets/s-keys-browse-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Mac Browse key set with Back, Forward, Reload, New tab, Close tab, Reopen tab, Previous tab, Next tab, Find, and Address" data-caption="Jump tabs, reload pages, reopen closed tabs, or focus the address bar in one tap." aria-selected="false">Browse</button>
-              <button type="button" role="tab" class="plate-pill" data-plate-pill="2" data-src-light="assets/s-keys-customize-light.webp" data-src-dark="assets/s-keys-customize-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Customize key set sheet to add keys, change key size, and reorder shortcuts" data-caption="Build custom text, shortcut, or app keys and share sets as plain files." aria-selected="false">Custom</button>
-              <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-password-pc-light.webp" data-src-dark="assets/s-password-pc-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan password sheet typing saved logins straight to Work PC" data-caption="Type saved AutoFill logins straight into computers, never stored and never sent to TVs." aria-selected="false">Logins</button>
+            <h3><i class="mode-dot" style="--dot:var(--mac)" aria-hidden="true"></i>Coding agents, keys, and SSH</h3>
+            <div class="plate-pills" data-plate-pills role="tablist" aria-label="Coding agent, shortcut set, and custom key views">
+              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-keys-agent-light.webp" data-src-dark="assets/s-keys-agent-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan coding agent key pad with 1, 2, 3, Control C, Mode, Send, Yes, Stop, and Approve" data-caption="Hold-to-press Approve, Stop, Yes, Send, and Control C, plus 8 ready shortcut sets and live SSH." aria-selected="true">Agents</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="1" data-src-light="assets/s-keys-everyday-light.webp" data-src-dark="assets/s-keys-everyday-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Everyday shortcut keys with Copy, Paste, Cut, Undo, Redo, Save, Find, and agent row" data-caption="Ready sets for Everyday, Agent, Browse, Media, Slides, Mac, Windows, and Numbers." aria-selected="false">Everyday</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="2" data-src-light="assets/s-keys-browse-light.webp" data-src-dark="assets/s-keys-browse-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Mac Browse key set with Back, Forward, Reload, New tab, Close tab, Reopen tab, Previous tab, Next tab, Find, and Address" data-caption="Jump tabs, reload pages, reopen closed tabs, or focus the address bar in one tap." aria-selected="false">Browse</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-keys-customize-light.webp" data-src-dark="assets/s-keys-customize-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Customize key set sheet to add keys, change key size, and reorder shortcuts" data-caption="Build custom text, shortcut, app, or web launcher keys and share sets as plain files." aria-selected="false">Custom</button>
             </div>
           </div>
           <div class="plate-stage">
@@ -589,12 +619,70 @@
             </div>
           </div>
           <div class="plate-foot">
-            <p class="plate-caption" data-plate-caption aria-live="polite">Hold&#8209;to&#8209;press Approve, Stop, Yes, Send, and Control C built for coding agents.</p>
+            <p class="plate-caption" data-plate-caption aria-live="polite">Hold&#8209;to&#8209;press Approve, Stop, Yes, Send, and Control C, plus 8 ready shortcut sets and live SSH.</p>
             <ul class="plate-tags" aria-label="Keys and terminal highlights">
               <li>Approve and Stop</li>
-              <li>Ready and custom</li>
+              <li>8 ready key sets</li>
+              <li>Custom + share</li>
               <li>Live SSH terminal</li>
-              <li>AutoFill logins</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="parallel-plate" data-plate="screen" style="--plate-accent:var(--stick)">
+          <div class="plate-head">
+            <h3><i class="mode-dot" style="--dot:var(--stick)" aria-hidden="true"></i>Glance, screen, and remote</h3>
+            <div class="plate-pills" data-plate-pills role="tablist" aria-label="Glance and full-screen remote views">
+              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-glance-light.webp" data-src-dark="assets/s-glance-dark.webp" data-frame="portrait" data-w="654" data-h="1418" data-alt="Glance live magnified view inside the Handspan trackpad showing a Reply button under the pointer" data-caption="Glance 2.2x lens, finger PDF signing, file drop, Unicode typing, and remote viewing over your own private VPN." aria-selected="true">Glance</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="1" data-src-light="assets/s-see-screen.webp" data-src-dark="assets/s-see-screen.webp" data-frame="landscape" data-w="1422" data-h="656" data-alt="Full computer screen viewed live inside Handspan on iPhone with Close, Type, voice, Keys, and Touch controls" data-caption="Full screen designed for up to 60 pictures a second over home Wi-Fi or your own private VPN, zero Handspan servers." aria-selected="false">Full screen</button>
+            </div>
+          </div>
+          <div class="plate-stage">
+            <div class="plate-device" data-plate-frame="portrait">
+              <div class="plate-face">
+                <img data-plate-img-a src="assets/s-glance-light.webp" width="654" height="1418" loading="lazy" alt="Glance live magnified view inside the Handspan trackpad showing a Reply button under the pointer">
+                <img class="plate-img-b" data-plate-img-b src="assets/s-glance-light.webp" width="654" height="1418" loading="lazy" alt="" aria-hidden="true">
+              </div>
+              <span class="studio-sheen" data-studio-sheen aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="plate-foot">
+            <p class="plate-caption" data-plate-caption aria-live="polite">Glance 2.2x lens, finger PDF signing, file drop, Unicode typing, and remote viewing over your own private VPN.</p>
+            <ul class="plate-tags" aria-label="Screen and remote highlights">
+              <li>Glance 2.2x lens</li>
+              <li>Own VPN remote</li>
+              <li>Finger signing</li>
+              <li>Files + Unicode</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="parallel-plate" data-plate="games" style="--plate-accent:var(--mac)">
+          <div class="plate-head">
+            <h3><i class="mode-dot" style="--dot:var(--mac)" aria-hidden="true"></i>Clip&#8209;on grips and game pads</h3>
+            <div class="plate-pills" data-plate-pills role="tablist" aria-label="Clip-on controller and glass game pad views">
+              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-pass-through-dark.webp" data-src-dark="assets/s-pass-through-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Game controller passthrough screen showing physical sticks and buttons sent to your PC or Stick" data-caption="Snap on a USB-C or Bluetooth controller like a Razer Kishi to pass real sticks through or stream local PC games." aria-selected="true">Clip&#8209;on</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="1" data-src-light="assets/s-controller-card-light.webp" data-src-dark="assets/s-controller-card-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Controller layout picker showing Standard, Racing, Retro, Arcade, Motion, and Keyboard pads" data-caption="Six glass layouts: Standard, Racing, Retro, Arcade, Motion, and Keyboard, every control resizable." aria-selected="false">6 pads</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="2" data-src-light="assets/s-play-light.webp" data-src-dark="assets/s-play-dark.webp" data-frame="landscape" data-w="1422" data-h="654" data-alt="Handspan Standard game pad held sideways on iPhone with twin sticks, D-pad, triggers, bumpers, and face buttons" data-caption="Turn sideways for a full-screen glass controller over Bluetooth with crisp spring haptics." aria-selected="false">Play</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-controller-keys-light.webp" data-src-dark="assets/s-controller-keys-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Stick controller screen showing six layouts with Retro mapping arrows, Space, Z, X, and C" data-caption="Switch between real game pads and keyboard-mapped controls over Bluetooth or Stick." aria-selected="false">Stick keys</button>
+            </div>
+          </div>
+          <div class="plate-stage">
+            <div class="plate-device" data-plate-frame="portrait">
+              <div class="plate-face">
+                <img data-plate-img-a src="assets/s-pass-through-dark.webp" width="654" height="1422" loading="lazy" alt="Handspan Game controller passthrough screen showing physical sticks and buttons sent to your PC or Stick">
+                <img class="plate-img-b" data-plate-img-b src="assets/s-pass-through-dark.webp" width="654" height="1422" loading="lazy" alt="" aria-hidden="true">
+              </div>
+              <span class="studio-sheen" data-studio-sheen aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="plate-foot">
+            <p class="plate-caption" data-plate-caption aria-live="polite">Snap on a USB&#8209;C or Bluetooth controller like a Razer Kishi to pass real sticks through or stream local PC games.</p>
+            <ul class="plate-tags" aria-label="Controller and game streaming highlights">
+              <li>Clip&#8209;on grips</li>
+              <li>6 glass layouts</li>
+              <li>Local game stream</li>
+              <li>Bluetooth or Stick</li>
             </ul>
           </div>
         </article>
@@ -606,7 +694,7 @@
               <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-watch-agent.webp" data-src-dark="assets/s-watch-agent.webp" data-frame="watch" data-w="422" data-h="514" data-alt="Handspan on Apple Watch showing coding agent keys Approve, Stop, Yes, and Send" data-caption="Approve or stop coding agents, run shortcuts, and dictate straight from your wrist." aria-selected="true">Agent</button>
               <button type="button" role="tab" class="plate-pill" data-plate-pill="1" data-src-light="assets/s-watch-tv.webp" data-src-dark="assets/s-watch-tv.webp" data-frame="watch" data-w="422" data-h="514" data-alt="Handspan on Apple Watch showing TV playback and Digital Crown volume controls" data-caption="Turn the Digital Crown for volume and tap play, pause, or power from your wrist." aria-selected="false">TV</button>
               <button type="button" role="tab" class="plate-pill" data-plate-pill="2" data-src-light="assets/s-watch-mac.webp" data-src-dark="assets/s-watch-mac.webp" data-frame="watch" data-w="422" data-h="514" data-alt="Handspan on Apple Watch showing Mac trackpad, Talk, and click controls" data-caption="Point, click, glide, and dictate to your computer right from the Watch screen." aria-selected="false">Mac</button>
-              <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-add-light.webp" data-src-dark="assets/s-add-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan guided Add Device screen listing TVs, computers, Home Assistant, and Handspan Stick" data-caption="Guided setup adds TVs, computers, Home Assistant, and the Stick in seconds." aria-selected="false">Setup</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-add-light.webp" data-src-dark="assets/s-add-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan guided Add Device screen listing TVs, computers, Home Assistant, and Handspan Stick" data-caption="Guided setup, Lock Screen and Control Center widgets, Home Assistant, left-handed flip, VoiceOver, and Dynamic Type." aria-selected="false">Setup</button>
             </div>
           </div>
           <div class="plate-stage">
@@ -620,48 +708,48 @@
           </div>
           <div class="plate-foot">
             <p class="plate-caption" data-plate-caption aria-live="polite">Approve or stop coding agents, run shortcuts, and dictate straight from your wrist.</p>
-            <ul class="plate-tags" aria-label="Watch and home highlights">
-              <li>Digital Crown volume</li>
-              <li>Siri and Shortcuts</li>
-              <li>Control Center widgets</li>
+            <ul class="plate-tags" aria-label="Watch, widgets, and accessibility highlights">
+              <li>Digital Crown</li>
+              <li>Siri and widgets</li>
               <li>Home Assistant</li>
+              <li>VoiceOver + flip</li>
             </ul>
           </div>
         </article>
       </div>
 
-      <div class="payoff-strip" id="benefits" aria-label="More everyday controls">
-        <article class="payoff-item">
-          <div class="payoff-head">
-            <svg class="payoff-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 14.5h18M12 14.5V19"/></svg>
-            <h3>Four pointing styles</h3>
-          </div>
-          <p>Trackpad, joystick, air mouse, and Slides with live pointer and timer.</p>
-          <button type="button" class="benefit-jump" data-jump-demo="try:pc">Try Trackpad</button>
-        </article>
+      <div class="payoff-strip" id="benefits" aria-label="Signature Handspan capabilities">
         <article class="payoff-item">
           <div class="payoff-head">
             <svg class="payoff-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
-            <h3>On&#8209;device voice</h3>
+            <h3>Spoken code words</h3>
           </div>
-          <p>Private dictation and custom spoken code words processed right on your phone.</p>
-          <button type="button" class="benefit-jump" data-jump-demo="try:voice">Try Voice</button>
+          <p>Say “pineapple” to type a Face ID secret or run a shortcut locally; people nearby hear only your word.</p>
+          <button type="button" class="benefit-jump" data-jump-demo="try:voice">Try code words</button>
         </article>
         <article class="payoff-item">
           <div class="payoff-head">
-            <svg class="payoff-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c2.2-3.4 4.2-3.4 5.6 0 1.4-2.2 2.8-2.2 4.2 0h6.2"/><path d="M14.5 5.5l4 4L10 18H6v-4l8.5-8.5z"/></svg>
-            <h3>See, sign, and send</h3>
+            <svg class="payoff-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            <h3>Remote viewer, zero servers</h3>
           </div>
-          <p>Glance 2.2x, full&#8209;screen desktop, finger PDF signing, and Wi&#8209;Fi file drops.</p>
-          <button type="button" class="benefit-jump" data-jump-demo="screen:sign">Try Sign and send</button>
+          <p>Reach your paired Mac, Windows, or Linux desktop from anywhere over your own private VPN with zero Handspan servers.</p>
+          <button type="button" class="benefit-jump" data-jump-demo="screen:full">See remote viewer</button>
         </article>
         <article class="payoff-item">
           <div class="payoff-head">
-            <svg class="payoff-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M8 10.5h8M9.5 16.5L12 13l2.5 3.5"/></svg>
-            <h3>Built for every hand</h3>
+            <svg class="payoff-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="4"/><path d="M6.5 12h3M8 10.5v3"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+            <h3>Clip&#8209;on grips and streaming</h3>
           </div>
-          <p>Left&#8209;handed flip, dark dimming, VoiceOver, TalkBack, Dynamic Type, and 6 game pads.</p>
-          <button type="button" class="benefit-jump" data-jump-demo="play">Try Game pad</button>
+          <p>Snap on a controller like a Razer Kishi for real sticks over Bluetooth or local game streaming designed for up to 60 pictures a second.</p>
+          <button type="button" class="benefit-jump" data-jump-demo="play:passthrough">See clip&#8209;on rig</button>
+        </article>
+        <article class="payoff-item">
+          <div class="payoff-head">
+            <svg class="payoff-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+            <h3>Zero ads. Zero bytes to us.</h3>
+          </div>
+          <p>No account, no subscription, no ads, and no cloud relay. Public internet probes are rejected unread.</p>
+          <button type="button" class="benefit-jump" data-jump-demo="private">See signal shield</button>
         </article>
       </div>
     </section>
@@ -675,7 +763,7 @@
             <p class="bay-status-pill">Optional helper for Mac, Windows, and Linux. Coming with the launch version.</p>
           </div>
           <div class="bay-head-right">
-            <p class="bay-lede">Magnify around your pointer with Glance, flip sideways for the full screen, or sign a document and drop files over local Wi&#8209;Fi.</p>
+            <p class="bay-lede">Magnify around your pointer with Glance, flip sideways for the full screen, sign a document, or view your paired desktop from anywhere over your own private VPN with zero Handspan servers.</p>
             <div class="screen-mode-pills" role="tablist" aria-label="Screen studio modes">
               <button type="button" role="tab" class="screen-pill is-active" data-scr="glance" data-screen-mode="glance" aria-selected="true">Glance</button>
               <button type="button" role="tab" class="screen-pill" data-scr="full" data-screen-mode="full" aria-selected="false">Full screen</button>
@@ -817,18 +905,18 @@
 
         <ul class="bay-facts">
           <li>Works with Handspan for Mac, Windows, and Linux</li>
-          <li>Designed for up to 60 pictures a second over your own Wi&#8209;Fi</li>
-          <li>Adds clipboard sync, two-way file sending, and finger document signing</li>
-          <li>Pauses automatically on password fields and locked screens</li>
+          <li>Designed for up to 60 pictures a second over home Wi&#8209;Fi or your own private VPN</li>
+          <li>Adds clipboard sync, two&#8209;way file sending, Unicode typing, and finger signing</li>
+          <li>End&#8209;to&#8209;end encrypted with zero Handspan servers; pauses on password fields</li>
         </ul>
       </div>
     </section>
 
-    <!-- 5. Atmospheric Game Desk + Draggable Liquid-Glass Controller Deck -->
+    <!-- 5. Atmospheric Game Desk + 2-Mode Controller Deck (Touch Glass Pad & Clip-on Passthrough) -->
     <section class="section wrap game-section" id="play" aria-labelledby="play-title">
       <div class="game-head">
         <h2 id="play-title">A spare PC controller in your pocket</h2>
-        <p>Turn your phone sideways to play PC games over Bluetooth with nothing installed, or pass through a physical controller. Mac and iPad use the Keyboard pad.</p>
+        <p>Turn your phone sideways for six glass pads over Bluetooth, or snap on a clip&#8209;on controller like a Razer Kishi for real sticks and local game streaming. Mac and iPad use the Keyboard pad.</p>
       </div>
 
       <div class="game-scene">
@@ -839,90 +927,117 @@
       </div>
 
       <div class="game-pad-stage" data-game-pad>
-        <div class="game-phone-band">
-          <div class="land-phone">
-            <div class="land-phone-face">
-              <picture>
-                <source media="(prefers-color-scheme: dark)" srcset="assets/s-play-dark.webp">
-                <img src="assets/s-play-light.webp" width="1422" height="654" loading="lazy" alt="Handspan Standard game pad held sideways on iPhone">
-              </picture>
-              <div class="pad-hotspots" aria-label="Interactive Standard game pad preview">
-                <div class="pad-stick-gimbal" data-pad-stick="left" role="slider" tabindex="0" aria-label="Left stick" aria-valuetext="Centered">
-                  <div class="pad-stick-well-mask" aria-hidden="true"></div>
-                  <div class="pad-stick-knob" data-stick-knob aria-hidden="true"></div>
+        <div class="play-mode-pills" data-play-modes role="tablist" aria-label="Controller modes">
+          <button type="button" role="tab" class="play-mode-pill is-active" data-play-mode="touch" aria-selected="true">Touch glass pad</button>
+          <button type="button" role="tab" class="play-mode-pill" data-play-mode="passthrough" aria-selected="false">Clip&#8209;on controller</button>
+        </div>
+
+        <div class="play-panel-touch" data-play-panel="touch">
+          <div class="game-phone-band">
+            <div class="land-phone">
+              <div class="land-phone-face">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="assets/s-play-dark.webp">
+                  <img src="assets/s-play-light.webp" width="1422" height="654" loading="lazy" alt="Handspan Standard game pad held sideways on iPhone">
+                </picture>
+                <div class="pad-hotspots" aria-label="Interactive Standard game pad preview">
+                  <div class="pad-stick-gimbal" data-pad-stick="left" role="slider" tabindex="0" aria-label="Left stick" aria-valuetext="Centered">
+                    <div class="pad-stick-well-mask" aria-hidden="true"></div>
+                    <div class="pad-stick-knob" data-stick-knob aria-hidden="true"></div>
+                  </div>
+                  <div class="pad-stick-gimbal" data-pad-stick="right" role="slider" tabindex="0" aria-label="Right stick" aria-valuetext="Centered">
+                    <div class="pad-stick-well-mask" aria-hidden="true"></div>
+                    <div class="pad-stick-knob" data-stick-knob aria-hidden="true"></div>
+                  </div>
+                  <button type="button" class="pad-hit" data-pad-btn="Left trigger" style="left:8%;top:2%;width:15%;height:13%" aria-label="Left trigger"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="Right trigger" style="left:76.5%;top:2%;width:15%;height:13%" aria-label="Right trigger"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="Left bumper" style="left:8%;top:19%;width:15%;height:13%" aria-label="Left bumper"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="Right bumper" style="left:76.5%;top:19%;width:15%;height:13%" aria-label="Right bumper"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="D-pad" style="left:28%;top:59%;width:16%;height:35%" aria-label="D-pad"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="Select" style="left:37%;top:20%;width:8%;height:12%" aria-label="Select"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="Home" style="left:46.5%;top:20%;width:7%;height:12%" aria-label="Home"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="Start" style="left:54%;top:20%;width:8%;height:12%" aria-label="Start"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="Y button" style="left:75%;top:35%;width:7.5%;height:16%" aria-label="Y button"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="X button" style="left:69%;top:49%;width:7.5%;height:16%" aria-label="X button"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="B button" style="left:81.5%;top:49%;width:7.5%;height:16%" aria-label="B button"></button>
+                  <button type="button" class="pad-hit" data-pad-btn="A button" style="left:75%;top:62.5%;width:7.5%;height:16%" aria-label="A button"></button>
                 </div>
-                <div class="pad-stick-gimbal" data-pad-stick="right" role="slider" tabindex="0" aria-label="Right stick" aria-valuetext="Centered">
-                  <div class="pad-stick-well-mask" aria-hidden="true"></div>
-                  <div class="pad-stick-knob" data-stick-knob aria-hidden="true"></div>
-                </div>
-                <button type="button" class="pad-hit" data-pad-btn="Left trigger" style="left:8%;top:2%;width:15%;height:13%" aria-label="Left trigger"></button>
-                <button type="button" class="pad-hit" data-pad-btn="Right trigger" style="left:76.5%;top:2%;width:15%;height:13%" aria-label="Right trigger"></button>
-                <button type="button" class="pad-hit" data-pad-btn="Left bumper" style="left:8%;top:19%;width:15%;height:13%" aria-label="Left bumper"></button>
-                <button type="button" class="pad-hit" data-pad-btn="Right bumper" style="left:76.5%;top:19%;width:15%;height:13%" aria-label="Right bumper"></button>
-                <button type="button" class="pad-hit" data-pad-btn="D-pad" style="left:28%;top:59%;width:16%;height:35%" aria-label="D-pad"></button>
-                <button type="button" class="pad-hit" data-pad-btn="Select" style="left:37%;top:20%;width:8%;height:12%" aria-label="Select"></button>
-                <button type="button" class="pad-hit" data-pad-btn="Home" style="left:46.5%;top:20%;width:7%;height:12%" aria-label="Home"></button>
-                <button type="button" class="pad-hit" data-pad-btn="Start" style="left:54%;top:20%;width:8%;height:12%" aria-label="Start"></button>
-                <button type="button" class="pad-hit" data-pad-btn="Y button" style="left:75%;top:35%;width:7.5%;height:16%" aria-label="Y button"></button>
-                <button type="button" class="pad-hit" data-pad-btn="X button" style="left:69%;top:49%;width:7.5%;height:16%" aria-label="X button"></button>
-                <button type="button" class="pad-hit" data-pad-btn="B button" style="left:81.5%;top:49%;width:7.5%;height:16%" aria-label="B button"></button>
-                <button type="button" class="pad-hit" data-pad-btn="A button" style="left:75%;top:62.5%;width:7.5%;height:16%" aria-label="A button"></button>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="pad-hud" aria-label="Live controller input readout">
-          <span class="pad-hud-cell">
-            <svg class="pad-hud-dial" viewBox="0 0 28 28" aria-hidden="true">
-              <circle class="pad-hud-ring" data-hud-ring-left cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.35" opacity="0.26"/>
-              <line class="pad-hud-vec" data-hud-vec-left x1="14" y1="14" x2="14" y2="14"/>
-              <circle class="pad-hud-dot" data-hud-dot-left cx="14" cy="14" r="3.2"/>
-            </svg>
-            <span class="pad-hud-label">Left stick</span>
-            <code data-hud-left>+0.00, +0.00</code>
-          </span>
-          <span class="pad-hud-cell pad-hud-trig-cell">
-            <span class="pad-hud-label">Left trigger</span>
-            <span class="pad-hud-trig" aria-hidden="true"><i data-hud-lt></i></span>
-          </span>
-          <span class="pad-hud-cell pad-hud-center">
-            <span class="pad-hud-label">Last input</span>
-            <strong data-hud-input>Ready</strong>
-          </span>
-          <span class="pad-hud-cell pad-hud-trig-cell">
-            <span class="pad-hud-label">Right trigger</span>
-            <span class="pad-hud-trig" aria-hidden="true"><i data-hud-rt></i></span>
-          </span>
-          <span class="pad-hud-cell">
-            <svg class="pad-hud-dial" viewBox="0 0 28 28" aria-hidden="true">
-              <circle class="pad-hud-ring" data-hud-ring-right cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.35" opacity="0.26"/>
-              <line class="pad-hud-vec" data-hud-vec-right x1="14" y1="14" x2="14" y2="14"/>
-              <circle class="pad-hud-dot" data-hud-dot-right cx="14" cy="14" r="3.2"/>
-            </svg>
-            <span class="pad-hud-label">Right stick</span>
-            <code data-hud-right>+0.00, +0.00</code>
-          </span>
-        </div>
-
-        <div class="pad-controls">
-          <div class="pad-chips" role="tablist" aria-label="Controller layouts">
-            <button type="button" role="tab" class="pad-chip is-active" data-pad="standard" data-pad-layout="standard" aria-selected="true">Standard</button>
-            <button type="button" role="tab" class="pad-chip" data-pad="racing" data-pad-layout="racing" aria-selected="false">Racing</button>
-            <button type="button" role="tab" class="pad-chip" data-pad="retro" data-pad-layout="retro" aria-selected="false">Retro</button>
-            <button type="button" role="tab" class="pad-chip" data-pad="arcade" data-pad-layout="arcade" aria-selected="false">Arcade</button>
-            <button type="button" role="tab" class="pad-chip" data-pad="motion" data-pad-layout="motion" aria-selected="false">Motion</button>
-            <button type="button" role="tab" class="pad-chip" data-pad="keyboard" data-pad-layout="keyboard" aria-selected="false">Keyboard</button>
+          <div class="pad-hud" aria-label="Live controller input readout">
+            <span class="pad-hud-cell">
+              <svg class="pad-hud-dial" viewBox="0 0 28 28" aria-hidden="true">
+                <circle class="pad-hud-ring" data-hud-ring-left cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.35" opacity="0.26"/>
+                <line class="pad-hud-vec" data-hud-vec-left x1="14" y1="14" x2="14" y2="14"/>
+                <circle class="pad-hud-dot" data-hud-dot-left cx="14" cy="14" r="3.2"/>
+              </svg>
+              <span class="pad-hud-label">Left stick</span>
+              <code data-hud-left>+0.00, +0.00</code>
+            </span>
+            <span class="pad-hud-cell pad-hud-trig-cell">
+              <span class="pad-hud-label">Left trigger</span>
+              <span class="pad-hud-trig" aria-hidden="true"><i data-hud-lt></i></span>
+            </span>
+            <span class="pad-hud-cell pad-hud-center">
+              <span class="pad-hud-label">Last input</span>
+              <strong data-hud-input>Ready</strong>
+            </span>
+            <span class="pad-hud-cell pad-hud-trig-cell">
+              <span class="pad-hud-label">Right trigger</span>
+              <span class="pad-hud-trig" aria-hidden="true"><i data-hud-rt></i></span>
+            </span>
+            <span class="pad-hud-cell">
+              <svg class="pad-hud-dial" viewBox="0 0 28 28" aria-hidden="true">
+                <circle class="pad-hud-ring" data-hud-ring-right cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.35" opacity="0.26"/>
+                <line class="pad-hud-vec" data-hud-vec-right x1="14" y1="14" x2="14" y2="14"/>
+                <circle class="pad-hud-dot" data-hud-dot-right cx="14" cy="14" r="3.2"/>
+              </svg>
+              <span class="pad-hud-label">Right stick</span>
+              <code data-hud-right>+0.00, +0.00</code>
+            </span>
           </div>
-          <p class="pad-readout" data-pad-readout aria-live="polite">Standard pad: drag either thumbstick or tap any glass button to feel it spring back.</p>
-          <p class="try-sim-note">Simulated on this page.</p>
+
+          <div class="pad-controls">
+            <div class="pad-chips" role="tablist" aria-label="Controller layouts">
+              <button type="button" role="tab" class="pad-chip is-active" data-pad="standard" data-pad-layout="standard" aria-selected="true">Standard</button>
+              <button type="button" role="tab" class="pad-chip" data-pad="racing" data-pad-layout="racing" aria-selected="false">Racing</button>
+              <button type="button" role="tab" class="pad-chip" data-pad="retro" data-pad-layout="retro" aria-selected="false">Retro</button>
+              <button type="button" role="tab" class="pad-chip" data-pad="arcade" data-pad-layout="arcade" aria-selected="false">Arcade</button>
+              <button type="button" role="tab" class="pad-chip" data-pad="motion" data-pad-layout="motion" aria-selected="false">Motion</button>
+              <button type="button" role="tab" class="pad-chip" data-pad="keyboard" data-pad-layout="keyboard" aria-selected="false">Keyboard</button>
+            </div>
+            <p class="pad-readout" data-pad-readout aria-live="polite">Standard pad: drag either thumbstick or tap any glass button to feel it spring back.</p>
+            <p class="try-sim-note">Simulated on this page.</p>
+          </div>
+        </div>
+
+        <div class="play-panel-passthrough play-passthrough" data-play-panel="passthrough" hidden>
+          <div class="passthrough-stage">
+            <div class="passthrough-device">
+              <div class="passthrough-face">
+                <img src="assets/s-pass-through-dark.webp" width="654" height="1422" loading="lazy" alt="Handspan Game controller passthrough screen sending physical sticks and buttons to your PC or Stick">
+              </div>
+            </div>
+          </div>
+          <div class="passthrough-copy">
+            <h3>Clip&#8209;on controllers and local game streaming</h3>
+            <p class="passthrough-lede">Turn your phone and a clip&#8209;on grip into a direct PC controller or local handheld display, with zero cloud gaming subscription.</p>
+            <ul class="passthrough-points">
+              <li><strong>USB&#8209;C or Bluetooth clip&#8209;on grips</strong><span>Attach a phone controller like a Razer Kishi and pass its real sticks, triggers, and buttons straight through Handspan.</span></li>
+              <li><strong>Direct PC controller, zero drivers</strong><span>Pairs to Windows and Linux PCs over Bluetooth (or the Stick) with nothing installed, or tune every control inside Handspan.</span></li>
+              <li><strong>Local game streaming in your hands</strong><span>Pair with Full screen view (designed for up to 60 pictures a second over home Wi&#8209;Fi or your own private VPN) with no cloud gaming subscription.</span></li>
+            </ul>
+            <p class="passthrough-note">Back paddles, touchpads, and extra buttons on third&#8209;party controllers are not sent.</p>
+          </div>
         </div>
       </div>
 
       <ul class="game-facts">
         <li>Six layouts: Standard, Racing, Retro, Arcade, Motion, and Keyboard</li>
         <li>Pairs to Windows and Linux PCs over Bluetooth with nothing installed</li>
-        <li>Move and resize any control, or pass through a physical controller</li>
+        <li>Pass through a clip&#8209;on phone controller like a Razer Kishi, or move and resize any glass control</li>
       </ul>
       <div class="game-foot-bar game-limits-row">
         <span class="game-foot-note">Every layout can be mirrored, resized, and saved per device.</span>
@@ -934,7 +1049,7 @@
     <section class="section wrap" id="works" aria-labelledby="works-title">
       <div class="sec-head">
         <h2 id="works-title">Works with what you already own</h2>
-        <p>Start over Bluetooth or home Wi&#8209;Fi with nothing installed. Add the optional desktop helper later for Glance and file transfer.</p>
+        <p>Start over Bluetooth or home Wi&#8209;Fi with nothing installed. Add the optional desktop helper later for Glance, remote viewing, and file transfer.</p>
       </div>
       <div class="works-groups works-groups-3">
         <div>
@@ -945,7 +1060,7 @@
             <li>Linux PCs</li>
             <li>iPad and Android tablets</li>
           </ul>
-          <p class="works-detail">Trackpad, keyboard, voice typing, shortcut keys, slides, and PC game pads with nothing to install.</p>
+          <p class="works-detail">Trackpad, keyboard, voice typing, code words, shortcut keys, slides, and PC game pads with nothing to install.</p>
         </div>
         <div>
           <h3><i class="mode-dot" style="--dot:var(--tv)" aria-hidden="true"></i>Over your home Wi&#8209;Fi</h3>
@@ -964,7 +1079,7 @@
             <li>Handspan for Windows</li>
             <li>Handspan for Linux</li>
           </ul>
-          <p class="works-detail">Coming with the launch version. Adds Glance, full-screen view, clipboard, file transfer, Unicode typing, and finger signing.</p>
+          <p class="works-detail">Coming with the launch version. Adds Glance, full&#8209;screen view over home Wi&#8209;Fi or your own private VPN, clipboard, file transfer, Unicode typing, and finger signing.</p>
         </div>
       </div>
       <p class="works-foot">Runs on Apple Watch alongside your iPhone for wrist trackpad, volume, Talk, TV controls, and coding agent keys.</p>
@@ -1172,8 +1287,8 @@
         <div class="privacy-shield-stage" data-privacy-shield>
           <div class="shield-stage-head">
             <div class="shield-zone-head">
-              <span class="shield-zone-title">Your room</span>
-              <span class="shield-zone-sub">Direct Bluetooth or Wi&#8209;Fi</span>
+              <span class="shield-zone-title">Your devices</span>
+              <span class="shield-zone-sub">Bluetooth, home Wi&#8209;Fi, or your own private VPN</span>
             </div>
             <button type="button" class="shield-toggle" data-shield-toggle aria-pressed="false" aria-label="Pause local signal animation">Pause</button>
           </div>
@@ -1220,7 +1335,7 @@
               <span class="shield-barrier-rails"></span>
               <span class="shield-barrier-badge">
                 <svg class="shield-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
-                Local only
+                Zero servers
               </span>
               <span class="shield-barrier-rails"></span>
             </div>
@@ -1240,14 +1355,15 @@
 
         <div class="duo-grid">
           <div class="duo-col">
-            <h2 id="private-title">Stays in your room</h2>
-            <p>Every swipe, click, and key travels straight from your phone to your device. Voice turns into text on your phone. We run no app servers.</p>
+            <h2 id="private-title">No servers. No ads. Zero bytes to us.</h2>
+            <p>Control devices across your room or reach paired desktops from anywhere over your own private VPN. Every swipe, key, and screen picture stays end&#8209;to&#8209;end encrypted between your devices, and public internet probes are rejected unread.</p>
+            <p>Voice and spoken “pineapple” code words match strictly on your phone, with Face ID sealing secret words as key presses only. We run no app servers, no cloud relays, and no ads.</p>
             <p class="duo-note">The few things that leave your phone, like crash reports, speech models, and older unencrypted TVs, are listed plainly in our policy.</p>
             <a class="text-link" href="privacy/">Read the privacy policy</a>
           </div>
           <div class="duo-col" id="free">
             <h2>Free for good</h2>
-            <p>Trackpad, keyboard, voice typing, and everyday remotes stay free, funded by optional extras later rather than ads or accounts.</p>
+            <p>Trackpad, keyboard, voice typing, code words, and everyday remotes stay free, funded by optional extras later rather than ads, accounts, or subscriptions.</p>
             <p>Available today in free beta for iPhone and Apple Watch on <a href="https://testflight.apple.com/join/vBH1M13H">TestFlight</a>, and for Android on <a href="https://github.com/saitokiku/liquid-control/releases">GitHub</a>.</p>
           </div>
         </div>
@@ -1315,7 +1431,7 @@
     </ul>
     <p>Scenes use real app screens. Picture on the TV: NASA, ESA, CSA, STScI.</p>
     <p>This site sets no cookies. It counts visits with Vercel Web Analytics.</p>
-    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them. That goes for every company named here. iPhone, iPad, Mac, MacBook Pro, Apple Watch, Apple TV, Siri, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, ChromeOS, Google Play and the other Google names here are trademarks of Google LLC. Fire TV is a trademark of Amazon.com, Inc. or its affiliates. Bluetooth is a trademark of Bluetooth SIG, Inc., GitHub of GitHub, Inc., and Home Assistant of the Open Home Foundation.</p>
+    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them. That goes for every company named here. iPhone, iPad, Mac, MacBook Pro, Apple Watch, Apple TV, Siri, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, ChromeOS, Google Play and the other Google names here are trademarks of Google LLC. Fire TV is a trademark of Amazon.com, Inc. or its affiliates. Bluetooth is a trademark of Bluetooth SIG, Inc., GitHub of GitHub, Inc., and Home Assistant of the Open Home Foundation. Razer and Kishi are trademarks of Razer Inc.</p>
     <p>© 2026 Handspan</p>
   </footer>
 </body>

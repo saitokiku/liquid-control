@@ -102,12 +102,12 @@ const PC_PHOTOS = [
 ];
 
 const VOICE_SCENARIOS = {
-  tv: {
-    heard: '"Search mountain trail"',
-    target: 'Living Room TV',
-    result: 'Filtered TV search to Mountain Trail (2 matches)',
-    meta: 'Dictated on your phone and sent directly over home Wi-Fi.',
-    color: 'var(--tv)'
+  codeword: {
+    heard: '"Pineapple"',
+    target: 'Face ID secret',
+    result: 'Typed secret straight as hardware keystrokes',
+    meta: 'People nearby hear only "pineapple". Never copied to clipboard, never sent to a cloud, never sent to TVs.',
+    color: 'var(--stick)'
   },
   agent: {
     heard: '"Approve checks"',
@@ -116,12 +116,12 @@ const VOICE_SCENARIOS = {
     meta: 'Matched your custom spoken code word on device, sent over Bluetooth.',
     color: 'var(--mac)'
   },
-  home: {
-    heard: '"Dim living room lights"',
-    target: 'Home Assistant',
-    result: 'Living room lamps dimmed to 35%',
-    meta: 'Sent straight to your local Home Assistant on your own Wi-Fi.',
-    color: 'var(--pc)'
+  tv: {
+    heard: '"Search mountain trail"',
+    target: 'Living Room TV',
+    result: 'Filtered TV search to Mountain Trail (2 matches)',
+    meta: 'Dictated on your phone and sent directly over home Wi-Fi.',
+    color: 'var(--tv)'
   }
 };
 
@@ -910,7 +910,7 @@ function initTryWorkbench(root) {
   let voiceTvStep = 0;
   let voicePcStep = 0;
   let voiceStageStep = 0;
-  const voiceKeys = ['tv', 'agent', 'home'];
+  const voiceKeys = ['codeword', 'agent', 'tv'];
 
   function stopVoiceBars(bars, restScale = 0.42) {
     if (!bars.length) return;
@@ -1781,7 +1781,7 @@ function initTryWorkbench(root) {
         }
       }, 0)
       .call(() => { mode = 'voice'; syncViews(true); pulseLink('voice'); }, 2200)
-      .call(() => { triggerVoiceStage('home'); }, 2550)
+      .call(() => { triggerVoiceStage('codeword'); }, 2550)
       .call(() => { mode = 'keys'; syncViews(true); renderKeysDoc(); pulseLink('keys'); }, 4350)
       .call(() => { triggerKeyAction('approve'); }, 4750);
 
@@ -2244,11 +2244,24 @@ function initParallelStudio(root) {
         if (before.width && after.width && before.height && after.height) {
           const dx = (before.left + before.width / 2) - (after.left + after.width / 2);
           const dy = (before.top + before.height / 2) - (after.top + after.height / 2);
+          let rotFrom = 0;
+          let sxFrom = before.width / after.width;
+          let syFrom = before.height / after.height;
+          if (lastFrame === 'portrait' && nextFrame === 'landscape') {
+            rotFrom = 90;
+            sxFrom = before.height / after.width;
+            syFrom = before.width / after.height;
+          } else if (lastFrame === 'landscape' && nextFrame === 'portrait') {
+            rotFrom = -90;
+            sxFrom = before.height / after.width;
+            syFrom = before.width / after.height;
+          }
           animate(device, {
             x: [dx, 0],
             y: [dy, 0],
-            scaleX: [before.width / after.width, 1],
-            scaleY: [before.height / after.height, 1],
+            rotate: [rotFrom, 0],
+            scaleX: [sxFrom, 1],
+            scaleY: [syFrom, 1],
             ease: SPRING.chassis(),
             onComplete: () => tilt.setSuspended(false)
           });
@@ -2882,6 +2895,11 @@ function initScreenToggle(root) {
 // SET-PIECE 5: Tactile Liquid-Glass Game Pad (#play)
 // =============================================================================
 function initGamePad(root) {
+  const modeBtns = [...root.querySelectorAll('[data-play-mode]')];
+  const modePanels = [...root.querySelectorAll('[data-play-panel]')];
+  const ptStage = root.querySelector('.passthrough-stage');
+  const ptDevice = root.querySelector('.passthrough-device');
+  const ptSheen = ptDevice?.querySelector('[data-studio-sheen]');
   const landPhone = root.querySelector('.land-phone');
   const layer = root.querySelector('.pad-hotspots');
   const readout = root.querySelector('[data-pad-readout]');
@@ -2897,7 +2915,40 @@ function initGamePad(root) {
   const hudRightRing = root.querySelector('[data-hud-ring-right]');
   const hudLt = root.querySelector('[data-hud-lt]');
   const hudRt = root.querySelector('[data-hud-rt]');
-  if (!layer || !readout) return;
+  if (!layer || !readout) return null;
+
+  if (ptStage && ptDevice) {
+    attachStudioTilt(ptStage, ptDevice, ptSheen, { maxDeg: 2.8, perspective: 1100 });
+  }
+
+  let activePlayMode = 'touch';
+  function setPlayMode(next, animatePanel = true) {
+    const target = next === 'passthrough' ? 'passthrough' : 'touch';
+    const changed = target !== activePlayMode;
+    activePlayMode = target;
+    root.dataset.activePlayMode = target;
+
+    modeBtns.forEach((btn) => {
+      const on = btn.dataset.playMode === target;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+
+    modePanels.forEach((panel) => {
+      const on = panel.dataset.playPanel === target;
+      panel.hidden = !on;
+      if (on && changed && animatePanel && !isReduced()) {
+        utils.remove(panel);
+        animate(panel, { opacity: [0, 1], y: [8, 0], duration: 280, ease: 'out(3)' });
+      }
+    });
+  }
+
+  if (modeBtns.length) {
+    modeBtns.forEach((btn) => btn.addEventListener('click', () => { pulseTap(btn); setPlayMode(btn.dataset.playMode, true); }));
+    wireTablistKeys(modeBtns, (btn) => setPlayMode(btn.dataset.playMode, true));
+    setPlayMode('touch', false);
+  }
 
   let activePad = 'standard';
 
@@ -3193,6 +3244,8 @@ function initGamePad(root) {
   };
   chips.forEach((chip) => chip.addEventListener('click', () => selectChip(chip)));
   wireTablistKeys(chips, selectChip);
+
+  return { setPlayMode };
 }
 
 // =============================================================================
@@ -3351,7 +3404,7 @@ function initPrivacyShield(root) {
 // =============================================================================
 // Interactive #benefits Deep-Jump Triggers & .nav Scroll-Spy (Zero .glass Motion)
 // =============================================================================
-function initBenefitsJumps({ tryApi, studioApi, scrApi }) {
+function initBenefitsJumps({ tryApi, studioApi, scrApi, playApi }) {
   const btns = [...document.querySelectorAll('[data-jump-demo]')];
   if (!btns.length) return;
 
@@ -3376,6 +3429,9 @@ function initBenefitsJumps({ tryApi, studioApi, scrApi }) {
         scrApi.show(target || 'glance', true);
       } else if (section === 'play') {
         smoothScrollTo(document.getElementById('play'));
+        if (playApi) playApi.setPlayMode(target || 'touch', true);
+      } else if (section === 'private') {
+        smoothScrollTo(document.getElementById('private'));
       }
     });
   }
@@ -3430,7 +3486,7 @@ const screenToggle = document.querySelector('[data-screen-toggle]');
 const scrApi = screenToggle ? initScreenToggle(screenToggle) : null;
 
 const gamePad = document.querySelector('[data-game-pad]');
-if (gamePad) initGamePad(gamePad);
+const playApi = gamePad ? initGamePad(gamePad) : null;
 
 const homeStick = document.querySelector('[data-home-stick]');
 if (homeStick) initHomeStick(homeStick);
@@ -3440,6 +3496,6 @@ initStickPlugAnatomy(document);
 const privacyShield = document.querySelector('[data-privacy-shield]');
 if (privacyShield) initPrivacyShield(privacyShield);
 
-initBenefitsJumps({ tryApi, studioApi, scrApi });
+initBenefitsJumps({ tryApi, studioApi, scrApi, playApi });
 initNavScrollSpy();
 initPageHelpers();

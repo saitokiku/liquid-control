@@ -1416,12 +1416,11 @@
 }
 @media (min-width: 680px) and (max-width: 959px) {
   .parallel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .parallel-plate:last-child { grid-column: 1 / -1; }
 }
 @media (min-width: 960px) {
   .parallel-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(28px, 3.6vw, 48px);
+    gap: clamp(22px, 2.5vw, 32px) clamp(28px, 3.6vw, 48px);
   }
 }
 
@@ -1445,10 +1444,10 @@
 .plate-head {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 .plate-head h3 {
-  font-size: clamp(17px, .25vw + 15.2px, 18.5px);
+  font-size: clamp(16.5px, .22vw + 14.8px, 18px);
   font-weight: 700;
   letter-spacing: -.025em;
   line-height: 1.18;
@@ -1476,34 +1475,34 @@
   .plate-pill { min-height: 40px; padding: 0 11px; font-size: 13px; }
 }
 
-/* Fixed-height stage guarantees 0.0px CLS when Plate 3 morphs watch <-> portrait */
+/* Fixed-height stage guarantees 0.0px CLS across portrait <-> watch <-> landscape morphs */
 .plate-stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 356px;
-  margin-block: 14px;
+  height: 296px;
+  margin-block: 12px;
   overflow: clip;
   perspective: 1100px;
 }
 @media (max-width: 640px) {
-  .plate-stage { height: 332px; }
+  .plate-stage { height: 280px; }
 }
 
 .plate-device {
   position: relative;
-  width: 158px;
+  width: 136px;
   aspect-ratio: 353 / 737;
-  padding: 5.5px;
+  padding: 5px;
   border-radius: 17.5% / 8.4%;
   background: linear-gradient(145deg, #D2D4DC, #8C8E96 28%, #C2C4CC 56%, #80828A 84%, #CBCDD4);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4), 0 22px 44px -16px rgba(0, 0, 0, .32);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4), 0 20px 40px -16px rgba(0, 0, 0, .32);
   transform-origin: center center;
   transform-style: preserve-3d;
 }
 @media (max-width: 640px) {
-  .plate-device { width: 148px; padding: 5px; }
+  .plate-device { width: 130px; padding: 4.5px; }
 }
 .plate-device::before { content: ""; position: absolute; inset: 2px; border-radius: inherit; background: #060608; pointer-events: none; }
 .plate-face { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 14.8% / 6.9%; overflow: hidden; background: #F2F2F7; }
@@ -1512,23 +1511,39 @@
 .plate-img-b,
 .plate-face img[data-plate-img-b] { opacity: 0; z-index: 2; }
 
-/* Authentic machined 49mm titanium Apple Watch bezel visible immediately in parallel on Plate 3 */
+/* Landscape frame for Plate 4 Full screen & Plate 5 Play (0px stage height jump) */
+.plate-device[data-plate-frame="landscape"] {
+  width: min(94%, 272px);
+  aspect-ratio: 737 / 353;
+  padding: 0;
+  border-radius: 8.4% / 17.5%;
+}
+.plate-device[data-plate-frame="landscape"] .plate-face {
+  position: absolute;
+  inset: 3.65% 1.75%;
+  width: auto;
+  height: auto;
+  border-radius: 6.9% / 14.8%;
+  background: #000000;
+}
+
+/* Authentic machined 49mm titanium Apple Watch bezel visible immediately in parallel on Plate 6 */
 .plate-device[data-plate-frame="watch"] {
-  width: 188px;
+  width: 168px;
   aspect-ratio: 422 / 514;
-  padding: 11px;
+  padding: 10px;
   border-radius: 26% / 22%;
   background: linear-gradient(145deg, #D9DBE2, #8F929C 28%, #C6C8D0 56%, #7E818B 84%, #D2D4DC);
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, .55),
     inset 0 0 0 1px rgba(255, 255, 255, .36),
-    0 24px 48px -16px rgba(0, 0, 0, .38);
+    0 22px 44px -16px rgba(0, 0, 0, .38);
 }
 @media (max-width: 640px) {
-  .plate-device[data-plate-frame="watch"] { width: 172px; padding: 10px; }
+  .plate-device[data-plate-frame="watch"] { width: 158px; padding: 9.5px; }
 }
 .plate-device[data-plate-frame="watch"]::before {
-  inset: 3.5px;
+  inset: 3px;
   border-radius: 23.5% / 19.5%;
   background: #050507;
 }
@@ -1544,7 +1559,7 @@
   box-shadow:
     inset -1px 0 1px rgba(0, 0, 0, .28),
     1px 1px 4px rgba(0, 0, 0, .25),
-    -3px 60px 0 -2px #9A9DA7;
+    -3px 54px 0 -2px #9A9DA7;
   pointer-events: none;
 }
 .plate-device[data-plate-frame="watch"] .plate-face {
@@ -2260,6 +2275,133 @@
 .game-scene img { width: 100%; height: 100%; object-fit: contain; }
 
 .game-pad-stage { overflow: clip; }
+
+/* 2-Mode Controller Switcher (Touch glass pad | Clip-on controller passthrough) */
+.play-mode-pills {
+  margin: 22px auto 0;
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 .5px var(--divider);
+}
+.play-mode-pill {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: 600 14px/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.play-mode-pill:hover { color: var(--text); }
+.play-mode-pill.is-active { background: var(--text); color: var(--bg); }
+@media (max-width: 640px) {
+  .play-mode-pill { min-height: 40px; padding: 0 14px; font-size: 13.5px; }
+}
+
+.play-panel-touch { width: 100%; }
+
+.play-panel-passthrough,
+.play-passthrough {
+  margin: 22px auto 0;
+  max-width: 940px;
+  padding: clamp(22px, 3vw, 38px);
+  border-radius: var(--radius-surface);
+  background: var(--surface-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .78), inset 0 0 0 .5px var(--divider), var(--shadow);
+  display: grid;
+  gap: clamp(22px, 3.4vw, 48px);
+  align-items: center;
+}
+@media (prefers-color-scheme: dark) {
+  .play-panel-passthrough,
+  .play-passthrough {
+    background: #12141B;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 0 0 .5px rgba(255, 255, 255, .09), var(--shadow);
+  }
+}
+@media (min-width: 780px) {
+  .play-panel-passthrough,
+  .play-passthrough { grid-template-columns: auto minmax(0, 1fr); }
+}
+
+.passthrough-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.passthrough-device {
+  position: relative;
+  width: min(204px, 58vw);
+  aspect-ratio: 353 / 737;
+  padding: 6px;
+  border-radius: 17.5% / 8.4%;
+  background: linear-gradient(145deg, #D2D4DC, #8C8E96 28%, #C2C4CC 56%, #80828A 84%, #CBCDD4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4), 0 24px 48px -16px rgba(0, 0, 0, .36);
+}
+.passthrough-device::before { content: ""; position: absolute; inset: 2px; border-radius: inherit; background: #060608; pointer-events: none; }
+.passthrough-face {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 14.8% / 6.9%;
+  overflow: hidden;
+  background: #0B0C10;
+}
+.passthrough-face img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.passthrough-copy h3 {
+  font-size: clamp(22px, 1.3vw + 17px, 28px);
+  font-weight: 700;
+  letter-spacing: -.026em;
+  line-height: 1.14;
+}
+.passthrough-lede {
+  margin-top: 10px;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 50ch;
+}
+.passthrough-points {
+  list-style: none;
+  padding: 16px 0 0;
+  margin-top: 16px;
+  border-top: .5px solid var(--divider);
+  display: grid;
+  gap: 14px;
+}
+.passthrough-points strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+.passthrough-points span {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.48;
+  max-width: 52ch;
+}
+.passthrough-note {
+  margin-top: 14px;
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
 .game-phone-band { margin-top: 22px; display: flex; justify-content: center; }
 
 .land-phone {
