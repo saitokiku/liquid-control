@@ -263,22 +263,12 @@
                   </div>
                   <div class="try-term" data-keys-pane="agent">
                     <div class="try-pane-head">
-                      <div class="try-term-tabs" role="tablist" aria-label="Terminal view">
-                        <button type="button" role="tab" class="try-term-tab is-active" data-term-mode="agent" aria-selected="true">Agent</button>
-                        <button type="button" role="tab" class="try-term-tab" data-term-mode="ssh" aria-selected="false">SSH</button>
-                      </div>
+                      <strong>Coding agent</strong>
                       <span class="try-agent-pill" data-agent-pill>Waiting</span>
                     </div>
                     <div class="try-term-body" data-agent-panel>
                       <div class="try-term-cmd">$ run build &amp;&amp; checks</div>
                       <div class="try-term-ask" data-agent-msg>Ready to run checks. Tap Approve or Stop on the phone.</div>
-                    </div>
-                    <div class="try-ssh-body" data-ssh-panel hidden>
-                      <div class="try-ssh-cmds" role="group" aria-label="Run saved SSH commands">
-                        <button type="button" class="try-ssh-chip is-active" data-ssh-cmd="uptime">uptime</button>
-                        <button type="button" class="try-ssh-chip" data-ssh-cmd="git">git status</button>
-                      </div>
-                      <pre class="try-ssh-out" data-ssh-out>14:22 up 6 days, 1 user, load average: 0.42</pre>
                     </div>
                   </div>
                 </div>
@@ -402,10 +392,13 @@
     <section class="band-full collapse-band" id="collapse" data-collapse-stage aria-labelledby="collapse-title">
       <div class="wrap collapse-inner">
         <div class="collapse-stage">
-          <svg class="collapse-svg" viewBox="0 0 960 420" role="img" aria-label="Six everyday remotes and input devices converging into one Handspan phone">
+          <svg class="collapse-svg" viewBox="0 0 960 420" role="img" aria-label="Six everyday remotes and input devices converging into one Handspan phone and Apple Watch">
             <defs>
               <clipPath id="collapse-screen-clip">
                 <rect x="432" y="104" width="96" height="213" rx="17"/>
+              </clipPath>
+              <clipPath id="collapse-watch-clip">
+                <rect x="530" y="252" width="54" height="68" rx="13"/>
               </clipPath>
             </defs>
 
@@ -505,7 +498,7 @@
               <text class="collapse-cap" x="0" y="48" text-anchor="middle">Shortcut deck</text>
             </g>
 
-            <!-- Central Handspan Glass Instrument (exact 2.083:1 phone aspect, intact at progress=0) -->
+            <!-- Central Handspan Glass Instrument + 49mm Apple Watch (exact 2.083:1 phone aspect, zero bottom dots) -->
             <g class="collapse-core" data-collapse-core>
               <rect class="collapse-ring" x="414" y="86" width="132" height="249" rx="30" fill="none"/>
               <rect class="collapse-phone-glow" x="418" y="90" width="124" height="241" rx="28" fill="none"/>
@@ -513,10 +506,13 @@
               <image class="collapse-real-screen" data-collapse-screen href="assets/s-tv-light.webp" x="432" y="104" width="96" height="213" preserveAspectRatio="xMidYMid slice" clip-path="url(#collapse-screen-clip)"/>
               <rect class="collapse-screen-rim" x="432" y="104" width="96" height="213" rx="17" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.22"/>
               <rect x="462" y="109" width="36" height="6.5" rx="3.25" fill="#0B0B0D"/>
-              <circle class="collapse-dot" cx="456" cy="306" r="3.4" fill="var(--tv)"/>
-              <circle class="collapse-dot" cx="472" cy="306" r="3.4" fill="var(--pc)"/>
-              <circle class="collapse-dot" cx="488" cy="306" r="3.4" fill="var(--stick)"/>
-              <circle class="collapse-dot" cx="504" cy="306" r="3.4" fill="var(--mac)"/>
+              <g class="collapse-watch" data-collapse-watch>
+                <rect class="collapse-watch-crown" x="590" y="264" width="5.5" height="16" rx="2.75"/>
+                <rect class="collapse-watch-btn" x="590" y="286" width="3.5" height="18" rx="1.75"/>
+                <rect class="collapse-watch-case" x="524" y="246" width="66" height="80" rx="18"/>
+                <image class="collapse-watch-screen" href="assets/s-watch-agent.webp" x="530" y="252" width="54" height="68" preserveAspectRatio="xMidYMid slice" clip-path="url(#collapse-watch-clip)"/>
+                <rect class="collapse-screen-rim" x="530" y="252" width="54" height="68" rx="13" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.24"/>
+              </g>
             </g>
           </svg>
         </div>
@@ -601,9 +597,9 @@
 
         <article class="parallel-plate" data-plate="keys" style="--plate-accent:var(--mac)">
           <div class="plate-head">
-            <h3><i class="mode-dot" style="--dot:var(--mac)" aria-hidden="true"></i>Coding agents, keys, and SSH</h3>
+            <h3><i class="mode-dot" style="--dot:var(--mac)" aria-hidden="true"></i>Coding agents and key sets</h3>
             <div class="plate-pills" data-plate-pills role="tablist" aria-label="Coding agent, shortcut set, and custom key views">
-              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-keys-agent-light.webp" data-src-dark="assets/s-keys-agent-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan coding agent key pad with 1, 2, 3, Control C, Mode, Send, Yes, Stop, and Approve" data-caption="Hold-to-press Approve, Stop, Yes, Send, and Control C, plus 8 ready shortcut sets and live SSH." aria-selected="true">Agents</button>
+              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-keys-agent-light.webp" data-src-dark="assets/s-keys-agent-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan coding agent key pad with 1, 2, 3, Control C, Mode, Send, Yes, Stop, and Approve" data-caption="Hold-to-press Approve, Stop, Yes, Send, and Control C, plus 8 ready shortcut sets and custom launchers." aria-selected="true">Agents</button>
               <button type="button" role="tab" class="plate-pill" data-plate-pill="1" data-src-light="assets/s-keys-everyday-light.webp" data-src-dark="assets/s-keys-everyday-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Everyday shortcut keys with Copy, Paste, Cut, Undo, Redo, Save, Find, and agent row" data-caption="Ready sets for Everyday, Agent, Browse, Media, Slides, Mac, Windows, and Numbers." aria-selected="false">Everyday</button>
               <button type="button" role="tab" class="plate-pill" data-plate-pill="2" data-src-light="assets/s-keys-browse-light.webp" data-src-dark="assets/s-keys-browse-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Mac Browse key set with Back, Forward, Reload, New tab, Close tab, Reopen tab, Previous tab, Next tab, Find, and Address" data-caption="Jump tabs, reload pages, reopen closed tabs, or focus the address bar in one tap." aria-selected="false">Browse</button>
               <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-keys-customize-light.webp" data-src-dark="assets/s-keys-customize-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Customize key set sheet to add keys, change key size, and reorder shortcuts" data-caption="Build custom text, shortcut, app, or web launcher keys and share sets as plain files." aria-selected="false">Custom</button>
@@ -619,12 +615,12 @@
             </div>
           </div>
           <div class="plate-foot">
-            <p class="plate-caption" data-plate-caption aria-live="polite">Hold&#8209;to&#8209;press Approve, Stop, Yes, Send, and Control C, plus 8 ready shortcut sets and live SSH.</p>
-            <ul class="plate-tags" aria-label="Keys and terminal highlights">
+            <p class="plate-caption" data-plate-caption aria-live="polite">Hold&#8209;to&#8209;press Approve, Stop, Yes, Send, and Control C, plus 8 ready shortcut sets and custom launchers.</p>
+            <ul class="plate-tags" aria-label="Coding agent and key set highlights">
               <li>Approve and Stop</li>
               <li>8 ready key sets</li>
-              <li>Custom + share</li>
-              <li>Live SSH terminal</li>
+              <li>Custom launchers</li>
+              <li>Share sets as files</li>
             </ul>
           </div>
         </article>
@@ -754,294 +750,378 @@
       </div>
     </section>
 
-    <!-- 4. Full-Bleed Obsidian Optical Bench: 3-Mode "See, sign, and send" Studio -->
-    <section class="band-full obsidian-bay" id="screen" data-screen-toggle aria-labelledby="screen-title">
-      <div class="wrap bay-inner">
-        <div class="bay-head">
-          <div class="bay-head-left">
+    <!-- 4 & 5. Full-Bleed Obsidian 50/50 Dual Studio: Left (#screen) + Right (#play Clip-on + Info Deck) -->
+    <section class="band-full obsidian-bay dual-studio-band" aria-label="Screen studio and game controller">
+      <div class="wrap dual-studio-grid">
+        <!-- Left Half: 3-Mode "See, sign, and send locally" Optical Bench -->
+        <div class="dual-col dual-col-screen" id="screen" data-screen-toggle aria-labelledby="screen-title">
+          <div class="bay-head dual-head">
             <h2 id="screen-title">See, sign, and send locally</h2>
             <p class="bay-status-pill">Optional helper for Mac, Windows, and Linux. Coming with the launch version.</p>
-          </div>
-          <div class="bay-head-right">
-            <p class="bay-lede">Magnify around your pointer with Glance, flip sideways for the full screen, sign a document, or view your paired desktop from anywhere over your own private VPN with zero Handspan servers.</p>
+            <p class="bay-lede">Magnify around your pointer with Glance, flip sideways for full screen, sign a PDF, or view your paired desktop over your own private VPN with zero Handspan servers.</p>
             <div class="screen-mode-pills" role="tablist" aria-label="Screen studio modes">
               <button type="button" role="tab" class="screen-pill is-active" data-scr="glance" data-screen-mode="glance" aria-selected="true">Glance</button>
               <button type="button" role="tab" class="screen-pill" data-scr="full" data-screen-mode="full" aria-selected="false">Full screen</button>
               <button type="button" role="tab" class="screen-pill" data-scr="sign" data-screen-mode="sign" aria-selected="false">Sign and send</button>
             </div>
           </div>
-        </div>
 
-        <div class="screen-plinth">
-          <div class="scr-desk-canvas" data-scr-desk>
-            <div class="scr-desk-bar desk-menubar">
-              <div class="desk-menu-items" aria-hidden="true"><strong>Mail</strong><span>File</span><span>Edit</span><span>View</span></div>
-              <span class="scr-desk-os"><i style="--dot:#FFC24D" aria-hidden="true"></i>Mac, Windows, Linux</span>
-            </div>
-            <div class="desk-stage-area">
-              <div class="scr-desk-mail">
-                <div class="desk-win-bar" aria-hidden="true">
-                  <span class="desk-dots"><i></i><i></i><i></i></span>
-                  <span class="desk-win-title">Inbox</span>
-                </div>
-                <div class="scr-mail-cols">
-                  <div class="scr-mail-list">
-                    <button type="button" class="scr-mail-row" data-scr-mail="0"><strong>Print shop</strong><span>Your proof is ready</span></button>
-                    <button type="button" class="scr-mail-row is-sel" data-scr-mail="1"><strong>Travel desk</strong><span>Train times for Monday</span></button>
-                    <button type="button" class="scr-mail-row" data-scr-mail="2"><strong>Library</strong><span>Two books due soon</span></button>
-                    <button type="button" class="scr-mail-row" data-scr-mail="3"><strong>Hardware store</strong><span>Order on its way</span></button>
-                  </div>
-                  <div class="scr-mail-pane">
-                    <strong data-scr-subject>Train times for Monday</strong>
-                    <div class="scr-mail-text" data-scr-body>
-                      <p>Hello,</p>
-                      <p>The 8:12 is full. The 8:42 still has seats together and gets in at 11:05, in time for your 11:30.</p>
-                      <p>Shall I book the 8:42?</p>
-                    </div>
-                    <div class="scr-mail-actions">
-                      <button type="button" class="scr-btn-reply" data-scr-action="reply">Reply</button>
-                      <button type="button" class="scr-btn-muted" data-scr-action="archive">Archive</button>
-                      <button type="button" class="scr-btn-muted" data-scr-action="attach">Attach</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="desk-mini-card" aria-hidden="true">
-                <span class="desk-mini-title">Budget</span>
-                <div class="desk-mini-bars">
-                  <i style="height:46%"></i>
-                  <i style="height:72%"></i>
-                  <i style="height:58%"></i>
-                  <i style="height:90%"></i>
-                </div>
-              </div>
-            </div>
-            <div class="scr-desk-reticle" data-scr-reticle aria-hidden="true"></div>
-          </div>
-
-          <svg class="scr-tether-svg" data-scr-tether viewBox="0 0 64 240" aria-hidden="true">
-            <path class="scr-tether-line" data-scr-tether-line d="M 4 120 C 24 120, 40 120, 60 120" fill="none"/>
-            <circle class="scr-tether-bead" data-scr-tether-bead cx="4" cy="120" r="3" opacity="0"/>
-          </svg>
-
-          <div class="scr-morph-phone" data-scr-phone data-frame="portrait">
-            <div class="scr-phone-face">
-              <img class="scr-img-glance" data-scr-img-glance src="assets/s-glance-dark.webp" width="654" height="1422" loading="lazy" alt="Glance live magnified view right on Handspan's dark Liquid Glass trackpad, showing a Reply button under the pointer">
-              <img class="scr-img-full" data-scr-img-full src="assets/s-see-screen.webp" width="1422" height="656" loading="lazy" alt="A computer screen shown live inside Handspan on iPhone with Close, Type, voice, Keys, and Touch controls" hidden>
-              <div class="scr-phone-glance" data-scr-aperture role="application" tabindex="0" aria-label="Interactive Glance trackpad: drag to move the 2.2x lens, press Enter to click">
-                <div class="scr-mirror" data-scr-mirror aria-hidden="true"></div>
-                <svg class="try-glance-crosshair" viewBox="0 0 24 34" aria-hidden="true">
-                  <path d="M2 2v25l6.2-5.6 4.1 10 4.5-1.8-4.1-9.9h8.8z" fill="#0B0B0C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="scr-zoom-bar" data-scr-zoom-bar hidden>
-            <button type="button" class="scr-zoom-btn is-active" data-scr-zoom="1" aria-pressed="true">1x full view</button>
-            <button type="button" class="scr-zoom-btn" data-scr-zoom="1.8" aria-pressed="false">1.8x zoom pan</button>
-          </div>
-
-          <div class="scr-sign-stage" data-scr-sign-stage hidden>
-            <div class="scr-sign-desk">
+          <div class="screen-plinth">
+            <div class="scr-desk-canvas" data-scr-desk>
               <div class="scr-desk-bar desk-menubar">
-                <div class="desk-menu-items" aria-hidden="true"><strong>Preview</strong><span>File</span><span>Edit</span><span>Tools</span></div>
-                <span class="scr-desk-os"><i style="--dot:#3DDC97" aria-hidden="true"></i>Local Wi&#8209;Fi</span>
+                <div class="desk-menu-items" aria-hidden="true"><strong>Mail</strong><span>File</span><span>Edit</span><span>View</span></div>
+                <span class="scr-desk-os"><i style="--dot:#FFC24D" aria-hidden="true"></i>Mac, Windows, Linux</span>
               </div>
-              <div class="scr-sign-desk-body">
-                <div class="scr-pdf-doc">
+              <div class="desk-stage-area">
+                <div class="scr-desk-mail">
                   <div class="desk-win-bar" aria-hidden="true">
                     <span class="desk-dots"><i></i><i></i><i></i></span>
-                    <span class="desk-win-title">equipment-release.pdf</span>
+                    <span class="desk-win-title">Inbox</span>
                   </div>
-                  <div class="scr-pdf-sheet">
-                    <strong>Studio equipment release</strong>
-                    <p>Checked out: Field microphone kit, stand, and cable.</p>
-                    <p>Return date: Monday by 5:00 PM.</p>
-                    <div class="scr-pdf-sig-box">
-                      <span class="scr-pdf-sig-label">Signature</span>
-                      <svg class="scr-pdf-sig-svg" data-sign-desk-svg viewBox="0 0 320 96" aria-hidden="true">
-                        <path data-sign-desk-path d="" fill="none" stroke="#111216" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
+                  <div class="scr-mail-cols">
+                    <div class="scr-mail-list">
+                      <button type="button" class="scr-mail-row" data-scr-mail="0"><strong>Print shop</strong><span>Your proof is ready</span></button>
+                      <button type="button" class="scr-mail-row is-sel" data-scr-mail="1"><strong>Travel desk</strong><span>Train times for Monday</span></button>
+                      <button type="button" class="scr-mail-row" data-scr-mail="2"><strong>Library</strong><span>Two books due soon</span></button>
+                      <button type="button" class="scr-mail-row" data-scr-mail="3"><strong>Hardware store</strong><span>Order on its way</span></button>
+                    </div>
+                    <div class="scr-mail-pane">
+                      <strong data-scr-subject>Train times for Monday</strong>
+                      <div class="scr-mail-text" data-scr-body>
+                        <p>Hello,</p>
+                        <p>The 8:12 is full. The 8:42 still has seats together and gets in at 11:05, in time for your 11:30.</p>
+                        <p>Shall I book the 8:42?</p>
+                      </div>
+                      <div class="scr-mail-actions">
+                        <button type="button" class="scr-btn-reply" data-scr-action="reply">Reply</button>
+                        <button type="button" class="scr-btn-muted" data-scr-action="archive">Archive</button>
+                        <button type="button" class="scr-btn-muted" data-scr-action="attach">Attach</button>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div class="scr-drop-tray" data-transfer-feed aria-live="polite">
-                  <span class="scr-drop-dot" aria-hidden="true"></span>
-                  <span data-transfer-text>Ready for live signature ink, clipboard text, or local photo drop.</span>
+                <div class="desk-mini-card" aria-hidden="true">
+                  <span class="desk-mini-title">Budget</span>
+                  <div class="desk-mini-bars">
+                    <i style="height:46%"></i>
+                    <i style="height:72%"></i>
+                    <i style="height:58%"></i>
+                    <i style="height:90%"></i>
+                  </div>
                 </div>
               </div>
+              <div class="scr-desk-reticle" data-scr-reticle aria-hidden="true"></div>
             </div>
 
-            <div class="scr-sign-phone">
-              <div class="scr-sign-phone-face">
-                <div class="scr-sign-phone-top">
-                  <span>Sign on glass</span>
-                  <span class="scr-sign-pill">Live ink</span>
-                </div>
-                <div class="scr-sign-pad" data-sign-pad role="application" tabindex="0" aria-label="Draw your signature on the phone glass">
-                  <svg class="scr-pad-svg" data-sign-phone-svg viewBox="0 0 320 96" aria-hidden="true">
-                    <path data-sign-phone-path d="" fill="none" stroke="#4F8BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg class="scr-tether-svg" data-scr-tether viewBox="0 0 64 240" aria-hidden="true">
+              <path class="scr-tether-line" data-scr-tether-line d="M 4 120 C 24 120, 40 120, 60 120" fill="none"/>
+              <circle class="scr-tether-bead" data-scr-tether-bead cx="4" cy="120" r="3" opacity="0"/>
+            </svg>
+
+            <div class="scr-morph-phone" data-scr-phone data-frame="portrait">
+              <div class="scr-phone-face">
+                <img class="scr-img-glance" data-scr-img-glance src="assets/s-glance-dark.webp" width="654" height="1422" loading="lazy" alt="Glance live magnified view right on Handspan's dark Liquid Glass trackpad, showing a Reply button under the pointer">
+                <img class="scr-img-full" data-scr-img-full src="assets/s-see-screen.webp" width="1422" height="656" loading="lazy" alt="A computer screen shown live inside Handspan on iPhone with Close, Type, voice, Keys, and Touch controls" hidden>
+                <div class="scr-phone-glance" data-scr-aperture role="application" tabindex="0" aria-label="Interactive Glance trackpad: drag to move the 2.2x lens, press Enter to click">
+                  <div class="scr-mirror" data-scr-mirror aria-hidden="true"></div>
+                  <svg class="try-glance-crosshair" viewBox="0 0 24 34" aria-hidden="true">
+                    <path d="M2 2v25l6.2-5.6 4.1 10 4.5-1.8-4.1-9.9h8.8z" fill="#0B0B0C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
                   </svg>
-                  <span class="scr-sign-hint" data-sign-hint>Draw here with mouse or finger</span>
-                </div>
-                <div class="scr-sign-actions">
-                  <button type="button" class="scr-pad-btn" data-sign-sample>Sample ink</button>
-                  <button type="button" class="scr-pad-btn" data-sign-clear>Clear</button>
-                </div>
-                <div class="scr-transfer-actions">
-                  <button type="button" class="scr-transfer-btn" data-send-photo>Send photo</button>
-                  <button type="button" class="scr-transfer-btn" data-send-clip>Sync clipboard</button>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div class="bay-meta-row">
-          <p class="bay-cue" data-scr-cue aria-live="polite">Move across the desktop preview or trackpad to steer the 2.2x Glance lens, then tap Reply.</p>
-          <p class="try-sim-note bay-sim">Simulated on this page with real app screens.</p>
-        </div>
+            <div class="scr-zoom-bar" data-scr-zoom-bar hidden>
+              <button type="button" class="scr-zoom-btn is-active" data-scr-zoom="1" aria-pressed="true">1x full view</button>
+              <button type="button" class="scr-zoom-btn" data-scr-zoom="1.8" aria-pressed="false">1.8x zoom pan</button>
+            </div>
 
-        <ul class="bay-facts">
-          <li>Works with Handspan for Mac, Windows, and Linux</li>
-          <li>Designed for up to 60 pictures a second over home Wi&#8209;Fi or your own private VPN</li>
-          <li>Adds clipboard sync, two&#8209;way file sending, Unicode typing, and finger signing</li>
-          <li>End&#8209;to&#8209;end encrypted with zero Handspan servers; pauses on password fields</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 5. Atmospheric Game Desk + 2-Mode Controller Deck (Touch Glass Pad & Clip-on Passthrough) -->
-    <section class="section wrap game-section" id="play" aria-labelledby="play-title">
-      <div class="game-head">
-        <h2 id="play-title">A spare PC controller in your pocket</h2>
-        <p>Turn your phone sideways for six glass pads over Bluetooth, or snap on a clip&#8209;on controller like a Razer Kishi for real sticks and local game streaming. Mac and iPad use the Keyboard pad.</p>
-      </div>
-
-      <div class="game-scene">
-        <picture>
-          <source media="(max-width: 900px)" srcset="assets/scene-game-1200.webp" width="1200" height="642">
-          <img src="assets/scene-game-2400.webp" width="2400" height="1284" loading="lazy" alt="A desk in the evening, lit from behind, with a wide screen showing a road ahead">
-        </picture>
-      </div>
-
-      <div class="game-pad-stage" data-game-pad>
-        <div class="play-mode-pills" data-play-modes role="tablist" aria-label="Controller modes">
-          <button type="button" role="tab" class="play-mode-pill is-active" data-play-mode="touch" aria-selected="true">Touch glass pad</button>
-          <button type="button" role="tab" class="play-mode-pill" data-play-mode="passthrough" aria-selected="false">Clip&#8209;on controller</button>
-        </div>
-
-        <div class="play-panel-touch" data-play-panel="touch">
-          <div class="game-phone-band">
-            <div class="land-phone">
-              <div class="land-phone-face">
-                <picture>
-                  <source media="(prefers-color-scheme: dark)" srcset="assets/s-play-dark.webp">
-                  <img src="assets/s-play-light.webp" width="1422" height="654" loading="lazy" alt="Handspan Standard game pad held sideways on iPhone">
-                </picture>
-                <div class="pad-hotspots" aria-label="Interactive Standard game pad preview">
-                  <div class="pad-stick-gimbal" data-pad-stick="left" role="slider" tabindex="0" aria-label="Left stick" aria-valuetext="Centered">
-                    <div class="pad-stick-well-mask" aria-hidden="true"></div>
-                    <div class="pad-stick-knob" data-stick-knob aria-hidden="true"></div>
+            <div class="scr-sign-stage" data-scr-sign-stage hidden>
+              <div class="scr-sign-desk">
+                <div class="scr-desk-bar desk-menubar">
+                  <div class="desk-menu-items" aria-hidden="true"><strong>Preview</strong><span>File</span><span>Edit</span><span>Tools</span></div>
+                  <span class="scr-desk-os"><i style="--dot:#3DDC97" aria-hidden="true"></i>Local Wi&#8209;Fi</span>
+                </div>
+                <div class="scr-sign-desk-body">
+                  <div class="scr-pdf-doc">
+                    <div class="desk-win-bar" aria-hidden="true">
+                      <span class="desk-dots"><i></i><i></i><i></i></span>
+                      <span class="desk-win-title">equipment-release.pdf</span>
+                    </div>
+                    <div class="scr-pdf-sheet">
+                      <strong>Studio equipment release</strong>
+                      <p>Checked out: Field microphone kit, stand, and cable.</p>
+                      <p>Return date: Monday by 5:00 PM.</p>
+                      <div class="scr-pdf-sig-box">
+                        <span class="scr-pdf-sig-label">Signature</span>
+                        <svg class="scr-pdf-sig-svg" data-sign-desk-svg viewBox="0 0 320 96" aria-hidden="true">
+                          <path data-sign-desk-path d="" fill="none" stroke="#111216" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                    </div>
                   </div>
-                  <div class="pad-stick-gimbal" data-pad-stick="right" role="slider" tabindex="0" aria-label="Right stick" aria-valuetext="Centered">
-                    <div class="pad-stick-well-mask" aria-hidden="true"></div>
-                    <div class="pad-stick-knob" data-stick-knob aria-hidden="true"></div>
+                  <div class="scr-drop-tray" data-transfer-feed aria-live="polite">
+                    <span class="scr-drop-dot" aria-hidden="true"></span>
+                    <span data-transfer-text>Ready for live signature ink, clipboard text, or local photo drop.</span>
                   </div>
-                  <button type="button" class="pad-hit" data-pad-btn="Left trigger" style="left:8%;top:2%;width:15%;height:13%" aria-label="Left trigger"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="Right trigger" style="left:76.5%;top:2%;width:15%;height:13%" aria-label="Right trigger"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="Left bumper" style="left:8%;top:19%;width:15%;height:13%" aria-label="Left bumper"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="Right bumper" style="left:76.5%;top:19%;width:15%;height:13%" aria-label="Right bumper"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="D-pad" style="left:28%;top:59%;width:16%;height:35%" aria-label="D-pad"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="Select" style="left:37%;top:20%;width:8%;height:12%" aria-label="Select"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="Home" style="left:46.5%;top:20%;width:7%;height:12%" aria-label="Home"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="Start" style="left:54%;top:20%;width:8%;height:12%" aria-label="Start"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="Y button" style="left:75%;top:35%;width:7.5%;height:16%" aria-label="Y button"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="X button" style="left:69%;top:49%;width:7.5%;height:16%" aria-label="X button"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="B button" style="left:81.5%;top:49%;width:7.5%;height:16%" aria-label="B button"></button>
-                  <button type="button" class="pad-hit" data-pad-btn="A button" style="left:75%;top:62.5%;width:7.5%;height:16%" aria-label="A button"></button>
+                </div>
+              </div>
+
+              <div class="scr-sign-phone">
+                <div class="scr-sign-phone-face">
+                  <div class="scr-sign-phone-top">
+                    <span>Sign on glass</span>
+                    <span class="scr-sign-pill">Live ink</span>
+                  </div>
+                  <div class="scr-sign-pad" data-sign-pad role="application" tabindex="0" aria-label="Draw your signature on the phone glass">
+                    <svg class="scr-pad-svg" data-sign-phone-svg viewBox="0 0 320 96" aria-hidden="true">
+                      <path data-sign-phone-path d="" fill="none" stroke="#4F8BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="scr-sign-hint" data-sign-hint>Draw here with mouse or finger</span>
+                  </div>
+                  <div class="scr-sign-actions">
+                    <button type="button" class="scr-pad-btn" data-sign-sample>Sample ink</button>
+                    <button type="button" class="scr-pad-btn" data-sign-clear>Clear</button>
+                  </div>
+                  <div class="scr-transfer-actions">
+                    <button type="button" class="scr-transfer-btn" data-send-photo>Send photo</button>
+                    <button type="button" class="scr-transfer-btn" data-send-clip>Sync clipboard</button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="pad-hud" aria-label="Live controller input readout">
-            <span class="pad-hud-cell">
-              <svg class="pad-hud-dial" viewBox="0 0 28 28" aria-hidden="true">
-                <circle class="pad-hud-ring" data-hud-ring-left cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.35" opacity="0.26"/>
-                <line class="pad-hud-vec" data-hud-vec-left x1="14" y1="14" x2="14" y2="14"/>
-                <circle class="pad-hud-dot" data-hud-dot-left cx="14" cy="14" r="3.2"/>
-              </svg>
-              <span class="pad-hud-label">Left stick</span>
-              <code data-hud-left>+0.00, +0.00</code>
-            </span>
-            <span class="pad-hud-cell pad-hud-trig-cell">
-              <span class="pad-hud-label">Left trigger</span>
-              <span class="pad-hud-trig" aria-hidden="true"><i data-hud-lt></i></span>
-            </span>
-            <span class="pad-hud-cell pad-hud-center">
-              <span class="pad-hud-label">Last input</span>
-              <strong data-hud-input>Ready</strong>
-            </span>
-            <span class="pad-hud-cell pad-hud-trig-cell">
-              <span class="pad-hud-label">Right trigger</span>
-              <span class="pad-hud-trig" aria-hidden="true"><i data-hud-rt></i></span>
-            </span>
-            <span class="pad-hud-cell">
-              <svg class="pad-hud-dial" viewBox="0 0 28 28" aria-hidden="true">
-                <circle class="pad-hud-ring" data-hud-ring-right cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.35" opacity="0.26"/>
-                <line class="pad-hud-vec" data-hud-vec-right x1="14" y1="14" x2="14" y2="14"/>
-                <circle class="pad-hud-dot" data-hud-dot-right cx="14" cy="14" r="3.2"/>
-              </svg>
-              <span class="pad-hud-label">Right stick</span>
-              <code data-hud-right>+0.00, +0.00</code>
-            </span>
+          <div class="bay-meta-row">
+            <p class="bay-cue" data-scr-cue aria-live="polite">Move across the desktop preview or trackpad to steer the 2.2x Glance lens, then tap Reply.</p>
+            <p class="try-sim-note bay-sim">Simulated on this page with real app screens.</p>
           </div>
 
-          <div class="pad-controls">
-            <div class="pad-chips" role="tablist" aria-label="Controller layouts">
-              <button type="button" role="tab" class="pad-chip is-active" data-pad="standard" data-pad-layout="standard" aria-selected="true">Standard</button>
-              <button type="button" role="tab" class="pad-chip" data-pad="racing" data-pad-layout="racing" aria-selected="false">Racing</button>
-              <button type="button" role="tab" class="pad-chip" data-pad="retro" data-pad-layout="retro" aria-selected="false">Retro</button>
-              <button type="button" role="tab" class="pad-chip" data-pad="arcade" data-pad-layout="arcade" aria-selected="false">Arcade</button>
-              <button type="button" role="tab" class="pad-chip" data-pad="motion" data-pad-layout="motion" aria-selected="false">Motion</button>
-              <button type="button" role="tab" class="pad-chip" data-pad="keyboard" data-pad-layout="keyboard" aria-selected="false">Keyboard</button>
-            </div>
-            <p class="pad-readout" data-pad-readout aria-live="polite">Standard pad: drag either thumbstick or tap any glass button to feel it spring back.</p>
-            <p class="try-sim-note">Simulated on this page.</p>
-          </div>
+          <ul class="bay-facts dual-facts">
+            <li>Works with Handspan for Mac, Windows, and Linux</li>
+            <li>Designed for up to 60 pictures a second over home Wi&#8209;Fi or your own private VPN</li>
+            <li>Clipboard sync, two&#8209;way file drops, Unicode typing, and finger signing</li>
+            <li>End&#8209;to&#8209;end encrypted with zero Handspan servers; pauses on password fields</li>
+          </ul>
         </div>
 
-        <div class="play-panel-passthrough play-passthrough" data-play-panel="passthrough" hidden>
-          <div class="passthrough-stage">
-            <div class="passthrough-device">
-              <div class="passthrough-face">
-                <img src="assets/s-pass-through-dark.webp" width="654" height="1422" loading="lazy" alt="Handspan Game controller passthrough screen sending physical sticks and buttons to your PC or Stick">
+        <!-- Right Half: Clip-on Razer Kishi + Live Secondary Info Deck | Touch Glass Pad -->
+        <div class="dual-col dual-col-play" id="play" data-game-pad aria-labelledby="play-title">
+          <div class="bay-head dual-head">
+            <h2 id="play-title">A spare PC controller in your pocket</h2>
+            <p class="bay-status-pill">Direct Bluetooth PC controller with nothing installed, or clip&#8209;on grip plus live Info Deck.</p>
+            <p class="bay-lede">Snap your phone into a clip&#8209;on controller like a Razer Kishi to pass real sticks to your PC while turning your phone glass into a live secondary Info Deck, or flip to six touch glass pads.</p>
+            <div class="play-mode-pills" data-play-modes role="tablist" aria-label="Controller modes">
+              <button type="button" role="tab" class="play-mode-pill is-active" data-play-mode="passthrough" aria-selected="true">Clip&#8209;on + Info Deck</button>
+              <button type="button" role="tab" class="play-mode-pill" data-play-mode="touch" aria-selected="false">Touch glass pad</button>
+            </div>
+          </div>
+
+          <div class="play-panel-passthrough kishi-studio-panel" data-play-panel="passthrough">
+            <div class="kishi-pc-monitor">
+              <div class="kishi-monitor-bar" aria-hidden="true">
+                <span class="kishi-monitor-title">PC monitor</span>
+                <span class="kishi-monitor-tag"><i style="--dot:#4F8BFF"></i>Bluetooth or Stick</span>
+              </div>
+              <div class="kishi-monitor-frame">
+                <img src="assets/scene-game-1200.webp" width="1200" height="642" loading="lazy" alt="An open-world evening driving scene on a wide desktop monitor">
               </div>
             </div>
-          </div>
-          <div class="passthrough-copy">
-            <h3>Clip&#8209;on controllers and local game streaming</h3>
-            <p class="passthrough-lede">Turn your phone and a clip&#8209;on grip into a direct PC controller or local handheld display, with zero cloud gaming subscription.</p>
-            <ul class="passthrough-points">
-              <li><strong>USB&#8209;C or Bluetooth clip&#8209;on grips</strong><span>Attach a phone controller like a Razer Kishi and pass its real sticks, triggers, and buttons straight through Handspan.</span></li>
-              <li><strong>Direct PC controller, zero drivers</strong><span>Pairs to Windows and Linux PCs over Bluetooth (or the Stick) with nothing installed, or tune every control inside Handspan.</span></li>
-              <li><strong>Local game streaming in your hands</strong><span>Pair with Full screen view (designed for up to 60 pictures a second over home Wi&#8209;Fi or your own private VPN) with no cloud gaming subscription.</span></li>
-            </ul>
-            <p class="passthrough-note">Back paddles, touchpads, and extra buttons on third&#8209;party controllers are not sent.</p>
-          </div>
-        </div>
-      </div>
 
-      <ul class="game-facts">
-        <li>Six layouts: Standard, Racing, Retro, Arcade, Motion, and Keyboard</li>
-        <li>Pairs to Windows and Linux PCs over Bluetooth with nothing installed</li>
-        <li>Pass through a clip&#8209;on phone controller like a Razer Kishi, or move and resize any glass control</li>
-      </ul>
-      <div class="game-foot-bar game-limits-row">
-        <span class="game-foot-note">Every layout can be mirrored, resized, and saved per device.</span>
-        <a class="text-link" href="support/#controller">Controller setup and limits</a>
+            <div class="kishi-rig-stage" data-kishi-deck>
+              <img class="kishi-photo" src="assets/kishi-studio.webp" width="1200" height="675" loading="lazy" alt="Phone mounted inside a matte black clip-on game controller">
+
+              <div class="kishi-deck-screen" aria-label="Interactive secondary Info Deck screen inside the phone">
+                <div class="kishi-deck-bar">
+                  <div class="kishi-deck-tabs" role="tablist" aria-label="Info Deck view">
+                    <button type="button" role="tab" class="kishi-deck-tab is-active" data-kishi-tab="minimap" aria-selected="true">Minimap</button>
+                    <button type="button" role="tab" class="kishi-deck-tab" data-kishi-tab="telemetry" aria-selected="false">Telemetry</button>
+                  </div>
+                  <div class="kishi-deck-stats">
+                    <span class="kishi-deck-sector" data-kishi-sector>Coastal Hwy</span>
+                    <strong class="kishi-deck-speed" data-kishi-speed>64 mph</strong>
+                  </div>
+                </div>
+
+                <div class="kishi-deck-body" data-kishi-view="minimap">
+                  <svg class="kishi-map-svg" viewBox="0 0 360 176" role="img" aria-label="Live open-world city minimap with glowing route and moving player marker">
+                    <g class="kishi-map-camera" data-kishi-camera>
+                      <rect x="0" y="0" width="360" height="176" fill="#0B1018"/>
+                      <path d="M 272 0 L 360 0 L 360 176 L 236 176 C 254 134, 276 92, 272 0 Z" fill="#0E2236"/>
+                      <path d="M 236 176 C 254 134, 276 92, 272 0" fill="none" stroke="#1E4B72" stroke-width="1.6"/>
+                      <g fill="#141C27" stroke="#1E2A3A" stroke-width="1">
+                        <rect x="16" y="14" width="60" height="44" rx="4"/>
+                        <rect x="92" y="14" width="76" height="44" rx="4"/>
+                        <rect x="184" y="14" width="72" height="32" rx="4"/>
+                        <rect x="16" y="72" width="60" height="44" rx="4"/>
+                        <rect x="92" y="72" width="76" height="34" rx="4"/>
+                        <rect x="184" y="60" width="64" height="46" rx="4"/>
+                        <rect x="16" y="130" width="60" height="32" rx="4"/>
+                        <rect x="92" y="120" width="76" height="42" rx="4"/>
+                        <rect x="184" y="120" width="54" height="42" rx="4"/>
+                      </g>
+                      <g fill="none" stroke="#243347" stroke-width="3" stroke-linecap="round">
+                        <path d="M 84 6 V 170"/>
+                        <path d="M 176 6 V 170"/>
+                        <path d="M 6 64 H 264"/>
+                        <path d="M 6 113 H 254"/>
+                        <path d="M 248 16 L 296 156"/>
+                      </g>
+                      <path class="kishi-route-glow" data-kishi-route-glow d="M 46 144 L 84 113 L 176 113 L 176 64 L 258 64 L 274 106" fill="none"/>
+                      <path class="kishi-route" data-kishi-route d="M 46 144 L 84 113 L 176 113 L 176 64 L 258 64 L 274 106" fill="none"/>
+
+                      <g class="kishi-wp-node" data-kishi-wp="0" role="button" tabindex="0" aria-label="Route to Harbor Ave" transform="translate(84 146)">
+                        <circle class="kishi-wp-halo" r="10"/>
+                        <circle class="kishi-wp-dot" r="4"/>
+                      </g>
+                      <g class="kishi-wp-node is-active" data-kishi-wp="1" role="button" tabindex="0" aria-label="Route to Coastal Hwy" transform="translate(274 106)">
+                        <circle class="kishi-wp-halo" r="10"/>
+                        <circle class="kishi-wp-dot" r="4"/>
+                      </g>
+                      <g class="kishi-wp-node" data-kishi-wp="2" role="button" tabindex="0" aria-label="Route to Civic Center" transform="translate(176 28)">
+                        <circle class="kishi-wp-halo" r="10"/>
+                        <circle class="kishi-wp-dot" r="4"/>
+                      </g>
+
+                      <g class="kishi-car" data-kishi-car transform="translate(132 113)">
+                        <circle class="kishi-car-ring" r="9"/>
+                        <polygon class="kishi-car-arrow" points="7,0 -5,-5 -2,0 -5,5"/>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="kishi-deck-telemetry" data-kishi-view="telemetry" hidden>
+                  <div class="kishi-tel-grid">
+                    <div class="kishi-tel-cell">
+                      <span>Speed</span>
+                      <strong data-kishi-tel-speed>64 mph</strong>
+                      <div class="kishi-tel-bar" aria-hidden="true"><i data-kishi-tel-bar style="width:64%"></i></div>
+                    </div>
+                    <div class="kishi-tel-cell">
+                      <span>Gear</span>
+                      <strong data-kishi-tel-gear>4th</strong>
+                      <small>Direct pass</small>
+                    </div>
+                    <div class="kishi-tel-cell">
+                      <span>Sector</span>
+                      <strong data-kishi-tel-route>Coastal Hwy</strong>
+                      <small>Waypoint locked</small>
+                    </div>
+                    <div class="kishi-tel-cell">
+                      <span>Heading</span>
+                      <strong data-kishi-tel-heading>NE 052°</strong>
+                      <small>60 Hz telemetry</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="kishi-wp-bar" role="group" aria-label="City waypoints">
+                  <button type="button" class="kishi-wp-pill" data-kishi-wp="0" aria-pressed="false">Harbor Ave</button>
+                  <button type="button" class="kishi-wp-pill is-active" data-kishi-wp="1" aria-pressed="true">Coastal Hwy</button>
+                  <button type="button" class="kishi-wp-pill" data-kishi-wp="2" aria-pressed="false">Civic Center</button>
+                </div>
+              </div>
+
+              <div class="kishi-stick-hotspot" data-kishi-stick role="slider" tabindex="0" aria-label="Drag controller left stick to pan live minimap" aria-valuetext="Centered">
+                <span class="kishi-stick-ring" data-kishi-stick-ring aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="bay-meta-row">
+              <p class="bay-cue" data-kishi-cue aria-live="polite">Tap a waypoint to reroute the live city minimap, switch to Telemetry, or drag the left stick to pan.</p>
+              <p class="try-sim-note bay-sim">Simulated on this page.</p>
+            </div>
+          </div>
+
+          <div class="play-panel-touch" data-play-panel="touch" hidden>
+            <div class="game-phone-band">
+              <div class="land-phone">
+                <div class="land-phone-face">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/s-play-dark.webp">
+                    <img src="assets/s-play-light.webp" width="1422" height="654" loading="lazy" alt="Handspan Standard game pad held sideways on iPhone">
+                  </picture>
+                  <div class="pad-hotspots" aria-label="Interactive Standard game pad preview">
+                    <div class="pad-stick-gimbal" data-pad-stick="left" role="slider" tabindex="0" aria-label="Left stick" aria-valuetext="Centered">
+                      <div class="pad-stick-well-mask" aria-hidden="true"></div>
+                      <div class="pad-stick-knob" data-stick-knob aria-hidden="true"></div>
+                    </div>
+                    <div class="pad-stick-gimbal" data-pad-stick="right" role="slider" tabindex="0" aria-label="Right stick" aria-valuetext="Centered">
+                      <div class="pad-stick-well-mask" aria-hidden="true"></div>
+                      <div class="pad-stick-knob" data-stick-knob aria-hidden="true"></div>
+                    </div>
+                    <button type="button" class="pad-hit" data-pad-btn="Left trigger" style="left:8%;top:2%;width:15%;height:13%" aria-label="Left trigger"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="Right trigger" style="left:76.5%;top:2%;width:15%;height:13%" aria-label="Right trigger"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="Left bumper" style="left:8%;top:19%;width:15%;height:13%" aria-label="Left bumper"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="Right bumper" style="left:76.5%;top:19%;width:15%;height:13%" aria-label="Right bumper"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="D-pad" style="left:28%;top:59%;width:16%;height:35%" aria-label="D-pad"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="Select" style="left:37%;top:20%;width:8%;height:12%" aria-label="Select"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="Home" style="left:46.5%;top:20%;width:7%;height:12%" aria-label="Home"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="Start" style="left:54%;top:20%;width:8%;height:12%" aria-label="Start"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="Y button" style="left:75%;top:35%;width:7.5%;height:16%" aria-label="Y button"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="X button" style="left:69%;top:49%;width:7.5%;height:16%" aria-label="X button"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="B button" style="left:81.5%;top:49%;width:7.5%;height:16%" aria-label="B button"></button>
+                    <button type="button" class="pad-hit" data-pad-btn="A button" style="left:75%;top:62.5%;width:7.5%;height:16%" aria-label="A button"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pad-hud" aria-label="Live controller input readout">
+              <span class="pad-hud-cell">
+                <svg class="pad-hud-dial" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle class="pad-hud-ring" data-hud-ring-left cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.35" opacity="0.26"/>
+                  <line class="pad-hud-vec" data-hud-vec-left x1="14" y1="14" x2="14" y2="14"/>
+                  <circle class="pad-hud-dot" data-hud-dot-left cx="14" cy="14" r="3.2"/>
+                </svg>
+                <span class="pad-hud-label">Left stick</span>
+                <code data-hud-left>+0.00, +0.00</code>
+              </span>
+              <span class="pad-hud-cell pad-hud-trig-cell">
+                <span class="pad-hud-label">Left trigger</span>
+                <span class="pad-hud-trig" aria-hidden="true"><i data-hud-lt></i></span>
+              </span>
+              <span class="pad-hud-cell pad-hud-center">
+                <span class="pad-hud-label">Last input</span>
+                <strong data-hud-input>Ready</strong>
+              </span>
+              <span class="pad-hud-cell pad-hud-trig-cell">
+                <span class="pad-hud-label">Right trigger</span>
+                <span class="pad-hud-trig" aria-hidden="true"><i data-hud-rt></i></span>
+              </span>
+              <span class="pad-hud-cell">
+                <svg class="pad-hud-dial" viewBox="0 0 28 28" aria-hidden="true">
+                  <circle class="pad-hud-ring" data-hud-ring-right cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.35" opacity="0.26"/>
+                  <line class="pad-hud-vec" data-hud-vec-right x1="14" y1="14" x2="14" y2="14"/>
+                  <circle class="pad-hud-dot" data-hud-dot-right cx="14" cy="14" r="3.2"/>
+                </svg>
+                <span class="pad-hud-label">Right stick</span>
+                <code data-hud-right>+0.00, +0.00</code>
+              </span>
+            </div>
+
+            <div class="pad-controls">
+              <div class="pad-chips" role="tablist" aria-label="Controller layouts">
+                <button type="button" role="tab" class="pad-chip is-active" data-pad="standard" data-pad-layout="standard" aria-selected="true">Standard</button>
+                <button type="button" role="tab" class="pad-chip" data-pad="racing" data-pad-layout="racing" aria-selected="false">Racing</button>
+                <button type="button" role="tab" class="pad-chip" data-pad="retro" data-pad-layout="retro" aria-selected="false">Retro</button>
+                <button type="button" role="tab" class="pad-chip" data-pad="arcade" data-pad-layout="arcade" aria-selected="false">Arcade</button>
+                <button type="button" role="tab" class="pad-chip" data-pad="motion" data-pad-layout="motion" aria-selected="false">Motion</button>
+                <button type="button" role="tab" class="pad-chip" data-pad="keyboard" data-pad-layout="keyboard" aria-selected="false">Keyboard</button>
+              </div>
+              <p class="pad-readout" data-pad-readout aria-live="polite">Standard pad: drag either thumbstick or tap any glass button to feel it spring back.</p>
+              <p class="try-sim-note">Simulated on this page.</p>
+            </div>
+          </div>
+
+          <ul class="bay-facts dual-facts">
+            <li>Clip&#8209;on grips like Razer Kishi pass real sticks straight to Windows, Linux, or Stick</li>
+            <li>Use phone glass as a secondary Info Deck or local game stream (designed for up to 60 pictures a second)</li>
+            <li>Six resizable touch glass layouts over Bluetooth with nothing installed; Mac and iPad use Keyboard</li>
+            <li>Back paddles and touchpads on third&#8209;party grips are not sent; <a class="text-link dual-link" href="support/#controller">Controller setup and limits</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -1144,7 +1224,7 @@
             </ul>
 
             <div class="signup-box" data-signup-box hidden>
-              <p class="signup-sub">One email when Kickstarter opens on June 8, 2027. No newsletter, no spam.</p>
+              <p class="signup-sub">One email when the Stick opens for orders. No newsletter, no spam.</p>
               <form method="post" action="/api/signup/" novalidate>
                 <input type="hidden" name="list" value="stick">
                 <div class="visually-hidden" aria-hidden="true">
@@ -1186,39 +1266,39 @@
         </div>
 
         <div class="plug-svg-wrap">
-          <svg class="plug-svg" viewBox="0 0 880 180" role="img" aria-label="Planned Handspan Stick three-piece nested plug: USB-C on main board, snap-on USB-C to USB-A converter lid, and outer top cap">
-            <line class="plug-axis" data-plug-axis="1" x1="374" y1="90" x2="442" y2="90"/>
-            <line class="plug-axis" data-plug-axis="2" x1="630" y1="90" x2="696" y2="90"/>
+          <svg class="plug-svg" viewBox="0 0 880 156" role="img" aria-label="Planned Handspan Stick three-piece nested plug: USB-C on main board, snap-on USB-C to USB-A converter lid, and outer top cap">
+            <line class="plug-axis" data-plug-axis="1" x1="430" y1="82" x2="486" y2="82"/>
+            <line class="plug-axis" data-plug-axis="2" x1="610" y1="82" x2="666" y2="82"/>
 
-            <g class="plug-part plug-board" data-plug-part="board" data-assemble-x="129">
-              <rect class="plug-metal" x="326" y="77" width="40" height="26" rx="6"/>
-              <line class="plug-metal-seam" x1="336" y1="90" x2="358" y2="90"/>
-              <path class="c-body c-stroke" d="M 54 58 H 328 V 122 H 54 A 16 16 0 0 1 38 106 V 74 A 16 16 0 0 1 54 58 Z"/>
-              <circle class="plug-ir-dot" cx="47" cy="72" r="2.4"/>
-              <circle class="plug-ir-dot" cx="47" cy="84" r="2.4"/>
-              <circle class="plug-ir-dot" cx="47" cy="96" r="2.4"/>
-              <circle class="plug-ir-dot" cx="47" cy="108" r="2.4"/>
-              <circle class="c-detail" cx="152" cy="90" r="11"/>
-              <circle class="c-stroke" cx="152" cy="90" r="11" fill="none"/>
-              <rect class="plug-oled" x="188" y="71" width="104" height="38" rx="8"/>
-              <text class="plug-oled-code" x="240" y="95" text-anchor="middle">472 913</text>
-              <text class="plug-part-num" x="183" y="38" text-anchor="middle">1</text>
+            <g class="plug-part plug-board" data-plug-part="board" data-assemble-x="112">
+              <rect class="plug-metal" x="393" y="72" width="30" height="20" rx="5"/>
+              <line class="plug-metal-seam" x1="400" y1="82" x2="417" y2="82"/>
+              <path class="c-body c-stroke" d="M 153 56 H 394 V 108 H 153 A 13 13 0 0 1 140 95 V 69 A 13 13 0 0 1 153 56 Z"/>
+              <circle class="plug-ir-dot" cx="148" cy="67" r="2.1"/>
+              <circle class="plug-ir-dot" cx="148" cy="77" r="2.1"/>
+              <circle class="plug-ir-dot" cx="148" cy="87" r="2.1"/>
+              <circle class="plug-ir-dot" cx="148" cy="97" r="2.1"/>
+              <circle class="c-detail" cx="242" cy="82" r="9.5"/>
+              <circle class="c-stroke" cx="242" cy="82" r="9.5" fill="none"/>
+              <rect class="plug-oled" x="274" y="65" width="90" height="34" rx="7"/>
+              <text class="plug-oled-code" x="319" y="87" text-anchor="middle">472 913</text>
+              <text class="plug-part-num" x="267" y="36" text-anchor="middle">1</text>
             </g>
 
-            <g class="plug-part plug-conv" data-plug-part="conv" data-assemble-x="7">
-              <rect class="plug-metal" x="570" y="71" width="52" height="38" rx="3"/>
-              <rect class="plug-metal-hole" x="592" y="78" width="12" height="8" rx="1.5"/>
-              <rect class="plug-metal-hole" x="592" y="94" width="12" height="8" rx="1.5"/>
-              <rect class="c-body c-stroke" x="450" y="58" width="122" height="64" rx="3"/>
-              <rect class="plug-collar" x="450" y="58" width="10" height="64"/>
-              <rect class="plug-cavity" x="456" y="77" width="38" height="26" rx="5"/>
-              <text class="plug-part-num" x="511" y="38" text-anchor="middle">2</text>
+            <g class="plug-part plug-conv" data-plug-part="conv" data-assemble-x="12">
+              <rect class="plug-metal" x="549" y="66" width="54" height="32" rx="2.5"/>
+              <rect class="plug-metal-hole" x="572" y="72" width="11" height="7" rx="1.2"/>
+              <rect class="plug-metal-hole" x="572" y="85" width="11" height="7" rx="1.2"/>
+              <rect class="c-body c-stroke" x="494" y="56" width="56" height="52" rx="2.5"/>
+              <rect class="plug-collar" x="494" y="56" width="8" height="52"/>
+              <rect class="plug-cavity" x="498" y="72" width="30" height="20" rx="5"/>
+              <text class="plug-part-num" x="522" y="36" text-anchor="middle">2</text>
             </g>
 
-            <g class="plug-part plug-cap" data-plug-part="cap" data-assemble-x="-125">
-              <path class="c-body c-stroke" d="M 704 58 H 822 A 16 16 0 0 1 838 74 V 106 A 16 16 0 0 1 822 122 H 704 Z"/>
-              <rect class="plug-cavity" x="708" y="71" width="52" height="38" rx="3"/>
-              <text class="plug-part-num" x="771" y="38" text-anchor="middle">3</text>
+            <g class="plug-part plug-cap" data-plug-part="cap" data-assemble-x="-112">
+              <path class="c-body c-stroke" d="M 674 56 H 726 A 13 13 0 0 1 739 69 V 95 A 13 13 0 0 1 726 108 H 674 Z"/>
+              <rect class="plug-cavity" x="678" y="66" width="54" height="32" rx="2.5"/>
+              <text class="plug-part-num" x="706" y="36" text-anchor="middle">3</text>
             </g>
           </svg>
         </div>
@@ -1241,13 +1321,13 @@
       </div>
     </section>
 
-    <!-- 8. What's Coming Next: Open 3-Column Hairline Triptych -->
+    <!-- 8. What's Coming Next: Open 4-Column Hairline Quartet -->
     <section class="section wrap roadmap" id="next" aria-labelledby="next-title">
       <div class="sec-head">
         <h2 id="next-title">What’s coming next</h2>
-        <p>Three planned additions that keep every screen direct and local on your own network.</p>
+        <p>Four planned additions that keep every screen direct and local on your own network.</p>
       </div>
-      <div class="roadmap-grid">
+      <div class="roadmap-grid roadmap-grid-4">
         <article class="roadmap-item">
           <div class="roadmap-head">
             <span class="roadmap-title-wrap">
@@ -1277,6 +1357,16 @@
             <span class="roadmap-tag">Coming soon</span>
           </div>
           <p>Let local coding agents inspect your screen and send clicks or keys through Handspan, staying on your own network.</p>
+        </article>
+        <article class="roadmap-item">
+          <div class="roadmap-head">
+            <span class="roadmap-title-wrap">
+              <svg class="roadmap-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 10l3 2.5-3 2.5M12.5 15h4"/></svg>
+              <h3>SSH terminal</h3>
+            </span>
+            <span class="roadmap-tag">Coming soon</span>
+          </div>
+          <p>Interactive SSH terminal with Secure Enclave keys and saved commands for Mac and Linux, staying on your own network.</p>
         </article>
       </div>
     </section>

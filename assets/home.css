@@ -1347,6 +1347,26 @@
 }
 .collapse-dot { transform-box: fill-box; transform-origin: center; }
 
+/* 49mm titanium Apple Watch companion tucked bottom-right beside central phone in #collapse */
+.collapse-watch {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.collapse-watch-case {
+  fill: #D5D8E0;
+  stroke: #14151A;
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+.collapse-watch-crown,
+.collapse-watch-btn {
+  fill: #9A9DA7;
+  stroke: #14151A;
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+.collapse-watch-screen { opacity: .96; }
+
 @media (prefers-color-scheme: dark) {
   .collapse-guides .c-guide { opacity: .58; }
   .collapse-dev { color: #C8CCD8; }
@@ -1363,6 +1383,9 @@
     stroke: #E6E8F0;
   }
   .collapse-screen-rim { stroke: rgba(255, 255, 255, .24); }
+  .collapse-watch-case { fill: #2E323E; stroke: #E6E8F0; }
+  .collapse-watch-crown,
+  .collapse-watch-btn { fill: #858996; stroke: #E6E8F0; }
 }
 
 .collapse-copy {
@@ -1481,18 +1504,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 296px;
-  margin-block: 12px;
+  height: 304px;
+  margin-block: 14px;
   overflow: clip;
   perspective: 1100px;
 }
 @media (max-width: 640px) {
-  .plate-stage { height: 280px; }
+  .plate-stage { height: 288px; }
 }
 
 .plate-device {
   position: relative;
-  width: 136px;
+  width: 140px;
   aspect-ratio: 353 / 737;
   padding: 5px;
   border-radius: 17.5% / 8.4%;
@@ -1502,7 +1525,7 @@
   transform-style: preserve-3d;
 }
 @media (max-width: 640px) {
-  .plate-device { width: 130px; padding: 4.5px; }
+  .plate-device { width: 134px; padding: 4.5px; }
 }
 .plate-device::before { content: ""; position: absolute; inset: 2px; border-radius: inherit; background: #060608; pointer-events: none; }
 .plate-face { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 14.8% / 6.9%; overflow: hidden; background: #F2F2F7; }
@@ -1513,7 +1536,7 @@
 
 /* Landscape frame for Plate 4 Full screen & Plate 5 Play (0px stage height jump) */
 .plate-device[data-plate-frame="landscape"] {
-  width: min(94%, 272px);
+  width: min(94%, 278px);
   aspect-ratio: 737 / 353;
   padding: 0;
   border-radius: 8.4% / 17.5%;
@@ -1529,7 +1552,7 @@
 
 /* Authentic machined 49mm titanium Apple Watch bezel visible immediately in parallel on Plate 6 */
 .plate-device[data-plate-frame="watch"] {
-  width: 168px;
+  width: 174px;
   aspect-ratio: 422 / 514;
   padding: 10px;
   border-radius: 26% / 22%;
@@ -1540,7 +1563,7 @@
     0 22px 44px -16px rgba(0, 0, 0, .38);
 }
 @media (max-width: 640px) {
-  .plate-device[data-plate-frame="watch"] { width: 158px; padding: 9.5px; }
+  .plate-device[data-plate-frame="watch"] { width: 162px; padding: 9.5px; }
 }
 .plate-device[data-plate-frame="watch"]::before {
   inset: 3px;
@@ -1582,20 +1605,40 @@
   line-height: 1.44;
   min-height: 2.88em;
 }
-.plate-tags {
+/* Clean plain-text 2-column hairline micro-specs (zero oval pill-soup clutter) */
+.plate-tags,
+.plate-specs {
   list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  padding: 10px 0 0;
+  margin: 0;
+  border-top: .5px solid var(--divider);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
 }
-.plate-tags li {
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: .5px solid var(--divider);
-  background: var(--bg);
+.plate-tags li,
+.plate-specs li {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
   color: var(--text-2);
-  font: 500 12px/1.2 var(--font);
+  font: 500 12.5px/1.32 var(--font);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.plate-tags li::before,
+.plate-specs li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--plate-accent, var(--edge-strong));
+  opacity: .72;
+  flex: none;
+  transform: translateY(-2px);
 }
 
 /* Tier 2: 4-Column Parallel Payoff Strip directly beneath the 3 plates (zero card boxes) */
@@ -2610,6 +2653,597 @@
 .game-foot-note { color: var(--text-2); font-size: 14.5px; line-height: 1.45; }
 .game-foot-bar .text-link { min-height: 36px; }
 
+/* ---------- 5B. Full-Bleed Obsidian 50/50 Dual Studio (#screen left + #play right) ---------- */
+
+.dual-studio-band {
+  margin-top: clamp(64px, 7.5vw, 108px);
+  padding-block: clamp(52px, 6vw, 88px);
+  background: var(--bay-bg);
+  color: var(--bay-text);
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  overflow: clip;
+}
+
+.dual-studio-grid {
+  position: relative;
+  display: grid;
+  gap: clamp(44px, 5.5vw, 64px);
+  align-items: start;
+}
+@media (min-width: 1080px) {
+  .dual-studio-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 clamp(44px, 4.6vw, 68px);
+    align-items: stretch;
+  }
+  .dual-studio-grid::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .13) 6%, rgba(255, 255, 255, .13) 94%, transparent);
+    pointer-events: none;
+  }
+}
+
+.dual-studio-col,
+.dual-studio-band .dual-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 0;
+}
+@media (max-width: 1079px) {
+  .dual-studio-col + .dual-studio-col,
+  .dual-studio-band .dual-col + .dual-col {
+    padding-top: clamp(36px, 5.5vw, 52px);
+    border-top: 1px solid rgba(255, 255, 255, .1);
+  }
+}
+
+.dual-studio-band .bay-head,
+.dual-studio-band .game-head,
+.dual-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 0;
+}
+@media (min-width: 1080px) {
+  .dual-head { min-height: 196px; }
+}
+.dual-studio-band .bay-head h2,
+.dual-studio-band .game-head h2,
+.dual-head h2 {
+  font-size: clamp(24px, 1.45vw + 10px, 30px);
+  font-weight: 700;
+  letter-spacing: -.032em;
+  line-height: 1.08;
+  color: var(--bay-text);
+}
+.dual-studio-band .bay-lede,
+.dual-studio-band .game-head p,
+.dual-head p:not(.bay-status-pill) {
+  color: var(--bay-text-2);
+  font-size: 15px;
+  line-height: 1.46;
+  max-width: 50ch;
+  padding-top: 0;
+}
+.dual-studio-band .bay-status-pill {
+  margin-top: 2px;
+  padding: 5px 11px;
+  font-size: 11.75px;
+  line-height: 1.3;
+}
+.dual-studio-band .screen-mode-pills,
+.dual-studio-band .play-mode-pills {
+  margin: 8px 0 0;
+  width: fit-content;
+  max-width: 100%;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+@media (min-width: 1080px) {
+  .dual-head .screen-mode-pills,
+  .dual-head .play-mode-pills { margin-top: auto; }
+}
+.dual-studio-band .screen-pill,
+.dual-studio-band .play-mode-pill {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  color: var(--bay-text-2);
+}
+.dual-studio-band .screen-pill:hover,
+.dual-studio-band .play-mode-pill:hover { color: var(--bay-text); }
+.dual-studio-band .screen-pill.is-active,
+.dual-studio-band .play-mode-pill.is-active { background: #FFFFFF; color: #000000; }
+@media (max-width: 640px) {
+  .dual-studio-band .screen-pill,
+  .dual-studio-band .play-mode-pill { min-height: 40px; padding: 0 12px; font-size: 13px; }
+}
+
+/* Compact Left Half (#screen) inside 50/50 split */
+.dual-studio-band .screen-plinth {
+  margin-top: 20px;
+  flex: 1 0 auto;
+  min-height: 364px;
+  gap: 16px;
+  align-items: center;
+  justify-items: center;
+}
+@media (min-width: 560px) {
+  .dual-studio-band .screen-plinth {
+    grid-template-columns: minmax(0, 1.44fr) 24px 154px;
+    gap: 0;
+    justify-items: stretch;
+  }
+}
+.dual-studio-band .screen-plinth.is-full,
+.dual-studio-band .screen-plinth.is-sign,
+.dual-studio-band [data-active-screen-mode="full"] .screen-plinth,
+.dual-studio-band [data-active-screen-mode="sign"] .screen-plinth {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.dual-studio-band .screen-plinth.is-full .scr-tether-svg,
+.dual-studio-band .screen-plinth.is-sign .scr-tether-svg,
+.dual-studio-band [data-active-screen-mode="full"] .scr-tether-svg,
+.dual-studio-band [data-active-screen-mode="sign"] .scr-tether-svg { display: none; }
+.dual-studio-band .scr-tether-svg { width: 24px; height: 170px; }
+@media (min-width: 560px) { .dual-studio-band .scr-tether-svg { display: block; } }
+.dual-studio-band .scr-morph-phone { width: 154px; padding: 5px; }
+.dual-studio-band .scr-morph-phone[data-frame="landscape"] { width: min(510px, 100%); padding: 0; }
+.dual-studio-band .scr-phone-glance { border-radius: 11px; }
+
+.dual-studio-band .scr-sign-stage { gap: 14px; }
+@media (min-width: 580px) {
+  .dual-studio-band .scr-sign-stage { grid-template-columns: minmax(0, 1.08fr) minmax(195px, .92fr); }
+}
+.dual-studio-band .scr-pdf-sheet { padding: 14px 16px; gap: 6px; }
+.dual-studio-band .scr-pdf-sheet strong { font-size: 15.5px; }
+.dual-studio-band .scr-pdf-sheet p { font-size: 12.5px; }
+.dual-studio-band .scr-pdf-sig-svg { height: 58px; }
+.dual-studio-band .scr-sign-phone-face { padding: 14px; gap: 9px; }
+.dual-studio-band .scr-sign-pad { min-height: 116px; }
+.dual-studio-band .scr-pad-btn,
+.dual-studio-band .scr-transfer-btn { min-height: 36px; font-size: 12px; padding: 0 8px; }
+@media (max-width: 640px) {
+  .dual-studio-band .scr-pad-btn,
+  .dual-studio-band .scr-transfer-btn { min-height: 40px; }
+}
+.dual-studio-band .scr-drop-tray { padding: 9px 12px; font-size: 12.5px; }
+
+.dual-studio-band .bay-meta-row { margin-top: 14px; gap: 4px 14px; }
+.dual-studio-band .bay-cue { font-size: 13.5px; line-height: 1.42; }
+.dual-studio-band .bay-sim,
+.dual-studio-band .try-sim-note { color: var(--bay-text-2); font-size: 12.5px; }
+
+.dual-studio-band .bay-facts,
+.dual-studio-band .dual-facts,
+.dual-studio-band .game-facts {
+  list-style: none;
+  padding: 16px 0 0;
+  margin-top: auto;
+  border-top: .5px solid rgba(255, 255, 255, .14);
+  display: grid;
+  gap: 10px 20px;
+}
+.dual-studio-band .bay-meta-row + .dual-facts,
+.dual-studio-band .play-panel-passthrough + .dual-facts,
+.dual-studio-band .play-panel-touch + .dual-facts { margin-top: 18px; }
+@media (min-width: 520px) {
+  .dual-studio-band .bay-facts,
+  .dual-studio-band .dual-facts,
+  .dual-studio-band .game-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.dual-studio-band .bay-facts li,
+.dual-studio-band .dual-facts li,
+.dual-studio-band .game-facts li {
+  color: var(--bay-text-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.44;
+}
+.dual-studio-band .dual-link {
+  display: inline;
+  min-height: 0;
+  font-size: inherit;
+  color: #6EA8FF;
+}
+
+/* Compact Right Half (#play): Clip-on Razer Kishi + Live Vector Info Deck / Minimap */
+.dual-studio-band .play-panel-passthrough,
+.dual-studio-band .kishi-studio-panel {
+  margin: 20px 0 0;
+  flex: 1 0 auto;
+  max-width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.dual-studio-band .play-panel-passthrough .bay-meta-row {
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.kishi-pc-monitor {
+  width: min(100%, 372px);
+  margin-inline: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #12151C;
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .65);
+}
+.kishi-monitor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, .05);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  font: 600 11.5px/1.1 var(--font);
+  color: rgba(240, 244, 252, .88);
+}
+.kishi-monitor-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--bay-text-2);
+  font-weight: 500;
+}
+.kishi-monitor-tag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot, #4F8BFF);
+}
+.kishi-monitor-frame {
+  width: 100%;
+  aspect-ratio: 2400 / 1284;
+  background: #0F0B0A;
+}
+.kishi-monitor-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Clip-on Razer Kishi studio hardware frame with pixel-exact OLED aperture */
+.kishi-rig-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0C1012 0%, #161A1E 68%, #23272B 100%);
+  border: 1px solid rgba(255, 255, 255, .11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 22px 46px -18px rgba(0, 0, 0, .74);
+  user-select: none;
+}
+.kishi-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Pixel-verified OLED screen rect on kishi-studio.webp (1200x675 -> x=307..892, y=198..475) */
+.kishi-deck-screen {
+  position: absolute;
+  left: 25.58%;
+  top: 29.33%;
+  width: 48.75%;
+  height: 41.04%;
+  border-radius: 5.8% / 12.2%;
+  overflow: hidden;
+  background: #070C14;
+  box-shadow: inset 0 0 0 1px rgba(56, 217, 255, .22);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  container-type: inline-size;
+  z-index: 2;
+}
+.kishi-deck-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(116deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, .025) 24%, transparent 24.5%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.kishi-deck-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 1.3cqw 2.6cqw;
+  background: linear-gradient(180deg, rgba(6, 10, 18, .86) 0%, rgba(6, 10, 18, .62) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+.kishi-deck-tabs {
+  display: inline-flex;
+  gap: .8cqw;
+  padding: .6cqw;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .09);
+}
+.kishi-deck-tab {
+  padding: .85cqw 2.2cqw;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, .76);
+  font: 600 clamp(7px, 2.8cqw, 10px)/1.1 var(--font);
+  cursor: pointer;
+}
+.kishi-deck-tab:hover { color: #FFFFFF; }
+.kishi-deck-tab.is-active {
+  background: #38D9FF;
+  color: #061019;
+}
+.kishi-deck-stats {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2cqw;
+  white-space: nowrap;
+}
+.kishi-deck-sector {
+  font: 500 clamp(6.8px, 2.6cqw, 9.5px)/1.1 var(--font);
+  color: rgba(226, 236, 248, .84);
+}
+.kishi-deck-speed {
+  font: 700 clamp(7.5px, 3cqw, 11px)/1.1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #38D9FF;
+}
+
+.kishi-deck-body {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0B1018;
+}
+.kishi-map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kishi-map-camera {
+  will-change: transform;
+  transform-origin: 180px 88px;
+}
+.kishi-route-glow {
+  stroke: rgba(56, 217, 255, .3);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kishi-route {
+  stroke: #38D9FF;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kishi-wp-node {
+  cursor: pointer;
+  outline: none;
+}
+.kishi-wp-halo {
+  fill: rgba(255, 194, 77, .18);
+  stroke: #FFC24D;
+  stroke-width: 1.6;
+  transition: transform .16s ease, stroke .16s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.kishi-wp-dot { fill: #FFC24D; }
+.kishi-wp-node.is-active .kishi-wp-halo {
+  fill: rgba(56, 217, 255, .26);
+  stroke: #38D9FF;
+}
+.kishi-wp-node.is-active .kishi-wp-dot { fill: #38D9FF; }
+.kishi-wp-node:hover .kishi-wp-halo,
+.kishi-wp-node:focus-visible .kishi-wp-halo { transform: scale(1.22); }
+
+.kishi-car { will-change: transform; }
+.kishi-car-ring {
+  fill: rgba(56, 217, 255, .22);
+  stroke: rgba(56, 217, 255, .75);
+  stroke-width: 1.2;
+}
+.kishi-car-arrow {
+  fill: #FFFFFF;
+  stroke: #070C14;
+  stroke-width: 1.2;
+}
+
+/* Telemetry Deck Alternate View inside Kishi OLED */
+.kishi-deck-telemetry {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 10.5cqw 3.2cqw 10cqw;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(85% 90% at 50% 30%, #101A2A, #070B12 78%);
+}
+.kishi-tel-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.8cqw;
+}
+.kishi-tel-cell {
+  padding: 1.6cqw 2.2cqw;
+  border-radius: 2cqw;
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 255, 255, .1);
+  display: flex;
+  flex-direction: column;
+  gap: .65cqw;
+}
+.kishi-tel-cell span {
+  font: 500 clamp(6px, 2.2cqw, 8px)/1 var(--font);
+  color: rgba(210, 222, 238, .68);
+}
+.kishi-tel-cell strong {
+  font: 700 clamp(8px, 3.5cqw, 12.5px)/1.1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #FFFFFF;
+}
+.kishi-tel-cell small {
+  font: 500 clamp(5.8px, 2.1cqw, 7.8px)/1 var(--font);
+  color: rgba(56, 217, 255, .86);
+}
+.kishi-tel-bar {
+  display: block;
+  height: 1.3cqw;
+  min-height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  overflow: hidden;
+}
+.kishi-tel-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38D9FF, #4F8BFF);
+}
+
+/* Compact Waypoint Selector Footer Bar inside OLED */
+.kishi-wp-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+  padding: 1.1cqw 2.2cqw 1.4cqw;
+  background: linear-gradient(0deg, rgba(6, 10, 18, .9) 0%, rgba(6, 10, 18, .58) 100%);
+  border-top: 1px solid rgba(255, 255, 255, .09);
+}
+.kishi-wp-pill {
+  padding: .85cqw 2.2cqw;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  color: rgba(232, 240, 252, .84);
+  font: 600 clamp(6.5px, 2.65cqw, 9.2px)/1.1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.kishi-wp-pill:hover { background: rgba(255, 255, 255, .14); color: #FFFFFF; }
+.kishi-wp-pill.is-active {
+  background: rgba(56, 217, 255, .2);
+  border-color: #38D9FF;
+  color: #38D9FF;
+}
+
+/* Interactive left thumbstick drag target over kishi-studio.webp (cx=17.92%, cy=39.85%) */
+.kishi-stick-hotspot {
+  position: absolute;
+  left: 17.92%;
+  top: 39.85%;
+  width: 7.5%;
+  height: 13.33%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  z-index: 4;
+}
+.kishi-stick-hotspot.is-dragging { cursor: grabbing; }
+.kishi-stick-hotspot:focus-visible { outline: 2px solid #6EA8FF; outline-offset: 3px; }
+.kishi-stick-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 217, 255, .48);
+  background: radial-gradient(circle, rgba(56, 217, 255, .15) 0%, transparent 72%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .38), 0 0 14px rgba(56, 217, 255, .24);
+  pointer-events: none;
+  will-change: transform;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.kishi-stick-hotspot:hover .kishi-stick-ring,
+.kishi-stick-hotspot.is-dragging .kishi-stick-ring {
+  border-color: #38D9FF;
+  background: radial-gradient(circle, rgba(56, 217, 255, .28) 0%, transparent 74%);
+  box-shadow: 0 0 0 3px rgba(56, 217, 255, .24), 0 0 20px rgba(56, 217, 255, .48);
+}
+
+/* Touch glass pad styling tuned inside Obsidian dual-studio right column */
+.dual-studio-band .play-panel-touch { margin-top: 20px; }
+.dual-studio-band .game-phone-band { margin-top: 4px; }
+.dual-studio-band .land-phone { width: min(500px, 100%); }
+.dual-studio-band .pad-hud {
+  margin-top: 14px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #141720;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 0 0 1px rgba(255, 255, 255, .09);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+.dual-studio-band .pad-hud-cell { justify-content: center; flex-wrap: wrap; gap: 4px 6px; }
+.dual-studio-band .pad-hud-trig-cell { flex-direction: row; align-items: center; }
+.dual-studio-band .pad-hud-center { grid-column: 1 / -1; order: -1; padding-bottom: 6px; border-bottom: .5px solid rgba(255, 255, 255, .1); flex-direction: row; justify-content: space-between; width: 100%; }
+.dual-studio-band .pad-hud-label { color: var(--bay-text-2); font-size: 11px; }
+.dual-studio-band .pad-hud code,
+.dual-studio-band .pad-hud strong { color: var(--bay-text); font-size: 12px; }
+.dual-studio-band .pad-hud-dial { color: var(--bay-text); width: 24px; height: 24px; }
+.dual-studio-band .pad-hud-trig { background: rgba(255, 255, 255, .14); width: 42px; }
+.dual-studio-band .pad-controls { margin-top: 14px; gap: 8px; }
+.dual-studio-band .pad-chip {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, .07);
+  border-color: rgba(255, 255, 255, .18);
+  color: var(--bay-text-2);
+}
+@media (max-width: 640px) {
+  .dual-studio-band .pad-chip { min-height: 40px; padding: 0 13px; }
+}
+.dual-studio-band .pad-chip:hover { color: var(--bay-text); }
+.dual-studio-band .pad-chip.is-active { background: #FFFFFF; border-color: #FFFFFF; color: #000000; }
+.dual-studio-band .pad-readout { color: var(--bay-text); font-size: 14px; }
+
 /* ---------- 6. Home: Works With (Open Swiss 3-Column Architectural Ledger) ---------- */
 
 .works-groups { display: grid; gap: 32px; }
@@ -2854,6 +3488,32 @@
   }
 }
 
+/* Unified inside Home #stick via hairline divider — zero stacked heavy bordered cards */
+#stick .stick-showcase {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+#stick .plug-anatomy,
+.stick-showcase .plug-anatomy {
+  margin-top: 0;
+  padding: clamp(24px, 3.2vw, 38px) clamp(24px, 3.6vw, 44px);
+  border-radius: 0 0 var(--radius-surface) var(--radius-surface);
+  border-top: .5px solid var(--divider);
+  box-shadow: inset 0 0 0 .5px var(--divider), var(--shadow);
+}
+.stick-showcase .plug-anatomy {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  #stick .plug-anatomy {
+    background: var(--surface);
+    border-top-color: rgba(255, 255, 255, .1);
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, .1), inset -1px 0 0 rgba(255, 255, 255, .1), inset 0 -1px 0 rgba(255, 255, 255, .1), var(--shadow);
+  }
+}
+
 .plug-anatomy-head {
   display: flex;
   flex-wrap: wrap;
@@ -2915,7 +3575,7 @@
   }
 }
 
-.plug-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.plug-svg { display: block; width: 100%; max-width: 780px; margin-inline: auto; height: auto; overflow: visible; }
 .plug-axis { stroke: var(--link); stroke-width: 1.5; stroke-dasharray: 4 5; opacity: .55; vector-effect: non-scaling-stroke; }
 .plug-part { will-change: transform; }
 .plug-svg .c-body { fill: #FFFFFF; }
@@ -2977,20 +3637,20 @@
 .plug-steps span { display: block; margin-top: 3px; font-size: 13.5px; color: var(--text-2); line-height: 1.42; }
 .plug-caption { margin-top: 14px; color: var(--text-2); font-size: 13.5px; line-height: 1.45; }
 
-/* ---------- 8. Home: What's Coming Next (Open 3-Column Hairline Triptych) ---------- */
+/* ---------- 8. Home: What's Coming Next (Open 4-Column Hairline Quartet) ---------- */
 
 .roadmap { position: relative; }
-.roadmap-grid { display: grid; gap: clamp(24px, 3vw, 36px) clamp(28px, 3.6vw, 48px); }
-@media (min-width: 960px) { .roadmap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 680px) and (max-width: 959px) { .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.roadmap-item { padding-top: 20px; border-top: 1px solid var(--divider); }
-.roadmap-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
-.roadmap-title-wrap { display: inline-flex; align-items: center; gap: 10px; }
-.roadmap-ico { width: 22px; height: 22px; color: var(--text); flex: none; }
-.roadmap-item h3 { font-size: clamp(21px, 1vw + 16px, 26px); font-weight: 700; letter-spacing: -.024em; line-height: 1.15; }
+.roadmap-grid { display: grid; gap: clamp(24px, 3vw, 36px) clamp(20px, 2.4vw, 30px); }
+@media (min-width: 640px) { .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .roadmap-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.roadmap-item { padding-top: 20px; border-top: 1px solid var(--divider); min-width: 0; }
+.roadmap-head { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px; }
+.roadmap-title-wrap { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.roadmap-ico { width: 18px; height: 18px; color: var(--text); flex: none; }
+.roadmap-item h3 { font-size: clamp(17.5px, .35vw + 13.5px, 19px); font-weight: 700; letter-spacing: -.024em; line-height: 1.15; white-space: nowrap; }
 /* Neutral hairline pill — NEVER link blue */
-.roadmap-tag { padding: 4px 10px; border: .5px solid var(--edge); border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
-.roadmap-item p { margin-top: 10px; color: var(--text-2); font-size: 16px; line-height: 1.5; max-width: 38ch; }
+.roadmap-tag { padding: 3px 8px; border: .5px solid var(--edge); border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--text-2); white-space: nowrap; flex: none; }
+.roadmap-item p { margin-top: 10px; color: var(--text-2); font-size: 14.5px; line-height: 1.5; max-width: 34ch; }
 
 /* ---------- 9. Home: Local-Only Privacy Signal Shield & Free For Good (#private / #free) ---------- */
 

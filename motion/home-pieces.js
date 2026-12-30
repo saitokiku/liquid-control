@@ -1,19 +1,17 @@
 // Handspan Home & Get interactive physics module (Anime.js v4.5.0).
-// Powers all 7 signature set-pieces + Phase 7 Parallel Studio & 3-Piece Stick Plug:
-// 1. Hero Kinetic Workbench (#try): calm 1.4s TV intro, full 26-key + live phone controls, dedicated Voice mode, SSH toggle, Slides.
-// 2. TBWA Six Remotes Collapse Into One Glass (#collapse): interactive hover/click silhouette previews + normal-flow onScroll convergence.
-// 3. 2-Tier Parallel Hardware Showcase (#everything): 3 side-by-side live hardware plinths (2 phones + 49mm Watch) with 3D tilt & instant chassis morph.
-// 4. 3-Mode Obsidian Optical Studio (#screen): Glance 2.2x lens, Full screen 1.8x zoom pan, live Sign and send finger ink + Wi-Fi transfer.
-// 5. Tactile Liquid-Glass Game Pad (#play): dual draggable spring thumbsticks, live vector & trigger HUD, 4-way D-pad, 6 layouts.
-// 6. Handspan Stick Studio (#stick): 10-color plinth, All 10 finishes toggle, 3D tilt, Flash infrared wave + TV awake LED + 3-piece nested plug anatomy.
-// 7. Local-Only Privacy Signal Shield (#private): looped room pulses, peer flashes, barrier deflection ring, Pause/Play.
+// Powers all signature set-pieces + Phase 9 Centered Collapse + Watch, 50/50 Dual Studio & Kishi Info Deck:
+// 1. Hero Kinetic Workbench (#try): calm 1.4s TV intro, full 26-key + live phone controls, Voice Code Words, Keys, Slides.
+// 2. TBWA Six Remotes Collapse (#collapse): centered viewport 950ms hold -> smooth collapse into Phone + 49mm Apple Watch + hover previews.
+// 3. 6-Plate Parallel Hardware Showcase (#everything): 2x3 real hardware plinths with 3D tilt & instant chassis morph.
+// 4. 50/50 Obsidian Dual Studio (#screen + #play): Glance/Full/Sign left + Clip-on Razer Kishi Live Minimap/Telemetry Info Deck & Touch Pad right.
+// 5. Handspan Stick Studio (#stick): 10-color plinth, All 10 finishes toggle, 3D tilt, Flash infrared wave + TV awake LED + 3-piece nested plug.
+// 6. Local-Only Privacy Signal Shield (#private): looped room pulses, peer flashes, barrier deflection ring, Pause/Play.
 // Plus: payoff deep-jump demo triggers, .nav scroll-spy, OS-aware CTAs, and local ISO/IEC 18004 QR renderer.
 
 import {
   animate,
   createTimeline,
   createAnimatable,
-  onScroll,
   stagger,
   svg,
   createScope,
@@ -125,16 +123,32 @@ const VOICE_SCENARIOS = {
   }
 };
 
-const SSH_COMMANDS = {
-  uptime: {
-    out: '14:22 up 6 days, 1 user, load average: 0.42',
-    toast: 'SSH command sent: uptime.'
+const KISHI_ROUTES = [
+  {
+    sector: 'Harbor Ave',
+    d: 'M 258 64 L 176 64 L 176 113 L 84 113 L 84 146',
+    baseSpeed: 54,
+    gear: '3rd',
+    heading: 'SW 214°',
+    restPt: [176, 113]
   },
-  git: {
-    out: 'On branch main\nnothing to commit, working tree clean',
-    toast: 'SSH command sent: git status.'
+  {
+    sector: 'Coastal Hwy',
+    d: 'M 46 144 L 84 113 L 176 113 L 176 64 L 258 64 L 274 106',
+    baseSpeed: 64,
+    gear: '4th',
+    heading: 'NE 052°',
+    restPt: [132, 113]
+  },
+  {
+    sector: 'Civic Center',
+    d: 'M 46 144 L 84 113 L 84 64 L 176 64 L 176 28',
+    baseSpeed: 58,
+    gear: '4th',
+    heading: 'N 008°',
+    restPt: [84, 88]
   }
-};
+];
 
 const GLANCE_THREADS = [
   {
@@ -202,7 +216,7 @@ const COLLAPSE_SURFACES = [
   {
     id: 'keys',
     asset: (t) => `assets/s-keys-agent-${t}.webp`,
-    caption: 'Shortcut deck: hold-to-press coding agent keys, ready shortcut sets, custom builders, and live SSH.'
+    caption: 'Shortcut deck: hold-to-press coding agent keys, eight ready shortcut sets, and shareable custom keys.'
   }
 ];
 
@@ -325,17 +339,12 @@ function initTryWorkbench(root) {
   const voiceResultEl = root.querySelector('[data-voice-result]');
   const voiceMetaEl = root.querySelector('[data-voice-meta]');
 
-  // Keys + SSH workspace refs
+  // Keys + Agent workspace refs
   const docPane = root.querySelector('[data-keys-pane="doc"]');
   const agentPane = root.querySelector('[data-keys-pane="agent"]');
   const docLinesEl = root.querySelector('[data-keys-lines]');
   const savePill = root.querySelector('[data-keys-saved]');
   const findBar = root.querySelector('[data-keys-find]');
-  const termTabs = [...root.querySelectorAll('[data-term-mode]')];
-  const agentPanel = root.querySelector('[data-agent-panel]');
-  const sshPanel = root.querySelector('[data-ssh-panel]');
-  const sshChips = [...root.querySelectorAll('[data-ssh-cmd]')];
-  const sshOut = root.querySelector('[data-ssh-out]');
   const agentPill = root.querySelector('[data-agent-pill]');
   const agentMsg = root.querySelector('[data-agent-msg]');
   const keysToast = root.querySelector('[data-keys-toast]');
@@ -372,7 +381,6 @@ function initTryWorkbench(root) {
   let ptrX = 0.54;
   let ptrY = 0.52;
 
-  let termMode = 'agent';
   const baseLines = ['Handspan beta notes', 'Ship free beta to testers', 'Verify Bluetooth and TV Wi-Fi'];
   let docHistory = [[...baseLines]];
   let docHistIdx = 0;
@@ -457,7 +465,7 @@ function initTryWorkbench(root) {
     }
     if (mode === 'pc') return 'Drag the trackpad to move, tap Click or Right-click, or tap the mic.';
     if (mode === 'voice') return 'Tap the phone mic or pick a spoken phrase to test on-device voice.';
-    if (mode === 'keys') return 'Tap Copy, Save, Approve, or switch the terminal pane to live SSH.';
+    if (mode === 'keys') return 'Tap Copy, Save, Undo, Approve, or Stop right on the phone.';
     return 'Tap the pad for the next slide. Press and hold the pad to point.';
   }
 
@@ -709,38 +717,6 @@ function initTryWorkbench(root) {
     }
   }
 
-  function setTermMode(next) {
-    termMode = next === 'ssh' ? 'ssh' : 'agent';
-    termTabs.forEach((tab) => {
-      const on = tab.dataset.termMode === termMode;
-      tab.classList.toggle('is-active', on);
-      tab.setAttribute('aria-selected', String(on));
-    });
-    if (agentPanel) agentPanel.hidden = termMode !== 'agent';
-    if (sshPanel) sshPanel.hidden = termMode !== 'ssh';
-    if (termMode === 'ssh' && agentPill) {
-      agentPill.textContent = 'SSH live';
-      agentPill.className = 'try-agent-pill is-ok';
-    }
-  }
-
-  function runSshCommand(cmdKey) {
-    const entry = SSH_COMMANDS[cmdKey] || SSH_COMMANDS.uptime;
-    setTermMode('ssh');
-    keysFocus = 'agent';
-    sshChips.forEach((c) => c.classList.toggle('is-active', c.dataset.sshCmd === cmdKey));
-    if (sshOut) {
-      sshOut.textContent = entry.out;
-      if (!isReduced()) {
-        utils.remove(sshOut);
-        animate(sshOut, { opacity: [0.35, 1], y: [4, 0], duration: 220, ease: 'out(3)' });
-      }
-    }
-    if (keysToast) keysToast.textContent = entry.toast;
-    pulseLink('keys');
-    renderKeysDoc();
-  }
-
   function renderKeysDoc() {
     if (!docLinesEl) return;
     const lines = docHistory[docHistIdx];
@@ -824,7 +800,6 @@ function initTryWorkbench(root) {
       keysFocus = keysFocus === 'doc' ? 'agent' : 'doc';
       if (keysToast) keysToast.textContent = keysFocus === 'agent' ? 'Last app: switched focus to Agent.' : 'Last app: switched focus to release-notes.md.';
     } else if (id === 'approve') {
-      setTermMode('agent');
       keysFocus = 'agent';
       if (keysToast) keysToast.textContent = 'Approve sent to coding agent.';
       if (isReduced()) {
@@ -842,13 +817,11 @@ function initTryWorkbench(root) {
         }, 250));
       }
     } else if (id === 'stop') {
-      setTermMode('agent');
       keysFocus = 'agent';
       if (agentPill) { agentPill.textContent = 'Stopped'; agentPill.className = 'try-agent-pill is-stop'; pulseTap(agentPill); }
       if (agentMsg) agentMsg.textContent = 'Stopped with Esc. Ready for your next step.';
       if (keysToast) keysToast.textContent = 'Stop sent to coding agent.';
     } else if (id === 'ctrlc') {
-      setTermMode('agent');
       keysFocus = 'agent';
       if (agentPill) { agentPill.textContent = 'Waiting'; agentPill.className = 'try-agent-pill'; pulseTap(agentPill); }
       if (agentMsg) agentMsg.textContent = 'Control C sent. Command stopped cleanly.';
@@ -1308,10 +1281,6 @@ function initTryWorkbench(root) {
       triggerVoiceStage(chip.dataset.voicePhrase);
     });
   });
-
-  termTabs.forEach((tab) => tab.addEventListener('click', () => { takeControl(); pulseTap(tab); setTermMode(tab.dataset.termMode); }));
-  wireTablistKeys(termTabs, (tab) => { takeControl(); setTermMode(tab.dataset.termMode); });
-  sshChips.forEach((chip) => chip.addEventListener('click', () => { takeControl(); pulseTap(chip); runSshCommand(chip.dataset.sshCmd); }));
 
   // Live TV swipe pad hardware buttons (Power, Input, Mute, Vol +/-, Play/Pause, Back, Home)
   tvPowerBtn?.addEventListener('click', () => {
@@ -1872,17 +1841,23 @@ function initCollapseStage(root) {
   const coreFill = core.querySelectorAll('.collapse-screen-panel, .c-core-fill, [data-collapse-screen]');
   const coreScreen = root.querySelector('[data-collapse-screen]');
   const coreRing = root.querySelector('.collapse-ring');
-  const coreDots = [...core.querySelectorAll('.collapse-dot, .c-core-dot')];
+  const coreWatch = core.querySelector('[data-collapse-watch], .collapse-watch');
   const guides = [...svgEl.querySelectorAll('.c-guide, .collapse-guide')];
 
   const defaultCaption = captionEl?.textContent.trim() || 'Your living room collects a TV clicker, trackpad, desk keyboard, slide pointer, game pad, and shortcut deck. Hover or tap any device above to preview its Handspan surface.';
   let activeSurfaceIdx = 0;
   let userSelectedSurface = false;
+  let userInteracted = false;
+  let autoCollapseTimer = null;
 
   function applySurfacePreview(idx, fromInteraction = false) {
     const surface = COLLAPSE_SURFACES[idx] || COLLAPSE_SURFACES[0];
     activeSurfaceIdx = idx;
-    if (fromInteraction) userSelectedSurface = true;
+    if (fromInteraction) {
+      userSelectedSurface = true;
+      userInteracted = true;
+      clearTimeout(autoCollapseTimer);
+    }
 
     const theme = isDark() ? 'dark' : 'light';
     const src = surface.asset(theme);
@@ -1960,8 +1935,9 @@ function initCollapseStage(root) {
   function computeVectors() {
     let coreX = 480;
     let coreY = 210;
+    const phoneOutline = core.querySelector('.collapse-phone-outline');
     try {
-      const cb = core.getBBox();
+      const cb = (phoneOutline || core).getBBox();
       if (cb.width && cb.height) {
         coreX = cb.x + cb.width / 2;
         coreY = cb.y + cb.height / 2;
@@ -1975,18 +1951,21 @@ function initCollapseStage(root) {
     });
   }
 
-  let collapsedManual = false;
+  let collapsedState = false;
 
-  function syncToggleUI(progress) {
+  function syncToggleUI(progress, keepInteractive = false) {
     const isCollapsed = progress >= 0.65;
-    collapsedManual = isCollapsed;
+    collapsedState = isCollapsed;
+    devices.forEach((dev) => {
+      dev.style.pointerEvents = (isCollapsed && !keepInteractive) ? 'none' : '';
+    });
     if (toggleBtn) {
-      toggleBtn.textContent = isCollapsed ? 'Inspect all six' : 'Collapse all six';
+      toggleBtn.textContent = isCollapsed ? 'Spread all six' : 'Collapse all six';
       toggleBtn.setAttribute('aria-pressed', String(isCollapsed));
     }
     if (captionEl && !userSelectedSurface) {
       captionEl.textContent = isCollapsed
-        ? 'One calm instrument. Tap any device at the top bar and the surface reshapes under your thumb.'
+        ? 'One calm instrument on your phone and wrist. Tap Spread all six to inspect every surface again.'
         : defaultCaption;
     }
   }
@@ -1994,15 +1973,18 @@ function initCollapseStage(root) {
   createScope({
     root,
     mediaQueries: {
-      reduce: '(prefers-reduced-motion: reduce)',
-      wide: '(min-width: 820px)'
+      reduce: '(prefers-reduced-motion: reduce)'
     }
   }).add((scope) => {
-    const { reduce, wide } = scope.matches;
+    const { reduce } = scope.matches;
     const vecs = computeVectors();
 
     core.style.transformBox = 'fill-box';
     core.style.transformOrigin = '50% 50%';
+    if (coreWatch) {
+      coreWatch.style.transformBox = 'fill-box';
+      coreWatch.style.transformOrigin = '50% 50%';
+    }
 
     if (reduce) {
       const applyStatic = (isCollapsed) => {
@@ -2011,13 +1993,13 @@ function initCollapseStage(root) {
           el.style.transform = '';
           el.style.opacity = isCollapsed ? '0.28' : '0.94';
         });
-        core.style.opacity = isCollapsed ? '1' : '0.9';
+        core.style.opacity = isCollapsed ? '1' : '0.92';
         core.style.transform = '';
-        syncToggleUI(isCollapsed ? 1 : 0);
+        syncToggleUI(isCollapsed ? 1 : 0, true);
       };
-      applyStatic(true);
+      applyStatic(false);
 
-      const onClick = () => applyStatic(!collapsedManual);
+      const onClick = () => { userInteracted = true; applyStatic(!collapsedState); };
       toggleBtn?.addEventListener('click', onClick);
       return () => toggleBtn?.removeEventListener('click', onClick);
     }
@@ -2030,15 +2012,15 @@ function initCollapseStage(root) {
 
     const tl = createTimeline({
       autoplay: false,
-      defaults: { ease: 'inOut(3)' }
+      defaults: { ease: 'out(3)' }
     });
 
     if (guides.length) {
       tl.add(guides, {
-        opacity: [0.48, 0.75, 0],
+        opacity: [0.48, 0.72, 0],
         duration: 460,
         delay: stagger(20)
-      }, 120);
+      }, 40);
     }
 
     vecs.forEach(({ el, bx, by, coreX, coreY, rot }, idx) => {
@@ -2046,75 +2028,41 @@ function initCollapseStage(root) {
       tl.add(el, {
         x: [bx, coreX],
         y: [by, coreY],
-        scale: [1, 0.28],
+        scale: [1, 0.26],
         rotate: [0, rot],
         opacity: [0.94, 0.94, 0],
-        duration: 560,
+        duration: 740,
         ease: 'inOut(3)'
-      }, 140 + idx * 24);
+      }, 60 + idx * 32);
     });
 
     tl.set(core, { scale: 0.96, opacity: 0.94 }, 0);
-    tl.add(core, { scale: [0.96, 1], opacity: [0.94, 1], duration: 420, ease: 'out(3)' }, 480);
+    tl.add(core, { scale: [0.96, 1], opacity: [0.94, 1], duration: 440, ease: 'out(3)' }, 440);
+
+    if (coreWatch) {
+      tl.set(coreWatch, { scale: 0.92, opacity: 0.88 }, 0);
+      tl.add(coreWatch, { scale: [0.92, 1], opacity: [0.88, 1], duration: 420, ease: 'out(3)' }, 520);
+    }
 
     if (coreFill.length) {
-      tl.set(coreFill, { opacity: 0.78 }, 0);
-      tl.add(coreFill, { opacity: [0.78, 1], duration: 360, ease: 'out(2)' }, 560);
+      tl.set(coreFill, { opacity: 0.82 }, 0);
+      tl.add(coreFill, { opacity: [0.82, 1], duration: 360, ease: 'out(2)' }, 540);
     }
 
     if (coreRing) {
       coreRing.style.transformBox = 'fill-box';
       coreRing.style.transformOrigin = '50% 50%';
-      tl.set(coreRing, { scale: 0.92, opacity: 0 }, 0);
-      tl.add(coreRing, { scale: [0.92, 1.09], opacity: [0, 0.55, 0], duration: 340, ease: 'out(3)' }, 720);
+      tl.set(coreRing, { scale: 0.94, opacity: 0 }, 0);
+      tl.add(coreRing, { scale: [0.94, 1.09], opacity: [0, 0.55, 0], duration: 380, ease: 'out(3)' }, 700);
     }
 
-    if (coreDots.length) {
-      tl.set(coreDots, { scale: 0.78, opacity: 0.65 }, 0);
-      tl.add(coreDots, { scale: [0.78, 1], opacity: [0.65, 1], duration: 240, delay: stagger(28), ease: 'out(3)' }, 680);
-    }
-
+    // Initial render sits 100% spread out so visitors clearly see all 6 separate devices first
     tl.seek(0);
     syncToggleUI(0);
 
-    let manualLocked = false;
-    let lastScrollY = window.scrollY;
-
-    const scrollObs = onScroll({
-      target: root,
-      enter: wide ? 'bottom top' : 'bottom-=10% top',
-      leave: wide ? 'center center' : 'top+=10% bottom',
-      sync: wide ? 0.45 : 'play none none reverse',
-      debug: false,
-      onUpdate: (obs) => {
-        if (manualLocked) return;
-        if (obs.progress > 0.15 && userSelectedSurface) {
-          userSelectedSurface = false;
-          devices.forEach((dev) => dev.classList.remove('is-active'));
-          guides.forEach((g) => {
-            g.classList.remove('is-lit');
-            g.style.strokeDasharray = '';
-            g.style.strokeDashoffset = '';
-          });
-        }
-        syncToggleUI(obs.progress);
-      }
-    });
-    scrollObs.link(tl);
-
-    const onWinScroll = () => {
-      if (!manualLocked) return;
-      if (Math.abs(window.scrollY - lastScrollY) > 24) {
-        manualLocked = false;
-        scrollObs.link(tl);
-      }
-    };
-    window.addEventListener('scroll', onWinScroll, { passive: true });
-
-    let manualAnim = null;
-    const onToggle = () => {
-      pulseTap(toggleBtn);
-      userSelectedSurface = false;
+    let progressAnim = null;
+    function animateCollapseTo(targetProgress, duration = 1150) {
+      if (progressAnim) progressAnim.pause();
       devices.forEach((dev) => dev.classList.remove('is-active'));
       guides.forEach((g) => {
         g.classList.remove('is-lit');
@@ -2122,17 +2070,12 @@ function initCollapseStage(root) {
         g.style.strokeDashoffset = '';
         g.style.opacity = '';
       });
-      const targetProgress = collapsedManual ? 0 : 1;
-      manualLocked = true;
-      lastScrollY = window.scrollY;
-      scrollObs.linked = null;
-      if (manualAnim) manualAnim.pause();
       const dur = tl.duration || 1000;
       const proxy = { p: dur ? tl.currentTime / dur : 0 };
-      manualAnim = animate(proxy, {
+      progressAnim = animate(proxy, {
         p: targetProgress,
-        duration: 620,
-        ease: 'inOut(3)',
+        duration,
+        ease: 'out(3)',
         onUpdate: () => {
           tl.seek(proxy.p * dur);
           syncToggleUI(proxy.p);
@@ -2142,13 +2085,46 @@ function initCollapseStage(root) {
           syncToggleUI(targetProgress);
         }
       });
+    }
+
+    // Wait until #collapse is centered right in front of the viewer, hold 950ms so all 6 register, then collapse cleanly once
+    let hasAutoCollapsed = false;
+    let inCenteredView = false;
+    const viewThresh = Math.min(0.62, Math.max(0.35, (window.innerHeight * 0.56) / Math.max(340, root.offsetHeight || 620)));
+    const centerObs = observeInView(root, {
+      threshold: viewThresh,
+      onEnter: () => {
+        inCenteredView = true;
+        if (hasAutoCollapsed || userInteracted || collapsedState) return;
+        clearTimeout(autoCollapseTimer);
+        autoCollapseTimer = setTimeout(() => {
+          if (inCenteredView && !hasAutoCollapsed && !userInteracted && !collapsedState) {
+            hasAutoCollapsed = true;
+            animateCollapseTo(1, 1150);
+          }
+        }, 950);
+      },
+      onLeave: () => {
+        inCenteredView = false;
+        clearTimeout(autoCollapseTimer);
+      }
+    });
+
+    const onToggle = () => {
+      pulseTap(toggleBtn);
+      userInteracted = true;
+      userSelectedSurface = false;
+      clearTimeout(autoCollapseTimer);
+      const targetProgress = collapsedState ? 0 : 1;
+      animateCollapseTo(targetProgress, 720);
     };
     toggleBtn?.addEventListener('click', onToggle);
 
     return () => {
+      clearTimeout(autoCollapseTimer);
+      centerObs.disconnect();
       toggleBtn?.removeEventListener('click', onToggle);
-      window.removeEventListener('scroll', onWinScroll);
-      if (manualAnim) manualAnim.pause();
+      if (progressAnim) progressAnim.pause();
       vecs.forEach(({ el }, i) => {
         if (origAttrs[i]) el.setAttribute('transform', origAttrs[i]);
         el.style.transform = '';
@@ -2892,14 +2868,255 @@ function initScreenToggle(root) {
 }
 
 // =============================================================================
-// SET-PIECE 5: Tactile Liquid-Glass Game Pad (#play)
+// SET-PIECE 5A: Clip-on Razer Kishi Live Secondary Info Deck & City Minimap
+// =============================================================================
+function initKishiInfoDeck(deckEl) {
+  if (!deckEl) return { setActive() {} };
+
+  const tabBtns = [...deckEl.querySelectorAll('[data-kishi-tab]')];
+  const views = [...deckEl.querySelectorAll('[data-kishi-view]')];
+  const cameraEl = deckEl.querySelector('[data-kishi-camera]');
+  const routeEl = deckEl.querySelector('[data-kishi-route]');
+  const routeGlowEl = deckEl.querySelector('[data-kishi-route-glow]');
+  const carEl = deckEl.querySelector('[data-kishi-car]');
+  const wpNodes = [...deckEl.querySelectorAll('g[data-kishi-wp]')];
+  const wpPills = [...deckEl.querySelectorAll('button[data-kishi-wp]')];
+  const sectorEl = deckEl.querySelector('[data-kishi-sector]');
+  const speedEl = deckEl.querySelector('[data-kishi-speed]');
+  const telSpeedEl = deckEl.querySelector('[data-kishi-tel-speed]');
+  const telBarEl = deckEl.querySelector('[data-kishi-tel-bar]');
+  const telGearEl = deckEl.querySelector('[data-kishi-tel-gear]');
+  const telRouteEl = deckEl.querySelector('[data-kishi-tel-route]');
+  const telHeadingEl = deckEl.querySelector('[data-kishi-tel-heading]');
+  const stickEl = deckEl.querySelector('[data-kishi-stick]');
+  const stickRingEl = deckEl.querySelector('[data-kishi-stick-ring]');
+  const cueEl = deckEl.parentElement?.querySelector('[data-kishi-cue]');
+
+  if (telBarEl) {
+    telBarEl.style.width = '100%';
+    telBarEl.style.transformOrigin = 'left center';
+  }
+  if (cameraEl) {
+    cameraEl.style.transformOrigin = '180px 88px';
+  }
+  const cameraAnim = cameraEl ? createAnimatable(cameraEl, { x: 140, y: 140, rotate: 140, ease: 'out(3)' }) : null;
+
+  let routeIdx = 1;
+  let activeTab = 'minimap';
+  let panelActive = true;
+  let inView = false;
+  let stickBoost = 0;
+  let carAnim = null;
+  let tickPhase = 0;
+
+  function renderTelemetry(speed) {
+    const r = KISHI_ROUTES[routeIdx] || KISHI_ROUTES[1];
+    const spd = Math.round(utils.clamp(speed, 28, 96));
+    const gear = spd >= 72 ? '5th' : spd >= 54 ? '4th' : '3rd';
+    if (speedEl) speedEl.textContent = `${spd} mph`;
+    if (telSpeedEl) telSpeedEl.textContent = `${spd} mph`;
+    if (telGearEl) telGearEl.textContent = gear;
+    if (telBarEl) telBarEl.style.transform = `scaleX(${(spd / 100).toFixed(3)})`;
+    if (sectorEl) sectorEl.textContent = r.sector;
+    if (telRouteEl) telRouteEl.textContent = r.sector;
+    if (telHeadingEl) telHeadingEl.textContent = r.heading;
+  }
+
+  function startCarLoop() {
+    if (!carEl || !routeEl) return;
+    if (carAnim) { carAnim.pause(); carAnim = null; }
+    utils.remove(carEl);
+    const r = KISHI_ROUTES[routeIdx] || KISHI_ROUTES[1];
+
+    if (isReduced()) {
+      carEl.setAttribute('transform', `translate(${r.restPt[0]} ${r.restPt[1]})`);
+      carEl.style.transform = '';
+      renderTelemetry(r.baseSpeed);
+      return;
+    }
+
+    carEl.removeAttribute('transform');
+    const mp = svg.createMotionPath(routeEl);
+    carAnim = animate(carEl, {
+      ...mp,
+      duration: 6200,
+      ease: 'linear',
+      loop: true,
+      autoplay: inView && panelActive,
+      onUpdate: () => {
+        tickPhase += 0.04;
+        renderTelemetry(r.baseSpeed + Math.sin(tickPhase) * 6 + stickBoost);
+      }
+    });
+  }
+
+  function syncCarPlayback() {
+    if (!carAnim) return;
+    if (inView && panelActive && !isReduced()) carAnim.play();
+    else carAnim.pause();
+  }
+
+  function selectWaypoint(idx, animateDraw = true) {
+    routeIdx = utils.clamp(Number(idx) || 0, 0, KISHI_ROUTES.length - 1);
+    const r = KISHI_ROUTES[routeIdx];
+
+    wpNodes.forEach((n) => n.classList.toggle('is-active', Number(n.dataset.kishiWp) === routeIdx));
+    wpPills.forEach((p) => {
+      const on = Number(p.dataset.kishiWp) === routeIdx;
+      p.classList.toggle('is-active', on);
+      p.setAttribute('aria-pressed', String(on));
+    });
+
+    if (routeEl) routeEl.setAttribute('d', r.d);
+    if (routeGlowEl) routeGlowEl.setAttribute('d', r.d);
+    renderTelemetry(r.baseSpeed + stickBoost);
+
+    if (animateDraw && !isReduced() && routeEl) {
+      const targets = [routeEl, routeGlowEl].filter(Boolean);
+      utils.remove(targets);
+      const drawables = svg.createDrawable(targets, 0, 0);
+      animate(drawables, { draw: ['0 0', '0 1'], duration: 380, ease: 'out(3)' });
+    }
+
+    startCarLoop();
+    if (animateDraw && cueEl) {
+      cueEl.textContent = `Rerouted live city minimap to ${r.sector}. Drag the left stick to pan.`;
+    }
+  }
+
+  function setDeckTab(tabName) {
+    activeTab = tabName === 'telemetry' ? 'telemetry' : 'minimap';
+    tabBtns.forEach((b) => {
+      const on = b.dataset.kishiTab === activeTab;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    views.forEach((v) => {
+      const on = v.dataset.kishiView === activeTab;
+      v.hidden = !on;
+      if (on && !isReduced()) {
+        utils.remove(v);
+        animate(v, { opacity: [0.35, 1], duration: 200, ease: 'out(3)' });
+      }
+    });
+  }
+
+  tabBtns.forEach((btn) => btn.addEventListener('click', () => { pulseTap(btn); setDeckTab(btn.dataset.kishiTab); }));
+  wireTablistKeys(tabBtns, (btn) => setDeckTab(btn.dataset.kishiTab));
+
+  wpPills.forEach((btn) => btn.addEventListener('click', () => { pulseTap(btn); selectWaypoint(btn.dataset.kishiWp, true); }));
+  wpNodes.forEach((node) => {
+    node.style.cursor = 'pointer';
+    node.addEventListener('click', () => selectWaypoint(node.dataset.kishiWp, true));
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectWaypoint(node.dataset.kishiWp, true); }
+    });
+  });
+
+  // Interactive left thumbstick over real Kishi hardware stick -> pans & tilts minimap camera + revs speed
+  if (stickEl) {
+    let dragId = null;
+    const stickState = { x: 0, y: 0 };
+    let keyTimer = null;
+
+    function applyStick(dx, dy) {
+      stickState.x = dx;
+      stickState.y = dy;
+      const rMax = 11;
+      const nx = utils.clamp(dx / rMax, -1, 1);
+      const ny = utils.clamp(-dy / rMax, -1, 1);
+      stickBoost = Math.round(ny * 14);
+      if (stickRingEl) stickRingEl.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      if (cameraAnim && !isReduced()) {
+        cameraAnim.x(-nx * 16);
+        cameraAnim.y(ny * 10);
+        cameraAnim.rotate(nx * 2.2);
+      } else if (cameraEl) {
+        cameraEl.style.transform = `translate3d(${(-nx * 14).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 0)`;
+      }
+      const r = KISHI_ROUTES[routeIdx] || KISHI_ROUTES[1];
+      renderTelemetry(r.baseSpeed + stickBoost);
+      stickEl.setAttribute('aria-valuetext', Math.hypot(nx, ny) < 0.05 ? 'Centered' : `Pan ${nx.toFixed(2)}, ${ny.toFixed(2)}`);
+    }
+
+    function snapStick() {
+      stickEl.classList.remove('is-dragging');
+      if (isReduced()) { applyStick(0, 0); return; }
+      utils.remove(stickState);
+      animate(stickState, { x: 0, y: 0, ease: SPRING.stick(), onUpdate: () => applyStick(stickState.x, stickState.y) });
+    }
+
+    const moveFromEvent = (e) => {
+      const r = stickEl.getBoundingClientRect();
+      const vx = e.clientX - (r.left + r.width / 2);
+      const vy = e.clientY - (r.top + r.height / 2);
+      const dist = Math.hypot(vx, vy);
+      const clamped = Math.min(11, dist);
+      const ang = Math.atan2(vy, vx);
+      applyStick(Math.cos(ang) * clamped, Math.sin(ang) * clamped);
+    };
+
+    stickEl.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      dragId = e.pointerId;
+      stickEl.classList.add('is-dragging');
+      utils.remove(stickState);
+      try { stickEl.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ }
+      moveFromEvent(e);
+    });
+    stickEl.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== dragId) return;
+      moveFromEvent(e);
+    });
+    const endStick = (e) => {
+      if (e.pointerId !== dragId) return;
+      dragId = null;
+      snapStick();
+    };
+    stickEl.addEventListener('pointerup', endStick);
+    stickEl.addEventListener('pointercancel', endStick);
+    stickEl.addEventListener('keydown', (e) => {
+      let dx = 0;
+      let dy = 0;
+      if (e.key === 'ArrowLeft') dx = -9;
+      else if (e.key === 'ArrowRight') dx = 9;
+      else if (e.key === 'ArrowUp') dy = -9;
+      else if (e.key === 'ArrowDown') dy = 9;
+      else return;
+      e.preventDefault();
+      clearTimeout(keyTimer);
+      utils.remove(stickState);
+      applyStick(dx, dy);
+      keyTimer = setTimeout(snapStick, 260);
+    });
+  }
+
+  observeInView(deckEl, {
+    threshold: 0.1,
+    onEnter: () => { inView = true; syncCarPlayback(); },
+    onLeave: () => { inView = false; syncCarPlayback(); }
+  });
+
+  REDUCE_MQ.addEventListener('change', () => startCarLoop());
+
+  setDeckTab('minimap');
+  selectWaypoint(1, false);
+
+  return {
+    setActive(flag) {
+      panelActive = !!flag;
+      syncCarPlayback();
+    }
+  };
+}
+
+// =============================================================================
+// SET-PIECE 5B: Tactile Liquid-Glass Game Pad + Clip-on Mode Switcher (#play)
 // =============================================================================
 function initGamePad(root) {
   const modeBtns = [...root.querySelectorAll('[data-play-mode]')];
   const modePanels = [...root.querySelectorAll('[data-play-panel]')];
-  const ptStage = root.querySelector('.passthrough-stage');
-  const ptDevice = root.querySelector('.passthrough-device');
-  const ptSheen = ptDevice?.querySelector('[data-studio-sheen]');
+  const kishiDeckEl = root.querySelector('[data-kishi-deck]');
   const landPhone = root.querySelector('.land-phone');
   const layer = root.querySelector('.pad-hotspots');
   const readout = root.querySelector('[data-pad-readout]');
@@ -2917,13 +3134,13 @@ function initGamePad(root) {
   const hudRt = root.querySelector('[data-hud-rt]');
   if (!layer || !readout) return null;
 
-  if (ptStage && ptDevice) {
-    attachStudioTilt(ptStage, ptDevice, ptSheen, { maxDeg: 2.8, perspective: 1100 });
-  }
+  const kishiDeck = initKishiInfoDeck(kishiDeckEl);
 
-  let activePlayMode = 'touch';
+  const initialBtn = modeBtns.find((b) => b.getAttribute('aria-selected') === 'true');
+  let activePlayMode = initialBtn?.dataset.playMode || 'passthrough';
+
   function setPlayMode(next, animatePanel = true) {
-    const target = next === 'passthrough' ? 'passthrough' : 'touch';
+    const target = next === 'touch' ? 'touch' : 'passthrough';
     const changed = target !== activePlayMode;
     activePlayMode = target;
     root.dataset.activePlayMode = target;
@@ -2942,12 +3159,14 @@ function initGamePad(root) {
         animate(panel, { opacity: [0, 1], y: [8, 0], duration: 280, ease: 'out(3)' });
       }
     });
+
+    kishiDeck.setActive(target === 'passthrough');
   }
 
   if (modeBtns.length) {
     modeBtns.forEach((btn) => btn.addEventListener('click', () => { pulseTap(btn); setPlayMode(btn.dataset.playMode, true); }));
     wireTablistKeys(modeBtns, (btn) => setPlayMode(btn.dataset.playMode, true));
-    setPlayMode('touch', false);
+    setPlayMode(activePlayMode, false);
   }
 
   let activePad = 'standard';
@@ -3429,7 +3648,7 @@ function initBenefitsJumps({ tryApi, studioApi, scrApi, playApi }) {
         scrApi.show(target || 'glance', true);
       } else if (section === 'play') {
         smoothScrollTo(document.getElementById('play'));
-        if (playApi) playApi.setPlayMode(target || 'touch', true);
+        if (playApi) playApi.setPlayMode(target || 'passthrough', true);
       } else if (section === 'private') {
         smoothScrollTo(document.getElementById('private'));
       }
