@@ -169,48 +169,145 @@
           <div class="try-screen" aria-label="Simulated screen controlled by the phone">
             <div class="try-screen-glint" data-try-glint aria-hidden="true"></div>
             <div class="try-viewport">
-              <!-- Mode 1: Living Room TV search (default) -->
+              <!-- Mode 1: Living Room TV search & OLED cinema player (default) -->
               <div class="try-view try-tv is-active" data-view="tv" data-try-view="tv">
+                <div class="try-tv-osbar">
+                  <div class="try-tv-nav" role="group" aria-label="TV sections">
+                    <button type="button" class="try-tv-nav-btn" data-tv-nav="home">Home</button>
+                    <button type="button" class="try-tv-nav-btn is-active" data-tv-nav="search">Search</button>
+                    <button type="button" class="try-tv-nav-btn" data-tv-nav="cinema">Cinema</button>
+                    <button type="button" class="try-tv-nav-btn" data-tv-nav="library">Library</button>
+                  </div>
+                  <div class="try-tv-status" aria-hidden="true">
+                    <span class="try-tv-input-pill" data-tv-input-badge>Living Room TV</span>
+                    <span class="try-tv-vol-pill" data-tv-vol-badge>
+                      <svg viewBox="0 0 16 16"><path d="M2.5 6.2H5l3.4-2.8v9.2L5 9.8H2.5z" fill="currentColor"/><path d="M11 5.6a3.5 3.5 0 0 1 0 4.8M12.9 3.9a6 6 0 0 1 0 8.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                      <span data-tv-vol-num>42</span>
+                    </span>
+                    <span class="try-tv-clock">9:41</span>
+                  </div>
+                </div>
                 <div class="try-tv-search is-focused" data-tv-search>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-                  <span class="try-tv-query-wrap"><span class="try-tv-ph" hidden>Search TV</span><span class="try-tv-query" data-tv-query>mountain</span><i class="try-tv-caret" aria-hidden="true"></i></span>
+                  <span class="try-tv-query-wrap"><span class="try-tv-ph" hidden>Search titles, moods, genres</span><span class="try-tv-query" data-tv-query>mountain</span><i class="try-tv-caret" aria-hidden="true"></i></span>
                   <span class="try-tv-count" data-tv-count>2 results</span>
                   <span class="try-tv-state" data-tv-state hidden></span>
                 </div>
+                <div class="try-tv-bar">
+                  <div class="try-tv-chips" role="group" aria-label="Filter TV genres">
+                    <button type="button" class="try-tv-chip is-active" data-tv-genre="all">All</button>
+                    <button type="button" class="try-tv-chip" data-tv-genre="nature">Nature</button>
+                    <button type="button" class="try-tv-chip" data-tv-genre="space">Space</button>
+                    <button type="button" class="try-tv-chip" data-tv-genre="travel">Travel</button>
+                  </div>
+                  <span class="try-tv-hint" data-tv-hint>Tap any title or press OK</span>
+                </div>
                 <div class="try-tv-grid">
                   <div class="try-tv-tile is-sel" data-tv-idx="0">
-                    <div class="try-tv-thumb"><img src="assets/tile-1.webp" width="480" height="300" alt="Mountain Ridge"></div>
-                    <span>Mountain Ridge</span>
+                    <div class="try-tv-thumb">
+                      <img src="assets/tile-1.webp" width="480" height="300" alt="Mountain Ridge">
+                      <span class="try-tv-badge">4K HDR</span>
+                      <span class="try-tv-dur">42m</span>
+                      <span class="try-tv-play-cue" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 2.1L10 6 3 9.9z" fill="currentColor"/></svg></span>
+                      <span class="try-tv-prog" aria-hidden="true"><i style="width:28%"></i></span>
+                    </div>
+                    <div class="try-tv-meta">
+                      <strong>Mountain Ridge</strong>
+                      <small>Nature · 2026 · 4K HDR</small>
+                    </div>
                   </div>
                   <div class="try-tv-tile" data-tv-idx="1">
-                    <div class="try-tv-thumb"><img src="assets/tile-4.webp" width="480" height="300" alt="Mountain Trail"></div>
-                    <span>Mountain Trail</span>
+                    <div class="try-tv-thumb">
+                      <img src="assets/tile-4.webp" width="480" height="300" alt="Mountain Trail">
+                      <span class="try-tv-badge">HDR</span>
+                      <span class="try-tv-dur">38m</span>
+                      <span class="try-tv-play-cue" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 2.1L10 6 3 9.9z" fill="currentColor"/></svg></span>
+                    </div>
+                    <div class="try-tv-meta">
+                      <strong>Mountain Trail</strong>
+                      <small>Outdoors · 2025 · HDR</small>
+                    </div>
                   </div>
                   <div class="try-tv-tile is-dim" data-tv-idx="2">
-                    <div class="try-tv-thumb"><img src="assets/photo-nebula.webp" width="1280" height="720" alt="Cosmic Cliffs"></div>
-                    <span>Cosmic Cliffs</span>
+                    <div class="try-tv-thumb">
+                      <img src="assets/photo-nebula.webp" width="1280" height="720" alt="Cosmic Cliffs">
+                      <span class="try-tv-badge">4K HDR</span>
+                      <span class="try-tv-dur">54m</span>
+                      <span class="try-tv-play-cue" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 2.1L10 6 3 9.9z" fill="currentColor"/></svg></span>
+                      <span class="try-tv-prog" aria-hidden="true"><i style="width:64%"></i></span>
+                    </div>
+                    <div class="try-tv-meta">
+                      <strong>Cosmic Cliffs</strong>
+                      <small>Space · 2026 · 4K HDR</small>
+                    </div>
                   </div>
                   <div class="try-tv-tile is-dim" data-tv-idx="3">
-                    <div class="try-tv-thumb"><img src="assets/photo-coast.webp" width="1280" height="720" alt="Coast Road"></div>
-                    <span>Coast Road</span>
+                    <div class="try-tv-thumb">
+                      <img src="assets/photo-coast.webp" width="1280" height="720" alt="Coast Road">
+                      <span class="try-tv-badge">4K</span>
+                      <span class="try-tv-dur">46m</span>
+                      <span class="try-tv-play-cue" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 2.1L10 6 3 9.9z" fill="currentColor"/></svg></span>
+                    </div>
+                    <div class="try-tv-meta">
+                      <strong>Coast Road</strong>
+                      <small>Travel · 2025 · 4K</small>
+                    </div>
                   </div>
                   <div class="try-tv-tile is-dim" data-tv-idx="4">
-                    <div class="try-tv-thumb"><img src="assets/tile-2.webp" width="480" height="300" alt="Golden Beach"></div>
-                    <span>Golden Beach</span>
+                    <div class="try-tv-thumb">
+                      <img src="assets/tile-2.webp" width="480" height="300" alt="Golden Beach">
+                      <span class="try-tv-badge">HD</span>
+                      <span class="try-tv-dur">29m</span>
+                      <span class="try-tv-play-cue" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 2.1L10 6 3 9.9z" fill="currentColor"/></svg></span>
+                    </div>
+                    <div class="try-tv-meta">
+                      <strong>Golden Beach</strong>
+                      <small>Travel · 2024 · HD</small>
+                    </div>
                   </div>
                   <div class="try-tv-tile is-dim" data-tv-idx="5">
-                    <div class="try-tv-thumb"><img src="assets/tile-3.webp" width="480" height="300" alt="Cliffside Town"></div>
-                    <span>Cliffside Town</span>
+                    <div class="try-tv-thumb">
+                      <img src="assets/tile-3.webp" width="480" height="300" alt="Cliffside Town">
+                      <span class="try-tv-badge">HDR</span>
+                      <span class="try-tv-dur">34m</span>
+                      <span class="try-tv-play-cue" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 2.1L10 6 3 9.9z" fill="currentColor"/></svg></span>
+                    </div>
+                    <div class="try-tv-meta">
+                      <strong>Cliffside Town</strong>
+                      <small>Travel · 2026 · HDR</small>
+                    </div>
                   </div>
                 </div>
                 <div class="try-tv-now" data-tv-now aria-live="polite">
-                  <img src="assets/tile-1.webp" width="480" height="300" alt="Mountain Ridge">
-                  <div class="try-tv-now-copy">
-                    <strong>Mountain Ridge</strong>
-                    <span>Nature, 42 min</span>
-                    <div class="try-film-bar"><i style="width:24%"></i></div>
-                    <button type="button" class="try-scr-btn" data-tv-back>Back to results</button>
+                  <img class="try-tv-now-bg" src="assets/tile-1.webp" width="480" height="300" alt="Mountain Ridge">
+                  <div class="try-tv-now-scrim" aria-hidden="true"></div>
+                  <div class="try-tv-now-top">
+                    <button type="button" class="try-tv-now-back" data-tv-back>← Back to results</button>
+                    <span class="try-tv-now-badge" data-tv-now-badge>4K HDR · Living Room TV</span>
                   </div>
+                  <div class="try-tv-now-hud">
+                    <div class="try-tv-now-copy">
+                      <span class="try-tv-now-meta" data-tv-now-meta>Nature · 2026 · 4K HDR · Subtitles On</span>
+                      <strong data-tv-now-title>Mountain Ridge</strong>
+                      <p class="try-tv-now-desc" data-tv-now-desc>High-altitude granite ridges filmed at first light across three seasons.</p>
+                    </div>
+                    <div class="try-tv-now-scrub">
+                      <span data-tv-now-elapsed>10:08</span>
+                      <div class="try-film-bar"><i data-tv-now-fill style="width:24%"></i></div>
+                      <span data-tv-now-total>42:00</span>
+                    </div>
+                    <div class="try-tv-now-ctrls">
+                      <button type="button" class="try-tv-ctrl is-primary" data-tv-now-toggle>Pause</button>
+                      <button type="button" class="try-tv-ctrl" data-tv-now-seek="-10">−10s</button>
+                      <button type="button" class="try-tv-ctrl" data-tv-now-seek="10">+10s</button>
+                      <button type="button" class="try-tv-ctrl" data-tv-now-cc aria-pressed="true">CC On</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="try-tv-osd" data-tv-osd hidden aria-live="polite">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.2H5l3.4-2.8v9.2L5 9.8H2.5z" fill="currentColor"/><path d="M11 5.6a3.5 3.5 0 0 1 0 4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  <span class="try-tv-osd-label" data-tv-osd-label>Volume 42</span>
+                  <span class="try-tv-osd-bar" aria-hidden="true"><i data-tv-osd-fill style="width:42%"></i></span>
                 </div>
                 <div class="try-tv-standby" data-tv-standby hidden aria-live="polite">
                   <span>TV in standby. Tap Power on the phone to wake.</span>
@@ -220,28 +317,92 @@
               <!-- Mode 2: Work PC Trackpad + Dynamic Glance + Email Keyboard -->
               <div class="try-view try-pc try-pc-mail" data-view="pc" data-try-view="pc" data-pc-desk>
                 <div class="desk-menubar try-desk-menubar">
-                  <div class="desk-menu-items" aria-hidden="true"><strong>Mail</strong><span>File</span><span>Edit</span><span>View</span></div>
-                  <span class="desk-menu-tag">Mac, Windows, Linux</span>
+                  <div class="desk-menu-items" aria-hidden="true">
+                    <span class="desk-menu-mark"></span>
+                    <strong>Mail</strong><span>File</span><span>Edit</span><span>View</span><span>Mailbox</span>
+                  </div>
+                  <div class="desk-menu-sys" aria-hidden="true">
+                    <span class="desk-menu-link"><i></i>Mac, Windows, Linux</span>
+                    <svg class="desk-sys-ico" viewBox="0 0 16 16"><path d="M2.2 6.4a8.2 8.2 0 0 1 11.6 0M4.5 8.9a5 5 0 0 1 7 0M6.8 11.4a1.8 1.8 0 0 1 2.4 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    <svg class="desk-sys-ico desk-sys-bat" viewBox="0 0 20 12"><rect x="1" y="1.5" width="15" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.8" y="3.3" width="10.4" height="5.4" rx="1" fill="currentColor"/><path d="M17.6 4.4v3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    <span class="desk-menu-clock">Mon 9:41</span>
+                  </div>
                 </div>
                 <div class="try-mail-stage">
+                  <div class="try-desk-bgwin" aria-hidden="true">
+                    <div class="try-desk-bgbar">
+                      <span class="desk-dots"><i></i><i></i><i></i></span>
+                      <span>Monday</span>
+                    </div>
+                    <div class="try-desk-bgevents">
+                      <div class="try-desk-bgevent">
+                        <strong>08:42</strong>
+                        <span>Express train</span>
+                      </div>
+                      <div class="try-desk-bgevent is-next">
+                        <strong>11:30</strong>
+                        <span>Client review</span>
+                      </div>
+                      <div class="try-desk-bgevent">
+                        <strong>14:00</strong>
+                        <span>Print pickup</span>
+                      </div>
+                    </div>
+                  </div>
                   <div class="scr-desk-mail try-mail-win" data-pc-mail-win>
                     <div class="desk-win-bar" aria-hidden="true">
                       <span class="desk-dots"><i></i><i></i><i></i></span>
                       <span class="desk-win-title">Inbox</span>
+                      <span class="desk-win-count">4 messages</span>
+                      <span class="desk-win-search">
+                        <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4L13.5 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                        <span>Search</span>
+                      </span>
                     </div>
                     <div class="scr-mail-cols">
                       <div class="scr-mail-list">
-                        <button type="button" class="scr-mail-row" data-pc-mail="0"><strong>Print shop</strong><span>Your proof is ready</span></button>
-                        <button type="button" class="scr-mail-row is-sel" data-pc-mail="1"><strong>Travel desk</strong><span>Train times for Monday</span></button>
-                        <button type="button" class="scr-mail-row" data-pc-mail="2"><strong>Library</strong><span>Two books due soon</span></button>
-                        <button type="button" class="scr-mail-row" data-pc-mail="3"><strong>Hardware store</strong><span>Order on its way</span></button>
+                        <button type="button" class="scr-mail-row has-unread" data-pc-mail="0">
+                          <span class="scr-mail-row-top"><strong>Print shop</strong><time>8:45</time></span>
+                          <span class="scr-mail-row-sub">Your proof is ready</span>
+                          <span class="scr-mail-row-snip">Matte poster proof is on the front table…</span>
+                        </button>
+                        <button type="button" class="scr-mail-row has-unread is-sel" data-pc-mail="1">
+                          <span class="scr-mail-row-top"><strong>Travel desk</strong><time>9:18</time></span>
+                          <span class="scr-mail-row-sub">Train times for Monday</span>
+                          <span class="scr-mail-row-snip">The 8:42 still has seats together and…</span>
+                        </button>
+                        <button type="button" class="scr-mail-row" data-pc-mail="2">
+                          <span class="scr-mail-row-top"><strong>Library</strong><time>Sun</time></span>
+                          <span class="scr-mail-row-sub">Two books due soon</span>
+                          <span class="scr-mail-row-snip">One hold ready and two books due Thu…</span>
+                        </button>
+                        <button type="button" class="scr-mail-row" data-pc-mail="3">
+                          <span class="scr-mail-row-top"><strong>Hardware store</strong><time>Sat</time></span>
+                          <span class="scr-mail-row-sub">Order on its way</span>
+                          <span class="scr-mail-row-snip">Parcel left the local depot this morning…</span>
+                        </button>
                       </div>
                       <div class="scr-mail-pane">
-                        <strong data-pc-subject>Train times for Monday</strong>
+                        <div class="scr-mail-head">
+                          <span class="scr-mail-avatar" data-pc-avatar aria-hidden="true">TD</span>
+                          <div class="scr-mail-from">
+                            <strong data-pc-sender>Travel desk</strong>
+                            <span data-pc-meta>To: You · Today, 9:18 AM</span>
+                          </div>
+                          <span class="scr-mail-tag" data-pc-tag>Trip</span>
+                        </div>
+                        <strong class="scr-mail-subject" data-pc-subject>Train times for Monday</strong>
                         <div class="scr-mail-text" data-pc-body>
                           <p>Hello,</p>
                           <p>The 8:12 is full. The 8:42 still has seats together and gets in at 11:05, in time for your 11:30.</p>
                           <p>Shall I book the 8:42?</p>
+                        </div>
+                        <div class="scr-mail-card" data-pc-card>
+                          <div class="scr-mail-card-copy">
+                            <strong data-pc-card-title>08:42 → 11:05 Express</strong>
+                            <span data-pc-card-sub>Car 4, Seats 12A–12B · 25 min before 11:30</span>
+                          </div>
+                          <span class="scr-mail-card-pill" data-pc-card-badge>2 seats held</span>
                         </div>
                         <div class="scr-mail-actions" data-pc-actions>
                           <button type="button" class="scr-btn-reply" data-pc-action="reply">Reply</button>
@@ -266,6 +427,13 @@
                     </div>
                   </div>
                   <div class="try-glance-reticle" data-pc-reticle aria-hidden="true"></div>
+                </div>
+                <div class="try-desk-dock" aria-hidden="true">
+                  <span class="desk-dock-app is-files"><svg viewBox="0 0 16 16"><path d="M2.5 4.2h4l1.2 1.4h5.8v6.2a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1z" fill="currentColor"/></svg></span>
+                  <span class="desk-dock-app is-mail is-open"><svg viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.6 4.4L8 8.6l5.4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="desk-dock-app is-cal is-open"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.2" width="11" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 6.4h11" stroke="currentColor" stroke-width="1.2"/></svg></span>
+                  <span class="desk-dock-app is-notes"><svg viewBox="0 0 16 16"><rect x="3" y="2.5" width="10" height="11" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.2 6h5.6M5.2 8.6h5.6M5.2 11h3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+                  <span class="desk-dock-app is-term"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.8 6.4L7 8.2 4.8 10M8.2 10h2.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </div>
               </div>
 
@@ -682,28 +850,59 @@
           <div class="screen-plinth">
             <div class="scr-desk-canvas" data-scr-desk hidden>
               <div class="scr-desk-bar desk-menubar">
-                <div class="desk-menu-items" aria-hidden="true"><strong>Mail</strong><span>File</span><span>Edit</span><span>View</span></div>
-                <span class="scr-desk-os">Mac, Windows, Linux</span>
+                <div class="desk-menu-items" aria-hidden="true"><span class="desk-menu-mark"></span><strong>Mail</strong><span>File</span><span>Edit</span><span>View</span></div>
+                <div class="desk-menu-sys" aria-hidden="true">
+                  <span class="desk-menu-link"><i></i>Mac, Windows, Linux</span>
+                  <span class="desk-menu-clock">Mon 9:41</span>
+                </div>
               </div>
               <div class="desk-stage-area">
                 <div class="scr-desk-mail">
                   <div class="desk-win-bar" aria-hidden="true">
                     <span class="desk-dots"><i></i><i></i><i></i></span>
                     <span class="desk-win-title">Inbox</span>
+                    <span class="desk-win-count">4 messages</span>
                   </div>
                   <div class="scr-mail-cols">
                     <div class="scr-mail-list">
-                      <button type="button" class="scr-mail-row" data-scr-mail="0"><strong>Print shop</strong><span>Your proof is ready</span></button>
-                      <button type="button" class="scr-mail-row is-sel" data-scr-mail="1"><strong>Travel desk</strong><span>Train times for Monday</span></button>
-                      <button type="button" class="scr-mail-row" data-scr-mail="2"><strong>Library</strong><span>Two books due soon</span></button>
-                      <button type="button" class="scr-mail-row" data-scr-mail="3"><strong>Hardware store</strong><span>Order on its way</span></button>
+                      <button type="button" class="scr-mail-row has-unread" data-scr-mail="0">
+                        <span class="scr-mail-row-top"><strong>Print shop</strong><time>8:45</time></span>
+                        <span class="scr-mail-row-sub">Your proof is ready</span>
+                      </button>
+                      <button type="button" class="scr-mail-row has-unread is-sel" data-scr-mail="1">
+                        <span class="scr-mail-row-top"><strong>Travel desk</strong><time>9:18</time></span>
+                        <span class="scr-mail-row-sub">Train times for Monday</span>
+                      </button>
+                      <button type="button" class="scr-mail-row" data-scr-mail="2">
+                        <span class="scr-mail-row-top"><strong>Library</strong><time>Sun</time></span>
+                        <span class="scr-mail-row-sub">Two books due soon</span>
+                      </button>
+                      <button type="button" class="scr-mail-row" data-scr-mail="3">
+                        <span class="scr-mail-row-top"><strong>Hardware store</strong><time>Sat</time></span>
+                        <span class="scr-mail-row-sub">Order on its way</span>
+                      </button>
                     </div>
                     <div class="scr-mail-pane">
-                      <strong data-scr-subject>Train times for Monday</strong>
+                      <div class="scr-mail-head">
+                        <span class="scr-mail-avatar" data-scr-avatar aria-hidden="true">TD</span>
+                        <div class="scr-mail-from">
+                          <strong data-scr-sender>Travel desk</strong>
+                          <span data-scr-meta>To: You · Today, 9:18 AM</span>
+                        </div>
+                        <span class="scr-mail-tag" data-scr-tag>Trip</span>
+                      </div>
+                      <strong class="scr-mail-subject" data-scr-subject>Train times for Monday</strong>
                       <div class="scr-mail-text" data-scr-body>
                         <p>Hello,</p>
                         <p>The 8:12 is full. The 8:42 still has seats together and gets in at 11:05, in time for your 11:30.</p>
                         <p>Shall I book the 8:42?</p>
+                      </div>
+                      <div class="scr-mail-card" data-scr-card>
+                        <div class="scr-mail-card-copy">
+                          <strong data-scr-card-title>08:42 → 11:05 Express</strong>
+                          <span data-scr-card-sub>Car 4, Seats 12A–12B · 25 min before 11:30</span>
+                        </div>
+                        <span class="scr-mail-card-pill" data-scr-card-badge>2 seats held</span>
                       </div>
                       <div class="scr-mail-actions">
                         <button type="button" class="scr-btn-reply" data-scr-action="reply">Reply</button>

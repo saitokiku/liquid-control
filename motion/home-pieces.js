@@ -88,12 +88,42 @@ const SLIDES_BUTTONS = [
 ];
 
 const TV_ITEMS = [
-  { id: 'ridge', title: 'Mountain Ridge', tags: 'mountain ridge alpine hills', img: 'assets/tile-1.webp', sub: 'Nature, 42 min' },
-  { id: 'trail', title: 'Mountain Trail', tags: 'mountain trail ridge walk', img: 'assets/tile-4.webp', sub: 'Outdoors, 38 min' },
-  { id: 'nebula', title: 'Cosmic Cliffs', tags: 'cosmic cliffs space nebula stars', img: 'assets/photo-nebula.webp', sub: 'Space, 54 min' },
-  { id: 'coast', title: 'Coast Road', tags: 'coast road ocean drive', img: 'assets/photo-coast.webp', sub: 'Travel, 46 min' },
-  { id: 'beach', title: 'Golden Beach', tags: 'golden beach ocean surf', img: 'assets/tile-2.webp', sub: 'Travel, 29 min' },
-  { id: 'town', title: 'Cliffside Town', tags: 'cliffside town coast evening', img: 'assets/tile-3.webp', sub: 'Travel, 34 min' }
+  {
+    id: 'ridge', title: 'Mountain Ridge', tags: 'mountain ridge alpine hills nature', genre: 'nature', saved: true,
+    img: 'assets/tile-1.webp', sub: 'Nature · 2026 · 4K HDR', quality: '4K HDR',
+    desc: 'High-altitude granite ridges filmed at first light across three seasons.',
+    elapsedSec: 608, totalSec: 2520
+  },
+  {
+    id: 'trail', title: 'Mountain Trail', tags: 'mountain trail ridge walk outdoors nature', genre: 'nature', saved: false,
+    img: 'assets/tile-4.webp', sub: 'Outdoors · 2025 · HDR', quality: 'HDR',
+    desc: 'A quiet single-take walk across coastal highlands from dawn to dusk.',
+    elapsedSec: 245, totalSec: 2280
+  },
+  {
+    id: 'nebula', title: 'Cosmic Cliffs', tags: 'cosmic cliffs space nebula stars', genre: 'space', saved: true,
+    img: 'assets/photo-nebula.webp', sub: 'Space · 2026 · 4K HDR', quality: '4K HDR',
+    desc: 'Deep-sky infrared starfields rendered in native 4K from orbital archives.',
+    elapsedSec: 2074, totalSec: 3240
+  },
+  {
+    id: 'coast', title: 'Coast Road', tags: 'coast road ocean drive travel', genre: 'travel', saved: true,
+    img: 'assets/photo-coast.webp', sub: 'Travel · 2025 · 4K', quality: '4K',
+    desc: 'Two hundred miles of cliffside coastal highway after a winter storm.',
+    elapsedSec: 412, totalSec: 2760
+  },
+  {
+    id: 'beach', title: 'Golden Beach', tags: 'golden beach ocean surf travel', genre: 'travel', saved: false,
+    img: 'assets/tile-2.webp', sub: 'Travel · 2024 · HD', quality: 'HD',
+    desc: 'Low-tide swells and amber light along the southern shore.',
+    elapsedSec: 180, totalSec: 1740
+  },
+  {
+    id: 'town', title: 'Cliffside Town', tags: 'cliffside town coast evening travel', genre: 'travel', saved: false,
+    img: 'assets/tile-3.webp', sub: 'Travel · 2026 · HDR', quality: 'HDR',
+    desc: 'Stone terraces, harbor lanterns, and evening bells above the bay.',
+    elapsedSec: 310, totalSec: 2040
+  }
 ];
 
 const TV_INPUTS = ['Living Room TV', 'Input 1', 'Input 2'];
@@ -128,34 +158,58 @@ const KISHI_ROUTES = [
 const GLANCE_THREADS = [
   {
     sender: 'Print shop',
+    initials: 'PS',
+    meta: 'To: You · Today, 8:45 AM',
+    tag: 'Proof',
     subject: 'Your proof is ready',
     greeting: 'Hello,',
     body: 'Your matte poster proof is on the front table. Stop by before five if the color looks right.',
     question: 'Ready to print the full run?',
+    cardTitle: 'poster-proof-v3.pdf',
+    cardSub: '4.2 MB · Matte 24×36 in · Front counter',
+    cardBadge: 'PDF proof',
     cta: 'Approve proof'
   },
   {
     sender: 'Travel desk',
+    initials: 'TD',
+    meta: 'To: You · Today, 9:18 AM',
+    tag: 'Trip',
     subject: 'Train times for Monday',
     greeting: 'Hello,',
     body: 'The 8:12 is full. The 8:42 still has seats together and gets in at 11:05, in time for your 11:30.',
     question: 'Shall I book the 8:42?',
+    cardTitle: '08:42 → 11:05 Express',
+    cardSub: 'Car 4, Seats 12A–12B · 25 min before 11:30',
+    cardBadge: '2 seats held',
     cta: 'Reply'
   },
   {
     sender: 'Library',
+    initials: 'LB',
+    meta: 'To: You · Yesterday, 4:10 PM',
+    tag: 'Library',
     subject: 'Two books due soon',
     greeting: 'Hello,',
     body: 'Your hold shelf has one waiting pickup and two books due Thursday afternoon.',
     question: 'Renew both for another week?',
+    cardTitle: '2 books due Thursday',
+    cardSub: '1 hold ready at Desk B · Free 7-day renew',
+    cardBadge: 'Due Thu',
     cta: 'Renew'
   },
   {
     sender: 'Hardware store',
+    initials: 'HS',
+    meta: 'To: You · Saturday, 11:20 AM',
+    tag: 'Delivery',
     subject: 'Order on its way',
     greeting: 'Hello,',
     body: 'Your parcel left the local depot this morning and is set to arrive between two and four.',
     question: 'Leave it inside the porch?',
+    cardTitle: 'Parcel out for delivery',
+    cardSub: 'Local depot · Est. 2:00 – 4:00 PM today',
+    cardBadge: 'In transit',
     cta: 'Confirm'
   }
 ];
@@ -296,24 +350,49 @@ function initTryWorkbench(root) {
   const tvCountEl = root.querySelector('.try-tv-count, [data-tv-count]');
   const tvStateEl = root.querySelector('[data-tv-state]');
   const tvStandbyEl = root.querySelector('[data-tv-standby]');
+  const tvNavBtns = [...root.querySelectorAll('[data-tv-nav]')];
+  const tvGenreBtns = [...root.querySelectorAll('[data-tv-genre]')];
+  const tvHintEl = root.querySelector('[data-tv-hint]');
+  const tvInputBadge = root.querySelector('[data-tv-input-badge]');
+  const tvVolNum = root.querySelector('[data-tv-vol-num]');
+  const tvOsdEl = root.querySelector('[data-tv-osd]');
+  const tvOsdLabel = root.querySelector('[data-tv-osd-label]');
+  const tvOsdFill = root.querySelector('[data-tv-osd-fill]');
   const tvTiles = [...root.querySelectorAll('.try-tv-tile, [data-tv-idx]')];
   const tvNow = root.querySelector('.try-tv-now, [data-tv-now]');
   const tvNowImg = tvNow?.querySelector('img');
-  const tvNowTitle = tvNow?.querySelector('strong');
-  const tvNowSub = tvNow?.querySelector('span');
+  const tvNowTitle = tvNow?.querySelector('[data-tv-now-title], strong');
+  const tvNowMeta = tvNow?.querySelector('[data-tv-now-meta]');
+  const tvNowDesc = tvNow?.querySelector('[data-tv-now-desc]');
+  const tvNowBadge = tvNow?.querySelector('[data-tv-now-badge]');
+  const tvNowElapsed = tvNow?.querySelector('[data-tv-now-elapsed]');
+  const tvNowTotal = tvNow?.querySelector('[data-tv-now-total]');
+  const tvNowFill = tvNow?.querySelector('[data-tv-now-fill]');
+  const tvNowToggle = tvNow?.querySelector('[data-tv-now-toggle]');
+  const tvNowSeekBtns = tvNow ? [...tvNow.querySelectorAll('[data-tv-now-seek]')] : [];
+  const tvNowCcBtn = tvNow?.querySelector('[data-tv-now-cc]');
   const tvNowBack = tvNow?.querySelector('[data-tv-back]');
 
   // Work PC Mail + Dynamic Glance + Email Keyboard refs
   const pcDesk = root.querySelector('[data-pc-desk]');
   const pcMailWin = root.querySelector('[data-pc-mail-win]');
   const pcMailRows = [...root.querySelectorAll('[data-pc-mail]')];
+  const pcAvatarEl = root.querySelector('[data-pc-avatar]');
+  const pcSenderEl = root.querySelector('[data-pc-sender]');
+  const pcMetaEl = root.querySelector('[data-pc-meta]');
+  const pcTagEl = root.querySelector('[data-pc-tag]');
   const pcSubjectEl = root.querySelector('[data-pc-subject]');
   const pcBodyEl = root.querySelector('[data-pc-body]');
+  const pcCardEl = root.querySelector('[data-pc-card]');
+  const pcCardTitle = root.querySelector('[data-pc-card-title]');
+  const pcCardSub = root.querySelector('[data-pc-card-sub]');
+  const pcCardBadge = root.querySelector('[data-pc-card-badge]');
   const pcActionsEl = root.querySelector('[data-pc-actions]');
   const pcReplyBtn = root.querySelector('[data-pc-action="reply"]');
   const pcArchiveBtn = root.querySelector('[data-pc-action="archive"]');
   const pcAttachBtn = root.querySelector('[data-pc-action="attach"]');
   const pcReplyBox = root.querySelector('[data-pc-reply-box]');
+  const pcReplyField = root.querySelector('[data-pc-reply-field]');
   const pcReplyTo = root.querySelector('[data-pc-reply-to]');
   const pcReplyPh = root.querySelector('[data-pc-reply-ph]');
   const pcReplyText = root.querySelector('[data-pc-reply-text]');
@@ -360,14 +439,20 @@ function initTryWorkbench(root) {
   let mode = 'tv';
   let tvKeyboard = true;
   let tvQuery = 'mountain';
+  let tvNav = 'search';
+  let tvGenre = 'all';
   let tvSelectedIdx = 0;
   let tvPlaying = null;
+  let tvPlaySec = 608;
+  let tvCcOn = true;
   let tvStandby = false;
   let tvMuted = false;
   let tvVolume = 42;
   let tvInputIdx = 0;
   let tvPaused = false;
   let tvStateTimer = null;
+  let tvOsdTimer = null;
+  let tvPlayTick = null;
 
   let pcThreadIdx = 1;
   let pcGlanceVisible = false;
@@ -406,18 +491,32 @@ function initTryWorkbench(root) {
     }
   }
 
-  function showTvState(text) {
-    if (!tvStateEl) return;
-    clearTimeout(tvStateTimer);
-    tvStateEl.textContent = text;
-    tvStateEl.hidden = false;
-    if (!isReduced()) {
-      utils.remove(tvStateEl);
-      animate(tvStateEl, { opacity: [0, 1], y: [-4, 0], duration: 200, ease: 'out(3)' });
+  function showTvState(text, { osd = false, level = null } = {}) {
+    if (tvStateEl) {
+      clearTimeout(tvStateTimer);
+      tvStateEl.textContent = text;
+      tvStateEl.hidden = false;
+      if (!isReduced()) {
+        utils.remove(tvStateEl);
+        animate(tvStateEl, { opacity: [0, 1], y: [-4, 0], duration: 200, ease: 'out(3)' });
+      }
+      tvStateTimer = setTimeout(() => {
+        tvStateEl.hidden = true;
+      }, 2400);
     }
-    tvStateTimer = setTimeout(() => {
-      tvStateEl.hidden = true;
-    }, 2400);
+    if (osd && tvOsdEl) {
+      clearTimeout(tvOsdTimer);
+      if (tvOsdLabel) tvOsdLabel.textContent = text;
+      if (tvOsdFill) tvOsdFill.style.width = `${utils.clamp(level ?? (tvMuted ? 0 : tvVolume), 0, 100)}%`;
+      tvOsdEl.hidden = false;
+      if (!isReduced()) {
+        utils.remove(tvOsdEl);
+        animate(tvOsdEl, { opacity: [0, 1], y: [-6, 0], duration: 200, ease: 'out(3)' });
+      }
+      tvOsdTimer = setTimeout(() => {
+        tvOsdEl.hidden = true;
+      }, 2200);
+    }
   }
 
   function syncModePill(immediate = false) {
@@ -584,6 +683,7 @@ function initTryWorkbench(root) {
     if (pcReplyTo) pcReplyTo.textContent = t.sender;
     if (pcReplyBox) pcReplyBox.hidden = !pcReplyOpen;
     if (pcActionsEl) pcActionsEl.hidden = pcReplyOpen;
+    if (pcCardEl) pcCardEl.hidden = pcReplyOpen;
     if (pcReplyText) pcReplyText.textContent = pcReplyDraft;
     if (pcKbTextEl) pcKbTextEl.textContent = pcReplyDraft;
     if (pcReplyPh) pcReplyPh.hidden = pcReplyDraft.length > 0;
@@ -598,7 +698,7 @@ function initTryWorkbench(root) {
     setHeroGlanceVisible(true);
     syncHotspots();
     syncPcReplyUI();
-    requestAnimationFrame(() => { aimHeroPointerAt(pcReplyBox, 0.22, 0.52); renderPointer(true); });
+    requestAnimationFrame(() => { aimHeroPointerAt(pcReplyField || pcReplyBox, 0.34, 0.48); renderPointer(true); });
     updateCoach();
   }
 
@@ -644,6 +744,10 @@ function initTryWorkbench(root) {
     pcReplyDraft = '';
     const t = GLANCE_THREADS[idx] || GLANCE_THREADS[1];
     pcMailRows.forEach((r, i) => r.classList.toggle('is-sel', i === idx));
+    if (pcAvatarEl) pcAvatarEl.textContent = t.initials;
+    if (pcSenderEl) pcSenderEl.textContent = t.sender;
+    if (pcMetaEl) pcMetaEl.textContent = t.meta;
+    if (pcTagEl) pcTagEl.textContent = t.tag;
     if (pcSubjectEl) pcSubjectEl.textContent = t.subject;
     if (pcBodyEl) {
       const ps = pcBodyEl.querySelectorAll('p');
@@ -651,6 +755,9 @@ function initTryWorkbench(root) {
       if (ps[1]) ps[1].textContent = t.body;
       if (ps[2]) ps[2].textContent = t.question;
     }
+    if (pcCardTitle) pcCardTitle.textContent = t.cardTitle;
+    if (pcCardSub) pcCardSub.textContent = t.cardSub;
+    if (pcCardBadge) pcCardBadge.textContent = t.cardBadge;
     if (pcReplyBtn) pcReplyBtn.textContent = t.cta;
     syncHotspots();
     syncPcReplyUI();
@@ -816,12 +923,51 @@ function initTryWorkbench(root) {
 
   function matchingTvIndices() {
     const q = tvQuery.trim().toLowerCase();
-    if (!q) return TV_ITEMS.map((_, i) => i);
     const out = [];
     TV_ITEMS.forEach((item, i) => {
-      if (item.title.toLowerCase().includes(q) || item.tags.includes(q)) out.push(i);
+      if (tvNav === 'cinema' && item.genre === 'travel') return;
+      if (tvNav === 'library' && !item.saved) return;
+      if (tvGenre !== 'all' && item.genre !== tvGenre) return;
+      if (q && !(item.title.toLowerCase().includes(q) || item.tags.includes(q))) return;
+      out.push(i);
     });
     return out;
+  }
+
+  function formatTvClock(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = String(Math.floor(s / 60)).padStart(2, '0');
+    const r = String(s % 60).padStart(2, '0');
+    return `${m}:${r}`;
+  }
+
+  function openTvItem(item) {
+    tvStandby = false;
+    tvPlaying = item;
+    tvPlaySec = item.elapsedSec || 420;
+    tvPaused = false;
+    if (tvPlayTick) clearInterval(tvPlayTick);
+    tvPlayTick = setInterval(() => {
+      if (mode === 'tv' && tvPlaying && !tvPaused && !tvStandby) {
+        tvPlaySec = (tvPlaySec + 1) % tvPlaying.totalSec;
+        syncTvNowBar();
+      }
+    }, 1000);
+    syncTvView();
+  }
+
+  function closeTvItem() {
+    tvPlaying = null;
+    if (tvPlayTick) { clearInterval(tvPlayTick); tvPlayTick = null; }
+    syncTvView();
+  }
+
+  function syncTvNowBar() {
+    if (!tvPlaying) return;
+    const pct = utils.clamp((tvPlaySec / tvPlaying.totalSec) * 100, 0, 100);
+    if (tvNowElapsed) tvNowElapsed.textContent = formatTvClock(tvPlaySec);
+    if (tvNowTotal) tvNowTotal.textContent = formatTvClock(tvPlaying.totalSec);
+    if (tvNowFill) tvNowFill.style.width = `${pct.toFixed(1)}%`;
   }
 
   let prevTvSel = 0;
@@ -833,6 +979,10 @@ function initTryWorkbench(root) {
     if (tvPhEl) tvPhEl.hidden = q.length > 0;
     tvSearchBox?.classList.toggle('is-focused', tvKeyboard);
     if (tvStandbyEl) tvStandbyEl.hidden = !tvStandby;
+    if (tvInputBadge) tvInputBadge.textContent = TV_INPUTS[tvInputIdx];
+    if (tvVolNum) tvVolNum.textContent = tvMuted ? 'Muted' : String(tvVolume);
+    tvNavBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.tvNav === tvNav));
+    tvGenreBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.tvGenre === tvGenre));
 
     const matches = matchingTvIndices();
     if (matches.length && !matches.includes(tvSelectedIdx)) tvSelectedIdx = matches[0];
@@ -850,16 +1000,30 @@ function initTryWorkbench(root) {
     prevTvSel = tvSelectedIdx;
 
     if (tvCountEl) {
-      tvCountEl.textContent = q
+      tvCountEl.textContent = q || tvGenre !== 'all' || tvNav === 'cinema' || tvNav === 'library'
         ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
-        : '6 scenes';
+        : '6 titles';
+    }
+    if (tvHintEl) {
+      const selItem = matches.length ? TV_ITEMS[tvSelectedIdx] : null;
+      tvHintEl.textContent = selItem
+        ? `${selItem.title} · ${selItem.quality} · Press OK`
+        : 'No matches — press Backspace to broaden';
     }
 
     if (tvNow) {
       if (tvPlaying && !tvStandby) {
         if (tvNowImg) { tvNowImg.src = tvPlaying.img; tvNowImg.alt = tvPlaying.title; }
         if (tvNowTitle) tvNowTitle.textContent = tvPlaying.title;
-        if (tvNowSub) tvNowSub.textContent = tvPaused ? `${tvPlaying.sub} (Paused)` : tvPlaying.sub;
+        if (tvNowDesc) tvNowDesc.textContent = tvPlaying.desc;
+        if (tvNowMeta) tvNowMeta.textContent = `${tvPlaying.sub} · ${tvCcOn ? 'Subtitles On' : 'Subtitles Off'}`;
+        if (tvNowBadge) tvNowBadge.textContent = tvPaused ? `Paused · ${TV_INPUTS[tvInputIdx]}` : `${tvPlaying.quality} · ${TV_INPUTS[tvInputIdx]}`;
+        if (tvNowToggle) tvNowToggle.textContent = tvPaused ? 'Resume' : 'Pause';
+        if (tvNowCcBtn) {
+          tvNowCcBtn.textContent = tvCcOn ? 'CC On' : 'CC Off';
+          tvNowCcBtn.setAttribute('aria-pressed', String(tvCcOn));
+        }
+        syncTvNowBar();
         tvNow.classList.add('is-open');
       } else {
         tvNow.classList.remove('is-open');
@@ -1170,7 +1334,7 @@ function initTryWorkbench(root) {
       tvQuery = tvQuery.slice(0, -1);
     } else if (ch === 'Enter') {
       const matches = matchingTvIndices();
-      if (matches.length) { tvPlaying = TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]; tvPaused = false; }
+      if (matches.length) openTvItem(TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]);
     } else if (ch.length === 1 && tvQuery.length < 18) {
       tvQuery += ch.toLowerCase();
     }
@@ -1190,11 +1354,11 @@ function initTryWorkbench(root) {
       else if (!pcReplyOpen) openPcReply({ openKeyboard: true });
       else sendPcReply();
     } else if (mode === 'tv') {
-      if (tvStandby) { tvStandby = false; showTvState('Living Room TV awake'); }
-      else if (tvPlaying) tvPlaying = null;
+      if (tvStandby) { tvStandby = false; showTvState('Living Room TV awake', { osd: true, level: tvVolume }); }
+      else if (tvPlaying) closeTvItem();
       else {
         const matches = matchingTvIndices();
-        if (matches.length) { tvPlaying = TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]; tvPaused = false; }
+        if (matches.length) openTvItem(TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]);
       }
       syncTvView();
     } else if (mode === 'slides') {
@@ -1414,9 +1578,9 @@ function initTryWorkbench(root) {
     pulseTap(tvPowerBtn);
     pulseLink('tv');
     tvStandby = !tvStandby;
-    if (tvStandby) tvPlaying = null;
+    if (tvStandby) closeTvItem();
     syncTvView();
-    showTvState(tvStandby ? 'TV in standby' : 'Living Room TV awake');
+    showTvState(tvStandby ? 'TV in standby' : 'Living Room TV awake', { osd: !tvStandby, level: tvVolume });
     if (coachEl) coachEl.textContent = tvStandby ? 'TV placed in standby. Tap Power to wake.' : 'TV awake and ready.';
   });
 
@@ -1428,7 +1592,7 @@ function initTryWorkbench(root) {
     tvInputIdx = (tvInputIdx + 1) % TV_INPUTS.length;
     const label = TV_INPUTS[tvInputIdx];
     syncTvView();
-    showTvState(`Input: ${label}`);
+    showTvState(`Input: ${label}`, { osd: true, level: tvVolume });
     if (coachEl) coachEl.textContent = `Switched TV input to ${label}.`;
   });
 
@@ -1437,7 +1601,8 @@ function initTryWorkbench(root) {
     pulseTap(tvMuteBtn);
     pulseLink('tv');
     tvMuted = !tvMuted;
-    showTvState(tvMuted ? 'Volume muted' : `Volume ${tvVolume}`);
+    syncTvView();
+    showTvState(tvMuted ? 'Volume muted' : `Volume ${tvVolume}`, { osd: true, level: tvMuted ? 0 : tvVolume });
     if (coachEl) coachEl.textContent = tvMuted ? 'Muted TV volume.' : `Unmuted TV volume (${tvVolume}).`;
   });
 
@@ -1449,7 +1614,8 @@ function initTryWorkbench(root) {
       tvMuted = false;
       const delta = btn.dataset.tryTvVol === 'up' ? 8 : -8;
       tvVolume = utils.clamp(tvVolume + delta, 0, 100);
-      showTvState(`Volume ${tvVolume}`);
+      syncTvView();
+      showTvState(`Volume ${tvVolume}`, { osd: true, level: tvVolume });
       if (coachEl) coachEl.textContent = `TV volume set to ${tvVolume}.`;
     });
   });
@@ -1461,13 +1627,13 @@ function initTryWorkbench(root) {
     tvStandby = false;
     if (!tvPlaying) {
       const matches = matchingTvIndices();
-      if (matches.length) { tvPlaying = TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]; tvPaused = false; }
+      if (matches.length) openTvItem(TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]);
       showTvState('Playing');
     } else {
       tvPaused = !tvPaused;
       showTvState(tvPaused ? 'Paused' : 'Playing');
+      syncTvView();
     }
-    syncTvView();
   });
 
   tvBackBtn?.addEventListener('click', () => {
@@ -1475,13 +1641,15 @@ function initTryWorkbench(root) {
     pulseTap(tvBackBtn);
     pulseLink('tv');
     if (tvPlaying) {
-      tvPlaying = null;
+      closeTvItem();
       showTvState('Back to results');
-    } else if (tvQuery) {
+    } else if (tvQuery || tvGenre !== 'all' || tvNav !== 'search') {
       tvQuery = '';
-      showTvState('Cleared search');
+      tvGenre = 'all';
+      tvNav = 'search';
+      showTvState('Cleared filter');
+      syncTvView();
     }
-    syncTvView();
   });
 
   tvHomeBtn?.addEventListener('click', () => {
@@ -1489,11 +1657,61 @@ function initTryWorkbench(root) {
     pulseTap(tvHomeBtn);
     pulseLink('tv');
     tvStandby = false;
-    tvPlaying = null;
+    closeTvItem();
     tvQuery = '';
+    tvGenre = 'all';
+    tvNav = 'home';
     tvSelectedIdx = 0;
     syncTvView(true);
     showTvState('TV home');
+  });
+
+  tvNavBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      pulseTap(btn);
+      tvNav = btn.dataset.tvNav || 'search';
+      if (tvNav !== 'search') tvQuery = '';
+      tvGenre = 'all';
+      closeTvItem();
+      syncTvView(true);
+    });
+  });
+
+  tvGenreBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      pulseTap(btn);
+      tvGenre = btn.dataset.tvGenre || 'all';
+      if (tvGenre !== 'all') tvQuery = '';
+      syncTvView(true);
+    });
+  });
+
+  tvNowToggle?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(tvNowToggle);
+    pulseLink('tv');
+    tvPaused = !tvPaused;
+    syncTvView();
+  });
+
+  tvNowSeekBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      pulseTap(btn);
+      if (!tvPlaying) return;
+      const delta = Number(btn.dataset.tvNowSeek || 0);
+      tvPlaySec = utils.clamp(tvPlaySec + delta, 0, tvPlaying.totalSec - 1);
+      syncTvNowBar();
+    });
+  });
+
+  tvNowCcBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(tvNowCcBtn);
+    tvCcOn = !tvCcOn;
+    syncTvView();
   });
 
   // Live computer-mode phone controls (Click, Right-click, Mic, Esc, Type)
@@ -1732,10 +1950,10 @@ function initTryWorkbench(root) {
     }
   });
 
-  tvTiles.forEach((t, i) => t.addEventListener('click', () => { takeControl(); pulseLink('tv'); tvStandby = false; tvSelectedIdx = i; tvPlaying = TV_ITEMS[i]; tvPaused = false; syncTvView(); }));
-  tvNowBack?.addEventListener('click', () => { takeControl(); tvPlaying = null; syncTvView(); });
-  tvSearchBox?.addEventListener('click', () => { takeControl(); tvStandby = false; tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
-  tvStandbyEl?.addEventListener('click', () => { takeControl(); tvStandby = false; syncTvView(); showTvState('Living Room TV awake'); });
+  tvTiles.forEach((t, i) => t.addEventListener('click', () => { takeControl(); pulseLink('tv'); tvSelectedIdx = i; openTvItem(TV_ITEMS[i]); }));
+  tvNowBack?.addEventListener('click', () => { takeControl(); closeTvItem(); });
+  tvSearchBox?.addEventListener('click', () => { takeControl(); tvStandby = false; tvNav = 'search'; tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
+  tvStandbyEl?.addEventListener('click', () => { takeControl(); tvStandby = false; syncTvView(); showTvState('Living Room TV awake', { osd: true, level: tvVolume }); });
 
   // Safe global typing listener for TV search & Mail email reply (never hijacks focused controls)
   document.addEventListener('keydown', (e) => {
@@ -1748,7 +1966,7 @@ function initTryWorkbench(root) {
       if (ae.matches('a, button, input, textarea, select, summary, [contenteditable], [role="tab"], [role="button"], [role="radio"], [role="link"], [role="application"]')) return;
       if (!root.contains(ae)) return;
     }
-    if (e.key === ' ' && (!ae || !root.contains(ae))) return;
+    if (e.key === ' ' && !canTypePc && (!ae || !root.contains(ae))) return;
     if (e.key === 'Backspace' || e.key === 'Enter' || (e.key.length === 1 && /[a-z0-9 .,!?:;-]/i.test(e.key))) {
       const rect = root.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > innerHeight) return;
@@ -1825,7 +2043,9 @@ function initTryWorkbench(root) {
       mode = 'tv';
       tvKeyboard = true;
       tvStandby = false;
-      tvPlaying = null;
+      tvNav = 'search';
+      tvGenre = 'all';
+      closeTvItem();
       tvSelectedIdx = 0;
       tvQuery = reduced ? WORD : '';
       syncViews(true);
@@ -2848,8 +3068,19 @@ function initScreenToggle(root) {
     replied = false;
     const t = GLANCE_THREADS[idx] || GLANCE_THREADS[1];
     mailRows.forEach((r, i) => r.classList.toggle('is-sel', i === idx));
+    const avatarEl = deskMail?.querySelector('[data-scr-avatar]');
+    const senderEl = deskMail?.querySelector('[data-scr-sender]');
+    const metaEl = deskMail?.querySelector('[data-scr-meta]');
+    const tagEl = deskMail?.querySelector('[data-scr-tag]');
     const subjectEl = deskMail?.querySelector('[data-scr-subject]');
     const bodyEl = deskMail?.querySelector('[data-scr-body], .scr-mail-text');
+    const cardTitle = deskMail?.querySelector('[data-scr-card-title]');
+    const cardSub = deskMail?.querySelector('[data-scr-card-sub]');
+    const cardBadge = deskMail?.querySelector('[data-scr-card-badge]');
+    if (avatarEl) avatarEl.textContent = t.initials;
+    if (senderEl) senderEl.textContent = t.sender;
+    if (metaEl) metaEl.textContent = t.meta;
+    if (tagEl) tagEl.textContent = t.tag;
     if (subjectEl) subjectEl.textContent = t.subject;
     if (bodyEl) {
       const ps = bodyEl.querySelectorAll('p');
@@ -2857,6 +3088,9 @@ function initScreenToggle(root) {
       if (ps[1]) ps[1].textContent = t.body;
       if (ps[2]) ps[2].textContent = t.question;
     }
+    if (cardTitle) cardTitle.textContent = t.cardTitle;
+    if (cardSub) cardSub.textContent = t.cardSub;
+    if (cardBadge) cardBadge.textContent = t.cardBadge;
     if (replyBtn) replyBtn.textContent = t.cta;
     syncMirrorContent();
   }
