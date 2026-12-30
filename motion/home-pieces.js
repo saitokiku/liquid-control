@@ -39,24 +39,21 @@ const PLAY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.6
 const BAR_SLOTS = {
   tv: { keys: { left: 4, width: 13 }, pc: { left: 17.5, width: 12.5 }, tv: { left: 44, width: 52 } },
   pc: { keys: { left: 4, width: 13 }, pc: { left: 18, width: 49 }, tv: { left: 83, width: 13 } },
-  voice: { keys: { left: 4, width: 13 }, pc: { left: 18, width: 49 }, tv: { left: 83, width: 13 } },
   keys: { keys: { left: 4, width: 49 }, pc: { left: 56, width: 13 }, tv: { left: 83, width: 13 } },
   slides: { keys: { left: 4, width: 49 }, pc: { left: 56, width: 13 }, tv: { left: 83, width: 13 } }
 };
 
 const MODE_META = {
   tv: { dev: 'Living Room TV', via: 'Home Wi-Fi' },
-  pc: { dev: 'Work PC', via: 'Bluetooth' },
-  voice: { dev: 'On-device voice', via: 'runs on phone' },
-  keys: { dev: 'Mac', via: 'Bluetooth' },
+  pc: { dev: 'Mac / Work PC', via: 'Bluetooth + Glance' },
+  keys: { dev: 'Claude Code', via: 'Bluetooth' },
   slides: { dev: 'Room screen', via: 'Bluetooth' }
 };
 
 const FLOW_BEATS = [
   { mode: 'tv', duration: 3400, cue: 'Type TV searches in two seconds instead of pecking arrow keys.' },
-  { mode: 'pc', duration: 3500, cue: 'Glide straight onto your Mac, Windows, or Linux PC over Bluetooth with nothing installed.' },
-  { mode: 'voice', duration: 3800, cue: 'Say "pineapple" out loud: Face ID types your secret while people nearby hear only "pineapple".' },
-  { mode: 'keys', duration: 3400, cue: 'Approve coding agents or fire ready shortcut sets right from the couch.' },
+  { mode: 'pc', duration: 4800, cue: 'Drag the trackpad for Glance 2.2x, tap Reply, and type straight into Mail.' },
+  { mode: 'keys', duration: 3600, cue: 'Approve edits, switch Plan or Auto mode, or stop Claude Code straight from your phone.' },
   { mode: 'slides', duration: 3500, cue: 'Shine a live pointer on slides, or flip sideways for a PC game pad.' }
 ];
 
@@ -66,20 +63,20 @@ const KB_ROWS = [
   { top: 81.3, h: 5.5, keys: ['z', 'x', 'c', 'v', 'b', 'n', 'm'], left: 15.8, step: 9.7, w: 8.8 }
 ];
 
+// Mapped directly onto real assets/s-keys-agent-{light,dark}.webp buttons
 const KEYS_BUTTONS = [
-  { id: 'copy', label: 'Copy', left: 7, top: 35.8, w: 27, h: 6.2 },
-  { id: 'paste', label: 'Paste', left: 36.5, top: 35.8, w: 27, h: 6.2 },
-  { id: 'cut', label: 'Cut', left: 66, top: 35.8, w: 27, h: 6.2 },
-  { id: 'all', label: 'Select all', left: 7, top: 42.6, w: 27, h: 6.2 },
-  { id: 'undo', label: 'Undo', left: 36.5, top: 42.6, w: 27, h: 6.2 },
-  { id: 'redo', label: 'Redo', left: 66, top: 42.6, w: 27, h: 6.2 },
-  { id: 'save', label: 'Save', left: 7, top: 49.4, w: 27, h: 6.2 },
-  { id: 'find', label: 'Find', left: 36.5, top: 49.4, w: 27, h: 6.2 },
-  { id: 'switch', label: 'Last app', left: 66, top: 49.4, w: 27, h: 6.2 },
-  { id: 'approve', label: 'Approve', left: 7, top: 59.1, w: 27, h: 6.2 },
-  { id: 'stop', label: 'Stop', left: 36.5, top: 59.1, w: 27, h: 6.2 },
-  { id: 'ctrlc', label: 'Control C', left: 66, top: 59.1, w: 27, h: 6.2 }
+  { id: '1', label: 'Choice 1', left: 6.5, top: 36.2, w: 27, h: 7.4 },
+  { id: '2', label: 'Choice 2', left: 36.5, top: 36.2, w: 27, h: 7.4 },
+  { id: '3', label: 'Choice 3', left: 66.5, top: 36.2, w: 27, h: 7.4 },
+  { id: 'ctrlc', label: 'Control C', left: 6.5, top: 44.5, w: 42.5, h: 6.8 },
+  { id: 'mode', label: 'Mode', left: 51, top: 44.5, w: 42.5, h: 6.8 },
+  { id: 'send', label: 'Send', left: 6.5, top: 52.0, w: 42.5, h: 6.8 },
+  { id: 'yes', label: 'Yes', left: 51, top: 52.0, w: 42.5, h: 6.8 },
+  { id: 'stop', label: 'Stop', left: 6.5, top: 59.5, w: 42.5, h: 12.6 },
+  { id: 'approve', label: 'Approve', left: 51, top: 59.5, w: 42.5, h: 12.6 }
 ];
+
+const CLAUDE_MODES = ['Ask before edits', 'Auto-accept edits', 'Plan mode'];
 
 const SLIDES_BUTTONS = [
   { id: 'start', label: 'Start show', left: 6, top: 14.5, w: 34, h: 5.4 },
@@ -100,33 +97,6 @@ const TV_ITEMS = [
 ];
 
 const TV_INPUTS = ['Living Room TV', 'Input 1', 'Input 2'];
-
-const PC_PHOTOS = [
-  { id: 'nebula', title: 'Carina Nebula', sub: 'NASA, ESA, CSA, STScI', img: 'assets/photo-nebula.webp', split: false },
-  { id: 'coast', title: 'Coast Road', sub: 'Evening light on the ridge', img: 'assets/photo-coast.webp', split: false },
-  { id: 'highland', title: 'Highland Ridge', sub: 'Overcast afternoon', img: 'assets/tile-1.webp', split: true }
-];
-
-const VOICE_SCENARIOS = {
-  codeword: {
-    heard: '"Pineapple"',
-    target: 'Face ID secret',
-    result: 'Typed secret straight as hardware keystrokes',
-    meta: 'People nearby hear only "pineapple". Never copied to clipboard, never sent to a cloud, never sent to TVs.'
-  },
-  agent: {
-    heard: '"Approve checks"',
-    target: 'Mac coding agent',
-    result: 'Approved. All local checks passed.',
-    meta: 'Matched your custom spoken code word on device, sent over Bluetooth.'
-  },
-  tv: {
-    heard: '"Search mountain trail"',
-    target: 'Living Room TV',
-    result: 'Filtered TV search to Mountain Trail (2 matches)',
-    meta: 'Dictated on your phone and sent directly over home Wi-Fi.'
-  }
-};
 
 const KISHI_ROUTES = [
   {
@@ -204,9 +174,9 @@ const COLLAPSE_SURFACES = [
     caption: 'Trackpad: one-finger pointing, tap to click, two-finger scroll, joystick, and air mouse over Bluetooth.'
   },
   {
-    id: 'keyboard',
-    asset: (t) => `assets/s-composer-tv-${t}.webp`,
-    caption: 'Desk keyboard: type straight from your phone keyboard or dictate privately on device.'
+    id: 'codewords',
+    asset: (t) => `assets/s-codewords-${t}.webp`,
+    caption: 'Code words: say "pineapple" to type a Face ID secret or run a shortcut strictly on your phone.'
   },
   {
     id: 'slides',
@@ -333,32 +303,38 @@ function initTryWorkbench(root) {
   const tvNowSub = tvNow?.querySelector('span');
   const tvNowBack = tvNow?.querySelector('[data-tv-back]');
 
-  // Work PC refs
-  const pcCards = [...root.querySelectorAll('.try-photo-card')];
-  const pcMenu = root.querySelector('[data-pc-menu]');
-  const pcMenuBtns = pcMenu ? [...pcMenu.querySelectorAll('[data-pc-menu-act]')] : [];
-  const lightbox = root.querySelector('.try-lightbox, [data-pc-lightbox]');
-  const lightboxImg = lightbox?.querySelector('img');
-  const lightboxTitle = lightbox?.querySelector('.try-lightbox-title');
-  const lightboxSub = lightbox?.querySelector('.try-lightbox-sub');
-  const lightboxClose = lightbox?.querySelector('[data-pc-close]');
+  // Work PC Mail + Dynamic Glance + Email Keyboard refs
+  const pcDesk = root.querySelector('[data-pc-desk]');
+  const pcMailWin = root.querySelector('[data-pc-mail-win]');
+  const pcMailRows = [...root.querySelectorAll('[data-pc-mail]')];
+  const pcSubjectEl = root.querySelector('[data-pc-subject]');
+  const pcBodyEl = root.querySelector('[data-pc-body]');
+  const pcActionsEl = root.querySelector('[data-pc-actions]');
+  const pcReplyBtn = root.querySelector('[data-pc-action="reply"]');
+  const pcArchiveBtn = root.querySelector('[data-pc-action="archive"]');
+  const pcAttachBtn = root.querySelector('[data-pc-action="attach"]');
+  const pcReplyBox = root.querySelector('[data-pc-reply-box]');
+  const pcReplyTo = root.querySelector('[data-pc-reply-to]');
+  const pcReplyPh = root.querySelector('[data-pc-reply-ph]');
+  const pcReplyText = root.querySelector('[data-pc-reply-text]');
+  const pcSentPill = root.querySelector('[data-pc-sent]');
+  const pcSendBtn = root.querySelector('[data-pc-send]');
+  const pcCancelBtn = root.querySelector('[data-pc-cancel]');
+  const pcReticle = root.querySelector('[data-pc-reticle]');
+  const tryGlanceEl = root.querySelector('[data-try-glance]');
+  const tryGlanceMirror = root.querySelector('[data-try-glance-mirror]');
+  const pcKbEl = root.querySelector('[data-try-pc-kb]');
+  const pcKbTextEl = root.querySelector('[data-pc-kb-text]');
+  const pcKbKeysEl = root.querySelector('[data-try-pc-keys]');
+  const pcKbSendBtn = root.querySelector('[data-pc-kb-send]');
+  const pcKbDoneBtn = root.querySelector('[data-pc-kb-done]');
 
-  // Dedicated Voice stage refs
-  const voiceBox = root.querySelector('[data-voice-box]');
-  const voiceStageBars = [...root.querySelectorAll('[data-voice-wave] i')];
-  const voiceHeardEl = root.querySelector('[data-voice-heard]');
-  const voiceChips = [...root.querySelectorAll('[data-voice-phrase]')];
-  const voiceOutcomeEl = root.querySelector('[data-voice-outcome]');
-  const voiceTargetEl = root.querySelector('[data-voice-target]');
-  const voiceResultEl = root.querySelector('[data-voice-result]');
-  const voiceMetaEl = root.querySelector('[data-voice-meta]');
-
-  // Keys + Agent workspace refs
-  const docPane = root.querySelector('[data-keys-pane="doc"]');
-  const agentPane = root.querySelector('[data-keys-pane="agent"]');
-  const docLinesEl = root.querySelector('[data-keys-lines]');
-  const savePill = root.querySelector('[data-keys-saved]');
-  const findBar = root.querySelector('[data-keys-find]');
+  // Claude Code + Coding Agent keys refs
+  const claudeModeEl = root.querySelector('[data-claude-mode]');
+  const claudePromptBox = root.querySelector('[data-claude-prompt]');
+  const claudeOpts = [...root.querySelectorAll('[data-claude-opt]')];
+  const claudeOutEl = root.querySelector('[data-claude-out]');
+  const claudeUserPromptEl = root.querySelector('[data-claude-user-prompt]');
   const agentPill = root.querySelector('[data-agent-pill]');
   const agentMsg = root.querySelector('[data-agent-msg]');
   const keysToast = root.querySelector('[data-keys-toast]');
@@ -373,9 +349,12 @@ function initTryWorkbench(root) {
   if (pointerEl) { pointerEl.style.left = '0px'; pointerEl.style.top = '0px'; }
   if (touchDot) { touchDot.style.left = '0px'; touchDot.style.top = '0px'; }
   if (laserEl) { laserEl.style.left = '0px'; laserEl.style.top = '0px'; }
+  if (pcReticle) { pcReticle.style.left = '0px'; pcReticle.style.top = '0px'; }
 
   const pointerAnim = pointerEl ? createAnimatable(pointerEl, { x: 48, y: 48, ease: 'out(3)' }) : null;
   const laserAnim = laserEl ? createAnimatable(laserEl, { x: 85, y: 85, ease: 'out(3)' }) : null;
+  const pcReticleAnim = pcReticle ? createAnimatable(pcReticle, { x: 70, y: 70, ease: 'out(3)' }) : null;
+  const pcMirrorAnim = tryGlanceMirror ? createAnimatable(tryGlanceMirror, { x: 70, y: 70, ease: 'out(3)' }) : null;
 
   // State
   let mode = 'tv';
@@ -390,19 +369,18 @@ function initTryWorkbench(root) {
   let tvPaused = false;
   let tvStateTimer = null;
 
-  let pcOpenId = null;
-  let pcMenuTargetId = 'nebula';
-  let ptrX = 0.54;
-  let ptrY = 0.52;
+  let pcThreadIdx = 1;
+  let pcGlanceVisible = false;
+  let pcKeyboardOpen = false;
+  let pcReplyOpen = false;
+  let pcReplyDraft = '';
+  let pcReplySent = false;
+  let ptrX = 0.50;
+  let ptrY = 0.56;
 
-  const baseLines = ['Handspan beta notes', 'Ship free beta to testers', 'Verify Bluetooth and TV Wi-Fi'];
-  let docHistory = [[...baseLines]];
-  let docHistIdx = 0;
-  let docSelectAll = false;
-  let docClipboard = 'Ship free beta to testers';
-  let docSaved = false;
-  let docFind = false;
-  let keysFocus = 'doc';
+  let claudeModeIdx = 0;
+  let claudeSelOpt = 1;
+  let claudeFollowupSent = false;
 
   let slideIdx = 0;
   let slideBlack = false;
@@ -482,9 +460,12 @@ function initTryWorkbench(root) {
         ? 'Type on your keyboard or tap keys on the phone to search the TV.'
         : 'Drag the swipe pad, tap Power, Mute, Input, Volume, or the mic to speak.';
     }
-    if (mode === 'pc') return 'Drag the trackpad to move, tap Click or Right-click, or tap the mic.';
-    if (mode === 'voice') return 'Tap the phone mic or pick a spoken phrase to test on-device voice.';
-    if (mode === 'keys') return 'Tap Copy, Save, Undo, Approve, or Stop right on the phone.';
+    if (mode === 'pc') {
+      return pcKeyboardOpen
+        ? 'Type on the phone or your keyboard, then tap Send.'
+        : 'Drag the trackpad to reveal Glance 2.2x, then tap Reply.';
+    }
+    if (mode === 'keys') return 'Tap Approve, 1, 2, 3, Mode, Send, Stop, or Control C right on the phone.';
     return 'Tap the pad for the next slide. Press and hold the pad to point.';
   }
 
@@ -495,8 +476,8 @@ function initTryWorkbench(root) {
   function phoneAssetFor() {
     const theme = isDark() ? 'dark' : 'light';
     if (mode === 'tv') return tvKeyboard ? `assets/s-composer-tv-${theme}.webp` : `assets/s-tv-${theme}.webp`;
-    if (mode === 'pc' || mode === 'voice') return `assets/s-pc-${theme}.webp`;
-    if (mode === 'keys') return `assets/s-keys-everyday-${theme}.webp`;
+    if (mode === 'pc') return `assets/s-trackpad-${theme}.webp`;
+    if (mode === 'keys') return `assets/s-keys-agent-${theme}.webp`;
     return `assets/s-slides-${theme}.webp`;
   }
 
@@ -507,25 +488,27 @@ function initTryWorkbench(root) {
       if (!btn) continue;
       btn.style.left = `${slots[key].left}%`;
       btn.style.width = `${slots[key].width}%`;
-      btn.setAttribute('aria-pressed', String(mode === key || (mode === 'slides' && key === 'keys') || (mode === 'voice' && key === 'pc')));
+      btn.setAttribute('aria-pressed', String(mode === key || (mode === 'slides' && key === 'keys')));
     }
 
     const isTvKb = mode === 'tv' && tvKeyboard;
     const isTvPad = mode === 'tv' && !tvKeyboard;
-    const isCompPad = mode === 'pc' || mode === 'voice' || mode === 'keys';
+    const isPcPad = mode === 'pc' && !pcKeyboardOpen;
+    const isCompFooter = (mode === 'pc' && !pcKeyboardOpen) || mode === 'keys';
 
     kbLayer?.classList.toggle('is-open', isTvKb);
+    if (pcKbEl) pcKbEl.hidden = !(mode === 'pc' && pcKeyboardOpen);
     if (keysLayer) keysLayer.hidden = mode !== 'keys';
     if (slidesLayer) slidesLayer.hidden = mode !== 'slides';
 
-    padZone.hidden = isTvKb || mode === 'keys';
+    padZone.hidden = isTvKb || mode === 'keys' || (mode === 'pc' && pcKeyboardOpen);
     padZone.classList.toggle('is-slides', mode === 'slides');
 
-    if (clickBtn) clickBtn.hidden = !isCompPad;
-    if (rclickBtn) rclickBtn.hidden = !isCompPad;
-    if (micBtn) micBtn.hidden = isTvKb || mode === 'slides';
-    if (escBtn) escBtn.hidden = !isCompPad;
-    if (pcTypeBtn) pcTypeBtn.hidden = !isCompPad && mode !== 'slides';
+    if (clickBtn) clickBtn.hidden = !isCompFooter;
+    if (rclickBtn) rclickBtn.hidden = !isCompFooter;
+    if (micBtn) micBtn.hidden = isTvKb || mode === 'slides' || (mode === 'pc' && pcKeyboardOpen);
+    if (escBtn) escBtn.hidden = !isCompFooter;
+    if (pcTypeBtn) pcTypeBtn.hidden = !isPcPad && mode !== 'keys';
 
     if (tvPowerBtn) tvPowerBtn.hidden = !isTvPad;
     if (tvInputBtn) tvInputBtn.hidden = !isTvPad;
@@ -537,11 +520,18 @@ function initTryWorkbench(root) {
     if (typeBtn) typeBtn.hidden = !isTvPad;
     if (searchBtn) searchBtn.hidden = !isTvPad;
 
-    for (const t of tabBtns) t.hidden = mode === 'tv';
+    for (const t of tabBtns) t.hidden = mode === 'tv' || (mode === 'pc' && pcKeyboardOpen);
 
     if (tvTypeToggle) {
-      tvTypeToggle.hidden = mode !== 'tv';
-      tvTypeToggle.textContent = isTvKb ? 'Show swipe pad' : 'Open TV keyboard';
+      if (mode === 'tv') {
+        tvTypeToggle.hidden = false;
+        tvTypeToggle.textContent = isTvKb ? 'Show swipe pad' : 'Open TV keyboard';
+      } else if (mode === 'pc') {
+        tvTypeToggle.hidden = false;
+        tvTypeToggle.textContent = pcKeyboardOpen ? 'Back to trackpad' : 'Type email reply';
+      } else {
+        tvTypeToggle.hidden = true;
+      }
     }
     padZone.setAttribute(
       'aria-label',
@@ -549,14 +539,121 @@ function initTryWorkbench(root) {
         ? 'TV swipe pad: drag to pick a tile, tap to open'
         : mode === 'slides'
           ? 'Slides pad: tap for next slide, press and hold to point'
-          : mode === 'voice'
-            ? 'Voice touch pad: tap to speak a phrase'
-            : 'Phone trackpad: drag to move pointer, tap to click'
+          : 'Phone trackpad: drag to reveal Glance and steer pointer, tap to click'
     );
   }
 
-  function closePcMenu() {
-    if (pcMenu) pcMenu.hidden = true;
+  function setHeroGlanceVisible(on) {
+    pcGlanceVisible = !!on && mode === 'pc';
+    if (tryGlanceEl) {
+      tryGlanceEl.classList.toggle('is-visible', pcGlanceVisible);
+      tryGlanceEl.classList.toggle('is-compact', pcGlanceVisible && pcKeyboardOpen);
+    }
+    if (pcReticle) {
+      pcReticle.classList.toggle('is-visible', pcGlanceVisible && !pcKeyboardOpen);
+    }
+  }
+
+  function syncHeroGlanceMirror() {
+    if (!tryGlanceMirror || !pcMailWin) return;
+    const clone = pcMailWin.cloneNode(true);
+    clone.inert = true;
+    clone.setAttribute('aria-hidden', 'true');
+    clone.style.width = '100%';
+    clone.style.height = '100%';
+    clone.style.margin = '0';
+    for (const el of clone.querySelectorAll('[id], [data-pc-action], [data-pc-mail], [data-pc-send], [data-pc-cancel], button, a')) {
+      el.removeAttribute('id');
+      el.removeAttribute('data-pc-action');
+      el.removeAttribute('data-pc-mail');
+      el.setAttribute('tabindex', '-1');
+      el.setAttribute('aria-hidden', 'true');
+      if (el.tagName === 'BUTTON') el.disabled = true;
+    }
+    tryGlanceMirror.innerHTML = '';
+    const scaler = document.createElement('div');
+    scaler.className = 'try-glance-scale';
+    scaler.inert = true;
+    scaler.appendChild(clone);
+    tryGlanceMirror.appendChild(scaler);
+    renderPointer(true);
+  }
+
+  function syncPcReplyUI() {
+    const t = GLANCE_THREADS[pcThreadIdx] || GLANCE_THREADS[1];
+    if (pcReplyTo) pcReplyTo.textContent = t.sender;
+    if (pcReplyBox) pcReplyBox.hidden = !pcReplyOpen;
+    if (pcActionsEl) pcActionsEl.hidden = pcReplyOpen;
+    if (pcReplyText) pcReplyText.textContent = pcReplyDraft;
+    if (pcKbTextEl) pcKbTextEl.textContent = pcReplyDraft;
+    if (pcReplyPh) pcReplyPh.hidden = pcReplyDraft.length > 0;
+    if (pcSentPill) pcSentPill.hidden = !pcReplySent;
+    syncHeroGlanceMirror();
+  }
+
+  function openPcReply({ openKeyboard = true } = {}) {
+    pcReplyOpen = true;
+    pcReplySent = false;
+    pcKeyboardOpen = openKeyboard;
+    setHeroGlanceVisible(true);
+    syncHotspots();
+    syncPcReplyUI();
+    requestAnimationFrame(() => { aimHeroPointerAt(pcReplyBox, 0.22, 0.52); renderPointer(true); });
+    updateCoach();
+  }
+
+  function closePcReply() {
+    pcReplyOpen = false;
+    pcKeyboardOpen = false;
+    pcReplySent = false;
+    pcReplyDraft = '';
+    syncHotspots();
+    syncPcReplyUI();
+    updateCoach();
+  }
+
+  function sendPcReply() {
+    if (!pcReplyDraft.trim()) pcReplyDraft = 'Yes, book the 8:42 please.';
+    pcReplySent = true;
+    pulseLink();
+    syncPcReplyUI();
+    if (coachEl) coachEl.textContent = `Sent "${pcReplyDraft}" straight into Mail from your phone keyboard.`;
+  }
+
+  function typePcChar(ch) {
+    if (mode !== 'pc') setMode('pc', true);
+    if (!pcReplyOpen) openPcReply({ openKeyboard: true });
+    pcReplySent = false;
+    if (ch === 'Backspace') {
+      pcReplyDraft = pcReplyDraft.slice(0, -1);
+    } else if (ch === 'Enter') {
+      sendPcReply();
+      return;
+    } else if (ch.length === 1 && pcReplyDraft.length < 36) {
+      pcReplyDraft += ch;
+    }
+    pulseLink();
+    syncPcReplyUI();
+  }
+
+  function selectPcThread(idx) {
+    pcThreadIdx = idx;
+    pcReplyOpen = false;
+    pcKeyboardOpen = false;
+    pcReplySent = false;
+    pcReplyDraft = '';
+    const t = GLANCE_THREADS[idx] || GLANCE_THREADS[1];
+    pcMailRows.forEach((r, i) => r.classList.toggle('is-sel', i === idx));
+    if (pcSubjectEl) pcSubjectEl.textContent = t.subject;
+    if (pcBodyEl) {
+      const ps = pcBodyEl.querySelectorAll('p');
+      if (ps[0]) ps[0].textContent = t.greeting;
+      if (ps[1]) ps[1].textContent = t.body;
+      if (ps[2]) ps[2].textContent = t.question;
+    }
+    if (pcReplyBtn) pcReplyBtn.textContent = t.cta;
+    syncHotspots();
+    syncPcReplyUI();
   }
 
   function syncViews(animateSwap = false) {
@@ -581,7 +678,8 @@ function initTryWorkbench(root) {
     }
     if (pointerEl) pointerEl.hidden = mode !== 'pc';
     if (mode !== 'slides' && laserEl) laserEl.classList.remove('is-on');
-    if (mode !== 'pc') closePcMenu();
+    if (mode !== 'pc') setHeroGlanceVisible(false);
+    else setHeroGlanceVisible(pcGlanceVisible);
     syncHotspots();
     syncLinkLabel();
     syncModePill(!animateSwap);
@@ -590,8 +688,17 @@ function initTryWorkbench(root) {
 
   function getPointerTargets() {
     if (mode !== 'pc') return [];
-    if (pcOpenId && lightboxClose) return [{ el: lightboxClose, act: () => closePcPhoto() }];
-    return pcCards.map((el) => ({ el, id: el.dataset.photo, act: () => openPcPhoto(el.dataset.photo) }));
+    const targets = [];
+    if (pcReplyOpen) {
+      if (pcSendBtn) targets.push({ el: pcSendBtn, act: () => sendPcReply() });
+      if (pcCancelBtn) targets.push({ el: pcCancelBtn, act: () => closePcReply() });
+    } else {
+      if (pcReplyBtn) targets.push({ el: pcReplyBtn, act: () => openPcReply({ openKeyboard: true }) });
+      if (pcArchiveBtn) targets.push({ el: pcArchiveBtn, act: () => { pulseTap(pcArchiveBtn); if (coachEl) coachEl.textContent = 'Archived thread via 2.2x Glance lens.'; } });
+      if (pcAttachBtn) targets.push({ el: pcAttachBtn, act: () => { pulseTap(pcAttachBtn); if (coachEl) coachEl.textContent = 'Opened attach picker via 2.2x Glance lens.'; } });
+    }
+    pcMailRows.forEach((row, idx) => targets.push({ el: row, act: () => selectPcThread(idx) }));
+    return targets;
   }
 
   function findTargetAtPointer() {
@@ -602,14 +709,25 @@ function initTryWorkbench(root) {
     const py = vr.top + ptrY * vr.height;
     for (const t of getPointerTargets()) {
       const r = t.el.getBoundingClientRect();
-      if (px >= r.left - 8 && px <= r.right + 8 && py >= r.top - 8 && py <= r.bottom + 8) return t;
+      if (r.width && r.height && px >= r.left - 10 && px <= r.right + 10 && py >= r.top - 10 && py <= r.bottom + 10) return t;
     }
     return null;
+  }
+
+  function aimHeroPointerAt(el, xFrac = 0.5, yFrac = 0.5) {
+    if (!el) return;
+    const vr = viewport.getBoundingClientRect();
+    const er = el.getBoundingClientRect();
+    if (vr.width && vr.height && er.width && er.height) {
+      ptrX = utils.clamp((er.left + er.width * xFrac - vr.left) / vr.width, 0.14, 0.88);
+      ptrY = utils.clamp((er.top + er.height * yFrac - vr.top) / vr.height, 0.16, 0.88);
+    }
   }
 
   function renderPointer(immediate = false) {
     if (mode !== 'pc') return;
     const vr = viewport.getBoundingClientRect();
+    if (!vr.width || !vr.height) return;
     const px = ptrX * vr.width;
     const py = ptrY * vr.height;
 
@@ -623,9 +741,64 @@ function initTryWorkbench(root) {
       }
     }
 
+    if (pcReticle && pcDesk) {
+      const stageRect = pcReticle.parentElement?.getBoundingClientRect() || vr;
+      const rx = (vr.left + px - stageRect.left) - pcReticle.offsetWidth / 2;
+      const ry = (vr.top + py - stageRect.top) - pcReticle.offsetHeight / 2;
+      if (immediate || isReduced() || !pcReticleAnim) {
+        if (pcReticleAnim) { pcReticleAnim.x(rx, 0); pcReticleAnim.y(ry, 0); }
+        else pcReticle.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+      } else {
+        pcReticleAnim.x(rx);
+        pcReticleAnim.y(ry);
+      }
+    }
+
+    if (tryGlanceEl && tryGlanceMirror && tryGlanceMirror.firstElementChild && pcMailWin) {
+      const ar = tryGlanceEl.getBoundingClientRect();
+      const mr = pcMailWin.getBoundingClientRect();
+      const scaler = tryGlanceMirror.firstElementChild;
+      const clone = scaler.firstElementChild;
+      if (ar.width && ar.height && mr.width && mr.height && clone) {
+        const mirrorScale = utils.clamp((ar.width / mr.width) * 4.2, 1.35, 2.05);
+        scaler.style.position = 'relative';
+        scaler.style.display = 'block';
+        scaler.style.width = `${mr.width}px`;
+        scaler.style.height = `${mr.height}px`;
+        scaler.style.containerType = 'inline-size';
+        scaler.style.color = '#111216';
+        scaler.style.background = 'transparent';
+        scaler.style.transformOrigin = '0 0';
+        scaler.style.transform = `scale(${mirrorScale.toFixed(4)})`;
+
+        clone.style.position = 'absolute';
+        clone.style.left = '0';
+        clone.style.top = '0';
+        clone.style.width = `${mr.width}px`;
+        clone.style.height = `${mr.height}px`;
+        clone.style.margin = '0';
+
+        const mx = utils.clamp((vr.left + px) - mr.left, mr.width * 0.06, mr.width * 0.94);
+        const my = utils.clamp((vr.top + py) - mr.top, mr.height * 0.06, mr.height * 0.94);
+        const minTx = ar.width - mr.width * mirrorScale;
+        const minTy = ar.height - mr.height * mirrorScale;
+        const rawTx = ar.width * 0.5 - mx * mirrorScale;
+        const rawTy = ar.height * 0.5 - my * mirrorScale;
+        const tx = minTx < 0 ? utils.clamp(rawTx, minTx, 0) : rawTx;
+        const ty = minTy < 0 ? utils.clamp(rawTy, minTy, 0) : rawTy;
+
+        if (immediate || isReduced() || !pcMirrorAnim) {
+          if (pcMirrorAnim) { pcMirrorAnim.x(tx, 0); pcMirrorAnim.y(ty, 0); }
+          else tryGlanceMirror.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+        } else {
+          pcMirrorAnim.x(tx);
+          pcMirrorAnim.y(ty);
+        }
+      }
+    }
+
     const hit = findTargetAtPointer();
-    const hoverables = [...pcCards];
-    if (lightboxClose) hoverables.push(lightboxClose);
+    const hoverables = [pcReplyBtn, pcArchiveBtn, pcAttachBtn, pcSendBtn, pcCancelBtn].filter(Boolean);
     for (const el of hoverables) {
       el.classList.toggle('is-hover', !!(hit && hit.el === el));
     }
@@ -639,48 +812,6 @@ function initTryWorkbench(root) {
     if (isReduced()) return;
     utils.remove(rippleEl);
     animate(rippleEl, { scale: [0.35, 1.75], opacity: [0.92, 0], duration: 360, ease: 'out(3)' });
-  }
-
-  function openPcPhoto(id) {
-    if (!lightbox) return;
-    closePcMenu();
-    const item = PC_PHOTOS.find((p) => p.id === id) || PC_PHOTOS[0];
-    pcOpenId = item.id;
-    if (lightboxImg) {
-      lightboxImg.src = item.img;
-      lightboxImg.alt = item.title;
-    }
-    if (lightboxTitle) lightboxTitle.textContent = item.title;
-    if (lightboxSub) lightboxSub.textContent = item.sub;
-    lightbox.classList.toggle('is-split', !!item.split);
-    lightbox.classList.add('is-open');
-    if (!isReduced()) {
-      utils.remove(lightbox);
-      animate(lightbox, { opacity: [0, 1], scale: [0.97, 1], duration: 240, ease: 'out(3)' });
-    }
-    renderPointer();
-  }
-
-  function closePcPhoto() {
-    if (!lightbox) return;
-    pcOpenId = null;
-    lightbox.classList.remove('is-open');
-    renderPointer();
-  }
-
-  function openPcContextMenu() {
-    if (!pcMenu) return;
-    if (pcOpenId) closePcPhoto();
-    const hit = findTargetAtPointer();
-    pcMenuTargetId = hit?.id || 'nebula';
-    pcMenu.hidden = false;
-    pcMenu.style.left = `${utils.clamp(ptrX * 100, 12, 62).toFixed(1)}%`;
-    pcMenu.style.top = `${utils.clamp(ptrY * 100, 22, 60).toFixed(1)}%`;
-    if (!isReduced()) {
-      utils.remove(pcMenu);
-      animate(pcMenu, { opacity: [0, 1], scale: [0.94, 1], duration: 180, ease: 'out(3)' });
-    }
-    if (coachEl) coachEl.textContent = 'Right-click menu opened on Work PC.';
   }
 
   function matchingTvIndices() {
@@ -737,32 +868,14 @@ function initTryWorkbench(root) {
   }
 
   function renderKeysDoc() {
-    if (!docLinesEl) return;
-    const lines = docHistory[docHistIdx];
-    docLinesEl.innerHTML = '';
-    lines.forEach((line, idx) => {
-      const div = document.createElement('div');
-      div.className = 'try-doc-line';
-      if (docSelectAll) div.classList.add('is-all');
-      else if (idx === Math.min(1, lines.length - 1)) div.classList.add('is-cur');
-      div.textContent = line;
-      docLinesEl.appendChild(div);
+    if (claudeModeEl) claudeModeEl.textContent = CLAUDE_MODES[claudeModeIdx];
+    claudeOpts.forEach((li) => {
+      const n = Number(li.dataset.claudeOpt);
+      const sel = n === claudeSelOpt;
+      li.classList.toggle('is-sel', sel);
+      const lead = li.querySelector('span');
+      if (lead) lead.textContent = sel ? '❯' : '\u00a0';
     });
-    if (savePill) {
-      savePill.textContent = docSaved ? 'Saved' : 'Unsaved';
-      savePill.classList.toggle('is-ok', docSaved);
-    }
-    if (findBar) findBar.hidden = !docFind;
-    docPane?.classList.toggle('is-focused', keysFocus === 'doc');
-    agentPane?.classList.toggle('is-focused', keysFocus === 'agent');
-  }
-
-  function pushDoc(nextLines) {
-    docHistory = docHistory.slice(0, docHistIdx + 1);
-    docHistory.push(nextLines);
-    docHistIdx = docHistory.length - 1;
-    docSaved = false;
-    docSelectAll = false;
   }
 
   let approveTimers = [];
@@ -771,84 +884,73 @@ function initTryWorkbench(root) {
     approveTimers = [];
   }
 
-  function triggerKeyAction(id) {
-    const cur = docHistory[docHistIdx];
-    pulseLink('keys');
+  function resetClaudePrompt() {
     clearApproveCascade();
-    if (id === 'copy') {
-      docClipboard = cur[Math.min(1, cur.length - 1)] || 'Ship free beta to testers';
-      keysFocus = 'doc';
-      if (keysToast) keysToast.textContent = 'Copy sent: copied highlighted line.';
-    } else if (id === 'paste') {
-      const next = [...cur];
-      if (next.length < 4) next.push(docClipboard);
-      else next[3] = docClipboard;
-      pushDoc(next);
-      keysFocus = 'doc';
-      if (keysToast) keysToast.textContent = 'Paste sent: added line to release-notes.md.';
-    } else if (id === 'cut') {
-      if (cur.length > 1) {
-        docClipboard = cur[1];
-        pushDoc(cur.filter((_, i) => i !== 1));
-      }
-      keysFocus = 'doc';
-      if (keysToast) keysToast.textContent = 'Cut sent: moved line to clipboard.';
-    } else if (id === 'all') {
-      docSelectAll = !docSelectAll;
-      keysFocus = 'doc';
-      if (keysToast) keysToast.textContent = docSelectAll ? 'Select all sent: whole document selected.' : 'Selection cleared.';
-    } else if (id === 'undo') {
-      if (docHistIdx > 0) docHistIdx--;
-      docSelectAll = false;
-      keysFocus = 'doc';
-      if (keysToast) keysToast.textContent = 'Undo sent: stepped back one edit.';
-    } else if (id === 'redo') {
-      if (docHistIdx < docHistory.length - 1) docHistIdx++;
-      docSelectAll = false;
-      keysFocus = 'doc';
-      if (keysToast) keysToast.textContent = 'Redo sent: restored edit.';
-    } else if (id === 'save') {
-      docSaved = true;
-      keysFocus = 'doc';
-      if (keysToast) keysToast.textContent = 'Save sent: release-notes.md saved.';
-    } else if (id === 'find') {
-      docFind = !docFind;
-      keysFocus = 'doc';
-      if (keysToast) keysToast.textContent = docFind ? 'Find opened: 2 matches for "beta".' : 'Find closed.';
-    } else if (id === 'switch') {
-      keysFocus = keysFocus === 'doc' ? 'agent' : 'doc';
-      if (keysToast) keysToast.textContent = keysFocus === 'agent' ? 'Last app: switched focus to Agent.' : 'Last app: switched focus to release-notes.md.';
-    } else if (id === 'approve') {
-      keysFocus = 'agent';
-      if (keysToast) keysToast.textContent = 'Approve sent to coding agent.';
-      if (isReduced()) {
-        if (agentPill) { agentPill.textContent = 'Passed'; agentPill.className = 'try-agent-pill is-ok'; }
-        if (agentMsg) agentMsg.textContent = 'Approved. All checks passed.';
-      } else {
-        if (agentPill) { agentPill.textContent = 'Running'; agentPill.className = 'try-agent-pill'; pulseTap(agentPill); }
-        if (agentMsg) agentMsg.textContent = 'Checking Bluetooth... ok';
-        approveTimers.push(setTimeout(() => {
-          if (agentMsg) agentMsg.textContent = 'Checking Wi-Fi... ok';
-        }, 120));
-        approveTimers.push(setTimeout(() => {
-          if (agentPill) { agentPill.textContent = 'Passed'; agentPill.className = 'try-agent-pill is-ok'; pulseTap(agentPill); }
-          if (agentMsg) agentMsg.textContent = 'Approved. All checks passed.';
-        }, 250));
-      }
-    } else if (id === 'stop') {
-      keysFocus = 'agent';
-      if (agentPill) { agentPill.textContent = 'Stopped'; agentPill.className = 'try-agent-pill is-stop'; pulseTap(agentPill); }
-      if (agentMsg) agentMsg.textContent = 'Stopped with Esc. Ready for your next step.';
-      if (keysToast) keysToast.textContent = 'Stop sent to coding agent.';
-    } else if (id === 'ctrlc') {
-      keysFocus = 'agent';
-      if (agentPill) { agentPill.textContent = 'Waiting'; agentPill.className = 'try-agent-pill'; pulseTap(agentPill); }
-      if (agentMsg) agentMsg.textContent = 'Control C sent. Command stopped cleanly.';
-      if (keysToast) keysToast.textContent = 'Control C sent to terminal.';
-    }
+    claudeSelOpt = 1;
+    claudeFollowupSent = false;
+    if (claudePromptBox) claudePromptBox.hidden = false;
+    if (claudeOutEl) { claudeOutEl.hidden = true; claudeOutEl.textContent = ''; }
+    if (agentPill) { agentPill.textContent = 'Waiting'; agentPill.className = 'try-agent-pill'; }
+    if (agentMsg) agentMsg.textContent = 'Do you want to make this edit to GlanceLens.swift?';
+    if (claudeUserPromptEl) claudeUserPromptEl.textContent = 'Fix Glance lens offset on trackpad and run checks';
     renderKeysDoc();
-    if (!isReduced() && keysFocus === 'doc' && docPane) {
-      animate(docPane, { scale: [0.992, 1], duration: 220, ease: 'out(3)' });
+  }
+
+  function runClaudeApprove({ autoAccept = false } = {}) {
+    if (autoAccept) claudeModeIdx = 1;
+    claudeSelOpt = autoAccept ? 2 : 1;
+    renderKeysDoc();
+    if (claudePromptBox) claudePromptBox.hidden = true;
+    if (claudeOutEl) claudeOutEl.hidden = false;
+    if (isReduced()) {
+      if (agentPill) { agentPill.textContent = 'Passed'; agentPill.className = 'try-agent-pill is-ok'; }
+      if (claudeOutEl) claudeOutEl.textContent = '● Bash(swift test)\n✓ Updated GlanceLens.swift · 56 tests passed in 2.4s';
+      return;
+    }
+    if (agentPill) { agentPill.textContent = 'Running'; agentPill.className = 'try-agent-pill'; pulseTap(agentPill); }
+    if (claudeOutEl) claudeOutEl.textContent = '● Applied edit to Phone/GlanceLens.swift\n● Bash(swift test)…';
+    approveTimers.push(setTimeout(() => {
+      if (agentPill) { agentPill.textContent = 'Passed'; agentPill.className = 'try-agent-pill is-ok'; pulseTap(agentPill); }
+      if (claudeOutEl) claudeOutEl.textContent = '● Applied edit to Phone/GlanceLens.swift\n● Bash(swift test)\n✓ 56 tests passed in 2.4s';
+    }, 320));
+  }
+
+  function triggerKeyAction(id) {
+    pulseLink();
+    clearApproveCascade();
+    if (id === '1' || id === 'yes' || id === 'approve') {
+      runClaudeApprove({ autoAccept: false });
+      if (keysToast) keysToast.textContent = id === 'approve' ? 'Approve (Return) sent to Claude Code.' : `${id === '1' ? '1' : 'Yes'} sent to Claude Code.`;
+    } else if (id === '2') {
+      runClaudeApprove({ autoAccept: true });
+      if (keysToast) keysToast.textContent = '2 sent: approved and switched Claude Code to Auto-accept edits.';
+    } else if (id === '3' || id === 'stop') {
+      claudeSelOpt = 3;
+      renderKeysDoc();
+      if (claudePromptBox) claudePromptBox.hidden = true;
+      if (claudeOutEl) {
+        claudeOutEl.hidden = false;
+        claudeOutEl.textContent = '✕ Edit cancelled (Esc). Waiting for your next instruction.';
+      }
+      if (agentPill) { agentPill.textContent = 'Stopped'; agentPill.className = 'try-agent-pill is-stop'; pulseTap(agentPill); }
+      if (keysToast) keysToast.textContent = id === 'stop' ? 'Stop (Esc) sent to Claude Code.' : '3 sent: declined edit cleanly.';
+    } else if (id === 'mode') {
+      claudeModeIdx = (claudeModeIdx + 1) % CLAUDE_MODES.length;
+      renderKeysDoc();
+      if (claudeModeEl) pulseTap(claudeModeEl);
+      if (keysToast) keysToast.textContent = `Mode (⇧Tab): switched Claude Code to ${CLAUDE_MODES[claudeModeIdx]}.`;
+    } else if (id === 'send') {
+      claudeFollowupSent = !claudeFollowupSent;
+      if (claudePromptBox) claudePromptBox.hidden = true;
+      if (claudeOutEl) {
+        claudeOutEl.hidden = false;
+        claudeOutEl.textContent = '❯ Run release guards and summarize diff\n● Checking free_guard.py and release_guard.py…\n✓ All checks green';
+      }
+      if (agentPill) { agentPill.textContent = 'Sent'; agentPill.className = 'try-agent-pill is-ok'; pulseTap(agentPill); }
+      if (keysToast) keysToast.textContent = 'Send (⌘Return) submitted prompt to Claude Code.';
+    } else if (id === 'ctrlc') {
+      resetClaudePrompt();
+      if (keysToast) keysToast.textContent = 'Control C sent: interrupted cleanly and returned to prompt.';
     }
   }
 
@@ -895,14 +997,12 @@ function initTryWorkbench(root) {
     syncSlides(dir);
   }
 
-  // On-device Voice Dictation (both dedicated Voice mode & live phone Mic across TV/Trackpad/Keys)
+  // On-device Voice Dictation via live phone Mic across TV / Trackpad / Agent keys
   let voiceToken = 0;
   let voiceListenTimer = null;
   let voiceHideTimer = null;
   let voiceTvStep = 0;
   let voicePcStep = 0;
-  let voiceStageStep = 0;
-  const voiceKeys = ['codeword', 'agent', 'tv'];
 
   function stopVoiceBars(bars, restScale = 0.42) {
     if (!bars.length) return;
@@ -915,8 +1015,6 @@ function initTryWorkbench(root) {
     clearTimeout(voiceListenTimer);
     clearTimeout(voiceHideTimer);
     stopVoiceBars(voiceBars, 0.42);
-    stopVoiceBars(voiceStageBars, 0.36);
-    voiceBox?.classList.remove('is-listening');
     if (micBtn) {
       micBtn.classList.remove('is-listening');
       micBtn.setAttribute('aria-pressed', 'false');
@@ -928,72 +1026,9 @@ function initTryWorkbench(root) {
     }
   }
 
-  function triggerVoiceStage(phraseKey, { preserveCoach = false, listenMs = 480 } = {}) {
-    const key = VOICE_SCENARIOS[phraseKey] ? phraseKey : voiceKeys[voiceStageStep % voiceKeys.length];
-    voiceStageStep = (voiceKeys.indexOf(key) + 1) % voiceKeys.length;
-    const sc = VOICE_SCENARIOS[key];
-
-    cancelVoiceDictation();
-    const myToken = ++voiceToken;
-
-    voiceChips.forEach((chip) => {
-      const on = chip.dataset.voicePhrase === key;
-      chip.classList.toggle('is-active', on);
-      chip.setAttribute('aria-pressed', String(on));
-    });
-
-    if (micBtn) {
-      micBtn.classList.add('is-listening');
-      micBtn.setAttribute('aria-pressed', 'true');
-    }
-    voiceBox?.classList.add('is-listening');
-    if (voiceHeardEl) voiceHeardEl.textContent = 'Listening on device...';
-    pulseLink();
-
-    if (voiceStageBars.length && !isReduced()) {
-      utils.remove(voiceStageBars);
-      animate(voiceStageBars, {
-        scaleY: [0.24, 1, 0.34],
-        duration: 310,
-        delay: stagger(55),
-        loop: true,
-        alternate: true,
-        ease: 'inOut(2)'
-      });
-    }
-
-    const finishStage = () => {
-      if (myToken !== voiceToken) return;
-      stopVoiceBars(voiceStageBars, 0.36);
-      voiceBox?.classList.remove('is-listening');
-      if (micBtn) {
-        micBtn.classList.remove('is-listening');
-        micBtn.setAttribute('aria-pressed', 'false');
-      }
-      if (voiceHeardEl) voiceHeardEl.textContent = sc.heard;
-      if (voiceTargetEl) voiceTargetEl.textContent = sc.target;
-      if (voiceResultEl) voiceResultEl.textContent = sc.result;
-      if (voiceMetaEl) voiceMetaEl.textContent = sc.meta;
-      if (voiceOutcomeEl && !isReduced()) {
-        utils.remove(voiceOutcomeEl);
-        animate(voiceOutcomeEl, { opacity: [0.4, 1], y: [6, 0], duration: 240, ease: 'out(3)' });
-      }
-      pulseLink();
-      if (coachEl && !preserveCoach) coachEl.textContent = `Processed ${sc.heard} locally on your phone.`;
-    };
-
-    if (isReduced()) finishStage();
-    else voiceListenTimer = setTimeout(finishStage, listenMs);
-  }
-
   function triggerVoiceDictation() {
-    if (mode === 'slides' || (mode === 'tv' && tvKeyboard)) return;
+    if (mode === 'slides' || (mode === 'tv' && tvKeyboard) || (mode === 'pc' && pcKeyboardOpen)) return;
     takeControl();
-    if (mode === 'voice') {
-      pulseTap(micBtn);
-      triggerVoiceStage();
-      return;
-    }
 
     cancelVoiceDictation();
     const myToken = ++voiceToken;
@@ -1052,16 +1087,18 @@ function initTryWorkbench(root) {
         toastCopy = `On-device voice: "${phrase}"`;
         if (coachEl) coachEl.textContent = `Spoke "${phrase}" on device to search the TV.`;
       } else if (activeMode === 'pc') {
-        const order = [PC_PHOTOS[1], PC_PHOTOS[0], PC_PHOTOS[2]];
-        const item = order[voicePcStep % order.length];
+        const replies = ['Yes, book the 8:42 please.', 'Sounds good, see you Monday.'];
+        const text = replies[voicePcStep % replies.length];
         voicePcStep++;
-        openPcPhoto(item.id);
-        toastCopy = `On-device voice: "Open ${item.title}"`;
-        if (coachEl) coachEl.textContent = `Spoke "Open ${item.title}" on device.`;
+        openPcReply({ openKeyboard: false });
+        pcReplyDraft = text;
+        syncPcReplyUI();
+        toastCopy = `On-device voice: "${text}"`;
+        if (coachEl) coachEl.textContent = `Dictated "${text}" straight into Mail on device.`;
       } else if (activeMode === 'keys') {
         triggerKeyAction('approve');
         toastCopy = 'Spoken code word: "Approve checks"';
-        if (coachEl) coachEl.textContent = 'Triggered Approve with a custom spoken code word on device.';
+        if (coachEl) coachEl.textContent = 'Triggered Approve in Claude Code with a spoken code word.';
       }
 
       if (voiceText && toastCopy) voiceText.textContent = toastCopy;
@@ -1099,11 +1136,23 @@ function initTryWorkbench(root) {
     mode = next;
     if (next === 'tv') {
       tvPlaying = null;
+    } else if (next === 'pc') {
+      pcKeyboardOpen = false;
+      pcReplyOpen = false;
+      pcReplySent = false;
+      pcReplyDraft = '';
+      setHeroGlanceVisible(false);
+    } else if (next === 'keys') {
+      resetClaudePrompt();
     } else if (next === 'slides' && !slideRunning && fromUser) {
       startSlideTimer();
     }
     syncViews(changed);
     syncTvView();
+    if (next === 'pc') {
+      syncPcReplyUI();
+      requestAnimationFrame(() => { aimHeroPointerAt(pcReplyBtn); renderPointer(true); });
+    }
     renderKeysDoc();
     syncSlides();
     if (fromUser) {
@@ -1135,13 +1184,11 @@ function initTryWorkbench(root) {
     popRipple();
     pulseLink();
     if (mode === 'pc') {
-      closePcMenu();
+      setHeroGlanceVisible(true);
       const hit = findTargetAtPointer();
       if (hit) hit.act();
-      else if (pcOpenId) closePcPhoto();
-      else openPcPhoto('nebula');
-    } else if (mode === 'voice') {
-      triggerVoiceStage();
+      else if (!pcReplyOpen) openPcReply({ openKeyboard: true });
+      else sendPcReply();
     } else if (mode === 'tv') {
       if (tvStandby) { tvStandby = false; showTvState('Living Room TV awake'); }
       else if (tvPlaying) tvPlaying = null;
@@ -1235,6 +1282,57 @@ function initTryWorkbench(root) {
   }
   buildPhoneKeyboard();
 
+  function buildPcKeyboard() {
+    if (!pcKbKeysEl) return;
+    pcKbKeysEl.innerHTML = '';
+    const rows = [
+      ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+      ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+      ['z', 'x', 'c', 'v', 'b', 'n', 'm', '⌫']
+    ];
+    for (const r of rows) {
+      const rowEl = document.createElement('div');
+      rowEl.className = 'try-pc-kb-row';
+      for (const ch of r) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = ch === '⌫' ? 'try-pc-key is-fn' : 'try-pc-key';
+        b.textContent = ch;
+        b.setAttribute('aria-label', ch === '⌫' ? 'Backspace' : `Type ${ch}`);
+        b.addEventListener('click', () => {
+          takeControl();
+          pulseTap(b);
+          typePcChar(ch === '⌫' ? 'Backspace' : ch);
+        });
+        rowEl.appendChild(b);
+      }
+      pcKbKeysEl.appendChild(rowEl);
+    }
+    const bottom = document.createElement('div');
+    bottom.className = 'try-pc-kb-row';
+    const numBtn = document.createElement('button');
+    numBtn.type = 'button';
+    numBtn.className = 'try-pc-key is-fn';
+    numBtn.textContent = '8:42';
+    numBtn.setAttribute('aria-label', 'Insert 8:42');
+    numBtn.addEventListener('click', () => { takeControl(); pulseTap(numBtn); for (const c of '8:42') typePcChar(c); });
+    const spBtn = document.createElement('button');
+    spBtn.type = 'button';
+    spBtn.className = 'try-pc-key is-space';
+    spBtn.textContent = 'space';
+    spBtn.setAttribute('aria-label', 'Space');
+    spBtn.addEventListener('click', () => { takeControl(); pulseTap(spBtn); typePcChar(' '); });
+    const retBtn = document.createElement('button');
+    retBtn.type = 'button';
+    retBtn.className = 'try-pc-key is-return';
+    retBtn.textContent = 'Send';
+    retBtn.setAttribute('aria-label', 'Send email reply');
+    retBtn.addEventListener('click', () => { takeControl(); pulseTap(retBtn); sendPcReply(); });
+    bottom.append(numBtn, spBtn, retBtn);
+    pcKbKeysEl.appendChild(bottom);
+  }
+  buildPcKeyboard();
+
   function buildKeysOverlay() {
     if (!keysLayer) return;
     keysLayer.innerHTML = '';
@@ -1305,14 +1403,6 @@ function initTryWorkbench(root) {
         return;
       }
       if (MODE_META[target]) setMode(target, true);
-    });
-  });
-
-  voiceChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      takeControl();
-      pulseTap(chip);
-      triggerVoiceStage(chip.dataset.voicePhrase);
     });
   });
 
@@ -1413,28 +1503,11 @@ function initTryWorkbench(root) {
     pulseTap(rclickBtn);
     pulseLink();
     if (mode === 'pc') {
-      openPcContextMenu();
+      setHeroGlanceVisible(true);
+      if (coachEl) coachEl.textContent = 'Right-click sent at 2.2x Glance crosshair.';
     } else if (mode === 'keys') {
       if (keysToast) keysToast.textContent = 'Right-click sent to Mac.';
-    } else if (mode === 'voice') {
-      triggerVoiceStage();
     }
-  });
-
-  pcMenuBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      takeControl();
-      const act = btn.dataset.pcMenuAct;
-      closePcMenu();
-      if (act === 'open') {
-        pulseLink('pc');
-        openPcPhoto(pcMenuTargetId);
-      } else if (act === 'copy') {
-        pulseLink('pc');
-        const item = PC_PHOTOS.find((p) => p.id === pcMenuTargetId) || PC_PHOTOS[0];
-        if (coachEl) coachEl.textContent = `Copied "${item.title}" to clipboard.`;
-      }
-    });
   });
 
   escBtn?.addEventListener('click', () => {
@@ -1443,27 +1516,66 @@ function initTryWorkbench(root) {
     pulseLink();
     cancelVoiceDictation();
     if (mode === 'pc') {
-      closePcMenu();
-      closePcPhoto();
-      if (coachEl) coachEl.textContent = 'Esc sent to Work PC.';
+      closePcReply();
+      setHeroGlanceVisible(false);
+      if (coachEl) coachEl.textContent = 'Esc sent. Returned to calm trackpad.';
     } else if (mode === 'keys') {
-      docFind = false;
-      docSelectAll = false;
       triggerKeyAction('stop');
-    } else if (mode === 'voice') {
-      if (voiceHeardEl) voiceHeardEl.textContent = 'Tap the mic on the phone, or pick a spoken phrase below.';
     }
   });
 
   pcTypeBtn?.addEventListener('click', () => {
     takeControl();
     pulseTap(pcTypeBtn);
-    setMode('voice', true);
+    if (mode === 'pc') {
+      openPcReply({ openKeyboard: true });
+    } else {
+      triggerKeyAction('send');
+    }
   });
 
   typeBtn?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
   searchBtn?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
-  tvTypeToggle?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = !tvKeyboard; syncViews(true); syncTvView(); updateCoach(); });
+  tvTypeToggle?.addEventListener('click', () => {
+    takeControl();
+    cancelVoiceDictation();
+    if (mode === 'tv') {
+      tvKeyboard = !tvKeyboard;
+      syncViews(true);
+      syncTvView();
+      updateCoach();
+    } else if (mode === 'pc') {
+      if (pcKeyboardOpen) {
+        pcKeyboardOpen = false;
+        syncHotspots();
+        setHeroGlanceVisible(false);
+        updateCoach();
+      } else {
+        openPcReply({ openKeyboard: true });
+      }
+    }
+  });
+
+  pcKbSendBtn?.addEventListener('click', () => { takeControl(); pulseTap(pcKbSendBtn); sendPcReply(); });
+  pcKbDoneBtn?.addEventListener('click', () => { takeControl(); pulseTap(pcKbDoneBtn); pcKeyboardOpen = false; syncHotspots(); setHeroGlanceVisible(false); updateCoach(); });
+  pcSendBtn?.addEventListener('click', () => { takeControl(); pulseTap(pcSendBtn); sendPcReply(); });
+  pcCancelBtn?.addEventListener('click', () => { takeControl(); pulseTap(pcCancelBtn); closePcReply(); setHeroGlanceVisible(false); });
+  pcReplyBtn?.addEventListener('click', () => { takeControl(); pulseTap(pcReplyBtn); openPcReply({ openKeyboard: true }); });
+  pcArchiveBtn?.addEventListener('click', () => { takeControl(); pulseTap(pcArchiveBtn); if (coachEl) coachEl.textContent = 'Archived thread via Glance.'; });
+  pcAttachBtn?.addEventListener('click', () => { takeControl(); pulseTap(pcAttachBtn); if (coachEl) coachEl.textContent = 'Opened attach picker via Glance.'; });
+  pcMailRows.forEach((row, idx) => row.addEventListener('click', () => { takeControl(); selectPcThread(idx); }));
+  if (pcDesk) {
+    pcDesk.addEventListener('pointermove', (e) => {
+      if (mode !== 'pc' || pcKeyboardOpen) return;
+      if (flowRunning) takeControl();
+      const vr = viewport.getBoundingClientRect();
+      if (!vr.width || !vr.height) return;
+      ptrX = utils.clamp((e.clientX - vr.left) / vr.width, 0.08, 0.92);
+      ptrY = utils.clamp((e.clientY - vr.top) / vr.height, 0.14, 0.90);
+      setHeroGlanceVisible(true);
+      renderPointer();
+    });
+  }
 
   // Pad drag & Slides laser pointer
   let dragId = null;
@@ -1566,6 +1678,7 @@ function initTryWorkbench(root) {
       const scaleY = zr.height ? 1.25 / zr.height : 0.004;
       ptrX = utils.clamp(ptrX + dx * scaleX, 0.05, 0.94);
       ptrY = utils.clamp(ptrY + dy * scaleY, 0.12, 0.92);
+      setHeroGlanceVisible(true);
       renderPointer();
     }
   });
@@ -1612,20 +1725,21 @@ function initTryWorkbench(root) {
       if (e.key === 'ArrowRight') ptrX = utils.clamp(ptrX + step, 0.05, 0.94);
       if (e.key === 'ArrowUp') ptrY = utils.clamp(ptrY - step, 0.12, 0.92);
       if (e.key === 'ArrowDown') ptrY = utils.clamp(ptrY + step, 0.12, 0.92);
+      setHeroGlanceVisible(true);
       renderPointer();
     }
   });
 
-  pcCards.forEach((c) => c.addEventListener('click', () => { takeControl(); pulseLink('pc'); openPcPhoto(c.dataset.photo); }));
-  lightboxClose?.addEventListener('click', () => { takeControl(); closePcPhoto(); });
   tvTiles.forEach((t, i) => t.addEventListener('click', () => { takeControl(); pulseLink('tv'); tvStandby = false; tvSelectedIdx = i; tvPlaying = TV_ITEMS[i]; tvPaused = false; syncTvView(); }));
   tvNowBack?.addEventListener('click', () => { takeControl(); tvPlaying = null; syncTvView(); });
   tvSearchBox?.addEventListener('click', () => { takeControl(); tvStandby = false; tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
   tvStandbyEl?.addEventListener('click', () => { takeControl(); tvStandby = false; syncTvView(); showTvState('Living Room TV awake'); });
 
-  // Safe global TV typing listener (never hijacks focused interactive controls or Space outside #try)
+  // Safe global typing listener for TV search & Mail email reply (never hijacks focused controls)
   document.addEventListener('keydown', (e) => {
-    if (mode !== 'tv') return;
+    const canTypeTv = mode === 'tv';
+    const canTypePc = mode === 'pc' && (pcKeyboardOpen || pcReplyOpen);
+    if (!canTypeTv && !canTypePc) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const ae = document.activeElement;
     if (ae && ae !== document.body && ae !== document.documentElement) {
@@ -1633,12 +1747,13 @@ function initTryWorkbench(root) {
       if (!root.contains(ae)) return;
     }
     if (e.key === ' ' && (!ae || !root.contains(ae))) return;
-    if (e.key === 'Backspace' || e.key === 'Enter' || (e.key.length === 1 && /[a-z0-9 ]/i.test(e.key))) {
+    if (e.key === 'Backspace' || e.key === 'Enter' || (e.key.length === 1 && /[a-z0-9 .,!?:;-]/i.test(e.key))) {
       const rect = root.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > innerHeight) return;
       e.preventDefault();
       takeControl();
-      typeChar(e.key);
+      if (canTypeTv) typeChar(e.key);
+      else typePcChar(e.key);
     }
   });
 
@@ -1705,7 +1820,6 @@ function initTryWorkbench(root) {
     });
 
     if (beat.mode === 'tv') {
-      closePcPhoto();
       mode = 'tv';
       tvKeyboard = true;
       tvStandby = false;
@@ -1749,33 +1863,42 @@ function initTryWorkbench(root) {
       }, 0);
     } else if (beat.mode === 'pc') {
       mode = 'pc';
-      closePcMenu();
-      closePcPhoto();
-      ptrX = 0.20;
-      ptrY = 0.74;
+      pcKeyboardOpen = false;
+      pcReplyOpen = false;
+      pcReplySent = false;
+      pcReplyDraft = '';
+      setHeroGlanceVisible(false);
+      ptrX = 0.24;
+      ptrY = 0.34;
       syncViews(true);
+      syncPcReplyUI();
       renderPointer(true);
       pulseLink('pc');
 
-      let targetX = 0.34;
-      let targetY = 0.48;
-      const leadCard = pcCards[0];
+      let targetX = 0.50;
+      let targetY = 0.68;
       const vr = viewport.getBoundingClientRect();
-      if (leadCard && vr.width && vr.height) {
-        const cr = leadCard.getBoundingClientRect();
-        if (cr.width && cr.height) {
-          targetX = utils.clamp((cr.left + cr.width * 0.52 - vr.left) / vr.width, 0.16, 0.84);
-          targetY = utils.clamp((cr.top + cr.height * 0.52 - vr.top) / vr.height, 0.22, 0.82);
+      if (pcReplyBtn && vr.width && vr.height) {
+        const rr = pcReplyBtn.getBoundingClientRect();
+        if (rr.width && rr.height) {
+          targetX = utils.clamp((rr.left + rr.width * 0.5 - vr.left) / vr.width, 0.16, 0.86);
+          targetY = utils.clamp((rr.top + rr.height * 0.5 - vr.top) / vr.height, 0.20, 0.86);
         }
       }
+      const REPLY_TEXT = 'Yes, book the 8:42 please.';
       if (reduced) {
         ptrX = targetX;
         ptrY = targetY;
-        renderPointer(true);
-        openPcPhoto('nebula');
+        setHeroGlanceVisible(true);
+        openPcReply({ openKeyboard: true });
+        pcReplyDraft = REPLY_TEXT;
+        sendPcReply();
       }
 
-      let clickedPhoto = reduced;
+      let showedGlance = reduced;
+      let clickedReply = reduced;
+      let sentReply = reduced;
+      let lastTyped = 0;
       flowTl.add(state, {
         t: [0, dur],
         duration: dur,
@@ -1784,62 +1907,57 @@ function initTryWorkbench(root) {
           const t = state.t;
           updateProg(t);
           if (reduced) return;
-          if (t >= 180 && t <= 1180) {
-            const raw = utils.clamp((t - 180) / 1000, 0, 1);
+          // 0..340ms: calm blank trackpad (Glance NOT there yet!)
+          // 340..1580ms: finger touches pad -> Glance dynamically APPEARS and tracks onto Reply
+          if (t >= 340 && t <= 1580) {
+            if (!showedGlance) {
+              showedGlance = true;
+              setHeroGlanceVisible(true);
+              syncHeroGlanceMirror();
+              pulseLink('pc');
+            }
+            const raw = utils.clamp((t - 340) / 1180, 0, 1);
             const u = 1 - Math.pow(1 - raw, 3);
-            ptrX = 0.20 + (targetX - 0.20) * u;
-            ptrY = 0.74 + (targetY - 0.74) * u;
+            ptrX = 0.24 + (targetX - 0.24) * u;
+            ptrY = 0.34 + (targetY - 0.34) * u;
             renderPointer(false);
-            placeFaceTouch(0.36 + 0.20 * u, 0.58 - 0.14 * u, 1, 0.90);
-          } else if (t > 1180 && t < 1520) {
-            if (!clickedPhoto && t >= 1260) {
-              clickedPhoto = true;
+            placeFaceTouch(0.34 + 0.24 * u, 0.36 + 0.14 * u, 1, 0.90);
+          } else if (t > 1580 && t < 1880) {
+            if (!clickedReply && t >= 1660) {
+              clickedReply = true;
               ptrX = targetX;
               ptrY = targetY;
               renderPointer(true);
               popRipple();
               pulseLink('pc');
-              openPcPhoto('nebula');
+              openPcReply({ openKeyboard: true });
             }
-            placeFaceTouch(0.56, 0.44, 1, t >= 1260 && t < 1420 ? 0.76 : 0.90);
-          } else if (t >= 1520 && touchDot) {
-            touchDot.style.opacity = '0';
-          }
-        }
-      }, 0);
-    } else if (beat.mode === 'voice') {
-      closePcPhoto();
-      mode = 'voice';
-      syncViews(true);
-      pulseLink('voice');
-      if (reduced) triggerVoiceStage('codeword', { preserveCoach: true, listenMs: 0 });
-
-      let triggered = reduced;
-      flowTl.add(state, {
-        t: [0, dur],
-        duration: dur,
-        ease: 'linear',
-        onUpdate: () => {
-          const t = state.t;
-          updateProg(t);
-          if (reduced) return;
-          if (t >= 140 && t < 780) {
-            placeFaceTouch(0.50, 0.91, 1, t >= 200 && t < 420 ? 0.80 : 0.92);
-          } else if (t >= 780 && touchDot) {
-            touchDot.style.opacity = '0';
-          }
-          if (!triggered && t >= 220) {
-            triggered = true;
-            triggerVoiceStage('codeword', { preserveCoach: true, listenMs: 880 });
+            placeFaceTouch(0.58, 0.50, 1, t >= 1660 && t < 1800 ? 0.76 : 0.90);
+          } else if (t >= 1920 && t < 3750) {
+            // Phone keyboard types the email reply into Mail live
+            const frac = utils.clamp((t - 1920) / 1680, 0, 1);
+            const count = Math.floor(frac * REPLY_TEXT.length);
+            if (count !== lastTyped) {
+              lastTyped = count;
+              pcReplyDraft = REPLY_TEXT.slice(0, count);
+              syncPcReplyUI();
+              if (count % 3 === 1) pulseLink('pc');
+            }
+            const kpt = keyPts[count % keyPts.length];
+            placeFaceTouch(kpt[0], 0.68 + (kpt[1] - 0.68) * 0.9, 1, 0.82);
+          } else if (t >= 3750) {
+            if (!sentReply) {
+              sentReply = true;
+              pcReplyDraft = REPLY_TEXT;
+              sendPcReply();
+            }
+            if (touchDot) touchDot.style.opacity = '0';
           }
         }
       }, 0);
     } else if (beat.mode === 'keys') {
       mode = 'keys';
-      keysFocus = 'doc';
-      if (agentPill) { agentPill.textContent = 'Waiting'; agentPill.className = 'try-agent-pill'; }
-      if (agentMsg) agentMsg.textContent = 'Ready to run checks. Tap Approve or Stop on the phone.';
-      renderKeysDoc();
+      resetClaudePrompt();
       syncViews(true);
       pulseLink('keys');
       if (reduced) triggerKeyAction('approve');
@@ -1854,16 +1972,16 @@ function initTryWorkbench(root) {
           const t = state.t;
           updateProg(t);
           if (reduced) return;
-          if (t >= 300 && t < 960) {
-            placeFaceTouch(0.205, 0.622, 1, t >= 520 && t < 740 ? 0.78 : 0.92);
-          } else if (t >= 960 && touchDot) {
+          if (t >= 320 && t < 1100) {
+            placeFaceTouch(0.72, 0.658, 1, t >= 580 && t < 840 ? 0.78 : 0.92);
+          } else if (t >= 1100 && touchDot) {
             touchDot.style.opacity = '0';
           }
-          if (!approved && t >= 540) {
+          if (!approved && t >= 620) {
             approved = true;
             if (approveBtn) {
               approveBtn.classList.add('is-hit');
-              setTimeout(() => approveBtn.classList.remove('is-hit'), 220);
+              setTimeout(() => approveBtn.classList.remove('is-hit'), 240);
               pulseTap(approveBtn);
             }
             triggerKeyAction('approve');
@@ -2012,7 +2130,7 @@ function initTryWorkbench(root) {
 
   const preloadWorkbenchScreens = () => {
     const t = isDark() ? 'dark' : 'light';
-    for (const s of [`assets/s-tv-${t}.webp`, `assets/s-pc-${t}.webp`, `assets/s-keys-everyday-${t}.webp`, `assets/s-slides-${t}.webp`]) {
+    for (const s of [`assets/s-tv-${t}.webp`, `assets/s-trackpad-${t}.webp`, `assets/s-keys-agent-${t}.webp`, `assets/s-slides-${t}.webp`]) {
       const im = new Image();
       im.src = s;
     }
@@ -2021,6 +2139,7 @@ function initTryWorkbench(root) {
 
   syncViews(false);
   syncTvView();
+  syncPcReplyUI();
   renderKeysDoc();
   syncSlides();
   syncPlayBtn();
@@ -2033,8 +2152,7 @@ function initTryWorkbench(root) {
   }
 
   return {
-    setMode: (next, fromUser = true) => { takeControl(); setMode(next, fromUser); },
-    triggerVoice: (key) => { takeControl(); setMode('voice', true); triggerVoiceStage(key); }
+    setMode: (next, fromUser = true) => { takeControl(); setMode(next, fromUser); }
   };
 }
 
@@ -3073,7 +3191,8 @@ function initScreenToggle(root) {
 
   aimAtReply();
   syncMirrorContent();
-  show('glance', false);
+  setSignPaths(SAMPLE_SIGNATURE_PATH);
+  show('sign', false);
   requestAnimationFrame(() => { aimAtReply(); updateLens(true); });
 
   return { show };

@@ -115,15 +115,11 @@
               TV
               <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
-            <button type="button" role="tab" class="try-mode-btn" data-mode="pc" data-try-mode="pc" aria-selected="false" aria-label="Work PC trackpad and pointer">
+            <button type="button" role="tab" class="try-mode-btn" data-mode="pc" data-try-mode="pc" aria-selected="false" aria-label="Work PC trackpad, Glance lens, and email keyboard">
               Trackpad
               <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
-            <button type="button" role="tab" class="try-mode-btn" data-mode="voice" data-try-mode="voice" aria-selected="false" aria-label="On-device voice typing and custom spoken code words">
-              Code words
-              <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
-            </button>
-            <button type="button" role="tab" class="try-mode-btn" data-mode="keys" data-try-mode="keys" aria-selected="false" aria-label="Everyday and coding agent shortcut keys">
+            <button type="button" role="tab" class="try-mode-btn" data-mode="keys" data-try-mode="keys" aria-selected="false" aria-label="Claude Code and coding agent shortcut keys">
               Agent keys
               <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
@@ -132,7 +128,13 @@
               <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
           </div>
-          <p class="try-stack-line">iPhone, Apple Watch, Mac, Windows, Linux, TVs, and <a href="#stick">USB&#8209;C Stick</a></p>
+          <div class="try-stack-group">
+            <span class="try-stack-line">iPhone, Watch, Mac, Windows, Linux, TVs</span>
+            <a class="hero-stick-chip" href="#stick" aria-label="See the Handspan USB-C Stick hardware">
+              <img src="assets/stick-hero-mini.webp" width="76" height="32" alt="Handspan USB-C Stick">
+              <span>USB&#8209;C Stick</span>
+            </a>
+          </div>
         </div>
 
         <div class="try-bench">
@@ -187,98 +189,99 @@
                 </div>
               </div>
 
-              <!-- Mode 2: Work PC trackpad (Photos) -->
-              <div class="try-view try-pc" data-view="pc" data-try-view="pc">
-                <div class="try-view-bar">
-                  <span class="try-view-title">Photos</span>
-                  <span class="try-view-tag">Work PC</span>
+              <!-- Mode 2: Work PC Trackpad + Dynamic Glance + Email Keyboard -->
+              <div class="try-view try-pc try-pc-mail" data-view="pc" data-try-view="pc" data-pc-desk>
+                <div class="desk-menubar try-desk-menubar">
+                  <div class="desk-menu-items" aria-hidden="true"><strong>Mail</strong><span>File</span><span>Edit</span><span>View</span></div>
+                  <span class="desk-menu-tag">Mac, Windows, Linux</span>
                 </div>
-                <div class="try-photo-grid">
-                  <div class="try-photo-card is-lead" data-photo="nebula" data-pc-photo="nebula">
-                    <img src="assets/photo-nebula.webp" width="1280" height="720" alt="Carina Nebula">
-                    <span>Carina Nebula</span>
-                  </div>
-                  <div class="try-photo-card" data-photo="coast" data-pc-photo="coast">
-                    <img src="assets/photo-coast.webp" width="1280" height="720" alt="Coast Road">
-                    <span>Coast Road</span>
-                  </div>
-                  <div class="try-photo-card" data-photo="highland" data-pc-photo="highland">
-                    <img src="assets/tile-1.webp" width="480" height="300" alt="Highland Ridge">
-                    <span>Highland Ridge</span>
-                  </div>
-                </div>
-                <div class="try-pc-menu" data-pc-menu hidden role="menu" aria-label="Photo actions">
-                  <button type="button" role="menuitem" data-pc-menu-act="open">Open photo</button>
-                  <button type="button" role="menuitem" data-pc-menu-act="copy">Copy image</button>
-                  <button type="button" role="menuitem" data-pc-menu-act="close">Dismiss</button>
-                </div>
-                <div class="try-lightbox" data-pc-lightbox aria-live="polite">
-                  <img src="assets/photo-nebula.webp" width="1280" height="720" alt="Carina Nebula">
-                  <div class="try-lightbox-meta">
-                    <div>
-                      <div class="try-lightbox-title">Carina Nebula</div>
-                      <div class="try-lightbox-sub">NASA, ESA, CSA, STScI</div>
+                <div class="try-mail-stage">
+                  <div class="scr-desk-mail try-mail-win" data-pc-mail-win>
+                    <div class="desk-win-bar" aria-hidden="true">
+                      <span class="desk-dots"><i></i><i></i><i></i></span>
+                      <span class="desk-win-title">Inbox</span>
                     </div>
-                    <button type="button" class="try-scr-btn" data-pc-close>Close</button>
+                    <div class="scr-mail-cols">
+                      <div class="scr-mail-list">
+                        <button type="button" class="scr-mail-row" data-pc-mail="0"><strong>Print shop</strong><span>Your proof is ready</span></button>
+                        <button type="button" class="scr-mail-row is-sel" data-pc-mail="1"><strong>Travel desk</strong><span>Train times for Monday</span></button>
+                        <button type="button" class="scr-mail-row" data-pc-mail="2"><strong>Library</strong><span>Two books due soon</span></button>
+                        <button type="button" class="scr-mail-row" data-pc-mail="3"><strong>Hardware store</strong><span>Order on its way</span></button>
+                      </div>
+                      <div class="scr-mail-pane">
+                        <strong data-pc-subject>Train times for Monday</strong>
+                        <div class="scr-mail-text" data-pc-body>
+                          <p>Hello,</p>
+                          <p>The 8:12 is full. The 8:42 still has seats together and gets in at 11:05, in time for your 11:30.</p>
+                          <p>Shall I book the 8:42?</p>
+                        </div>
+                        <div class="scr-mail-actions" data-pc-actions>
+                          <button type="button" class="scr-btn-reply" data-pc-action="reply">Reply</button>
+                          <button type="button" class="scr-btn-muted" data-pc-action="archive">Archive</button>
+                          <button type="button" class="scr-btn-muted" data-pc-action="attach">Attach</button>
+                        </div>
+                        <div class="try-mail-reply" data-pc-reply-box hidden>
+                          <div class="try-mail-reply-head">
+                            <span>To: <strong data-pc-reply-to>Travel desk</strong></span>
+                            <span class="try-mail-sent-pill" data-pc-sent hidden>Sent</span>
+                          </div>
+                          <div class="try-mail-reply-input" data-pc-reply-field>
+                            <span class="try-mail-reply-ph" data-pc-reply-ph>Type reply on phone keyboard…</span>
+                            <span class="try-mail-reply-text" data-pc-reply-text></span><i class="try-mail-caret" aria-hidden="true"></i>
+                          </div>
+                          <div class="try-mail-reply-foot">
+                            <button type="button" class="scr-btn-reply try-mail-send-btn" data-pc-send>Send</button>
+                            <button type="button" class="scr-btn-muted try-mail-cancel-btn" data-pc-cancel>Cancel</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
+                  <div class="try-glance-reticle" data-pc-reticle aria-hidden="true"></div>
                 </div>
               </div>
 
-              <!-- Mode 3: On-device Voice typing & custom spoken code words -->
-              <div class="try-view try-voice" data-view="voice" data-try-view="voice">
-                <div class="try-view-bar">
-                  <span class="try-view-title">Voice and code words</span>
-                  <span class="try-view-tag">Runs on phone</span>
-                </div>
-                <div class="try-voice-stage">
-                  <div class="try-voice-wave-box" data-voice-box>
-                    <span class="try-voice-wave" data-voice-wave aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                    <p class="try-voice-heard" data-voice-heard>Tap the mic on the phone, or try a spoken code word below.</p>
+              <!-- Mode 3: Claude Code + Coding Agent Keys -->
+              <div class="try-view try-keys try-claude" data-view="keys" data-try-view="keys">
+                <div class="try-claude-chrome">
+                  <div class="try-claude-left">
+                    <span class="desk-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <strong>claude</strong>
+                    <span class="try-claude-cwd">~/handspan</span>
                   </div>
-                  <div class="try-voice-phrases" role="group" aria-label="Try spoken code words and phrases">
-                    <button type="button" class="try-voice-chip is-active" data-voice-phrase="codeword">Code word: Pineapple</button>
-                    <button type="button" class="try-voice-chip" data-voice-phrase="agent">Code word: Approve checks</button>
-                    <button type="button" class="try-voice-chip" data-voice-phrase="tv">Dictate: Mountain trail</button>
-                  </div>
-                  <div class="try-voice-outcome" data-voice-outcome aria-live="polite">
-                    <span class="try-voice-target" data-voice-target>Work PC</span>
-                    <strong data-voice-result>Face ID confirmed. Saved secret typed as key presses.</strong>
-                    <span class="try-voice-meta" data-voice-meta>People nearby hear only "pineapple". Matched on device, never pasted or logged, never sent to TVs.</span>
+                  <div class="try-claude-right">
+                    <span class="try-claude-mode" data-claude-mode>Ask before edits</span>
+                    <span class="try-agent-pill" data-agent-pill>Waiting</span>
                   </div>
                 </div>
-              </div>
-
-              <!-- Mode 4: Keys & coding agents -->
-              <div class="try-view try-keys" data-view="keys" data-try-view="keys">
-                <div class="try-view-bar">
-                  <span class="try-view-title">Desk workspace</span>
-                  <span class="try-view-tag">Mac</span>
-                </div>
-                <div class="try-keys-split">
-                  <div class="try-doc is-focused" data-keys-pane="doc">
-                    <div class="try-pane-head">
-                      <strong>release-notes.md</strong>
-                      <span class="try-save-pill" data-keys-saved>Unsaved</span>
-                    </div>
-                    <div class="try-find-bar" data-keys-find hidden>Find: <strong>beta</strong> (2 matches)</div>
-                    <div class="try-doc-lines" data-keys-lines>
-                      <div class="try-doc-line">Handspan beta notes</div>
-                      <div class="try-doc-line is-cur">Ship free beta to testers</div>
-                      <div class="try-doc-line">Verify Bluetooth and TV Wi-Fi</div>
-                    </div>
+                <div class="try-claude-body">
+                  <div class="try-claude-user">
+                    <span class="try-claude-chevron" aria-hidden="true">❯</span>
+                    <span data-claude-user-prompt>Fix Glance lens offset on trackpad and run checks</span>
                   </div>
-                  <div class="try-term" data-keys-pane="agent">
-                    <div class="try-pane-head">
-                      <strong>Coding agent</strong>
-                      <span class="try-agent-pill" data-agent-pill>Waiting</span>
-                    </div>
-                    <div class="try-term-body" data-agent-panel>
-                      <div class="try-term-cmd">$ run build &amp;&amp; checks</div>
-                      <div class="try-term-ask" data-agent-msg>Ready to run checks. Tap Approve or Stop on the phone.</div>
-                    </div>
+                  <div class="try-claude-step">
+                    <span class="try-claude-dot" aria-hidden="true">●</span>
+                    <span>Read(<code>Phone/GlanceLens.swift</code>)</span>
                   </div>
+                  <div class="try-claude-step">
+                    <span class="try-claude-dot" aria-hidden="true">●</span>
+                    <span>Update(<code>Phone/GlanceLens.swift</code>)</span>
+                  </div>
+                  <div class="try-claude-diff" aria-label="Proposed code diff">
+                    <div class="try-diff-del">− &nbsp;let frame = pad.insetBy(dx: 14, dy: 14)</div>
+                    <div class="try-diff-add">+ &nbsp;let frame = aperture.alignedFrame(in: pad)</div>
+                  </div>
+                  <div class="try-claude-prompt" data-claude-prompt>
+                    <div class="try-claude-ask" data-agent-msg>Do you want to make this edit to GlanceLens.swift?</div>
+                    <ol class="try-claude-opts" data-claude-opts>
+                      <li class="is-sel" data-claude-opt="1"><span>❯</span> 1. Yes</li>
+                      <li data-claude-opt="2"><span>&nbsp;</span> 2. Yes, allow all edits during this session (shift+tab)</li>
+                      <li data-claude-opt="3"><span>&nbsp;</span> 3. No, and tell Claude what to do differently (esc)</li>
+                    </ol>
+                  </div>
+                  <div class="try-claude-out" data-claude-out hidden aria-live="polite"></div>
                 </div>
-                <div class="try-keys-toast" data-keys-toast aria-live="polite">Tap Copy, Save, Undo, or Approve on the phone.</div>
+                <div class="try-keys-toast" data-keys-toast aria-live="polite">Tap Approve, 1, 2, 3, Mode, Send, Stop, or Control C on the phone.</div>
               </div>
 
               <!-- Mode 5: Slides presentation remote -->
@@ -341,6 +344,13 @@
               <div class="try-face">
                 <img class="try-screen-img" data-try-screen-a src="assets/s-composer-tv-light.webp" width="654" height="1422" alt="Handspan TV keyboard on iPhone" fetchpriority="high">
                 <img class="try-screen-img try-screen-img-b" data-try-screen-b src="assets/s-composer-tv-light.webp" width="654" height="1422" alt="" aria-hidden="true">
+                <div class="try-phone-glance" data-try-glance aria-hidden="true">
+                  <div class="try-glance-mirror" data-try-glance-mirror></div>
+                  <svg class="try-glance-crosshair" viewBox="0 0 24 34" aria-hidden="true">
+                    <path d="M2 2v25l6.2-5.6 4.1 10 4.5-1.8-4.1-9.9h8.8z" fill="#0B0B0C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="try-glance-pill">Glance 2.2x</span>
+                </div>
                 <div class="try-hotspots">
                   <button type="button" class="try-dev-btn" data-try-dev="keys" aria-label="Switch to Mac Keys" aria-pressed="false"></button>
                   <button type="button" class="try-dev-btn" data-try-dev="pc" aria-label="Switch to Work PC Trackpad" aria-pressed="false"></button>
@@ -369,6 +379,14 @@
                   <div class="try-kb-field" aria-hidden="true"><span class="try-kb-field-text">mountain</span><i class="try-kb-field-caret"></i></div>
                   <div class="try-kb-keys" data-try-tv-keys></div>
                 </div>
+                <div class="try-pc-kb" data-try-pc-kb hidden>
+                  <div class="try-pc-kb-bar">
+                    <div class="try-pc-kb-field"><span data-pc-kb-text></span><i class="try-kb-field-caret" aria-hidden="true"></i></div>
+                    <button type="button" class="try-pc-kb-act is-primary" data-pc-kb-send aria-label="Send email reply">Send</button>
+                    <button type="button" class="try-pc-kb-act" data-pc-kb-done aria-label="Close keyboard">Done</button>
+                  </div>
+                  <div class="try-pc-kb-grid" data-try-pc-keys></div>
+                </div>
                 <div class="try-keys-layer" data-try-keys-grid hidden></div>
                 <div class="try-slides-layer" data-try-slides-grid hidden></div>
                 <div class="try-touch-dot" data-try-touch-dot aria-hidden="true"></div>
@@ -394,146 +412,7 @@
       </div>
     </section>
 
-    <!-- 2. Signature TBWA Disruption Canvas: Six Remotes Collapse Into One Glass -->
-    <section class="band-full collapse-band" id="collapse" data-collapse-stage aria-labelledby="collapse-title">
-      <div class="wrap collapse-inner">
-        <div class="collapse-stage">
-          <svg class="collapse-svg" viewBox="0 0 960 420" role="img" aria-label="Six everyday remotes and input devices converging into one Handspan phone and Apple Watch">
-            <defs>
-              <clipPath id="collapse-screen-clip">
-                <rect x="432" y="104" width="96" height="213" rx="17"/>
-              </clipPath>
-              <clipPath id="collapse-watch-clip">
-                <rect x="530" y="252" width="54" height="68" rx="13"/>
-              </clipPath>
-            </defs>
-
-            <g class="collapse-guides" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
-              <path class="c-guide" d="M 192 92 Q 336 142 426 184"/>
-              <path class="c-guide" d="M 148 210 L 426 210"/>
-              <path class="c-guide" d="M 192 328 Q 336 278 426 236"/>
-              <path class="c-guide" d="M 768 92 Q 624 142 534 184"/>
-              <path class="c-guide" d="M 812 210 L 534 210"/>
-              <path class="c-guide" d="M 768 328 Q 624 278 534 236"/>
-            </g>
-
-            <!-- 0: TV clicker (interactive layered anodized Braun silhouette) -->
-            <g class="collapse-dev" data-remote-idx="0" role="button" tabindex="0" aria-label="Inspect TV clicker surface" transform="translate(160 88)">
-              <rect class="c-body" x="-26" y="-52" width="52" height="104" rx="14"/>
-              <rect class="c-stroke" x="-26" y="-52" width="52" height="104" rx="14" fill="none" stroke-width="1.5"/>
-              <circle class="c-detail" cx="0" cy="-18" r="13"/>
-              <circle class="c-stroke" cx="0" cy="-18" r="13" fill="none" stroke-width="1.35"/>
-              <circle class="c-detail" cx="0" cy="-18" r="4"/>
-              <circle cx="-13" cy="-39" r="3" fill="currentColor" opacity="0.65"/>
-              <circle class="c-detail" cx="13" cy="-39" r="2.2"/>
-              <rect class="c-detail" x="-14" y="6" width="11" height="22" rx="4"/>
-              <rect class="c-detail" x="3" y="6" width="11" height="22" rx="4"/>
-              <line class="c-stroke" x1="-12" y1="36" x2="12" y2="36" stroke-width="1.5" stroke-linecap="round"/>
-              <text class="collapse-cap" x="0" y="72" text-anchor="middle">TV clicker</text>
-            </g>
-
-            <!-- 1: Trackpad -->
-            <g class="collapse-dev" data-remote-idx="1" role="button" tabindex="0" aria-label="Inspect Trackpad surface" transform="translate(116 210)">
-              <rect class="c-body" x="-46" y="-32" width="92" height="64" rx="12"/>
-              <rect class="c-stroke" x="-46" y="-32" width="92" height="64" rx="12" fill="none" stroke-width="1.5"/>
-              <rect class="c-detail" x="-38" y="-24" width="76" height="44" rx="7"/>
-              <path class="c-stroke" d="M -10 7 C -6 -6, 6 -12, 16 -4" fill="none" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="18" cy="-3" r="3" fill="currentColor" opacity="0.65"/>
-              <line class="c-stroke" x1="-14" y1="26" x2="14" y2="26" stroke-width="1.5" stroke-linecap="round"/>
-              <text class="collapse-cap" x="0" y="52" text-anchor="middle">Trackpad</text>
-            </g>
-
-            <!-- 2: Desk keyboard -->
-            <g class="collapse-dev" data-remote-idx="2" role="button" tabindex="0" aria-label="Inspect Desk keyboard surface" transform="translate(160 332)">
-              <rect class="c-body" x="-54" y="-26" width="108" height="52" rx="10"/>
-              <rect class="c-stroke" x="-54" y="-26" width="108" height="52" rx="10" fill="none" stroke-width="1.5"/>
-              <rect class="c-detail" x="-44" y="-17" width="13" height="8" rx="2"/>
-              <rect class="c-detail" x="-27" y="-17" width="13" height="8" rx="2"/>
-              <rect class="c-detail" x="-10" y="-17" width="13" height="8" rx="2"/>
-              <rect class="c-detail" x="7" y="-17" width="13" height="8" rx="2"/>
-              <rect class="c-detail" x="24" y="-17" width="20" height="8" rx="2"/>
-              <rect class="c-detail" x="-44" y="-5" width="17" height="8" rx="2"/>
-              <rect class="c-detail" x="-23" y="-5" width="13" height="8" rx="2"/>
-              <rect class="c-detail" x="-6" y="-5" width="13" height="8" rx="2"/>
-              <rect class="c-detail" x="11" y="-5" width="13" height="8" rx="2"/>
-              <rect class="c-detail" x="28" y="-5" width="16" height="8" rx="2"/>
-              <rect class="c-detail" x="-24" y="8" width="48" height="8" rx="2.5"/>
-              <circle cx="36" cy="12" r="2.8" fill="currentColor" opacity="0.65"/>
-              <text class="collapse-cap" x="0" y="46" text-anchor="middle">Desk keyboard</text>
-            </g>
-
-            <!-- 3: Slide pointer -->
-            <g class="collapse-dev" data-remote-idx="3" role="button" tabindex="0" aria-label="Inspect Slide pointer surface" transform="translate(800 88)">
-              <rect class="c-body" x="-19" y="-48" width="38" height="96" rx="19"/>
-              <rect class="c-stroke" x="-19" y="-48" width="38" height="96" rx="19" fill="none" stroke-width="1.5"/>
-              <circle class="c-detail" cx="0" cy="-22" r="9"/>
-              <circle class="c-stroke" cx="0" cy="-22" r="9" fill="none" stroke-width="1.35"/>
-              <circle cx="0" cy="-22" r="3" fill="currentColor" opacity="0.65"/>
-              <rect class="c-detail" x="-9" y="0" width="18" height="10" rx="4"/>
-              <rect class="c-detail" x="-9" y="15" width="18" height="10" rx="4"/>
-              <line class="c-stroke" x1="-5" y1="34" x2="5" y2="34" stroke-width="1.5" stroke-linecap="round"/>
-              <text class="collapse-cap" x="0" y="68" text-anchor="middle">Slide pointer</text>
-            </g>
-
-            <!-- 4: Game pad (plain geometric circles only, zero console glyphs) -->
-            <g class="collapse-dev" data-remote-idx="4" role="button" tabindex="0" aria-label="Inspect Game pad surface" transform="translate(844 210)">
-              <path class="c-body" d="M -32 -24 H 32 C 44 -24 52 -12 49 8 L 46 22 C 44 30 34 32 28 25 L 18 14 H -18 L -28 25 C -34 32 -44 30 -46 22 L -49 8 C -52 -12 -44 -24 -32 -24 Z"/>
-              <path class="c-stroke" d="M -32 -24 H 32 C 44 -24 52 -12 49 8 L 46 22 C 44 30 34 32 28 25 L 18 14 H -18 L -28 25 C -34 32 -44 30 -46 22 L -49 8 C -52 -12 -44 -24 -32 -24 Z" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
-              <circle class="c-detail" cx="-22" cy="-4" r="9"/>
-              <line class="c-stroke" x1="-27" y1="-4" x2="-17" y2="-4" stroke-width="1.5" stroke-linecap="round"/>
-              <line class="c-stroke" x1="-22" y1="-9" x2="-22" y2="1" stroke-width="1.5" stroke-linecap="round"/>
-              <circle class="c-detail" cx="22" cy="-4" r="10"/>
-              <circle cx="22" cy="-10" r="2.4" fill="currentColor" opacity="0.65"/>
-              <circle cx="28" cy="-4" r="2.4" fill="currentColor" opacity="0.65"/>
-              <circle cx="22" cy="2" r="2.4" fill="currentColor" opacity="0.65"/>
-              <circle cx="16" cy="-4" r="2.4" fill="currentColor" opacity="0.65"/>
-              <text class="collapse-cap" x="0" y="52" text-anchor="middle">Game pad</text>
-            </g>
-
-            <!-- 5: Shortcut deck -->
-            <g class="collapse-dev" data-remote-idx="5" role="button" tabindex="0" aria-label="Inspect Shortcut deck surface" transform="translate(800 332)">
-              <rect class="c-body" x="-44" y="-30" width="88" height="60" rx="11"/>
-              <rect class="c-stroke" x="-44" y="-30" width="88" height="60" rx="11" fill="none" stroke-width="1.5"/>
-              <rect class="c-detail" x="-32" y="-18" width="16" height="14" rx="3"/>
-              <rect class="c-detail" x="-8" y="-18" width="16" height="14" rx="3"/>
-              <rect class="c-detail" x="16" y="-18" width="16" height="14" rx="3"/>
-              <rect class="c-detail" x="-32" y="4" width="16" height="14" rx="3"/>
-              <rect class="c-detail" x="-8" y="4" width="16" height="14" rx="3"/>
-              <circle class="c-detail" cx="24" cy="11" r="7"/>
-              <circle cx="24" cy="11" r="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.65"/>
-              <text class="collapse-cap" x="0" y="48" text-anchor="middle">Shortcut deck</text>
-            </g>
-
-            <!-- Central Handspan Glass Instrument + 49mm Apple Watch (exact 2.083:1 phone aspect, zero bottom dots) -->
-            <g class="collapse-core" data-collapse-core>
-              <rect class="collapse-ring" x="414" y="86" width="132" height="249" rx="30" fill="none"/>
-              <rect class="collapse-phone-glow" x="418" y="90" width="124" height="241" rx="28" fill="none"/>
-              <rect class="collapse-phone-outline" x="426" y="98" width="108" height="225" rx="22" fill="var(--surface-2)" stroke="currentColor" stroke-width="2"/>
-              <image class="collapse-real-screen" data-collapse-screen href="assets/s-tv-light.webp" x="432" y="104" width="96" height="213" preserveAspectRatio="xMidYMid slice" clip-path="url(#collapse-screen-clip)"/>
-              <rect class="collapse-screen-rim" x="432" y="104" width="96" height="213" rx="17" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.22"/>
-              <rect x="462" y="109" width="36" height="6.5" rx="3.25" fill="#0B0B0D"/>
-              <g class="collapse-watch" data-collapse-watch>
-                <rect class="collapse-watch-crown" x="590" y="264" width="5.5" height="16" rx="2.75"/>
-                <rect class="collapse-watch-btn" x="590" y="286" width="3.5" height="18" rx="1.75"/>
-                <rect class="collapse-watch-case" x="524" y="246" width="66" height="80" rx="18"/>
-                <image class="collapse-watch-screen" href="assets/s-watch-agent.webp" x="530" y="252" width="54" height="68" preserveAspectRatio="xMidYMid slice" clip-path="url(#collapse-watch-clip)"/>
-                <rect class="collapse-screen-rim" x="530" y="252" width="54" height="68" rx="13" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.24"/>
-              </g>
-            </g>
-          </svg>
-        </div>
-
-        <div class="collapse-copy">
-          <h2 id="collapse-title" class="display-manifesto">Six remotes. One glass.</h2>
-          <p class="collapse-sub" data-collapse-caption aria-live="polite">Your living room collects a TV clicker, trackpad, desk keyboard, slide pointer, game pad, and shortcut deck. Hover or tap any device above to preview its Handspan surface.</p>
-          <div class="collapse-controls">
-            <button type="button" class="btn btn-secondary btn-small" data-collapse-toggle aria-pressed="false">Collapse all six</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Complete 6-Plate Parallel Showcase (2x3 Swiss Rails) + 4-Col WOW Payoff Strip -->
+    <!-- 2. Complete 6-Plate Parallel Showcase (2x3 Swiss Rails) + 4-Col WOW Payoff Strip -->
     <section class="section wrap parallel-studio" id="everything" data-parallel-studio aria-labelledby="everything-title">
       <div class="sec-head">
         <h2 id="everything-title">Start with your TV. Keep finding more.</h2>
@@ -573,29 +452,29 @@
 
         <article class="parallel-plate" data-plate="voice">
           <div class="plate-head">
-            <h3>Trackpad, voice, code words</h3>
-            <div class="plate-pills" data-plate-pills role="tablist" aria-label="Trackpad, voice, code words, and login views">
-              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-trackpad-light.webp" data-src-dark="assets/s-trackpad-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan iPhone trackpad connected to Gaming PC with Trackpad, Keys, Controller, Type, voice, Click, and Right-click" data-caption="Four pointing styles, private dictation, and spoken code words: say 'pineapple' for Face ID secrets." aria-selected="true">Trackpad</button>
-              <button type="button" role="tab" class="plate-pill" data-plate-pill="1" data-src-light="assets/s-slides-light.webp" data-src-dark="assets/s-slides-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Slides remote with Start show, timer, touch pad, Previous, Black screen, and Next" data-caption="Tap anywhere for the next slide, hold to shine a live pointer, or blank the screen." aria-selected="false">Slides</button>
-              <button type="button" role="tab" class="plate-pill" data-plate-pill="2" data-src-light="assets/s-password-pc-light.webp" data-src-dark="assets/s-password-pc-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan password sheet typing saved logins straight to Work PC" data-caption="Type saved AutoFill passwords straight to computers as key presses, never stored or sent to TVs." aria-selected="false">Logins</button>
-              <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-pc-light.webp" data-src-dark="assets/s-pc-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan connected to Windows PC over Bluetooth with trackpad, keyboard, and quick actions" data-caption="Control Mac, Windows, Linux, and tablets over Bluetooth with nothing installed." aria-selected="false">PC</button>
+            <h3>Code words, voice, and logins</h3>
+            <div class="plate-pills" data-plate-pills role="tablist" aria-label="Code words, trackpad, slides, and login views">
+              <button type="button" role="tab" class="plate-pill is-active" data-plate-pill="0" data-src-light="assets/s-codewords-light.webp" data-src-dark="assets/s-codewords-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Code words screen listing pineapple Face ID secret, approve checks, and standup doc, all matched on device" data-caption="Say 'pineapple' to type a Face ID secret or run a shortcut on device; people nearby hear only your trigger word." aria-selected="true">Code words</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="1" data-src-light="assets/s-trackpad-light.webp" data-src-dark="assets/s-trackpad-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan iPhone trackpad connected to Gaming PC with Trackpad, Keys, Controller, Type, voice, Click, and Right-click" data-caption="Four pointing styles and private on-device dictation straight to Mac, Windows, and Linux." aria-selected="false">Trackpad</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="2" data-src-light="assets/s-slides-light.webp" data-src-dark="assets/s-slides-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan Slides remote with Start show, timer, touch pad, Previous, Black screen, and Next" data-caption="Tap anywhere for the next slide, hold to shine a live pointer, or blank the screen." aria-selected="false">Slides</button>
+              <button type="button" role="tab" class="plate-pill" data-plate-pill="3" data-src-light="assets/s-password-pc-light.webp" data-src-dark="assets/s-password-pc-dark.webp" data-frame="portrait" data-w="654" data-h="1422" data-alt="Handspan password sheet typing saved logins straight to Work PC" data-caption="Type saved AutoFill passwords straight to computers as key presses, never stored or sent to TVs." aria-selected="false">Logins</button>
             </div>
           </div>
           <div class="plate-stage">
             <div class="plate-device" data-plate-frame="portrait">
               <div class="plate-face">
-                <img data-plate-img-a src="assets/s-trackpad-light.webp" width="654" height="1422" loading="lazy" alt="Handspan iPhone trackpad connected to Gaming PC with Trackpad, Keys, Controller, Type, voice, Click, and Right-click">
-                <img class="plate-img-b" data-plate-img-b src="assets/s-trackpad-light.webp" width="654" height="1422" loading="lazy" alt="" aria-hidden="true">
+                <img data-plate-img-a src="assets/s-codewords-light.webp" width="654" height="1422" loading="lazy" alt="Handspan Code words screen listing pineapple Face ID secret, approve checks, and standup doc, all matched on device">
+                <img class="plate-img-b" data-plate-img-b src="assets/s-codewords-light.webp" width="654" height="1422" loading="lazy" alt="" aria-hidden="true">
               </div>
               <span class="studio-sheen" data-studio-sheen aria-hidden="true"></span>
             </div>
           </div>
           <div class="plate-foot">
-            <p class="plate-caption" data-plate-caption aria-live="polite">Four pointing styles, private dictation, and spoken code words: say “pineapple” for Face ID secrets.</p>
+            <p class="plate-caption" data-plate-caption aria-live="polite">Say “pineapple” to type a Face ID secret or run a shortcut on device; people nearby hear only your trigger word.</p>
             <ul class="plate-tags" aria-label="Voice and pointing highlights">
               <li>Spoken code words</li>
+              <li>Face ID secrets</li>
               <li>4 pointing styles</li>
-              <li>Slides pointer</li>
               <li>AutoFill logins</li>
             </ul>
           </div>
@@ -727,7 +606,7 @@
             <h3>Spoken code words</h3>
           </div>
           <p>Say “pineapple” to type a Face ID secret or run a shortcut locally; people nearby hear only your word.</p>
-          <button type="button" class="benefit-jump" data-jump-demo="try:voice">Try code words</button>
+          <button type="button" class="benefit-jump" data-jump-demo="plate:voice:0">See code words</button>
         </article>
         <article class="payoff-item">
           <div class="payoff-head">
@@ -766,9 +645,9 @@
             <p class="bay-status-pill">Optional helper for Mac, Windows, and Linux. Coming with the launch version.</p>
             <p class="bay-lede">Magnify around your pointer with Glance, flip sideways for full screen, sign a PDF, or view your paired desktop over your own private VPN with zero Handspan servers.</p>
             <div class="screen-mode-pills" role="tablist" aria-label="Screen studio modes">
-              <button type="button" role="tab" class="screen-pill is-active" data-scr="glance" data-screen-mode="glance" aria-selected="true">Glance</button>
+              <button type="button" role="tab" class="screen-pill is-active" data-scr="sign" data-screen-mode="sign" aria-selected="true">Sign and send</button>
               <button type="button" role="tab" class="screen-pill" data-scr="full" data-screen-mode="full" aria-selected="false">Full screen</button>
-              <button type="button" role="tab" class="screen-pill" data-scr="sign" data-screen-mode="sign" aria-selected="false">Sign and send</button>
+              <button type="button" role="tab" class="screen-pill" data-scr="glance" data-screen-mode="glance" aria-selected="false">Glance</button>
             </div>
           </div>
 
@@ -930,7 +809,7 @@
                 <span class="kishi-monitor-tag">Bluetooth or Stick</span>
               </div>
               <div class="kishi-monitor-frame">
-                <img src="assets/scene-game-1200.webp" width="1200" height="642" loading="lazy" alt="An open-world evening driving scene on a wide desktop monitor">
+                <img src="assets/scene-game-1200.webp" width="1200" height="675" loading="lazy" alt="A close-up OLED PC monitor showing an open-world coastal highway driving scene with no overlapping HUD">
               </div>
             </div>
 
@@ -1457,6 +1336,145 @@
             <h2>Free for good</h2>
             <p>Trackpad, keyboard, voice typing, code words, and everyday remotes stay free, funded by optional extras later rather than ads, accounts, or subscriptions.</p>
             <p>Available today in free beta for iPhone and Apple Watch on <a href="https://testflight.apple.com/join/vBH1M13H">TestFlight</a>, and for Android on <a href="https://github.com/saitokiku/liquid-control/releases">GitHub</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Six Remotes Collapse Into One Glass (Closing Visual Recap) -->
+    <section class="band-full collapse-band" id="collapse" data-collapse-stage aria-labelledby="collapse-title">
+      <div class="wrap collapse-inner">
+        <div class="collapse-stage">
+          <svg class="collapse-svg" viewBox="0 0 960 420" role="img" aria-label="Six everyday remotes and input devices converging into one Handspan phone and Apple Watch">
+            <defs>
+              <clipPath id="collapse-screen-clip">
+                <rect x="432" y="104" width="96" height="213" rx="17"/>
+              </clipPath>
+              <clipPath id="collapse-watch-clip">
+                <rect x="530" y="252" width="54" height="68" rx="13"/>
+              </clipPath>
+            </defs>
+
+            <g class="collapse-guides" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path class="c-guide" d="M 192 92 Q 336 142 426 184"/>
+              <path class="c-guide" d="M 148 210 L 426 210"/>
+              <path class="c-guide" d="M 192 328 Q 336 278 426 236"/>
+              <path class="c-guide" d="M 768 92 Q 624 142 534 184"/>
+              <path class="c-guide" d="M 812 210 L 534 210"/>
+              <path class="c-guide" d="M 768 328 Q 624 278 534 236"/>
+            </g>
+
+            <!-- 0: TV clicker -->
+            <g class="collapse-dev" data-remote-idx="0" role="button" tabindex="0" aria-label="Inspect TV clicker surface" transform="translate(160 88)">
+              <rect class="c-body" x="-26" y="-52" width="52" height="104" rx="14"/>
+              <rect class="c-stroke" x="-26" y="-52" width="52" height="104" rx="14" fill="none" stroke-width="1.5"/>
+              <circle class="c-detail" cx="0" cy="-18" r="13"/>
+              <circle class="c-stroke" cx="0" cy="-18" r="13" fill="none" stroke-width="1.35"/>
+              <circle class="c-detail" cx="0" cy="-18" r="4"/>
+              <circle cx="-13" cy="-39" r="3" fill="currentColor" opacity="0.65"/>
+              <circle class="c-detail" cx="13" cy="-39" r="2.2"/>
+              <rect class="c-detail" x="-14" y="6" width="11" height="22" rx="4"/>
+              <rect class="c-detail" x="3" y="6" width="11" height="22" rx="4"/>
+              <line class="c-stroke" x1="-12" y1="36" x2="12" y2="36" stroke-width="1.5" stroke-linecap="round"/>
+              <text class="collapse-cap" x="0" y="72" text-anchor="middle">TV clicker</text>
+            </g>
+
+            <!-- 1: Trackpad + Glance -->
+            <g class="collapse-dev" data-remote-idx="1" role="button" tabindex="0" aria-label="Inspect Trackpad and Glance surface" transform="translate(116 210)">
+              <rect class="c-body" x="-46" y="-32" width="92" height="64" rx="12"/>
+              <rect class="c-stroke" x="-46" y="-32" width="92" height="64" rx="12" fill="none" stroke-width="1.5"/>
+              <rect class="c-detail" x="-38" y="-24" width="76" height="44" rx="7"/>
+              <path class="c-stroke" d="M -10 7 C -6 -6, 6 -12, 16 -4" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="18" cy="-3" r="3" fill="currentColor" opacity="0.65"/>
+              <line class="c-stroke" x1="-14" y1="26" x2="14" y2="26" stroke-width="1.5" stroke-linecap="round"/>
+              <text class="collapse-cap" x="0" y="52" text-anchor="middle">Trackpad</text>
+            </g>
+
+            <!-- 2: Code words & keyboard -->
+            <g class="collapse-dev" data-remote-idx="2" role="button" tabindex="0" aria-label="Inspect Code words and keyboard surface" transform="translate(160 332)">
+              <rect class="c-body" x="-54" y="-26" width="108" height="52" rx="10"/>
+              <rect class="c-stroke" x="-54" y="-26" width="108" height="52" rx="10" fill="none" stroke-width="1.5"/>
+              <rect class="c-detail" x="-44" y="-17" width="13" height="8" rx="2"/>
+              <rect class="c-detail" x="-27" y="-17" width="13" height="8" rx="2"/>
+              <rect class="c-detail" x="-10" y="-17" width="13" height="8" rx="2"/>
+              <rect class="c-detail" x="7" y="-17" width="13" height="8" rx="2"/>
+              <rect class="c-detail" x="24" y="-17" width="20" height="8" rx="2"/>
+              <rect class="c-detail" x="-44" y="-5" width="17" height="8" rx="2"/>
+              <rect class="c-detail" x="-23" y="-5" width="13" height="8" rx="2"/>
+              <rect class="c-detail" x="-6" y="-5" width="13" height="8" rx="2"/>
+              <rect class="c-detail" x="11" y="-5" width="13" height="8" rx="2"/>
+              <rect class="c-detail" x="28" y="-5" width="16" height="8" rx="2"/>
+              <rect class="c-detail" x="-24" y="8" width="48" height="8" rx="2.5"/>
+              <circle cx="36" cy="12" r="2.8" fill="currentColor" opacity="0.65"/>
+              <text class="collapse-cap" x="0" y="46" text-anchor="middle">Code words</text>
+            </g>
+
+            <!-- 3: Slide pointer -->
+            <g class="collapse-dev" data-remote-idx="3" role="button" tabindex="0" aria-label="Inspect Slide pointer surface" transform="translate(800 88)">
+              <rect class="c-body" x="-19" y="-48" width="38" height="96" rx="19"/>
+              <rect class="c-stroke" x="-19" y="-48" width="38" height="96" rx="19" fill="none" stroke-width="1.5"/>
+              <circle class="c-detail" cx="0" cy="-22" r="9"/>
+              <circle class="c-stroke" cx="0" cy="-22" r="9" fill="none" stroke-width="1.35"/>
+              <circle cx="0" cy="-22" r="3" fill="currentColor" opacity="0.65"/>
+              <rect class="c-detail" x="-9" y="0" width="18" height="10" rx="4"/>
+              <rect class="c-detail" x="-9" y="15" width="18" height="10" rx="4"/>
+              <line class="c-stroke" x1="-5" y1="34" x2="5" y2="34" stroke-width="1.5" stroke-linecap="round"/>
+              <text class="collapse-cap" x="0" y="68" text-anchor="middle">Slide pointer</text>
+            </g>
+
+            <!-- 4: Game pad (plain geometric circles only, zero console glyphs) -->
+            <g class="collapse-dev" data-remote-idx="4" role="button" tabindex="0" aria-label="Inspect Game pad surface" transform="translate(844 210)">
+              <path class="c-body" d="M -32 -24 H 32 C 44 -24 52 -12 49 8 L 46 22 C 44 30 34 32 28 25 L 18 14 H -18 L -28 25 C -34 32 -44 30 -46 22 L -49 8 C -52 -12 -44 -24 -32 -24 Z"/>
+              <path class="c-stroke" d="M -32 -24 H 32 C 44 -24 52 -12 49 8 L 46 22 C 44 30 34 32 28 25 L 18 14 H -18 L -28 25 C -34 32 -44 30 -46 22 L -49 8 C -52 -12 -44 -24 -32 -24 Z" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle class="c-detail" cx="-22" cy="-4" r="9"/>
+              <line class="c-stroke" x1="-27" y1="-4" x2="-17" y2="-4" stroke-width="1.5" stroke-linecap="round"/>
+              <line class="c-stroke" x1="-22" y1="-9" x2="-22" y2="1" stroke-width="1.5" stroke-linecap="round"/>
+              <circle class="c-detail" cx="22" cy="-4" r="10"/>
+              <circle cx="22" cy="-10" r="2.4" fill="currentColor" opacity="0.65"/>
+              <circle cx="28" cy="-4" r="2.4" fill="currentColor" opacity="0.65"/>
+              <circle cx="22" cy="2" r="2.4" fill="currentColor" opacity="0.65"/>
+              <circle cx="16" cy="-4" r="2.4" fill="currentColor" opacity="0.65"/>
+              <text class="collapse-cap" x="0" y="52" text-anchor="middle">Game pad</text>
+            </g>
+
+            <!-- 5: Agent keys -->
+            <g class="collapse-dev" data-remote-idx="5" role="button" tabindex="0" aria-label="Inspect Agent keys surface" transform="translate(800 332)">
+              <rect class="c-body" x="-44" y="-30" width="88" height="60" rx="11"/>
+              <rect class="c-stroke" x="-44" y="-30" width="88" height="60" rx="11" fill="none" stroke-width="1.5"/>
+              <rect class="c-detail" x="-32" y="-18" width="16" height="14" rx="3"/>
+              <rect class="c-detail" x="-8" y="-18" width="16" height="14" rx="3"/>
+              <rect class="c-detail" x="16" y="-18" width="16" height="14" rx="3"/>
+              <rect class="c-detail" x="-32" y="4" width="16" height="14" rx="3"/>
+              <rect class="c-detail" x="-8" y="4" width="16" height="14" rx="3"/>
+              <circle class="c-detail" cx="24" cy="11" r="7"/>
+              <circle cx="24" cy="11" r="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.65"/>
+              <text class="collapse-cap" x="0" y="48" text-anchor="middle">Agent keys</text>
+            </g>
+
+            <!-- Central Handspan Glass Instrument + 49mm Apple Watch -->
+            <g class="collapse-core" data-collapse-core>
+              <rect class="collapse-ring" x="414" y="86" width="132" height="249" rx="30" fill="none"/>
+              <rect class="collapse-phone-glow" x="418" y="90" width="124" height="241" rx="28" fill="none"/>
+              <rect class="collapse-phone-outline" x="426" y="98" width="108" height="225" rx="22" fill="var(--surface-2)" stroke="currentColor" stroke-width="2"/>
+              <image class="collapse-real-screen" data-collapse-screen href="assets/s-tv-light.webp" x="432" y="104" width="96" height="213" preserveAspectRatio="xMidYMid slice" clip-path="url(#collapse-screen-clip)"/>
+              <rect class="collapse-screen-rim" x="432" y="104" width="96" height="213" rx="17" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.22"/>
+              <rect x="462" y="109" width="36" height="6.5" rx="3.25" fill="#0B0B0D"/>
+              <g class="collapse-watch" data-collapse-watch>
+                <rect class="collapse-watch-crown" x="590" y="264" width="5.5" height="16" rx="2.75"/>
+                <rect class="collapse-watch-btn" x="590" y="286" width="3.5" height="18" rx="1.75"/>
+                <rect class="collapse-watch-case" x="524" y="246" width="66" height="80" rx="18"/>
+                <image class="collapse-watch-screen" href="assets/s-watch-agent.webp" x="530" y="252" width="54" height="68" preserveAspectRatio="xMidYMid slice" clip-path="url(#collapse-watch-clip)"/>
+                <rect class="collapse-screen-rim" x="530" y="252" width="54" height="68" rx="13" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.24"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="collapse-copy">
+          <h2 id="collapse-title" class="display-manifesto">Six remotes. One glass.</h2>
+          <p class="collapse-sub" data-collapse-caption aria-live="polite">TV clicker, trackpad, code words, slide pointer, game pad, and agent keys in one app. Tap any device to preview.</p>
+          <div class="collapse-controls">
+            <button type="button" class="btn btn-secondary btn-small" data-collapse-toggle aria-pressed="false">Collapse all six</button>
           </div>
         </div>
       </div>
