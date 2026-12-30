@@ -5,29 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Handspan Stick: planned USB remote and infrared</title>
-  <meta name="description" content="A small USB stick in ten colors with four infrared lights, a small battery, and a pairing screen, planned for off TVs and USB computers.">
+  <title>Handspan Stick: USB-C &amp; Infrared Remote for Off TVs and PCs</title>
+  <meta name="description" content="A planned USB-C and USB-A stick in ten colors with four infrared emitters, a small battery, and a pairing screen for switched-off TVs and BIOS-level PC control.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Handspan">
-  <meta property="og:title" content="Handspan Stick: for the TV that’s off and the PC that won’t pair">
-  <meta property="og:description" content="A small USB stick in ten colors with four infrared lights, a small battery, and a pairing screen, planned for off TVs and USB computers.">
+  <meta property="og:title" content="Handspan Stick: USB-C &amp; Infrared Remote for Off TVs and PCs">
+  <meta property="og:description" content="A planned USB-C and USB-A stick in ten colors with four infrared lights, a small battery, and a pairing screen for off TVs and USB computers.">
   <meta property="og:url" content="https://www.handspan.io/stick/">
   <meta property="og:image" content="https://www.handspan.io/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Handspan on iPhone beside the Sky blue Handspan Stick, with the line The remote you’re already holding.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Handspan Stick: USB-C &amp; Infrared Remote for Off TVs and PCs">
+  <meta name="twitter:description" content="A planned USB stick in ten colors with four infrared lights, a small battery, and a pairing screen for off TVs and USB computers.">
+  <meta name="twitter:image" content="https://www.handspan.io/assets/og.png">
+  <meta name="twitter:image:alt" content="Handspan on iPhone beside the Sky blue Handspan Stick, with the line The remote you’re already holding.">
   <link rel="canonical" href="https://www.handspan.io/stick/">
   <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="preload" as="image" href="../assets/stick-berry.webp" fetchpriority="high">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/home.css">
   <script src="../assets/site.js" defer></script>
   <script type="module" src="../assets/signup.js"></script>
   <script type="module" src="../motion/stick-pieces.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.handspan.io/stick/#webpage",
+        "url": "https://www.handspan.io/stick/",
+        "name": "Handspan Stick: USB-C & Infrared Remote for Off TVs and PCs",
+        "description": "A planned USB-C and USB-A stick in ten colors with four infrared emitters, a small battery, and a pairing screen for switched-off TVs and BIOS-level PC control.",
+        "isPartOf": { "@id": "https://www.handspan.io/#website" },
+        "breadcrumb": { "@id": "https://www.handspan.io/stick/#breadcrumb" },
+        "dateModified": "2026-12-30",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.handspan.io/stick/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Handspan", "item": "https://www.handspan.io/" },
+          { "@type": "ListItem", "position": 2, "name": "The Stick", "item": "https://www.handspan.io/stick/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -63,7 +94,7 @@
       <div class="stick-plinth stick-stage-card" data-stick-plinth style="--active-stick:#7B2948">
         <div class="stick-plinth-canvas stick-render-frame">
           <div class="stick-tilt-wrap" data-stick-tilt>
-            <img id="stick-hero-img" data-stick-img-a src="../assets/stick-berry.webp" width="1600" height="900" alt="Handspan Stick in Berry, rendered from our design files, showing pairing code 472 913 on its small screen">
+            <img id="stick-hero-img" data-stick-img-a src="../assets/stick-berry.webp" width="1600" height="900" fetchpriority="high" alt="Handspan Stick in Berry, rendered from our design files, showing pairing code 472 913 on its small screen">
             <img class="stick-img-b" data-stick-img-b src="../assets/stick-berry.webp" width="1600" height="900" alt="" aria-hidden="true">
           </div>
           <span class="studio-sheen" data-studio-sheen aria-hidden="true"></span>

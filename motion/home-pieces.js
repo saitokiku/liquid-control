@@ -1246,7 +1246,8 @@ function initTryWorkbench(root) {
         b.style.top = `${row.top}%`;
         b.style.width = `${row.w}%`;
         b.style.height = `${row.h}%`;
-        b.setAttribute('aria-label', `Type ${ch}`);
+        b.tabIndex = -1;
+        b.setAttribute('aria-hidden', 'true');
         b.addEventListener('click', () => {
           takeControl();
           pulseTap(b);
@@ -1270,7 +1271,8 @@ function initTryWorkbench(root) {
       b.style.top = `${sp.top}%`;
       b.style.width = `${sp.w}%`;
       b.style.height = `${sp.h}%`;
-      b.setAttribute('aria-label', sp.label);
+      b.tabIndex = -1;
+      b.setAttribute('aria-hidden', 'true');
       b.addEventListener('click', () => {
         takeControl();
         pulseTap(b);
@@ -1770,7 +1772,7 @@ function initTryWorkbench(root) {
       ? PAUSE_ICON + '<span>Pause flow</span>'
       : PLAY_ICON + '<span>Play flow</span>';
     playBtn.setAttribute('aria-pressed', String(active));
-    playBtn.setAttribute('aria-label', active ? 'Pause live feature flow' : 'Play live feature flow');
+    playBtn.setAttribute('aria-label', active ? 'Pause flow — live feature demo' : 'Play flow — live feature demo');
     root.classList.toggle('is-flowing', active);
   }
 

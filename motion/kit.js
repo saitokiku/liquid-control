@@ -35,7 +35,7 @@ export const isTall = () => tallMQ.matches;
 // Screen asset helper: picks dark capture in dark mode when available; always eager so no phone screen is ever blank.
 export function screenImg(base, name, { dark = false, eager = false, alt = '' } = {}) {
   const src = `${base}s-${name}-${dark && isDark() ? 'dark' : 'light'}.webp`;
-  const attrs = `class="m-simg" data-screen-base="${base}" data-screen-name="${name}" data-has-dark="${dark ? '1' : '0'}" src="${src}" alt="${alt}" loading="eager" decoding="sync"${eager ? ' fetchpriority="high"' : ''}`;
+  const attrs = `class="m-simg" width="353" height="737" data-screen-base="${base}" data-screen-name="${name}" data-has-dark="${dark ? '1' : '0'}" src="${src}" alt="${alt}" loading="eager" decoding="sync"${eager ? ' fetchpriority="high"' : ''}`;
   return `<img ${attrs}>`;
 }
 

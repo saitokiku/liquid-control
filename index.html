@@ -5,21 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Handspan: the remote you’re already holding</title>
-  <meta name="description" content="Control your TV, Mac, Windows PC, and Linux desktop from your phone. Trackpad, keyboard, voice, keys, slides, Glance, signing, game pads, and Stick.">
+  <title>Handspan: Phone Remote, Trackpad &amp; Keyboard for TV, Mac &amp; PC</title>
+  <meta name="description" content="Use your iPhone, Apple Watch, or Android as a TV remote, trackpad, keyboard, voice mic, slide pointer, and game controller for Mac, Windows, and Linux.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Handspan">
-  <meta property="og:title" content="Handspan: the remote you’re already holding">
-  <meta property="og:description" content="Control your TV, Mac, Windows PC, and Linux desktop from your phone. Free beta, with nothing to install to start.">
+  <meta property="og:title" content="Handspan: Phone Remote, Trackpad &amp; Keyboard for TV, Mac &amp; PC">
+  <meta property="og:description" content="Control your TV, Mac, Windows PC, and Linux desktop from your phone. Free beta, zero servers, nothing to install to start.">
   <meta property="og:url" content="https://www.handspan.io/">
   <meta property="og:image" content="https://www.handspan.io/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Handspan on iPhone beside the Sky blue Handspan Stick, with the line The remote you’re already holding.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Handspan: Phone Remote, Trackpad &amp; Keyboard for TV, Mac &amp; PC">
+  <meta name="twitter:description" content="Control your TV, Mac, Windows PC, and Linux desktop from your phone. Free beta, zero servers, nothing to install to start.">
+  <meta name="twitter:image" content="https://www.handspan.io/assets/og.png">
+  <meta name="twitter:image:alt" content="Handspan on iPhone beside the Sky blue Handspan Stick, with the line The remote you’re already holding.">
   <link rel="canonical" href="https://www.handspan.io/">
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -56,15 +60,39 @@
         "inLanguage": "en"
       },
       {
+        "@type": "WebPage",
+        "@id": "https://www.handspan.io/#webpage",
+        "url": "https://www.handspan.io/",
+        "name": "Handspan: Phone Remote, Trackpad & Keyboard for TV, Mac & PC",
+        "description": "Use your iPhone, Apple Watch, or Android as a TV remote, trackpad, keyboard, voice mic, slide pointer, and game controller for Mac, Windows, and Linux.",
+        "isPartOf": { "@id": "https://www.handspan.io/#website" },
+        "about": { "@id": "https://www.handspan.io/#app" },
+        "dateModified": "2026-12-30",
+        "inLanguage": "en"
+      },
+      {
         "@type": "SoftwareApplication",
         "@id": "https://www.handspan.io/#app",
         "name": "Handspan",
         "url": "https://www.handspan.io/",
         "downloadUrl": "https://www.handspan.io/get/",
+        "screenshot": "https://www.handspan.io/assets/og.png",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "iOS 17+, watchOS 10+, Android 12+",
-        "description": "Control your TV, Mac, Windows PC, and Linux desktop from your phone. Free beta, with nothing to install to start.",
+        "operatingSystem": "iOS 17+, watchOS 10+, Android 12+, macOS, Windows, Linux",
+        "description": "Control your TV, Mac, Windows PC, and Linux desktop from your phone or Apple Watch over Bluetooth and local Wi-Fi. Free beta with zero ads, zero tracking, and nothing to install on your computer to start.",
+        "featureList": [
+          "TV remote and keyboard for Roku, Google TV, Android TV, LG, Samsung, Fire TV, and Apple TV",
+          "Bluetooth and local Wi-Fi trackpad, keyboard, and Glance pointer magnifier for Mac, Windows, and Linux",
+          "On-device voice dictation and private spoken code words",
+          "Coding agent shortcut keys for Claude Code and terminal workflows",
+          "Slide deck presenter pointer, touch game controller, and clip-on controller passthrough"
+        ],
         "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
         "publisher": { "@id": "https://www.handspan.io/#organization" }
       }
     ]
@@ -119,7 +147,7 @@
               Trackpad
               <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
-            <button type="button" role="tab" class="try-mode-btn" data-mode="keys" data-try-mode="keys" aria-selected="false" aria-label="Claude Code and coding agent shortcut keys">
+            <button type="button" role="tab" class="try-mode-btn" data-mode="keys" data-try-mode="keys" aria-selected="false" aria-label="Agent keys for Claude Code and coding agents">
               Agent keys
               <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
@@ -352,9 +380,9 @@
                   <span class="try-glance-pill">Glance 2.2x</span>
                 </div>
                 <div class="try-hotspots">
-                  <button type="button" class="try-dev-btn" data-try-dev="keys" aria-label="Switch to Mac Keys" aria-pressed="false"></button>
-                  <button type="button" class="try-dev-btn" data-try-dev="pc" aria-label="Switch to Work PC Trackpad" aria-pressed="false"></button>
-                  <button type="button" class="try-dev-btn" data-try-dev="tv" aria-label="Switch to Living Room TV" aria-pressed="true"></button>
+                  <button type="button" class="try-dev-btn" data-try-dev="keys" tabindex="-1" aria-hidden="true"></button>
+                  <button type="button" class="try-dev-btn" data-try-dev="pc" tabindex="-1" aria-hidden="true"></button>
+                  <button type="button" class="try-dev-btn" data-try-dev="tv" tabindex="-1" aria-hidden="true"></button>
                   <div class="try-pad-zone" data-try-pad role="application" tabindex="0" aria-label="Phone pad: drag to move, tap to act" hidden></div>
                   <button type="button" class="try-click-btn" aria-label="Click" hidden></button>
                   <button type="button" class="try-mic-btn" data-try-mic aria-label="Dictate by voice on device" hidden></button>
@@ -829,7 +857,7 @@
                 </div>
 
                 <div class="kishi-deck-body" data-kishi-view="minimap">
-                  <svg class="kishi-map-svg" viewBox="0 0 360 176" role="img" aria-label="Live open-world city minimap with active route and moving player marker">
+                  <svg class="kishi-map-svg" viewBox="0 0 360 176" role="group" aria-label="Live open-world city minimap with active route and moving player marker">
                     <g class="kishi-map-camera" data-kishi-camera>
                       <rect x="0" y="0" width="360" height="176" fill="#0F1115"/>
                       <path d="M 272 0 L 360 0 L 360 176 L 236 176 C 254 134, 276 92, 272 0 Z" fill="#14181F"/>
@@ -1345,7 +1373,7 @@
     <section class="band-full collapse-band" id="collapse" data-collapse-stage aria-labelledby="collapse-title">
       <div class="wrap collapse-inner">
         <div class="collapse-stage">
-          <svg class="collapse-svg" viewBox="0 0 960 420" role="img" aria-label="Six everyday remotes and input devices converging into one Handspan phone and Apple Watch">
+          <svg class="collapse-svg" viewBox="0 0 960 420" role="group" aria-label="Six everyday remotes and input devices converging into one Handspan phone and Apple Watch">
             <defs>
               <clipPath id="collapse-screen-clip">
                 <rect x="432" y="104" width="96" height="213" rx="17"/>

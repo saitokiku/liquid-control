@@ -4,7 +4,10 @@ import { signup } from "./_signup.mjs";
 
 const ready = () => Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
 
-export const GET = () => new Response(null, { status: ready() ? 204 : 503, headers: { "Cache-Control": "no-store" } });
+export const GET = () =>
+  ready()
+    ? new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } })
+    : Response.json({ open: false }, { status: 200, headers: { "Cache-Control": "no-store" } });
 
 export async function POST(request) {
   if (!ready()) return Response.json({ error: "Sign-up isn't open yet." }, { status: 503 });
