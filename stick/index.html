@@ -51,7 +51,7 @@
     <section class="stick-hero wrap" aria-labelledby="stick-title">
       <div class="stick-hero-head">
         <h1 id="stick-title">For the TV that’s off and the PC that won’t pair</h1>
-        <p>Wake switched&#8209;off TVs with infrared and control any USB computer from its startup screen. Ten colors, a small battery, and a built&#8209;in pairing screen.</p>
+        <p>Wake switched&#8209;off TVs with infrared and control any USB&#8209;C or USB&#8209;A computer from its startup screen. Ten colors, a small battery, and a built&#8209;in pairing screen.</p>
         <ul class="jump-pills" aria-label="On this page">
           <li><a href="#how">How it works</a></li>
           <li><a href="#beta">Beta firmware</a></li>
@@ -134,11 +134,11 @@
         <article class="how-look" id="games">
           <div class="how-look-picture"><img src="../assets/stick-plug.webp" width="1200" height="900" loading="lazy" alt="The whole Handspan Stick showing its USB plug end, rendered from our design files"></div>
           <h3>Control a computer without Bluetooth</h3>
-          <p>Plug it in. The computer sees a USB keyboard, mouse, and game pad with nothing installed, working from login screens, locked PCs, and startup menus.</p>
+          <p>Plug the board’s USB&#8209;C end straight into a modern laptop, or snap on the USB&#8209;C to USB&#8209;A converter lid for classic ports. The computer sees a USB keyboard, mouse, and game pad from startup with nothing installed.</p>
           <ul class="how-tags" aria-label="USB computer highlights">
+            <li>USB&#8209;C and USB&#8209;A lid</li>
             <li>Zero drivers</li>
             <li>Locked PCs and startup</li>
-            <li>Keyboard, mouse, game pad</li>
           </ul>
         </article>
         <article class="how-look">
@@ -151,6 +151,74 @@
             <li>107 updates a second</li>
           </ul>
         </article>
+      </div>
+
+      <!-- Interactive Braun 3-piece nested plug anatomy (planned architecture, strictly outside CAD renders) -->
+      <div class="plug-anatomy" id="plug" data-stick-plug-diagram>
+        <div class="plug-anatomy-head">
+          <div class="plug-anatomy-title">
+            <h3>Three&#8209;piece nested plug</h3>
+            <p>USB&#8209;C on the main board, a snap&#8209;on USB&#8209;C to USB&#8209;A converter lid, and a protective outer top cap.</p>
+          </div>
+          <div class="plug-toggle" role="tablist" aria-label="Plug anatomy view">
+            <button type="button" role="tab" class="plug-toggle-btn is-active" data-plug-state="exploded" aria-selected="true">Exploded</button>
+            <button type="button" role="tab" class="plug-toggle-btn" data-plug-state="assembled" aria-selected="false">Assembled</button>
+          </div>
+        </div>
+
+        <div class="plug-svg-wrap">
+          <svg class="plug-svg" viewBox="0 0 880 180" role="img" aria-label="Planned Handspan Stick three-piece nested plug: USB-C on main board, snap-on USB-C to USB-A converter lid, and outer top cap">
+            <line class="plug-axis" data-plug-axis="1" x1="374" y1="90" x2="442" y2="90"/>
+            <line class="plug-axis" data-plug-axis="2" x1="630" y1="90" x2="696" y2="90"/>
+
+            <g class="plug-part plug-board" data-plug-part="board" data-assemble-x="129">
+              <rect class="plug-metal" x="326" y="77" width="40" height="26" rx="6"/>
+              <line class="plug-metal-seam" x1="336" y1="90" x2="358" y2="90"/>
+              <path class="c-body c-stroke" d="M 54 58 H 328 V 122 H 54 A 16 16 0 0 1 38 106 V 74 A 16 16 0 0 1 54 58 Z"/>
+              <circle class="plug-ir-dot" cx="47" cy="72" r="2.4"/>
+              <circle class="plug-ir-dot" cx="47" cy="84" r="2.4"/>
+              <circle class="plug-ir-dot" cx="47" cy="96" r="2.4"/>
+              <circle class="plug-ir-dot" cx="47" cy="108" r="2.4"/>
+              <circle class="c-detail" cx="152" cy="90" r="11"/>
+              <circle class="c-stroke" cx="152" cy="90" r="11" fill="none"/>
+              <rect class="plug-oled" x="188" y="71" width="104" height="38" rx="8"/>
+              <text class="plug-oled-code" x="240" y="95" text-anchor="middle">472 913</text>
+              <text class="plug-part-num" x="183" y="38" text-anchor="middle">1</text>
+            </g>
+
+            <g class="plug-part plug-conv" data-plug-part="conv" data-assemble-x="7">
+              <rect class="plug-metal" x="570" y="71" width="52" height="38" rx="3"/>
+              <rect class="plug-metal-hole" x="592" y="78" width="12" height="8" rx="1.5"/>
+              <rect class="plug-metal-hole" x="592" y="94" width="12" height="8" rx="1.5"/>
+              <rect class="c-body c-stroke" x="450" y="58" width="122" height="64" rx="3"/>
+              <rect class="plug-collar" x="450" y="58" width="10" height="64"/>
+              <rect class="plug-cavity" x="456" y="77" width="38" height="26" rx="5"/>
+              <text class="plug-part-num" x="511" y="38" text-anchor="middle">2</text>
+            </g>
+
+            <g class="plug-part plug-cap" data-plug-part="cap" data-assemble-x="-125">
+              <path class="c-body c-stroke" d="M 704 58 H 822 A 16 16 0 0 1 838 74 V 106 A 16 16 0 0 1 822 122 H 704 Z"/>
+              <rect class="plug-cavity" x="708" y="71" width="52" height="38" rx="3"/>
+              <text class="plug-part-num" x="771" y="38" text-anchor="middle">3</text>
+            </g>
+          </svg>
+        </div>
+
+        <ol class="plug-steps">
+          <li>
+            <strong>Main board (USB&#8209;C)</strong>
+            <span>Plugs straight into USB&#8209;C laptops, tablets, and computers.</span>
+          </li>
+          <li>
+            <strong>USB&#8209;C to USB&#8209;A lid</strong>
+            <span>Snaps over the board plug for TVs and USB&#8209;A ports.</span>
+          </li>
+          <li>
+            <strong>Outer top cap</strong>
+            <span>Closes over the converter lid for pocket carry.</span>
+          </li>
+        </ol>
+        <p class="plug-caption">Planned three&#8209;piece plug design. Not built yet.</p>
       </div>
     </section>
 
@@ -199,7 +267,7 @@
           <h3>Size and plug</h3>
           <ul>
             <li><strong>About 56 × 18 × 12 mm</strong> without its plug.</li>
-            <li><strong>USB plug</strong> fits computers and TVs alike.</li>
+            <li><strong>USB&#8209;C plug on the board</strong>, plus a snap&#8209;on <strong>USB&#8209;C to USB&#8209;A converter lid</strong> and an outer top cap.</li>
             <li><strong>One button</strong> and a <strong>0.96 inch color screen</strong> that goes dark after 10 seconds.</li>
           </ul>
         </div>

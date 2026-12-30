@@ -9,11 +9,13 @@ import {
   pulseTap,
   fireIrWave,
   initStickColorStudio,
+  initStickPlugAnatomy,
   initPageHelpers
 } from './physics.js';
 
 function initStickPage() {
   initStickColorStudio(document, { assetPrefix: '../assets/' });
+  initStickPlugAnatomy(document);
 
   const irStage = document.querySelector('[data-how="ir"]');
   if (irStage) {

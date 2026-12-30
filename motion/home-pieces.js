@@ -1,13 +1,13 @@
 // Handspan Home & Get interactive physics module (Anime.js v4.5.0).
-// Powers all 7 signature set-pieces + Phase 6 interactive upgrades:
+// Powers all 7 signature set-pieces + Phase 7 Parallel Studio & 3-Piece Stick Plug:
 // 1. Hero Kinetic Workbench (#try): calm 1.4s TV intro, full 26-key + live phone controls, dedicated Voice mode, SSH toggle, Slides.
 // 2. TBWA Six Remotes Collapse Into One Glass (#collapse): interactive hover/click silhouette previews + normal-flow onScroll convergence.
-// 3. 6-Domain Feature Studio (#everything): instant frame-safe FLIP morph, prev/next view steppers, 3D tilt, optical platform bus.
+// 3. 2-Tier Parallel Hardware Showcase (#everything): 3 side-by-side live hardware plinths (2 phones + 49mm Watch) with 3D tilt & instant chassis morph.
 // 4. 3-Mode Obsidian Optical Studio (#screen): Glance 2.2x lens, Full screen 1.8x zoom pan, live Sign and send finger ink + Wi-Fi transfer.
 // 5. Tactile Liquid-Glass Game Pad (#play): dual draggable spring thumbsticks, live vector & trigger HUD, 4-way D-pad, 6 layouts.
-// 6. Handspan Stick Studio (#stick): 10-color plinth, All 10 finishes toggle, 3D tilt, Flash infrared wave + TV awake LED.
+// 6. Handspan Stick Studio (#stick): 10-color plinth, All 10 finishes toggle, 3D tilt, Flash infrared wave + TV awake LED + 3-piece nested plug anatomy.
 // 7. Local-Only Privacy Signal Shield (#private): looped room pulses, peer flashes, barrier deflection ring, Pause/Play.
-// Plus: #benefits deep-jump demo triggers, .nav scroll-spy, OS-aware CTAs, and local ISO/IEC 18004 QR renderer.
+// Plus: payoff deep-jump demo triggers, .nav scroll-spy, OS-aware CTAs, and local ISO/IEC 18004 QR renderer.
 
 import {
   animate,
@@ -31,6 +31,7 @@ import {
   attachStudioTilt,
   fireIrWave,
   initStickColorStudio,
+  initStickPlugAnatomy,
   initPageHelpers
 } from './physics.js';
 
@@ -232,220 +233,6 @@ const PAD_DESCRIPTIONS = {
   arcade: 'Arcade layout: large stick paired with a six-button row (Standard pad shown above).',
   motion: 'Motion layout: aim by moving your phone, with a smooth edge slider trigger (Standard pad shown above).',
   keyboard: 'Keyboard layout: sends arrow and letter keys over Bluetooth for Mac and iPad (Standard pad shown above).'
-};
-
-// 6-Domain Feature Studio catalog (everyday-first order, every domain <= 4 concise single-row pills)
-const EXPLORER_DOMAINS = {
-  rooms: {
-    accent: 'var(--tv)',
-    platforms: ['iPhone', 'Android', 'Apple Watch', 'Home Wi-Fi'],
-    transport: 'Finds TVs, speakers, and projectors directly on your home Wi-Fi with no cloud account.',
-    views: [
-      {
-        label: 'Swipe pad',
-        frame: 'portrait',
-        light: 'assets/s-tv-light.webp',
-        dark: 'assets/s-tv-dark.webp',
-        alt: 'Handspan TV remote with swipe pad, power, input, search, mute, volume, voice, Back, and Home',
-        caption: 'Swipe to browse with power, input, search, and mute in the corners, plus full keyboard and voice search.'
-      },
-      {
-        label: 'Arrow buttons',
-        frame: 'portrait',
-        light: 'assets/s-tv-buttons-light.webp',
-        dark: 'assets/s-tv-buttons-dark.webp',
-        alt: 'Handspan TV remote switched to classic directional arrow buttons and OK center button',
-        caption: 'Prefer classic clicks? Switch the TV pad to tactile directional arrows and an OK center button in one tap.'
-      },
-      {
-        label: 'Living room',
-        frame: 'scene',
-        light: 'assets/scene-tv-on.webp',
-        dark: 'assets/scene-tv-on.webp',
-        alt: 'A living room television showing the Carina Nebula',
-        caption: 'Controls Google TV, Android TV, LG, Samsung, Roku, Sonos, Google speakers, and Wi-Fi projectors.'
-      }
-    ]
-  },
-  input: {
-    accent: 'var(--pc)',
-    platforms: ['iPhone', 'Android', 'Mac', 'Windows', 'Linux', 'Tablets'],
-    transport: 'Direct Bluetooth with nothing installed. Optional desktop helper adds universal Unicode typing.',
-    views: [
-      {
-        label: 'Trackpad',
-        frame: 'portrait',
-        light: 'assets/s-trackpad-light.webp',
-        dark: 'assets/s-trackpad-dark.webp',
-        alt: 'Handspan iPhone trackpad connected to Gaming PC with Trackpad, Keys, Controller, Type, voice, Click, and Right-click',
-        caption: 'Glide with one finger, tap to click, scroll with two fingers, or hold the mic to dictate on device.'
-      },
-      {
-        label: 'Devices',
-        frame: 'portrait',
-        light: 'assets/s-menu-light.webp',
-        dark: 'assets/s-menu-dark.webp',
-        alt: 'Handspan device menu listing Mac, Work PC, iPad, and Living Room TV',
-        caption: 'Tap any device at the top bar to move your trackpad, keyboard, and voice straight to it.'
-      },
-      {
-        label: 'Saved logins',
-        frame: 'portrait',
-        light: 'assets/s-password-pc-light.webp',
-        dark: 'assets/s-password-pc-dark.webp',
-        alt: 'Handspan password sheet typing saved logins straight to Work PC',
-        caption: 'Type saved logins from AutoFill directly as key presses into a computer, never sent to TVs.'
-      },
-      {
-        label: 'Slides',
-        frame: 'portrait',
-        light: 'assets/s-slides-light.webp',
-        dark: 'assets/s-slides-dark.webp',
-        alt: 'Handspan Slides remote with Start show, timer, touch pad, Previous, Black screen, and Next',
-        caption: 'Tap anywhere on the pad for the next slide, hold to shine a pointer, or black out the screen.'
-      }
-    ]
-  },
-  screen: {
-    accent: 'var(--stick)',
-    platforms: ['iPhone', 'Android', 'Mac', 'Windows', 'Linux'],
-    transport: 'Encrypted local Wi-Fi via the optional Mac, Windows, or Linux helper (coming with the launch version).',
-    views: [
-      {
-        label: 'Glance',
-        frame: 'portrait',
-        light: 'assets/s-glance-light.webp',
-        dark: 'assets/s-glance-dark.webp',
-        alt: 'Glance live magnified view inside the Handspan trackpad showing a Reply button under the pointer',
-        caption: 'Glance puts a live magnified window around your pointer inside the trackpad so tiny buttons stay easy to hit.'
-      },
-      {
-        label: 'Full screen',
-        frame: 'landscape',
-        light: 'assets/s-see-screen.webp',
-        dark: 'assets/s-see-screen.webp',
-        alt: 'Full computer screen viewed inside Handspan on iPhone with Close, Type, voice, Keys, and Touch controls',
-        caption: 'Flip sideways to see the whole desktop, tap, pinch to zoom, type, send files, or sign a page.'
-      }
-    ]
-  },
-  keys: {
-    accent: 'var(--mac)',
-    platforms: ['iPhone', 'Android', 'Apple Watch', 'Mac', 'Windows', 'Linux'],
-    transport: 'Runs over Bluetooth, desktop helper, or Stick. Live SSH terminal connects over your own network.',
-    views: [
-      {
-        label: 'Agents',
-        frame: 'portrait',
-        light: 'assets/s-keys-agent-light.webp',
-        dark: 'assets/s-keys-agent-dark.webp',
-        alt: 'Handspan coding agent key pad with 1, 2, 3, Control C, Mode, Send, Yes, Stop, and Approve',
-        caption: 'Large hold-to-press keys built for coding agents: Approve, Stop, Yes, Send, Mode, Control C, and 1 2 3.'
-      },
-      {
-        label: 'Everyday',
-        frame: 'portrait',
-        light: 'assets/s-keys-everyday-light.webp',
-        dark: 'assets/s-keys-everyday-dark.webp',
-        alt: 'Handspan Everyday shortcut keys with Copy, Paste, Cut, Undo, Redo, Save, Find, and agent row',
-        caption: 'Ready sets for Everyday, Agent, Browse, Media, Slides, Mac, Windows, and Numbers fold up when you need them.'
-      },
-      {
-        label: 'Browse',
-        frame: 'portrait',
-        light: 'assets/s-keys-browse-light.webp',
-        dark: 'assets/s-keys-browse-dark.webp',
-        alt: 'Handspan Mac Browse key set with Back, Forward, Reload, New tab, Close tab, Reopen tab, Previous tab, Next tab, Find, and Address',
-        caption: 'Jump across tabs, reload pages, reopen closed tabs, or focus the address bar in one tap from the couch.'
-      },
-      {
-        label: 'Customize',
-        frame: 'portrait',
-        light: 'assets/s-keys-customize-light.webp',
-        dark: 'assets/s-keys-customize-dark.webp',
-        alt: 'Handspan Customize key set sheet to add keys, change key size, and reorder shortcuts',
-        caption: 'Build your own keys that type text, press shortcuts, or open apps and websites, and share sets as files.'
-      }
-    ]
-  },
-  games: {
-    accent: 'var(--mac)',
-    platforms: ['iPhone', 'Android', 'Windows', 'Linux', 'Mac', 'Stick'],
-    transport: 'Pairs to Windows and Linux PCs as a Bluetooth controller with nothing installed, or through the Stick.',
-    views: [
-      {
-        label: '6 layouts',
-        frame: 'portrait',
-        light: 'assets/s-controller-card-light.webp',
-        dark: 'assets/s-controller-card-dark.webp',
-        alt: 'Handspan Controller layout picker showing Standard, Racing, Retro, Arcade, Motion, and Keyboard pads',
-        caption: 'Choose Standard, Racing, Retro, Arcade, Motion, or Keyboard, then drag or resize any control.'
-      },
-      {
-        label: 'Standard',
-        frame: 'landscape',
-        light: 'assets/s-play-light.webp',
-        dark: 'assets/s-play-dark.webp',
-        alt: 'Handspan Standard game pad held sideways on iPhone with twin sticks, D-pad, triggers, bumpers, and A B X Y buttons',
-        caption: 'Turn sideways for a full-screen glass pad over Bluetooth with custom button sizing and crisp haptics.'
-      },
-      {
-        label: 'Stick keys',
-        frame: 'portrait',
-        light: 'assets/s-controller-keys-light.webp',
-        dark: 'assets/s-controller-keys-dark.webp',
-        alt: 'Handspan Stick controller screen showing six layouts with Retro mapping arrows, Space, Z, X, and C',
-        caption: 'Switch between real game controller input and keyboard-mapped retro layouts for Mac, iPad, or Stick.'
-      },
-      {
-        label: 'Passthrough',
-        frame: 'portrait',
-        light: 'assets/s-pass-through-dark.webp',
-        dark: 'assets/s-pass-through-dark.webp',
-        alt: 'Handspan hardware game controller passthrough screen showing live sticks and buttons',
-        caption: 'Attach or pair your own physical controller and route its sticks and buttons straight through Handspan.'
-      }
-    ]
-  },
-  watch: {
-    accent: 'var(--pc)',
-    platforms: ['iPhone', 'Apple Watch', 'Android', 'Home Assistant'],
-    transport: 'Works from your wrist, Lock Screen, Control Center, Siri, and your local Home Assistant.',
-    views: [
-      {
-        label: 'Agent keys',
-        frame: 'watch',
-        light: 'assets/s-watch-agent.webp',
-        dark: 'assets/s-watch-agent.webp',
-        alt: 'Handspan Apple Watch coding agent screen with Approve, Stop, Yes, Send, and Talk controls',
-        caption: 'Approve or stop coding agents straight from your wrist with hold-to-press Watch buttons and Talk.'
-      },
-      {
-        label: 'TV remote',
-        frame: 'watch',
-        light: 'assets/s-watch-tv.webp',
-        dark: 'assets/s-watch-tv.webp',
-        alt: 'Handspan Apple Watch Living Room TV remote with swipe surface, playback, volume, and Talk',
-        caption: 'Swipe the watch face, turn the Digital Crown for volume, or tap Talk to search your TV.'
-      },
-      {
-        label: 'Mac pad',
-        frame: 'watch',
-        light: 'assets/s-watch-mac.webp',
-        dark: 'assets/s-watch-mac.webp',
-        alt: 'Handspan Apple Watch Mac trackpad screen with Click, Right-click, and voice controls',
-        caption: 'Nudge the Mac pointer, click, or dictate text from across the room without reaching for your phone.'
-      },
-      {
-        label: 'Add device',
-        frame: 'portrait',
-        light: 'assets/s-add-light.webp',
-        dark: 'assets/s-add-dark.webp',
-        alt: 'Handspan Add a device sheet listing Mac, Windows PC, Linux, iPad, Android tablet, Smart TV, and Apple TV',
-        caption: 'Add computers, tablets, TVs, speakers, projectors, and Home Assistant rooms in one guided flow.'
-      }
-    ]
-  }
 };
 
 // =============================================================================
@@ -2372,243 +2159,137 @@ function initCollapseStage(root) {
 }
 
 // =============================================================================
-// SET-PIECE 3: 6-Domain Feature Studio Orientation Morph (#everything)
-// Fixes frame-mismatch crossfade race + wires prev/next steppers & 3D tilt.
+// SET-PIECE 3: 2-Tier Parallel Hardware Showcase (#everything)
+// 3 independent side-by-side plinths (2 phones + 49mm Apple Watch) with 3D tilt & instant chassis morph.
 // =============================================================================
-function initFeatureExplorer(root) {
-  const tabs = [...root.querySelectorAll('[data-exp-domain], .exp-tab')];
-  const railEl = root.querySelector('[data-exp-rail], .exp-active-rail');
-  const navEl = root.querySelector('.studio-index, .explorer-nav');
-  const subPills = root.querySelector('[data-exp-views], [data-exp-subpills]');
-  const prevBtn = root.querySelector('[data-exp-prev]');
-  const nextBtn = root.querySelector('[data-exp-next]');
-  const platformsEl = root.querySelector('[data-exp-platforms]');
-  const busSvg = root.querySelector('[data-exp-bus-svg], .exp-bus-svg');
-  const stageVisual = root.querySelector('.studio-stage, [data-exp-visual]');
-  const frameEl = root.querySelector('[data-exp-frame], .exp-phone-frame');
-  const sheenEl = frameEl?.querySelector('[data-studio-sheen]');
-  const imgA = root.querySelector('[data-exp-img-a], [data-exp-img]');
-  const imgB = root.querySelector('[data-exp-img-b]');
-  const captionEl = root.querySelector('[data-exp-caption]');
-  const transportEl = root.querySelector('[data-exp-transport]');
-  if (!tabs.length || !imgA || !frameEl) return null;
+function initParallelStudio(root) {
+  const plates = [...root.querySelectorAll('[data-plate]')];
+  if (!plates.length) return null;
 
-  const domainKeyOf = (t) => t.dataset.expDomain || t.dataset.exp;
-  const swapStageImg = createImageCrossfader(imgA, imgB);
-  const studioTilt = attachStudioTilt(stageVisual, frameEl, sheenEl, { maxDeg: 3.0, perspective: 1100 });
+  const plateApis = new Map();
 
-  let curKey = 'rooms';
-  let curViewIdx = 0;
-  let lastFrameKind = frameEl.dataset.expFrame || 'portrait';
+  for (const plate of plates) {
+    const key = plate.dataset.plate;
+    const pills = [...plate.querySelectorAll('[data-plate-pill]')];
+    const stage = plate.querySelector('.plate-stage');
+    const device = plate.querySelector('[data-plate-frame]');
+    const sheen = device?.querySelector('[data-studio-sheen]');
+    const imgA = plate.querySelector('[data-plate-img-a]');
+    const imgB = plate.querySelector('[data-plate-img-b]');
+    const captionEl = plate.querySelector('[data-plate-caption]');
+    if (!pills.length || !device || !imgA) continue;
 
-  function syncRail(immediate = false) {
-    if (!railEl || !navEl) return;
-    const activeTab = tabs.find((t) => domainKeyOf(t) === curKey);
-    if (!activeTab) return;
-    const y = activeTab.offsetTop;
-    const h = activeTab.offsetHeight;
-    if (!h) return;
-    const domain = EXPLORER_DOMAINS[curKey] || EXPLORER_DOMAINS.rooms;
-    railEl.style.setProperty('--domain-accent', domain.accent);
-    railEl.style.setProperty('--rail-accent', domain.accent);
-    railEl.style.height = `${h}px`;
-    navEl.dataset.railReady = '';
-    if (immediate || isReduced()) {
-      utils.remove(railEl);
-      railEl.style.transform = `translateY(${y}px)`;
-    } else {
-      utils.remove(railEl);
-      animate(railEl, { y, ease: SPRING.tab() });
-    }
-  }
+    const swapImg = createImageCrossfader(imgA, imgB);
+    const tilt = attachStudioTilt(stage, device, sheen, { maxDeg: 2.8, perspective: 1100 });
+    const preloaded = new Set();
 
-  function renderOpticalBus(platforms, accent, animateDraw = true) {
-    if (!busSvg) return;
-    const count = Math.max(1, platforms.length);
-    const vb = busSvg.viewBox?.baseVal;
-    const W = vb && vb.width ? vb.width : 360;
-    const H = vb && vb.height ? vb.height : 44;
-    const originX = W / 2;
-    const originY = 4;
-    const padX = 28;
-    const span = W - padX * 2;
+    let activeIdx = Math.max(0, pills.findIndex((p) => p.getAttribute('aria-selected') === 'true'));
+    let lastFrame = device.dataset.plateFrame || 'portrait';
 
-    const paths = [];
-    const dots = [];
-    for (let i = 0; i < count; i++) {
-      const tx = count === 1 ? originX : padX + (span * i) / (count - 1);
-      const ty = H - 6;
-      const cy1 = originY + (ty - originY) * 0.55;
-      const cy2 = originY + (ty - originY) * 0.45;
-      const d = `M ${originX} ${originY} C ${originX} ${cy1.toFixed(1)}, ${tx.toFixed(1)} ${cy2.toFixed(1)}, ${tx.toFixed(1)} ${ty}`;
-      paths.push(`<path class="exp-bus-trace" d="${d}" fill="none" stroke="${accent}" stroke-width="1.35" stroke-linecap="round" opacity="0.58"/>`);
-      dots.push(`<circle class="exp-bus-node" cx="${tx.toFixed(1)}" cy="${ty}" r="2.6" fill="${accent}"/>`);
-    }
-    const midIdx = Math.floor(count / 2);
-    busSvg.innerHTML = `<g class="exp-bus-guides">${paths.join('')}</g>${dots.join('')}<circle class="exp-bus-origin" cx="${originX}" cy="${originY}" r="3" fill="${accent}"/><circle class="exp-bus-bead" r="3" fill="${accent}" opacity="0"/>`;
-
-    if (!animateDraw || isReduced()) return;
-    const traceEls = [...busSvg.querySelectorAll('.exp-bus-trace')];
-    const nodeEls = [...busSvg.querySelectorAll('.exp-bus-node')];
-    const beadEl = busSvg.querySelector('.exp-bus-bead');
-
-    if (traceEls.length) {
-      const drawables = svg.createDrawable(traceEls, 0, 0);
-      animate(drawables, { draw: ['0 0', '0 1'], duration: 380, delay: stagger(32), ease: 'out(3)' });
-    }
-    if (nodeEls.length) {
-      animate(nodeEls, { scale: [0.4, 1], opacity: [0, 1], duration: 280, delay: stagger(32, { start: 120 }), ease: 'out(3)' });
-    }
-    if (beadEl && traceEls[midIdx]) {
-      const mp = svg.createMotionPath(traceEls[midIdx]);
-      animate(beadEl, { ...mp, opacity: [0, 1, 0], duration: 420, delay: 140, ease: 'out(3)' });
-    }
-  }
-
-  function renderView(animateMorph = true) {
-    const domain = EXPLORER_DOMAINS[curKey] || EXPLORER_DOMAINS.rooms;
-    const view = domain.views[curViewIdx] || domain.views[0];
-    const nextFrameKind = view.frame;
-    const frameChanged = nextFrameKind !== lastFrameKind;
-    const src = isDark() ? view.dark : view.light;
-
-    // Immediately swap image BEFORE chassis shape changes so a phone UI never flashes inside the Watch or landscape bezel
-    if (frameChanged) {
-      swapStageImg(src, view.alt, { immediate: true });
-    } else {
-      swapStageImg(src, view.alt, { immediate: !animateMorph, scaleFrom: 0.985 });
-    }
-
-    if (frameChanged && animateMorph && !isReduced()) {
-      studioTilt.setSuspended(true);
-      const before = frameEl.getBoundingClientRect();
-      utils.remove(frameEl);
-      frameEl.style.transform = '';
-      frameEl.dataset.expFrame = nextFrameKind;
-      const after = frameEl.getBoundingClientRect();
-
-      if (before.width && after.width && before.height && after.height) {
-        const dx = (before.left + before.width / 2) - (after.left + after.width / 2);
-        const dy = (before.top + before.height / 2) - (after.top + after.height / 2);
-        let rotFrom = 0;
-        let sxFrom = before.width / after.width;
-        let syFrom = before.height / after.height;
-
-        if (lastFrameKind === 'portrait' && nextFrameKind === 'landscape') {
-          rotFrom = 90;
-          sxFrom = before.height / after.width;
-          syFrom = before.width / after.height;
-        } else if (lastFrameKind === 'landscape' && nextFrameKind === 'portrait') {
-          rotFrom = -90;
-          sxFrom = before.height / after.width;
-          syFrom = before.width / after.height;
-        }
-
-        animate(frameEl, {
-          x: [dx, 0],
-          y: [dy, 0],
-          rotate: [rotFrom, 0],
-          scaleX: [sxFrom, 1],
-          scaleY: [syFrom, 1],
-          ease: SPRING.chassis(),
-          onComplete: () => studioTilt.setSuspended(false)
-        });
-      } else {
-        studioTilt.setSuspended(false);
-      }
-    } else {
-      frameEl.dataset.expFrame = nextFrameKind;
-    }
-
-    lastFrameKind = nextFrameKind;
-
-    if (captionEl) captionEl.textContent = view.caption;
-    if (transportEl) transportEl.textContent = domain.transport;
-
-    if (subPills) {
-      for (const btn of subPills.querySelectorAll('.exp-sub-btn')) {
-        const active = Number(btn.dataset.idx) === curViewIdx;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
+    function preloadPlateAssets() {
+      const dark = isDark();
+      for (const p of pills) {
+        const src = dark ? (p.dataset.srcDark || p.dataset.srcLight) : p.dataset.srcLight;
+        if (!src || preloaded.has(src)) continue;
+        preloaded.add(src);
+        const im = new Image();
+        im.src = src;
       }
     }
-  }
 
-  function stepView(delta) {
-    const domain = EXPLORER_DOMAINS[curKey] || EXPLORER_DOMAINS.rooms;
-    const total = domain.views.length;
-    if (total < 2) return;
-    curViewIdx = (curViewIdx + delta + total) % total;
-    renderView(true);
-  }
+    observeInView(plate, { threshold: 0.05, onEnter: preloadPlateAssets });
 
-  function selectDomain(key, animateChange = true, viewIdx = 0) {
-    curKey = EXPLORER_DOMAINS[key] ? key : 'rooms';
-    const domain = EXPLORER_DOMAINS[curKey];
-    curViewIdx = utils.clamp(viewIdx, 0, domain.views.length - 1);
+    function selectPill(idx, animateSwap = true) {
+      const pill = pills[idx] || pills[0];
+      if (!pill) return;
+      activeIdx = pills.indexOf(pill);
 
-    tabs.forEach((t) => {
-      const on = domainKeyOf(t) === curKey;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', String(on));
-      const details = t.querySelector('.exp-tab-details');
-      if (on && animateChange && details && !isReduced()) {
-        utils.remove(details);
-        animate(details, { opacity: [0, 1], y: [6, 0], duration: 220, ease: 'out(3)' });
-      }
-    });
+      const src = isDark() ? (pill.dataset.srcDark || pill.dataset.srcLight) : pill.dataset.srcLight;
+      const nextFrame = pill.dataset.frame || 'portrait';
+      const alt = pill.dataset.alt || '';
+      const cap = pill.dataset.caption || '';
+      const w = pill.dataset.w;
+      const h = pill.dataset.h;
+      const frameChanged = nextFrame !== lastFrame;
 
-    if (subPills) {
-      subPills.innerHTML = '';
-      domain.views.forEach((v, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'exp-sub-btn';
-        b.dataset.idx = String(i);
-        b.textContent = v.label;
-        b.addEventListener('click', () => {
-          curViewIdx = i;
-          pulseTap(b);
-          renderView(true);
-        });
-        subPills.appendChild(b);
+      pills.forEach((p, i) => {
+        const on = i === activeIdx;
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-selected', String(on));
       });
-    }
 
-    if (platformsEl) {
-      platformsEl.innerHTML = '';
-      for (const p of domain.platforms) {
-        const span = document.createElement('span');
-        span.className = 'exp-plat-tag';
-        span.textContent = p;
-        platformsEl.appendChild(span);
+      if (w && h) {
+        imgA.width = Number(w);
+        imgA.height = Number(h);
+        if (imgB) {
+          imgB.width = Number(w);
+          imgB.height = Number(h);
+        }
+      }
+
+      // Immediately swap before FLIP when switching Watch <-> Portrait so the wrong UI never flashes inside the bezel
+      if (frameChanged) {
+        swapImg(src, alt, { immediate: true });
+      } else {
+        swapImg(src, alt, { immediate: !animateSwap, scaleFrom: 0.985 });
+      }
+
+      if (frameChanged && animateSwap && !isReduced()) {
+        tilt.setSuspended(true);
+        const before = device.getBoundingClientRect();
+        utils.remove(device);
+        device.style.transform = '';
+        device.dataset.plateFrame = nextFrame;
+        const after = device.getBoundingClientRect();
+        if (before.width && after.width && before.height && after.height) {
+          const dx = (before.left + before.width / 2) - (after.left + after.width / 2);
+          const dy = (before.top + before.height / 2) - (after.top + after.height / 2);
+          animate(device, {
+            x: [dx, 0],
+            y: [dy, 0],
+            scaleX: [before.width / after.width, 1],
+            scaleY: [before.height / after.height, 1],
+            ease: SPRING.chassis(),
+            onComplete: () => tilt.setSuspended(false)
+          });
+        } else {
+          tilt.setSuspended(false);
+        }
+      } else {
+        device.dataset.plateFrame = nextFrame;
+      }
+
+      lastFrame = nextFrame;
+
+      if (captionEl && cap) {
+        captionEl.textContent = cap;
+        if (animateSwap && !isReduced()) {
+          utils.remove(captionEl);
+          animate(captionEl, { opacity: [0.45, 1], y: [3, 0], duration: 220, ease: 'out(3)' });
+        }
       }
     }
 
-    renderOpticalBus(domain.platforms, domain.accent, animateChange);
-    renderView(animateChange);
-    requestAnimationFrame(() => syncRail(!animateChange));
+    pills.forEach((pill, i) => {
+      pill.addEventListener('pointerenter', preloadPlateAssets, { once: true });
+      pill.addEventListener('click', () => {
+        pulseTap(pill);
+        selectPill(i, true);
+      });
+    });
+    wireTablistKeys(pills, (p) => selectPill(pills.indexOf(p), true));
+
+    DARK_MQ.addEventListener('change', () => selectPill(activeIdx, false));
+    selectPill(activeIdx, false);
+
+    if (key) plateApis.set(key, { selectPill });
   }
 
-  prevBtn?.addEventListener('click', () => { pulseTap(prevBtn); stepView(-1); });
-  nextBtn?.addEventListener('click', () => { pulseTap(nextBtn); stepView(1); });
-
-  tabs.forEach((t) => {
-    t.addEventListener('click', () => selectDomain(domainKeyOf(t), true, 0));
-  });
-  wireTablistKeys(tabs, (t) => selectDomain(domainKeyOf(t), true, 0), true);
-
-  if (typeof ResizeObserver === 'function' && navEl) {
-    new ResizeObserver(() => syncRail(true)).observe(navEl);
-  }
-
-  DARK_MQ.addEventListener('change', () => renderView(false));
-  selectDomain('rooms', false, 0);
-
-  const reqExp = new URLSearchParams(location.search).get('exp');
-  if (reqExp && EXPLORER_DOMAINS[reqExp]) selectDomain(reqExp, false, 0);
-
-  return { selectDomain };
+  return {
+    selectPlate(plateKey, idx = 0) {
+      plateApis.get(plateKey)?.selectPill(idx, true);
+    }
+  };
 }
 
 // =============================================================================
@@ -3670,7 +3351,7 @@ function initPrivacyShield(root) {
 // =============================================================================
 // Interactive #benefits Deep-Jump Triggers & .nav Scroll-Spy (Zero .glass Motion)
 // =============================================================================
-function initBenefitsJumps({ tryApi, expApi, scrApi }) {
+function initBenefitsJumps({ tryApi, studioApi, scrApi }) {
   const btns = [...document.querySelectorAll('[data-jump-demo]')];
   if (!btns.length) return;
 
@@ -3687,12 +3368,14 @@ function initBenefitsJumps({ tryApi, expApi, scrApi }) {
       if (section === 'try' && tryApi) {
         smoothScrollTo(document.getElementById('try'));
         tryApi.setMode(target || 'tv', true);
-      } else if (section === 'exp' && expApi) {
+      } else if (section === 'plate' && studioApi) {
         smoothScrollTo(document.getElementById('everything'));
-        expApi.selectDomain(target || 'rooms', true, sub !== undefined ? Number(sub) : 0);
+        studioApi.selectPlate(target || 'rooms', sub !== undefined ? Number(sub) : 0);
       } else if (section === 'screen' && scrApi) {
         smoothScrollTo(document.getElementById('screen'));
         scrApi.show(target || 'glance', true);
+      } else if (section === 'play') {
+        smoothScrollTo(document.getElementById('play'));
       }
     });
   }
@@ -3740,8 +3423,8 @@ const tryApi = workbench ? initTryWorkbench(workbench) : null;
 const collapseStage = document.querySelector('[data-collapse-stage]');
 if (collapseStage) initCollapseStage(collapseStage);
 
-const explorer = document.querySelector('[data-feature-explorer]');
-const expApi = explorer ? initFeatureExplorer(explorer) : null;
+const parallelStudio = document.querySelector('[data-parallel-studio]');
+const studioApi = parallelStudio ? initParallelStudio(parallelStudio) : null;
 
 const screenToggle = document.querySelector('[data-screen-toggle]');
 const scrApi = screenToggle ? initScreenToggle(screenToggle) : null;
@@ -3752,9 +3435,11 @@ if (gamePad) initGamePad(gamePad);
 const homeStick = document.querySelector('[data-home-stick]');
 if (homeStick) initHomeStick(homeStick);
 
+initStickPlugAnatomy(document);
+
 const privacyShield = document.querySelector('[data-privacy-shield]');
 if (privacyShield) initPrivacyShield(privacyShield);
 
-initBenefitsJumps({ tryApi, expApi, scrApi });
+initBenefitsJumps({ tryApi, studioApi, scrApi });
 initNavScrollSpy();
 initPageHelpers();

@@ -461,6 +461,91 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
   return { select, toggleAllFinishes };
 }
 
+// Interactive 3-piece nested Handspan Stick plug anatomy (shared by Home #stick & /stick/#plug)
+export function initStickPlugAnatomy(root = document) {
+  const diagrams = [...root.querySelectorAll('[data-stick-plug-diagram]')];
+  if (!diagrams.length) return;
+
+  for (const diagram of diagrams) {
+    const btns = [...diagram.querySelectorAll('[data-plug-state]')];
+    const parts = [...diagram.querySelectorAll('[data-plug-part]')];
+    const axes = [...diagram.querySelectorAll('[data-plug-axis], .plug-axis')];
+    const cavities = [...diagram.querySelectorAll('.plug-cavity')];
+    if (!btns.length || !parts.length) continue;
+
+    let state = 'exploded';
+
+    function applyState(next, animateMove = true) {
+      state = next === 'assembled' ? 'assembled' : 'exploded';
+      const assembled = state === 'assembled';
+      diagram.dataset.plugView = state;
+      diagram.classList.toggle('is-assembled', assembled);
+
+      btns.forEach((b) => {
+        const on = b.dataset.plugState === state;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+
+      const immediate = !animateMove || isReduced();
+
+      parts.forEach((part, idx) => {
+        const targetX = assembled ? (Number(part.dataset.assembleX) || 0) : 0;
+        if (immediate) {
+          utils.remove(part);
+          part.style.transform = `translateX(${targetX}px)`;
+        } else {
+          utils.remove(part);
+          animate(part, {
+            x: targetX,
+            ease: SPRING.stage(),
+            delay: assembled ? idx * 35 : (parts.length - 1 - idx) * 30
+          });
+        }
+      });
+
+      if (axes.length) {
+        if (immediate) {
+          utils.remove(axes);
+          axes.forEach((a) => { a.style.opacity = assembled ? '0' : '1'; });
+        } else {
+          utils.remove(axes);
+          animate(axes, {
+            opacity: assembled ? 0 : 1,
+            duration: assembled ? 180 : 280,
+            delay: assembled ? 0 : 140,
+            ease: 'out(2)'
+          });
+        }
+      }
+
+      if (cavities.length) {
+        if (immediate) {
+          utils.remove(cavities);
+          cavities.forEach((c) => { c.style.opacity = assembled ? '0.08' : ''; });
+        } else {
+          utils.remove(cavities);
+          animate(cavities, {
+            opacity: assembled ? 0.08 : 0.72,
+            duration: 240,
+            ease: 'out(2)'
+          });
+        }
+      }
+    }
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pulseTap(btn);
+        applyState(btn.dataset.plugState, true);
+      });
+    });
+    wireTablistKeys(btns, (btn) => applyState(btn.dataset.plugState, true));
+
+    applyState('exploded', false);
+  }
+}
+
 // ISO/IEC 18004 Version 2-L QR SVG (100% local, zero external network calls)
 export function renderQR(slot, text) {
   const bytes = [...new TextEncoder().encode(text)];
