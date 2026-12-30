@@ -62,13 +62,189 @@
   });
 })();
 
-// Visit counts: Vercel Web Analytics, from this site's own address and without cookies (Privacy, "This website and
-// support"). The file exists only where Vercel serves the site with Web Analytics on; anywhere else this does nothing.
-// Not on /vibe: the setup someone shared is in that page's address, after #, and stays on the phone.
+// Cookie-free analytics & real-user speed: Vercel Web Analytics + Speed Insights, both from this site's own origin
+// (Privacy, "This website and support"). Never loads on /vibe (shared Controller setup hash stays on the phone).
+// Tracks aggregate pageviews, viral/UTM attribution, download CTAs, feature demo taps, and section read depth — zero
+// cookies, zero PII, zero third-party origins.
 (() => {
   if (/\/vibe\b/.test(location.pathname)) return;
-  const script = document.createElement("script");
-  script.src = "/_vercel/insights/script.js";
-  script.defer = true;
-  document.head.append(script);
+
+  // Queue stubs matching Vercel's /_vercel/insights/script.js and /_vercel/speed-insights/script.js
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+
+  for (const src of ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]) {
+    const script = document.createElement("script");
+    script.src = src;
+    script.defer = true;
+    document.head.append(script);
+  }
+
+  const page = location.pathname || "/";
+  const clean = (v) => String(v ?? "").trim().toLowerCase().replace(/[^a-z0-9._:/-]/g, "-").replace(/-+/g, "-").slice(0, 64);
+  const compact = (obj) => Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== "" && v != null));
+
+  // Read landing campaign / referrer attribution once per tab (sessionStorage only; zero cookies; dies on tab close)
+  const ATTR_KEY = "hs_attr_v1";
+  let attr = {};
+  try { attr = JSON.parse(sessionStorage.getItem(ATTR_KEY) || "{}"); } catch {}
+
+  const params = new URLSearchParams(location.search);
+  const fresh = compact({
+    source: clean(params.get("utm_source")),
+    medium: clean(params.get("utm_medium")),
+    campaign: clean(params.get("utm_campaign")),
+    content: clean(params.get("utm_content")),
+    ref: clean(params.get("ref")),
+  });
+
+  let extHost = "";
+  if (document.referrer) {
+    try {
+      const r = new URL(document.referrer);
+      if (r.hostname && r.hostname !== location.hostname) extHost = clean(r.hostname.replace(/^www\./, ""));
+    } catch {}
+  }
+
+  const hasFreshCampaign = Object.keys(fresh).length > 0;
+  if (hasFreshCampaign) {
+    attr = { ...fresh, ...(extHost ? { referrer: extHost } : {}) };
+    try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr)); } catch {}
+  } else if (!attr.source && !attr.referrer && extHost) {
+    attr = { referrer: extHost };
+    try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr)); } catch {}
+  }
+
+  function track(name, data = {}) {
+    const payload = compact({ page, ...data });
+    window.va("event", { name, data: payload });
+  }
+  window.__hsTrack = (name, data = {}) => track(name, {
+    ...data,
+    source: attr.source || attr.referrer || "",
+    campaign: attr.campaign || "",
+    ref: attr.ref || "",
+  });
+
+  // Fire once per tab when arriving via UTM/ref link or external viral referrer (Reddit, HN, X, YouTube, AI chat, etc.)
+  const LANDED_KEY = "hs_landed_v1";
+  let alreadyLanded = false;
+  try { alreadyLanded = sessionStorage.getItem(LANDED_KEY) === "1"; } catch {}
+  if (!alreadyLanded && (hasFreshCampaign || extHost)) {
+    try { sessionStorage.setItem(LANDED_KEY, "1"); } catch {}
+    track("campaign_landing", {
+      source: attr.source || extHost,
+      medium: attr.medium || (extHost ? "referral" : ""),
+      campaign: attr.campaign || "",
+      content: attr.content || "",
+      ref: attr.ref || "",
+      referrer: extHost,
+    });
+  }
+
+  const seen = new Set();
+  const trackOnce = (key, name, data) => {
+    if (seen.has(key)) return;
+    seen.add(key);
+    track(name, data);
+  };
+
+  const sectionOf = (el) => {
+    if (el.closest("header, .site-header")) return "nav";
+    if (el.closest("footer, .site-footer")) return "footer";
+    const sec = el.closest("section[id], div[id]");
+    return sec?.id ? clean(sec.id) : "body";
+  };
+
+  // Delegated click listener for download CTAs, high-intent navigation, and real user feature interactions
+  document.addEventListener("click", (e) => {
+    if (!e.isTrusted) return;
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+
+    const a = t.closest("a[href]");
+    if (a) {
+      let url;
+      try { url = new URL(a.href, location.href); } catch { return; }
+      const loc = sectionOf(a);
+      const attrFields = { source: attr.source || attr.referrer || "", campaign: attr.campaign || "", ref: attr.ref || "" };
+      if (url.hostname === "testflight.apple.com") {
+        track("cta_download", { platform: "iphone", location: loc, ...attrFields });
+        return;
+      }
+      if (url.hostname === "github.com") {
+        if (url.pathname.includes("/releases")) {
+          track("cta_download", { platform: "android", location: loc, ...attrFields });
+        } else if (url.pathname.includes("/issues")) {
+          track("nav_intent", { target: "github_issue", location: loc });
+        } else {
+          track("nav_intent", { target: "github_repo", location: loc });
+        }
+        return;
+      }
+      if (url.origin === location.origin) {
+        const p = url.pathname.replace(/\/+$/, "") || "/";
+        if (p === "/get") track("cta_download", { platform: "get_page", location: loc, ...attrFields });
+        else if (p === "/stick") track("nav_intent", { target: "stick", location: loc });
+        else if (p === "/stick/beta") track("nav_intent", { target: "stick_beta", location: loc });
+        else if (p === "/support") track("nav_intent", { target: "support", location: loc });
+      }
+      return;
+    }
+
+    const modeBtn = t.closest("[data-try-mode]");
+    if (modeBtn) {
+      const m = clean(modeBtn.getAttribute("data-try-mode"));
+      trackOnce(`mode:${m}`, "feature_engaged", { feature: "hero_mode", detail: m });
+      return;
+    }
+    const plugBtn = t.closest("[data-plug-state]");
+    if (plugBtn) {
+      const s = clean(plugBtn.getAttribute("data-plug-state"));
+      trackOnce(`plug:${s}`, "feature_engaged", { feature: "stick_plug", detail: s });
+      return;
+    }
+    const swatch = t.closest(".color-swatch[aria-label]");
+    if (swatch) {
+      const c = clean(swatch.getAttribute("aria-label"));
+      trackOnce(`color:${c}`, "feature_engaged", { feature: "stick_color", detail: c });
+      return;
+    }
+    if (t.closest("[data-stick-all]")) {
+      trackOnce("color:all", "feature_engaged", { feature: "stick_color", detail: "all_finishes" });
+      return;
+    }
+    const wp = t.closest("[data-kishi-wp]");
+    if (wp) {
+      const idx = clean(wp.getAttribute("data-kishi-wp"));
+      trackOnce(`kishi:wp:${idx}`, "feature_engaged", { feature: "kishi_deck", detail: `waypoint_${idx}` });
+      return;
+    }
+    const kishiTab = t.closest("[data-kishi-tab]");
+    if (kishiTab) {
+      const tab = clean(kishiTab.getAttribute("data-kishi-tab"));
+      trackOnce(`kishi:tab:${tab}`, "feature_engaged", { feature: "kishi_deck", detail: tab });
+      return;
+    }
+    const remote = t.closest("[data-remote-idx]");
+    if (remote) {
+      const idx = clean(remote.getAttribute("data-remote-idx"));
+      trackOnce(`collapse:${idx}`, "feature_engaged", { feature: "collapse_remote", detail: `remote_${idx}` });
+    }
+  }, { capture: true });
+
+  // Section read-depth funnel via IntersectionObserver (fires once per key section per page load)
+  const WATCH_IDS = ["everything", "works", "stick", "stick-plug", "next", "private", "collapse", "get", "how", "plug", "waitlist", "facts", "list"];
+  const targets = WATCH_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+  if (targets.length && typeof IntersectionObserver === "function") {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const id = entry.target.id;
+        io.unobserve(entry.target);
+        trackOnce(`sec:${id}`, "section_viewed", { section: id, source: attr.source || attr.referrer || "" });
+      }
+    }, { threshold: 0.35 });
+    for (const el of targets) io.observe(el);
+  }
 })();

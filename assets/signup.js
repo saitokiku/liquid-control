@@ -68,8 +68,15 @@ function wireBox(box, fetchFn) {
         statusEl.textContent = msg;
         statusEl.dataset.state = res.status === 200 ? "ok" : "error";
       }
-      if (res.status === 200 && emailInput) {
-        emailInput.value = "";
+      if (res.status === 200) {
+        if (emailInput) emailInput.value = "";
+        if (typeof window !== "undefined" && typeof window.__hsTrack === "function") {
+          window.__hsTrack("waitlist_submitted", {
+            list: String(fd.get("list") || ""),
+            phone: String(fd.get("phone") || ""),
+            action: isRemove ? "leave" : "join",
+          });
+        }
       }
     } catch {
       if (statusEl) {
