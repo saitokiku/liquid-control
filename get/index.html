@@ -46,135 +46,144 @@
     </nav>
   </header>
 
-  <main id="main" class="wrap">
-    <div class="get-top">
-      <div class="page-head">
-        <h1>Get the Handspan beta</h1>
-        <p>Free beta. No ads. No account. Install on your phone, then pair your TV, Mac, Windows PC, or Linux desktop directly from the app.</p>
-        <ul class="jump-pills" aria-label="On this page">
-          <li><a href="#iphone">iPhone and Watch</a></li>
-          <li><a href="#android">Android</a></li>
-          <li><a href="#mac">Mac</a></li>
-          <li><a href="#computers">PC or TV</a></li>
-          <li><a href="#stick">The Stick</a></li>
-        </ul>
-      </div>
-      <div class="qr-panel">
-        <div data-qr-url="https://handspan.io/get"></div>
-        <div>
-          <strong>Scan on your phone</strong>
-          <span>handspan.io/get</span>
+  <main id="main">
+    <div class="wrap">
+      <div class="get-top">
+        <div class="page-head">
+          <h1>Get the Handspan beta</h1>
+          <p>Free beta with no ads or account. Install on your phone, then pair your TV or computer straight from the app.</p>
+          <ul class="jump-pills" aria-label="On this page">
+            <li><a href="#iphone">iPhone and Watch</a></li>
+            <li><a href="#android">Android</a></li>
+            <li><a href="#mac">Mac</a></li>
+            <li><a href="#computers">PC or TV</a></li>
+            <li><a href="#stick">The Stick</a></li>
+          </ul>
         </div>
-      </div>
-    </div>
-
-    <div class="get-grid">
-      <section class="get-card" id="iphone" aria-labelledby="iphone-title">
-        <h2 id="iphone-title">iPhone and Apple Watch</h2>
-        <p>Installs through TestFlight, Apple’s app for early builds before the App Store. Needs iOS 17 or later; the Apple Watch app comes with it for watchOS 10 or later.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://testflight.apple.com/join/vBH1M13H">Get iPhone beta</a>
-        </div>
-        <ol class="steps">
-          <li>On your iPhone, tap Get iPhone beta to open TestFlight.</li>
-          <li>In TestFlight, tap Accept, then Install.</li>
-          <li>Open Handspan and add your first device.</li>
-        </ol>
-        <p class="fine">Something broke? Send feedback in TestFlight, or <a href="../support/#report">report a problem</a>.</p>
-      </section>
-
-      <section class="get-card" id="android" aria-labelledby="android-title">
-        <h2 id="android-title">Android</h2>
-        <p>Downloads from GitHub releases for Android 12 or newer on a 64-bit ARM phone. Google Play comes later.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/saitokiku/liquid-control/releases">Get Android beta</a>
-        </div>
-        <ol class="steps">
-          <li>Open our releases page on GitHub and pick the newest Handspan for Android build.</li>
-          <li>Download the .apk file and open it.</li>
-          <li>Allow installs from your browser if asked, then tap Install.</li>
-          <li>Open Handspan and add your first device.</li>
-        </ol>
-        <p class="fine">Voice typing downloads its speech model once on the phone the first time you hold the mic, and uses English with a US keyboard layout for now.</p>
-      </section>
-    </div>
-
-    <!-- Real pairing screen beside Mac & PC/TV setup -->
-    <section class="get-pair-band" aria-label="Pairing steps">
-      <div class="get-pair-cards">
-        <section class="get-card" id="mac" aria-labelledby="mac-title">
-          <h2 id="mac-title">Mac</h2>
-          <p>Pairs over Bluetooth as a keyboard and trackpad, with nothing to install on the Mac. Optional Handspan for Mac (adding Glance, screen view, and file transfer) comes with the launch version.</p>
-          <ol class="steps">
-            <li>In Handspan, tap Get started (or +), then Mac. Keep that screen open.</li>
-            <li>On the Mac, open System Settings, then Bluetooth, and connect your phone. An iPhone shows as Handspan followed by four characters.</li>
-            <li>Press Caps Lock on the Mac so Handspan recognizes it, then tap Add on your phone.</li>
-          </ol>
-        </section>
-
-        <section class="get-card" id="computers" aria-labelledby="computers-title">
-          <h2 id="computers-title">PC or TV</h2>
-          <p>Windows and Linux PCs pair over Bluetooth with nothing installed (optional Windows and Linux helpers come with the launch version). Smart TVs (Google TV, LG, Samsung, and Roku) and Wi&#8209;Fi speakers (Sonos and Google Cast) are found directly on your home Wi&#8209;Fi.</p>
-          <ol class="steps">
-            <li>In Handspan, tap Get started (or +), then choose Windows PC, Linux, Smart TV, or Speaker.</li>
-            <li>For a PC, connect in its Bluetooth settings; for a TV on Wi&#8209;Fi, accept the prompt or enter the code on screen.</li>
-            <li>Tap the device in the top bar any time to switch.</li>
-          </ol>
-          <p class="fine">Windows doesn’t list your phone? <a href="../support/#windows">See the quick fix in Support.</a></p>
-        </section>
-      </div>
-
-      <div class="get-phone-card">
-        <div class="mini-phone mini-phone-lg">
-          <div class="mini-phone-face">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="../assets/s-add-dark.webp">
-              <img src="../assets/s-add-light.webp" width="654" height="1422" loading="lazy" alt="Handspan Add a device screen listing Mac, Windows PC, Linux, iPad, Android tablet, Smart TV, and Apple TV">
-            </picture>
+        <div class="qr-panel">
+          <div data-qr-url="https://handspan.io/get"></div>
+          <div>
+            <strong>Scan on your phone</strong>
+            <span>handspan.io/get</span>
           </div>
         </div>
-        <p class="screen-frame-cap">Add any computer, tablet, TV, speaker, or projector from one list.</p>
+      </div>
+
+      <div class="get-grid get-install-split">
+        <section class="get-card" id="iphone" aria-labelledby="iphone-title">
+          <h2 id="iphone-title">iPhone and Apple Watch</h2>
+          <p>Installs through TestFlight, Apple’s app for early builds before the App Store. Needs iOS 17 or later; includes Apple Watch for watchOS 10 or later.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://testflight.apple.com/join/vBH1M13H">Get iPhone beta</a>
+          </div>
+          <ol class="steps-rail">
+            <li>On your iPhone, tap Get iPhone beta to open TestFlight.</li>
+            <li>In TestFlight, tap Accept, then Install.</li>
+            <li>Open Handspan and add your first device.</li>
+          </ol>
+          <p class="fine">Something broke? Send feedback in TestFlight, or <a href="../support/#report">report a problem</a>.</p>
+        </section>
+
+        <section class="get-card" id="android" aria-labelledby="android-title">
+          <h2 id="android-title">Android</h2>
+          <p>Downloads from GitHub releases for Android 12 or newer on a 64-bit ARM phone. Google Play comes later.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/saitokiku/liquid-control/releases">Get Android beta</a>
+          </div>
+          <ol class="steps-rail">
+            <li>Open our releases page on GitHub and pick the newest Handspan for Android build.</li>
+            <li>Download the .apk file and open it.</li>
+            <li>Allow installs from your browser if asked, then tap Install.</li>
+            <li>Open Handspan and add your first device.</li>
+          </ol>
+          <p class="fine">Voice typing downloads its speech model once on the phone the first time you hold the mic, and uses English with a US keyboard layout for now.</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Full-bleed tinted pairing studio beside sticky real Add a device phone plinth -->
+    <section class="band-full get-pair-section" aria-label="Pairing steps">
+      <div class="wrap">
+        <div class="get-pair-band">
+          <div class="get-pair-cards">
+            <section class="get-pair-track" id="mac" aria-labelledby="mac-title">
+              <h2 id="mac-title">Mac</h2>
+              <p>Pairs over Bluetooth as a keyboard and trackpad, with nothing installed on the Mac. Optional Handspan for Mac (Glance, screen view, files) comes with the launch version.</p>
+              <ol class="steps-rail">
+                <li>In Handspan, tap Get started (or +), then Mac. Keep that screen open.</li>
+                <li>On the Mac, open System Settings, then Bluetooth, and connect your phone. An iPhone appears as Handspan followed by four characters.</li>
+                <li>Press Caps Lock on the Mac so Handspan recognizes it, then tap Add on your phone.</li>
+              </ol>
+            </section>
+
+            <section class="get-pair-track" id="computers" aria-labelledby="computers-title">
+              <h2 id="computers-title">PC or TV</h2>
+              <p>Windows and Linux PCs pair over Bluetooth with nothing installed (optional helpers come with the launch version). Smart TVs and speakers connect on your home Wi&#8209;Fi.</p>
+              <ol class="steps-rail">
+                <li>In Handspan, tap Get started (or +), then pick Windows PC, Linux, Smart TV, or Speaker.</li>
+                <li>For a PC, connect in its Bluetooth settings; for a Wi&#8209;Fi TV, accept the prompt or type the code on screen.</li>
+                <li>Tap any device in the top bar to switch.</li>
+              </ol>
+              <p class="fine">Windows doesn’t list your phone? <a href="../support/#windows">See the quick fix in Support.</a></p>
+            </section>
+          </div>
+
+          <div class="get-phone-card get-phone-plinth">
+            <div class="mini-phone mini-phone-lg">
+              <div class="mini-phone-face">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="../assets/s-add-dark.webp">
+                  <img src="../assets/s-add-light.webp" width="654" height="1422" loading="lazy" alt="Handspan Add a device screen listing Mac, Windows PC, Linux, iPad, Android tablet, Smart TV, and Apple TV">
+                </picture>
+              </div>
+            </div>
+            <p class="screen-frame-cap">Add any computer, tablet, TV, speaker, or projector from one list.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 204-gated Beta Tester Sign-Up -->
-    <section class="get-signup-card" id="test-list" data-signup-box hidden aria-labelledby="test-list-title">
-      <h2 id="test-list-title">Sign up to test</h2>
-      <p>Want a note when big beta builds and the store release land?</p>
-      <form method="post" action="/api/signup/" novalidate>
-        <input type="hidden" name="list" value="test">
-        <div class="visually-hidden" aria-hidden="true">
-          <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        </div>
-        <fieldset class="signup-phones">
-          <legend class="visually-hidden">Your phone</legend>
-          <label class="phone-opt"><input type="radio" name="phone" value="iphone" checked><span>iPhone</span></label>
-          <label class="phone-opt"><input type="radio" name="phone" value="android"><span>Android</span></label>
-        </fieldset>
-        <label class="signup-label" for="get-test-email">Email address</label>
-        <div class="signup-row">
-          <input id="get-test-email" class="signup-input" name="email" type="email" autocomplete="email" required>
-          <button type="submit" class="btn btn-primary">Sign up to test</button>
-        </div>
-        <div class="signup-foot">
-          <p class="signup-status" data-signup-status aria-live="polite"></p>
-          <button type="button" class="signup-leave" data-signup-leave>Leave the list</button>
-        </div>
-        <p class="signup-fine">We keep your email only for this. Leave any time with the same form.</p>
-      </form>
-    </section>
+    <div class="wrap">
+      <!-- 204-gated Beta Tester Sign-Up -->
+      <section class="get-signup-card" id="test-list" data-signup-box hidden aria-labelledby="test-list-title">
+        <h2 id="test-list-title">Sign up to test</h2>
+        <p>Want a note when big beta builds and the store release land?</p>
+        <form method="post" action="/api/signup/" novalidate>
+          <input type="hidden" name="list" value="test">
+          <div class="visually-hidden" aria-hidden="true">
+            <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <fieldset class="signup-phones">
+            <legend class="visually-hidden">Your phone</legend>
+            <label class="phone-opt"><input type="radio" name="phone" value="iphone" checked><span>iPhone</span></label>
+            <label class="phone-opt"><input type="radio" name="phone" value="android"><span>Android</span></label>
+          </fieldset>
+          <label class="signup-label" for="get-test-email">Email address</label>
+          <div class="signup-row">
+            <input id="get-test-email" class="signup-input" name="email" type="email" autocomplete="email" required>
+            <button type="submit" class="btn btn-primary">Sign up to test</button>
+          </div>
+          <div class="signup-foot">
+            <p class="signup-status" data-signup-status aria-live="polite"></p>
+            <button type="button" class="signup-leave" data-signup-leave>Leave the list</button>
+          </div>
+          <p class="signup-fine">We keep your email only for this. Leave any time with the same form.</p>
+        </form>
+      </section>
 
-    <section class="get-stick" id="stick" aria-labelledby="stick-title">
-      <div>
-        <h2 id="stick-title">The Handspan Stick</h2>
-        <p>A small USB stick in ten colors, planned for TVs that are off and computers without Bluetooth.</p>
-        <div class="actions">
-          <a class="btn btn-secondary" href="../stick/">See the Stick</a>
-          <a class="btn btn-secondary" href="../stick/beta/">Beta Stick firmware</a>
+      <!-- Architectural hairline Stick cross-link bar -->
+      <section class="get-stick get-stick-bar" id="stick" aria-labelledby="stick-title">
+        <div>
+          <h2 id="stick-title">The Handspan Stick</h2>
+          <p>A small USB stick in ten colors, planned for switched&#8209;off TVs and computers without Bluetooth.</p>
+          <div class="actions">
+            <a class="btn btn-secondary" href="../stick/">See the Stick</a>
+            <a class="btn btn-secondary" href="../stick/beta/">Beta Stick firmware</a>
+          </div>
         </div>
-      </div>
-      <p class="fcc">This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>
-    </section>
+        <p class="fcc">This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer wrap">

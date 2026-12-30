@@ -44,157 +44,170 @@
     </nav>
   </header>
 
-  <main id="main" class="wrap">
-    <div class="page-head">
-      <h1>Beta Stick firmware on your own board</h1>
-      <p>Free firmware for two ESP32&#8209;S3 USB boards you can buy yourself, turning one into a temporary USB keyboard, mouse, and game pad for Handspan.</p>
-      <ul class="jump-pills" aria-label="On this page">
-        <li><a href="#boards">Boards</a></li>
-        <li><a href="#need">What you need</a></li>
-        <li><a href="#limits">Limits</a></li>
-        <li><a href="#until">How long it lasts</a></li>
-        <li><a href="#files">Firmware files</a></li>
-        <li><a href="#licenses">Open-source notices</a></li>
-      </ul>
-    </div>
-
-    <section class="beta-notice" id="app-requirement" aria-labelledby="app-req-title">
-      <h2 id="app-req-title">Installer turns on with the next public app beta</h2>
-      <p>Pairing a beta Stick needs a Handspan app build with beta Stick support enabled. That update is waiting to go out to public TestFlight and GitHub testers, so the browser install button stays off on this page until the matching app build is live.</p>
-      <div class="actions">
-        <a class="btn btn-secondary" href="../../get/">Get the Handspan beta</a>
-        <a class="btn btn-secondary" href="../">See the Handspan Stick</a>
-      </div>
-    </section>
-
-    <section class="section" id="boards" aria-labelledby="boards-title">
-      <div class="sec-head">
-        <h2 id="boards-title">Supported boards</h2>
-        <p>Two ESP32&#8209;S3 USB boards only. Choose one whose status matches how much testing you want to do.</p>
-      </div>
-      <div class="board-grid">
-        <article class="board-card">
-          <h3>Waveshare ESP32&#8209;S3&#8209;GEEK</h3>
-          <p>A USB&#8209;A stick with a small color screen for the six&#8209;digit pairing code.</p>
-          <p class="board-status runs">The only board that has ever run our firmware.</p>
-        </article>
-        <article class="board-card">
-          <h3>LilyGO T&#8209;Dongle&#8209;S3</h3>
-          <p>A compact USB&#8209;A stick with a small color screen for the pairing code.</p>
-          <p class="board-status">It builds, nobody has run it.</p>
-        </article>
-      </div>
-      <p class="boards-fine">We don’t sell these boards and earn nothing from them.</p>
-    </section>
-
-    <section class="section" id="need" aria-labelledby="need-title">
-      <div class="sec-head">
-        <h2 id="need-title">What you need</h2>
-      </div>
-      <div class="beta-grid-3">
-        <article class="beta-card">
-          <h3>A computer and browser</h3>
-          <p>A Mac or a Windows PC with Chrome or Microsoft Edge. Safari, Firefox, and phones can’t reach a USB board.</p>
-        </article>
-        <article class="beta-card">
-          <h3>One board and a cable</h3>
-          <p>One of the two boards above, plus a USB cable that carries data if you plug through a hub or extension.</p>
-        </article>
-        <article class="beta-card">
-          <h3>A few minutes</h3>
-          <p>Hold the board’s BOOT button while you plug it in, choose the board in the browser list, and leave it plugged in until done.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="before" aria-labelledby="before-title">
-      <div class="sec-head">
-        <h2 id="before-title">Before you install</h2>
-      </div>
-      <div class="beta-grid-3">
-        <article class="beta-card">
-          <h3>What happens to the board</h3>
-          <p>A fresh install erases everything on the board, including the maker’s demo, and writes Handspan in its place. An update writes only the new firmware and keeps your pairings.</p>
-        </article>
-        <article class="beta-card">
-          <h3>Going back</h3>
-          <p>Nothing here locks the board. Its chip’s built&#8209;in loader can’t be erased, so you can always hold BOOT while plugging it in and write the maker’s firmware or any other back with their tools.</p>
-        </article>
-        <article class="beta-card">
-          <h3>Keep it like a key</h3>
-          <p>An open board you flash yourself stays open: anyone holding it can flash different firmware by cable or read its pairings off it. Keep it as you would a key, and forget it in Handspan if you lose it.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="limits" aria-labelledby="limits-title">
-      <div class="beta-split">
-        <div class="beta-card">
-          <h2 id="limits-title">What a beta Stick can’t do</h2>
-          <p>Off&#8209;the&#8209;shelf dev boards don’t have the custom hardware planned for the real Handspan Stick:</p>
-          <ul class="beta-limit-list">
-            <li><strong>No infrared:</strong> there are no infrared lights on these boards.</li>
-            <li><strong>No battery:</strong> it runs only while the USB port has power.</li>
-            <li><strong>Can’t turn a TV on:</strong> without infrared and a battery, it can’t wake a switched&#8209;off TV.</li>
-            <li><strong>No updates over Bluetooth:</strong> firmware updates go over USB from this page in Chrome or Edge.</li>
-          </ul>
-        </div>
-
-        <div class="beta-card" id="until">
-          <h2>How long it lasts</h2>
-          <p>A beta Stick is a stopgap until the Handspan Stick. We’ll update it until six months after the Handspan Stick ships, and we’ll post the exact end date here at least 90 days before downloads end.</p>
-          <p>When you want infrared for switched&#8209;off TVs, a small battery, and encrypted Bluetooth updates, see the planned <a href="../">Handspan Stick</a>.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="files" aria-labelledby="files-title">
-      <div class="beta-table-card">
-        <h2 id="files-title">Firmware files (version 0.4)</h2>
-        <p>Built from tag <code>stick-v0.4</code> on December 26, 2026 as whole flash images starting at address 0. The browser installer checks each file’s exact size and SHA&#8209;256 before writing anything to your board.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Board</th>
-                <th scope="col">File</th>
-                <th scope="col">Size</th>
-                <th scope="col">SHA&#8209;256</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Waveshare ESP32&#8209;S3&#8209;GEEK</th>
-                <td data-label="File"><code>0.4/handspan-stick-geek-0.4.bin</code></td>
-                <td data-label="Size">713,984 bytes</td>
-                <td data-label="SHA-256"><code class="beta-hash">15d346817983bd239b7f7f1ad12a1a9cde92c1e51827b1b35b1c00bf645b0e61</code></td>
-              </tr>
-              <tr>
-                <th scope="row">LilyGO T&#8209;Dongle&#8209;S3</th>
-                <td data-label="File"><code>0.4/handspan-stick-tdongle-0.4.bin</code></td>
-                <td data-label="Size">714,240 bytes</td>
-                <td data-label="SHA-256"><code class="beta-hash">f663d29b1f4d7f54f566b0d6b39e3d12b5b0645ba74eef00e7efbc8fc65ffd67</code></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="licenses" aria-labelledby="licenses-title">
-      <div class="beta-card">
-        <h2 id="licenses-title">Open&#8209;source notices</h2>
-        <p>The beta Stick firmware and the browser installer on this site include open&#8209;source software under their own licenses:</p>
-        <ul class="beta-license-list">
-          <li><strong>ESP&#8209;IDF</strong> (Espressif Systems): Apache License 2.0.</li>
-          <li><strong>esp_tinyusb and TinyUSB</strong>: Apache License 2.0 and MIT License.</li>
-          <li><strong>Monocypher</strong>: Dual&#8209;licensed under CC0 1.0 Public Domain and BSD 2&#8209;Clause License.</li>
-          <li><strong>esptool&#8209;js 0.7.1</strong> (browser installer): <a href="../../assets/vendor/esptool-js-0.7.1.LICENSE.txt">Apache License 2.0 notice</a>.</li>
-          <li><strong>pako</strong> (bundled with esptool&#8209;js): <a href="../../assets/vendor/pako.LICENSE.txt">MIT License notice</a>.</li>
-          <li><strong>atob&#8209;lite</strong> (bundled with esptool&#8209;js): <a href="../../assets/vendor/atob-lite.LICENSE.txt">MIT License notice</a>.</li>
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Beta Stick firmware on your own board</h1>
+        <p>Free firmware for two off&#8209;the&#8209;shelf ESP32&#8209;S3 USB boards, turning one into a temporary USB keyboard, mouse, and game pad for Handspan.</p>
+        <ul class="jump-pills" aria-label="On this page">
+          <li><a href="#boards">Boards</a></li>
+          <li><a href="#need">What you need</a></li>
+          <li><a href="#limits">Limits</a></li>
+          <li><a href="#until">How long it lasts</a></li>
+          <li><a href="#files">Firmware files</a></li>
+          <li><a href="#licenses">Open-source notices</a></li>
         </ul>
       </div>
+
+      <!-- Recessed left-accented installer status rail (NO live flash button until R3 app beta ships) -->
+      <section class="beta-notice" id="app-requirement" aria-labelledby="app-req-title">
+        <h2 id="app-req-title">Installer turns on with the next public app beta</h2>
+        <p>Pairing a beta Stick needs the next public Handspan beta. The browser installer stays off until that build reaches TestFlight and GitHub.</p>
+        <div class="actions">
+          <a class="btn btn-secondary" href="../../get/">Get the Handspan beta</a>
+          <a class="btn btn-secondary" href="../">See the Handspan Stick</a>
+        </div>
+      </section>
+
+      <!-- Supported boards: 2-column hardware comparison with honest status lights -->
+      <section class="section" id="boards" aria-labelledby="boards-title">
+        <div class="sec-head">
+          <h2 id="boards-title">Supported boards</h2>
+          <p>Two ESP32&#8209;S3 USB boards only. Pick the board whose current status fits you.</p>
+        </div>
+        <div class="board-grid">
+          <article class="board-card">
+            <h3>Waveshare ESP32&#8209;S3&#8209;GEEK</h3>
+            <p>A USB&#8209;A stick with a small color screen for the six&#8209;digit pairing code.</p>
+            <p class="board-status runs">The only board that has ever run our firmware.</p>
+          </article>
+          <article class="board-card">
+            <h3>LilyGO T&#8209;Dongle&#8209;S3</h3>
+            <p>A compact USB&#8209;A stick with a small color screen for the pairing code.</p>
+            <p class="board-status">It builds, nobody has run it.</p>
+          </article>
+        </div>
+        <p class="boards-fine">We don’t sell these boards and earn nothing from them.</p>
+      </section>
+
+      <!-- What you need: borderless 3-column Swiss hairline strip -->
+      <section class="section" id="need" aria-labelledby="need-title">
+        <div class="sec-head">
+          <h2 id="need-title">What you need</h2>
+        </div>
+        <div class="beta-strip-3">
+          <article class="beta-strip-item">
+            <h3>A computer and browser</h3>
+            <p>A Mac or Windows PC with Chrome or Microsoft Edge. Safari, Firefox, and phones can’t reach a USB board.</p>
+          </article>
+          <article class="beta-strip-item">
+            <h3>One board and a cable</h3>
+            <p>One of the two boards above, plus a USB cable that carries data if you plug through a hub or extension.</p>
+          </article>
+          <article class="beta-strip-item">
+            <h3>A few minutes</h3>
+            <p>Hold the board’s BOOT button while you plug it in, choose the board in the browser list, and leave it plugged in until finished.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Before you install: borderless 3-column Swiss hairline strip -->
+      <section class="section" id="before" aria-labelledby="before-title">
+        <div class="sec-head">
+          <h2 id="before-title">Before you install</h2>
+        </div>
+        <div class="beta-strip-3">
+          <article class="beta-strip-item">
+            <h3>What happens to the board</h3>
+            <p>A fresh install erases everything on the board, including the maker’s demo, and writes Handspan in its place. An update writes only the new firmware and keeps your pairings.</p>
+          </article>
+          <article class="beta-strip-item">
+            <h3>Going back</h3>
+            <p>Nothing here locks the board. Its chip’s built&#8209;in loader can’t be erased, so you can hold BOOT while plugging it in and write back any firmware with the maker’s tools.</p>
+          </article>
+          <article class="beta-strip-item">
+            <h3>Keep it like a key</h3>
+            <p>An open board you flash yourself stays open: anyone holding it can flash other firmware by cable or read its pairings off it. Keep it like a key, and forget it in Handspan if lost.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- Full-bleed tinted split band: Limits & How long it lasts -->
+    <section class="band-full beta-limits-band" id="limits" aria-labelledby="limits-title">
+      <div class="wrap">
+        <div class="beta-split">
+          <div class="beta-limits-col">
+            <h2 id="limits-title">What a beta Stick can’t do</h2>
+            <p>Off&#8209;the&#8209;shelf dev boards lack the custom hardware planned for the real Handspan Stick:</p>
+            <ul class="beta-limit-list">
+              <li><strong>No infrared:</strong> there are no infrared lights on these boards.</li>
+              <li><strong>No battery:</strong> it runs only while the USB port supplies power.</li>
+              <li><strong>Can’t turn a TV on:</strong> without infrared and a battery, it can’t wake a switched&#8209;off TV.</li>
+              <li><strong>No updates over Bluetooth:</strong> firmware updates go over USB from this page in Chrome or Edge.</li>
+            </ul>
+          </div>
+
+          <div class="beta-until-col" id="until">
+            <h2>How long it lasts</h2>
+            <p>A beta Stick is a stopgap until the Handspan Stick. We’ll update it until six months after the Handspan Stick ships, and we’ll post the exact end date here at least 90 days before downloads end.</p>
+            <p>When you want infrared for switched&#8209;off TVs, a small battery, and encrypted Bluetooth updates, see the planned <a href="../">Handspan Stick</a>.</p>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <div class="wrap">
+      <!-- Firmware files: crisp monospace tabular SHA-256 ledger -->
+      <section class="section" id="files" aria-labelledby="files-title">
+        <div class="beta-table-ledger">
+          <h2 id="files-title">Firmware files (version 0.4)</h2>
+          <p>Built from tag <code>stick-v0.4</code> on December 26, 2026 as whole flash images starting at address 0. The browser installer checks each file’s exact size and SHA&#8209;256 before writing anything to your board.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Board</th>
+                  <th scope="col">File</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">SHA&#8209;256</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Waveshare ESP32&#8209;S3&#8209;GEEK</th>
+                  <td data-label="File"><code>0.4/handspan-stick-geek-0.4.bin</code></td>
+                  <td data-label="Size">713,984 bytes</td>
+                  <td data-label="SHA-256"><code class="beta-hash">15d346817983bd239b7f7f1ad12a1a9cde92c1e51827b1b35b1c00bf645b0e61</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">LilyGO T&#8209;Dongle&#8209;S3</th>
+                  <td data-label="File"><code>0.4/handspan-stick-tdongle-0.4.bin</code></td>
+                  <td data-label="Size">714,240 bytes</td>
+                  <td data-label="SHA-256"><code class="beta-hash">f663d29b1f4d7f54f566b0d6b39e3d12b5b0645ba74eef00e7efbc8fc65ffd67</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open-source notices: borderless editorial hairline index -->
+      <section class="section" id="licenses" aria-labelledby="licenses-title">
+        <div class="beta-licenses">
+          <h2 id="licenses-title">Open&#8209;source notices</h2>
+          <p>The beta Stick firmware and browser installer on this site include open&#8209;source software under their own licenses:</p>
+          <ul class="beta-license-list">
+            <li><strong>ESP&#8209;IDF</strong> (Espressif Systems): Apache License 2.0.</li>
+            <li><strong>esp_tinyusb and TinyUSB</strong>: Apache License 2.0 and MIT License.</li>
+            <li><strong>Monocypher</strong>: Dual&#8209;licensed under CC0 1.0 Public Domain and BSD 2&#8209;Clause License.</li>
+            <li><strong>esptool&#8209;js 0.7.1</strong> (browser installer): <a href="../../assets/vendor/esptool-js-0.7.1.LICENSE.txt">Apache License 2.0 notice</a>.</li>
+            <li><strong>pako</strong> (bundled with esptool&#8209;js): <a href="../../assets/vendor/pako.LICENSE.txt">MIT License notice</a>.</li>
+            <li><strong>atob&#8209;lite</strong> (bundled with esptool&#8209;js): <a href="../../assets/vendor/atob-lite.LICENSE.txt">MIT License notice</a>.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer wrap">

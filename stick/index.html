@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Handspan Stick: planned USB remote and infrared</title>
-  <meta name="description" content="A small USB stick in ten colors with infrared and a small battery, planned for TVs that are off and computers without Bluetooth.">
+  <meta name="description" content="A small USB stick in ten colors with four infrared lights, a small battery, and a pairing screen, planned for off TVs and USB computers.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Handspan">
   <meta property="og:title" content="Handspan Stick: for the TV that’s off and the PC that won’t pair">
-  <meta property="og:description" content="A small USB stick in ten colors with infrared and a small battery, planned for TVs that are off and computers without Bluetooth.">
+  <meta property="og:description" content="A small USB stick in ten colors with four infrared lights, a small battery, and a pairing screen, planned for off TVs and USB computers.">
   <meta property="og:url" content="https://www.handspan.io/stick/">
   <meta property="og:image" content="https://www.handspan.io/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -46,20 +46,27 @@
     </nav>
   </header>
 
-  <main id="main" class="wrap">
-    <!-- 1. First view: headline, large Stick render, all 10 colors, render note & FCC notice -->
-    <section class="stick-hero" aria-labelledby="stick-title">
+  <main id="main">
+    <!-- 1. Hero & High-Key Museum Gallery Plinth (10 finishes, Berry default, dual-buffer crossfade) -->
+    <section class="stick-hero wrap" aria-labelledby="stick-title">
       <div class="stick-hero-head">
         <h1 id="stick-title">For the TV that’s off and the PC that won’t pair</h1>
-        <p>A small USB stick in ten colors with built-in infrared, a small battery, and a screen for pairing codes.</p>
+        <p>A small USB stick in ten colors with built&#8209;in infrared, a small battery, and a screen for pairing codes.</p>
+        <ul class="jump-pills" aria-label="On this page">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#beta">Beta firmware</a></li>
+          <li><a href="#facts">The facts</a></li>
+          <li><a href="#list">Waitlist</a></li>
+        </ul>
       </div>
 
-      <div class="stick-stage-card">
-        <div class="stick-render-frame">
-          <img id="stick-hero-img" src="../assets/stick-berry.webp" width="1920" height="1080" alt="Handspan Stick in Berry, rendered from our design files, showing pairing code 472 913 on its small screen">
+      <div class="stick-plinth stick-stage-card" data-stick-plinth style="--active-stick:#7B2948">
+        <div class="stick-plinth-canvas stick-render-frame">
+          <img id="stick-hero-img" data-stick-img-a src="../assets/stick-berry.webp" width="1600" height="900" alt="Handspan Stick in Berry, rendered from our design files, showing pairing code 472 913 on its small screen">
+          <img class="stick-img-b" data-stick-img-b src="../assets/stick-berry.webp" width="1600" height="900" alt="" aria-hidden="true">
         </div>
         <div class="stick-color-bar">
-          <div class="color-group" role="radiogroup" aria-label="Stick color" data-stick-colors>
+          <div class="color-group" role="radiogroup" aria-label="Handspan Stick colors" data-stick-colors>
             <button type="button" class="color-swatch" role="radio" aria-checked="true" aria-label="Berry" tabindex="0" style="--swatch:#7B2948"></button>
             <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Rust" tabindex="-1" style="--swatch:#B14F2B"></button>
             <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Tangerine" tabindex="-1" style="--swatch:#EC7420"></button>
@@ -71,7 +78,7 @@
             <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Slate" tabindex="-1" style="--swatch:#566371"></button>
             <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Lilac" tabindex="-1" style="--swatch:#B8A2E6"></button>
           </div>
-          <span class="color-name" id="stick-color-name" aria-live="polite">Berry</span>
+          <span class="color-name" id="stick-color-name" data-stick-name aria-live="polite">Berry</span>
         </div>
       </div>
 
@@ -79,26 +86,34 @@
       <p class="fcc">This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>
     </section>
 
-    <!-- 2. How it works: 4:3 TV power toggle + two whole Stick renders -->
-    <section class="section" id="how" aria-labelledby="how-title">
+    <!-- 2. How it works: Obsidian Optical Wake Stage + porcelain hardware insets -->
+    <section class="section wrap" id="how" aria-labelledby="how-title">
       <div class="sec-head">
         <h2 id="how-title">How it works</h2>
       </div>
 
-      <article class="how-tv" data-how="ir">
+      <article class="how-tv how-tv-obsidian" data-how="ir">
         <div class="how-tv-picture">
-          <img src="../assets/scene-tv-off.webp" width="1600" height="1200" loading="lazy" alt="A TV on a stone wall in a dim room, switched off">
-          <img class="how-tv-on" src="../assets/scene-tv-on.webp" width="1600" height="1200" loading="lazy" alt="">
+          <img src="../assets/scene-tv-off.webp" width="1200" height="900" loading="lazy" alt="A TV on a stone wall in a dim room, switched off">
+          <img class="how-tv-on" data-ir-tv-on src="../assets/scene-tv-on.webp" width="1200" height="900" loading="lazy" alt="">
+          <svg class="ir-wave-svg" data-ir-svg viewBox="0 0 1600 1200" aria-hidden="true">
+            <path class="ir-beam-trace" data-ir-beam d="M 1180 960 L 515 872" fill="none"/>
+            <path class="ir-arc" data-ir-arc d="M 1095 991 A 90 90 0 0 1 1107 907" fill="none"/>
+            <path class="ir-arc" data-ir-arc d="M 1025 1016 A 165 165 0 0 1 1047 863" fill="none"/>
+            <path class="ir-arc" data-ir-arc d="M 950 1044 A 245 245 0 0 1 982 816" fill="none"/>
+            <path class="ir-arc" data-ir-arc d="M 870 1073 A 330 330 0 0 1 913 766" fill="none"/>
+            <circle class="ir-tv-led" data-ir-led cx="515" cy="872" r="10"/>
+          </svg>
         </div>
         <div class="how-tv-words">
           <h3>Turn on a TV that is off</h3>
-          <p>Many TVs stop answering Wi&#8209;Fi and Bluetooth once they’re off. They still answer infrared, the light most remotes use. Press power on your phone, and four infrared lights in the Stick flash at once.</p>
-          <p>TV in a cabinet? The infrared cable plugs into the side of the Stick and puts the light where the TV can see it.</p>
+          <p>Many TVs stop answering Wi&#8209;Fi and Bluetooth once switched off. They still answer infrared. Tap power on your phone and four infrared lights flash together.</p>
+          <p>TV inside a cabinet? The infrared cable plugs into the side of the Stick and puts the light in view.</p>
           <div class="how-foot">
-            <button type="button" class="how-power" aria-pressed="false" aria-label="TV power">
+            <button type="button" class="how-power" data-ir-power aria-pressed="false" aria-label="TV power">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.6 6.8a8 8 0 1 0 10.8 0"/></svg>
             </button>
-            <span class="how-status" aria-live="polite">Press power. The TV is off.</span>
+            <span class="how-status" data-ir-status aria-live="polite">Press power. The TV is off.</span>
           </div>
           <p class="try-sim-note">Simulated on this page.</p>
         </div>
@@ -106,20 +121,20 @@
 
       <div class="how-pair">
         <article class="how-look" id="games">
-          <div class="how-look-picture"><img src="../assets/stick-plug.webp" width="1600" height="1200" loading="lazy" alt="The whole Handspan Stick showing its USB plug end, rendered from our design files"></div>
+          <div class="how-look-picture"><img src="../assets/stick-plug.webp" width="1200" height="900" loading="lazy" alt="The whole Handspan Stick showing its USB plug end, rendered from our design files"></div>
           <h3>Control a computer without Bluetooth</h3>
-          <p>Plug it in. The computer sees an ordinary USB keyboard, mouse, and game pad, with nothing to install. It works from the start&#8209;up screen on.</p>
+          <p>Plug it in. The computer sees a USB keyboard, mouse, and game pad, with nothing installed. It works from the startup screen.</p>
         </article>
         <article class="how-look">
-          <div class="how-look-picture"><img src="../assets/stick-code.webp" width="1600" height="1200" loading="lazy" alt="The whole Handspan Stick showing pairing code 472 913 on its small screen, rendered from our design files"></div>
-          <h3>Pair by code</h3>
-          <p>The Stick shows six digits, and so does your phone. If they match, press the button on the Stick. After that they connect on their own.</p>
+          <div class="how-look-picture"><img src="../assets/stick-code.webp" width="1200" height="900" loading="lazy" alt="The whole Handspan Stick showing pairing code 472 913 on its small screen, rendered from our design files"></div>
+          <h3>Pair by six&#8209;digit code</h3>
+          <p>The Stick shows six digits, and your phone shows the same six. Press the button on the Stick once, and they reconnect automatically.</p>
         </article>
       </div>
     </section>
 
-    <!-- 3. Inline Waitlist (204-gated) + Beta Stick firmware card -->
-    <section class="section" id="waitlist" aria-labelledby="beta-title">
+    <!-- 3. Inline Waitlist (204-gated) + DIY Beta Stick Firmware Bridge -->
+    <section class="section wrap" id="waitlist" aria-labelledby="beta-title">
       <div class="stick-mid-grid">
         <div class="stick-mid-card" data-signup-box hidden>
           <h2>Join the Stick waitlist</h2>
@@ -142,9 +157,9 @@
           </form>
         </div>
 
-        <div class="stick-mid-card" id="beta">
+        <div class="stick-mid-card stick-beta-panel" id="beta">
           <h2 id="beta-title">Try beta Stick firmware on your own board</h2>
-          <p>Have an ESP32&#8209;S3 USB board? See how Handspan’s open beta Stick firmware runs on Waveshare ESP32&#8209;S3&#8209;GEEK and LilyGO T&#8209;Dongle&#8209;S3 while we finish the real hardware.</p>
+          <p>Own a Waveshare ESP32&#8209;S3&#8209;GEEK or LilyGO T&#8209;Dongle&#8209;S3? See how Handspan’s open beta Stick firmware runs while we finish the custom hardware.</p>
           <div class="actions">
             <a class="btn btn-secondary" href="beta/">See beta Stick firmware</a>
           </div>
@@ -152,8 +167,8 @@
       </div>
     </section>
 
-    <!-- 4. The facts: 3 balanced clusters + honest limits & Pro Stick note -->
-    <section class="section" id="facts" aria-labelledby="facts-title">
+    <!-- 4. The facts: open 3-column Swiss hairline ledger + honest limits -->
+    <section class="section wrap" id="facts" aria-labelledby="facts-title">
       <div class="sec-head">
         <h2 id="facts-title">The facts</h2>
       </div>
@@ -190,8 +205,8 @@
       <p class="facts-limits"><strong>What it doesn’t do:</strong> it carries no video picture, and it can’t turn on a computer that is shut down. Pro Stick with video capture is coming soon.</p>
     </section>
 
-    <!-- 5. When: dates, disclaimer, EU note, refund sentence & second 204-gated waitlist -->
-    <section class="section" id="list" aria-labelledby="when-title">
+    <!-- 5. When: Kickstarter dates, disclaimer, EU note, refund sentence & second 204-gated waitlist -->
+    <section class="section wrap" id="list" aria-labelledby="when-title">
       <div class="when-card" id="status">
         <div class="when-col">
           <h2 id="when-title">Planned for Kickstarter, June 8, 2027</h2>
