@@ -1,11 +1,11 @@
 // Handspan Home & Get interactive physics module (Anime.js v4.5.0).
-// Powers all signature set-pieces + Phase 10 Whole-Stack Hero Live Convenience Flow:
-// 1. Hero Kinetic Workbench (#try): Whole-Stack strip sync, 2px progress rail, looping 5-beat Live Convenience Flow + instant human takeover.
+// Powers all signature set-pieces with calm Dieter Rams / Braun monochrome physics:
+// 1. Hero Kinetic Workbench (#try): single monochrome Flow Bar, 1.5px progress rail, looping 5-beat Live Convenience Flow + instant human takeover.
 // 2. TBWA Six Remotes Collapse (#collapse): centered viewport 950ms hold -> smooth collapse into Phone + 49mm Apple Watch + hover previews.
 // 3. 6-Plate Parallel Hardware Showcase (#everything): 2x3 real hardware plinths with 3D tilt & instant chassis morph.
-// 4. 50/50 Obsidian Dual Studio (#screen + #play): Glance/Full/Sign left + Clip-on Razer Kishi Live Minimap/Telemetry Info Deck & Touch Pad right.
-// 5. Handspan Stick Studio (#stick): 10-color plinth, All 10 finishes toggle, 3D tilt, Flash infrared wave + TV awake LED + 3-piece nested plug.
-// 6. Local-Only Privacy Signal Shield (#private): looped room pulses, peer flashes, barrier deflection ring, Pause/Play.
+// 4. 50/50 Obsidian Dual Studio (#screen + #play): Glance/Full/Sign left + Clip-on Razer Kishi Monochrome Info Deck & Touch Pad right.
+// 5. Handspan Stick Studio (#stick): 10-color matte studio plinth, All 10 finishes toggle, 3D tilt, Flash infrared wave + TV awake LED + 3-piece nested plug.
+// 6. Local-Only Privacy Signal Shield (#private): monochrome drafting conduits, barrier deflection ring, Pause/Play.
 // Plus: payoff deep-jump demo triggers, .nav scroll-spy, OS-aware CTAs, and local ISO/IEC 18004 QR renderer.
 
 import {
@@ -45,11 +45,11 @@ const BAR_SLOTS = {
 };
 
 const MODE_META = {
-  tv: { color: 'var(--tv)', dev: 'Living Room TV', via: 'Home Wi-Fi' },
-  pc: { color: 'var(--pc)', dev: 'Work PC', via: 'Bluetooth' },
-  voice: { color: 'var(--stick)', dev: 'On-device voice', via: 'runs on phone' },
-  keys: { color: 'var(--mac)', dev: 'Mac', via: 'Bluetooth' },
-  slides: { color: 'var(--edge-strong)', dev: 'Room screen', via: 'Bluetooth' }
+  tv: { dev: 'Living Room TV', via: 'Home Wi-Fi' },
+  pc: { dev: 'Work PC', via: 'Bluetooth' },
+  voice: { dev: 'On-device voice', via: 'runs on phone' },
+  keys: { dev: 'Mac', via: 'Bluetooth' },
+  slides: { dev: 'Room screen', via: 'Bluetooth' }
 };
 
 const FLOW_BEATS = [
@@ -112,22 +112,19 @@ const VOICE_SCENARIOS = {
     heard: '"Pineapple"',
     target: 'Face ID secret',
     result: 'Typed secret straight as hardware keystrokes',
-    meta: 'People nearby hear only "pineapple". Never copied to clipboard, never sent to a cloud, never sent to TVs.',
-    color: 'var(--stick)'
+    meta: 'People nearby hear only "pineapple". Never copied to clipboard, never sent to a cloud, never sent to TVs.'
   },
   agent: {
     heard: '"Approve checks"',
     target: 'Mac coding agent',
     result: 'Approved. All local checks passed.',
-    meta: 'Matched your custom spoken code word on device, sent over Bluetooth.',
-    color: 'var(--mac)'
+    meta: 'Matched your custom spoken code word on device, sent over Bluetooth.'
   },
   tv: {
     heard: '"Search mountain trail"',
     target: 'Living Room TV',
     result: 'Filtered TV search to Mountain Trail (2 matches)',
-    meta: 'Dictated on your phone and sent directly over home Wi-Fi.',
-    color: 'var(--tv)'
+    meta: 'Dictated on your phone and sent directly over home Wi-Fi.'
   }
 };
 
@@ -298,7 +295,6 @@ function initTryWorkbench(root) {
   const modeList = root.querySelector('.try-modes');
   const modePill = root.querySelector('[data-try-pill], .try-mode-pill');
   const modeBtns = [...root.querySelectorAll('[data-try-mode], .try-mode-btn')];
-  const stackNodes = [...(root.closest('#top') || root).querySelectorAll('[data-stack-node]')];
   const views = [...root.querySelectorAll('[data-try-view], .try-view')];
   const linkPulse = root.querySelector('[data-try-link-pulse]');
   const linkLabel = root.querySelector('[data-try-link-label]');
@@ -423,14 +419,12 @@ function initTryWorkbench(root) {
   let flowSession = 0;
   let lastPhoneSrc = '';
 
-  function pulseLink(customMode, customColor) {
-    const info = MODE_META[customMode || mode] || MODE_META.tv;
-    const col = customColor || info.color;
-    fireOpticalPulse(linkPulse, col, 300);
+  function pulseLink() {
+    fireOpticalPulse(linkPulse, 300);
     if (screenGlint && !isReduced()) {
-      screenGlint.style.setProperty('--glint-color', col);
+      screenGlint.style.removeProperty('--glint-color');
       utils.remove(screenGlint);
-      animate(screenGlint, { opacity: [0, 0.78, 0], duration: 360, ease: 'out(3)' });
+      animate(screenGlint, { opacity: [0, 0.24, 0], duration: 320, ease: 'out(3)' });
     }
   }
 
@@ -584,11 +578,6 @@ function initTryWorkbench(root) {
       const active = modeOfBtn(b) === mode;
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-selected', String(active));
-    }
-    for (const node of stackNodes) {
-      const active = node.dataset.stackNode === mode;
-      node.classList.toggle('is-active', active);
-      node.setAttribute('aria-pressed', String(active));
     }
     if (pointerEl) pointerEl.hidden = mode !== 'pc';
     if (mode !== 'slides' && laserEl) laserEl.classList.remove('is-on');
@@ -959,7 +948,7 @@ function initTryWorkbench(root) {
     }
     voiceBox?.classList.add('is-listening');
     if (voiceHeardEl) voiceHeardEl.textContent = 'Listening on device...';
-    pulseLink('voice', sc.color);
+    pulseLink();
 
     if (voiceStageBars.length && !isReduced()) {
       utils.remove(voiceStageBars);
@@ -989,7 +978,7 @@ function initTryWorkbench(root) {
         utils.remove(voiceOutcomeEl);
         animate(voiceOutcomeEl, { opacity: [0.4, 1], y: [6, 0], duration: 240, ease: 'out(3)' });
       }
-      pulseLink('voice', sc.color);
+      pulseLink();
       if (coachEl && !preserveCoach) coachEl.textContent = `Processed ${sc.heard} locally on your phone.`;
     };
 
@@ -1298,18 +1287,9 @@ function initTryWorkbench(root) {
   }
   buildSlidesOverlay();
 
-  // Wire tabs, Whole-Stack nodes, device pills, voice chips, and ALL phone buttons
+  // Wire tabs, device pills, voice chips, and ALL phone buttons
   modeBtns.forEach((btn) => btn.addEventListener('click', () => { takeControl(); setMode(modeOfBtn(btn), true); }));
   wireTablistKeys(modeBtns, (btn) => { takeControl(); setMode(modeOfBtn(btn), true); });
-
-  stackNodes.forEach((node) => {
-    node.addEventListener('click', () => {
-      takeControl();
-      pulseTap(node);
-      const target = node.dataset.stackNode;
-      if (MODE_META[target]) setMode(target, true);
-    });
-  });
 
   for (const key of ['keys', 'pc', 'tv']) {
     devBtns[key]?.addEventListener('click', () => { takeControl(); setMode(key, true); });
@@ -3109,7 +3089,6 @@ function initKishiInfoDeck(deckEl) {
   const views = [...deckEl.querySelectorAll('[data-kishi-view]')];
   const cameraEl = deckEl.querySelector('[data-kishi-camera]');
   const routeEl = deckEl.querySelector('[data-kishi-route]');
-  const routeGlowEl = deckEl.querySelector('[data-kishi-route-glow]');
   const carEl = deckEl.querySelector('[data-kishi-car]');
   const wpNodes = [...deckEl.querySelectorAll('g[data-kishi-wp]')];
   const wpPills = [...deckEl.querySelectorAll('button[data-kishi-wp]')];
@@ -3200,19 +3179,17 @@ function initKishiInfoDeck(deckEl) {
     });
 
     if (routeEl) routeEl.setAttribute('d', r.d);
-    if (routeGlowEl) routeGlowEl.setAttribute('d', r.d);
     renderTelemetry(r.baseSpeed + stickBoost);
 
     if (animateDraw && !isReduced() && routeEl) {
-      const targets = [routeEl, routeGlowEl].filter(Boolean);
-      utils.remove(targets);
-      const drawables = svg.createDrawable(targets, 0, 0);
-      animate(drawables, { draw: ['0 0', '0 1'], duration: 380, ease: 'out(3)' });
+      utils.remove(routeEl);
+      const [drawable] = svg.createDrawable(routeEl, 0, 0);
+      animate(drawable, { draw: ['0 0', '0 1'], duration: 360, ease: 'out(3)' });
     }
 
     startCarLoop();
     if (animateDraw && cueEl) {
-      cueEl.textContent = `Rerouted live city minimap to ${r.sector}. Drag the left stick to pan.`;
+      cueEl.textContent = `Rerouted city minimap to ${r.sector}. Drag the left stick to pan.`;
     }
   }
 
@@ -3467,7 +3444,7 @@ function initGamePad(root) {
     const rip = document.createElement('span');
     rip.className = 'pad-ripple';
     rip.setAttribute('aria-hidden', 'true');
-    rip.style.cssText = 'position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(79,139,255,.85);pointer-events:none;';
+    rip.style.cssText = 'position:absolute;inset:0;border-radius:inherit;border:1.5px solid rgba(255,255,255,.68);pointer-events:none;';
     targetEl.appendChild(rip);
     animate(rip, { scale: [0.55, 1.5], opacity: [0.78, 0], duration: 320, ease: 'out(3)', onComplete: () => rip.remove() });
   }

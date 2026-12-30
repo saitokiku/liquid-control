@@ -30,10 +30,10 @@
   --sun-1: rgba(255, 255, 255, .85);
   --sun-2: rgba(255, 255, 255, .4);
 
-  /* Obsidian optical bay & museum hardware plinth surfaces */
-  --bay-bg: #0B0D12;
-  --bay-surface: #151821;
-  --bay-border: rgba(255, 255, 255, .12);
+  /* Matte neutral anodized dark studio & museum hardware plinth surfaces */
+  --bay-bg: #0E0F11;
+  --bay-surface: #16171A;
+  --bay-border: rgba(255, 255, 255, .10);
   --bay-text: #F5F5F7;
   --bay-text-2: #A2A4AE;
   --plinth-paper: #FFFFFF;
@@ -79,9 +79,9 @@
     --sheen: rgba(255, 255, 255, .05);
     --sun-1: rgba(255, 190, 132, .15);
     --sun-2: rgba(132, 150, 255, .07);
-    --bay-bg: #090B10;
-    --bay-surface: #141720;
-    --bay-border: rgba(255, 255, 255, .12);
+    --bay-bg: #0A0A0C;
+    --bay-surface: #141518;
+    --bay-border: rgba(255, 255, 255, .10);
     --bay-text: #F5F5F7;
     --bay-text-2: #A2A4AE;
     --plinth-paper: #F1F1F4;
@@ -531,8 +531,8 @@ p.fcc {
   top: .42em;
   width: 11px;
   height: 6px;
-  border-left: 2px solid var(--pc);
-  border-bottom: 2px solid var(--pc);
+  border-left: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
   transform: rotate(-45deg);
 }
 

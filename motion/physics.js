@@ -157,15 +157,16 @@ export function createImageCrossfader(imgA, imgB) {
   };
 }
 
-// One-shot optical signal pulse along an SVG <path>
-export function fireOpticalPulse(pathEl, color, duration = 300) {
+// One-shot monochrome optical signal pulse along an SVG <path>
+export function fireOpticalPulse(pathEl, durationOrColor = 300, maybeDuration) {
   if (!pathEl || isReduced()) return;
-  if (color) pathEl.style.stroke = color;
+  const duration = typeof durationOrColor === 'number' ? durationOrColor : (maybeDuration || 300);
+  pathEl.style.removeProperty('stroke');
   utils.remove(pathEl);
   const [drawable] = svg.createDrawable(pathEl, 0, 0);
   animate(drawable, {
     draw: ['0 0', '0.28 0.78', '1 1'],
-    opacity: [0, 0.95, 0],
+    opacity: [0, 0.9, 0],
     duration,
     ease: 'out(3)'
   });
@@ -360,11 +361,8 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
 
   observeInView(plinth, { onEnter: preloadAll, threshold: 0.05 });
 
-  // Sync initial active swatch tint cleanly
   const initialIdx = Math.max(0, radios.findIndex((r) => r.getAttribute('aria-checked') === 'true'));
-  if (STICK_COLORS[initialIdx]) {
-    plinth.style.setProperty('--active-stick', STICK_COLORS[initialIdx].hex);
-  }
+  plinth.style.removeProperty('--active-stick');
 
   let currentIdx = initialIdx;
   let showingAll = false;
@@ -394,8 +392,6 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
 
     const src = `${assetPrefix}stick-${c.id}.webp`;
     const alt = `Handspan Stick in ${c.name}, rendered from our design files, showing pairing code 472 913 on its small screen`;
-
-    plinth.style.setProperty('--active-stick', c.hex);
 
     if (changed) {
       crossfade(src, alt, { scaleFrom: 0.986, crossDissolve: wasAll });
