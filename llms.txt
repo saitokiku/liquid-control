@@ -21,4 +21,4 @@
 ## Platforms & Availability
 - **Phone & Watch**: iPhone (iOS 17+), Apple Watch (watchOS 10+), Android (Android 12+, 64-bit ARM).
 - **Computers**: macOS, Windows, Linux (works over standard Bluetooth with nothing installed; optional desktop companion adds Glance, clipboard, and encrypted local Wi-Fi).
-- **Pricing**: Free beta (no subscription or ads).
+- **Pricing**: Free beta with no ads. Planned, not on sale yet: optional features bought once and kept, or a monthly plan with every feature.
