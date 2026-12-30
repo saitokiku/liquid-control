@@ -27,6 +27,7 @@ import {
   createImageCrossfader,
   fireOpticalPulse,
   pulseTap,
+  attachStudioTilt,
   fireIrWave,
   initStickColorStudio,
   initPageHelpers
@@ -148,7 +149,7 @@ const PAD_BUTTONS = [
 
 const PAD_STICK_SPECS = {
   left: { label: 'Left stick', left: 19.0, top: 51.0, w: 12.8, h: 27.8 },
-  right: { label: 'Right stick', left: 60.0, top: 74.0, w: 15.4, h: 33.5 }
+  right: { label: 'Right stick', left: 59.9, top: 74.6, w: 15.4, h: 33.5 }
 };
 
 const PAD_DESCRIPTIONS = {
@@ -233,7 +234,7 @@ const EXPLORER_DOMAINS = {
         label: 'Glance',
         frame: 'portrait',
         light: 'assets/s-glance-light.webp',
-        dark: 'assets/s-glance-light.webp',
+        dark: 'assets/s-glance-dark.webp',
         alt: 'Glance live magnified view inside the Handspan trackpad showing a Reply button under the pointer',
         caption: 'Glance puts a live magnified window around your pointer inside the trackpad so tiny buttons stay easy to hit.'
       },
@@ -315,20 +316,36 @@ const EXPLORER_DOMAINS = {
     transport: 'Works from your wrist, Lock Screen, Control Center, Siri, and your local Home Assistant.',
     views: [
       {
+        label: 'Watch: coding agents',
+        frame: 'watch',
+        light: 'assets/s-watch-agent.webp',
+        dark: 'assets/s-watch-agent.webp',
+        alt: 'Handspan Apple Watch coding agent screen with Approve, Stop, Yes, Send, and Talk controls',
+        caption: 'Approve or stop coding agents straight from your wrist with hold-to-press Watch buttons and Talk.'
+      },
+      {
+        label: 'Watch: Living Room TV',
+        frame: 'watch',
+        light: 'assets/s-watch-tv.webp',
+        dark: 'assets/s-watch-tv.webp',
+        alt: 'Handspan Apple Watch Living Room TV remote with swipe surface, playback, volume, and Talk',
+        caption: 'Swipe the watch face, turn the Digital Crown for volume, or tap Talk to search your TV.'
+      },
+      {
+        label: 'Watch: Mac trackpad',
+        frame: 'watch',
+        light: 'assets/s-watch-mac.webp',
+        dark: 'assets/s-watch-mac.webp',
+        alt: 'Handspan Apple Watch Mac trackpad screen with Click, Right-click, and voice controls',
+        caption: 'Nudge the Mac pointer, click, or dictate text from across the room without reaching for your phone.'
+      },
+      {
         label: 'Add any device',
         frame: 'portrait',
         light: 'assets/s-add-light.webp',
         dark: 'assets/s-add-dark.webp',
         alt: 'Handspan Add a device sheet listing Mac, Windows PC, Linux, iPad, Android tablet, Smart TV, and Apple TV',
         caption: 'Add computers, tablets, TVs, speakers, projectors, and Home Assistant rooms in one guided flow.'
-      },
-      {
-        label: 'Quick switch',
-        frame: 'portrait',
-        light: 'assets/s-menu-light.webp',
-        dark: 'assets/s-menu-dark.webp',
-        alt: 'Handspan device menu showing synced devices across phone and Apple Watch',
-        caption: 'Your devices sync to Apple Watch and widgets so volume, playback, Talk, and keys stay one tap away.'
       }
     ]
   }
@@ -535,7 +552,7 @@ function initTryWorkbench(root) {
     const theme = isDark() ? 'dark' : 'light';
     if (mode === 'tv') return tvKeyboard ? `assets/s-composer-tv-${theme}.webp` : `assets/s-tv-${theme}.webp`;
     if (mode === 'pc') return `assets/s-pc-${theme}.webp`;
-    if (mode === 'glance') return 'assets/s-glance-light.webp';
+    if (mode === 'glance') return `assets/s-glance-${theme}.webp`;
     if (mode === 'keys') return `assets/s-keys-everyday-${theme}.webp`;
     return `assets/s-slides-${theme}.webp`;
   }
@@ -544,6 +561,9 @@ function initTryWorkbench(root) {
     if (!phoneGlanceMirror || !glanceMailWin) return;
     const clone = glanceMailWin.cloneNode(true);
     clone.removeAttribute('data-glance-mail');
+    clone.style.width = '100%';
+    clone.style.height = '100%';
+    clone.style.margin = '0';
     for (const el of clone.querySelectorAll('[id], [data-glance-reply], [data-glance-item]')) {
       el.removeAttribute('id');
       el.removeAttribute('data-glance-reply');
@@ -563,26 +583,39 @@ function initTryWorkbench(root) {
     const targetNode = glanceMailWin || glanceDesk;
     const mr = targetNode.getBoundingClientRect();
     const ar = phoneGlanceBox.getBoundingClientRect();
-    if (!mr.width || !mr.height || !ar.width || !ar.height) return;
+    const vr = viewport.getBoundingClientRect();
+    if (!mr.width || !mr.height || !ar.width || !ar.height || !vr.width) return;
 
     const scaler = phoneGlanceMirror.firstElementChild;
-    if (!scaler) return;
-    const mirrorScale = Math.max(0.82, (ar.width / mr.width) * 2.85);
+    const clone = scaler?.firstElementChild;
+    if (!scaler || !clone) return;
+    const mirrorScale = utils.clamp((ar.width / mr.width) * 4.8, 1.38, 2.15);
+    // Match outer scaler width to live .try-viewport so every cqw font/padding resolves identically to desktop
     scaler.style.position = 'relative';
-    scaler.style.width = `${mr.width}px`;
-    scaler.style.height = `${mr.height}px`;
+    scaler.style.width = `${vr.width}px`;
+    scaler.style.height = `${vr.height}px`;
     scaler.style.containerType = 'inline-size';
     scaler.style.color = '#111216';
-    scaler.style.background = '#FFFFFF';
+    scaler.style.background = 'transparent';
     scaler.style.transformOrigin = '0 0';
     scaler.style.transform = `scale(${mirrorScale.toFixed(4)})`;
 
-    const vr = viewport.getBoundingClientRect();
-    const mx = utils.clamp((vr.left + ptrX * vr.width) - mr.left, mr.width * 0.08, mr.width * 0.92);
-    const my = utils.clamp((vr.top + ptrY * vr.height) - mr.top, mr.height * 0.08, mr.height * 0.92);
+    clone.style.position = 'absolute';
+    clone.style.left = '0';
+    clone.style.top = '0';
+    clone.style.width = `${mr.width}px`;
+    clone.style.height = `${mr.height}px`;
+    clone.style.margin = '0';
 
-    const tx = ar.width * 0.5 - mx * mirrorScale;
-    const ty = ar.height * 0.5 - my * mirrorScale;
+    const mx = utils.clamp((vr.left + ptrX * vr.width) - mr.left, mr.width * 0.06, mr.width * 0.94);
+    const my = utils.clamp((vr.top + ptrY * vr.height) - mr.top, mr.height * 0.06, mr.height * 0.94);
+
+    const minTx = ar.width - mr.width * mirrorScale;
+    const minTy = ar.height - mr.height * mirrorScale;
+    const rawTx = ar.width * 0.5 - mx * mirrorScale;
+    const rawTy = ar.height * 0.5 - my * mirrorScale;
+    const tx = minTx < 0 ? utils.clamp(rawTx, minTx, 0) : rawTx;
+    const ty = minTy < 0 ? utils.clamp(rawTy, minTy, 0) : rawTy;
 
     if (immediate || isReduced() || !mirrorAnim) {
       if (mirrorAnim) { mirrorAnim.x(tx, 0); mirrorAnim.y(ty, 0); }
@@ -814,7 +847,9 @@ function initTryWorkbench(root) {
     return out;
   }
 
-  function syncTvView() {
+  let prevTvSel = 0;
+
+  function syncTvView(animateTile = false) {
     const q = tvQuery;
     if (tvQueryEl) tvQueryEl.textContent = q;
     if (kbFieldText) kbFieldText.textContent = q;
@@ -826,9 +861,15 @@ function initTryWorkbench(root) {
 
     tvTiles.forEach((tile, i) => {
       const ok = matches.includes(i);
+      const isSel = ok && i === tvSelectedIdx;
       tile.classList.toggle('is-dim', !ok);
-      tile.classList.toggle('is-sel', ok && i === tvSelectedIdx);
+      tile.classList.toggle('is-sel', isSel);
+      if (animateTile && isSel && tvSelectedIdx !== prevTvSel && !isReduced()) {
+        utils.remove(tile);
+        animate(tile, { scale: [0.975, 1.018, 1], ease: SPRING.tab() });
+      }
     });
+    prevTvSel = tvSelectedIdx;
 
     if (tvCountEl) {
       tvCountEl.textContent = q
@@ -877,9 +918,16 @@ function initTryWorkbench(root) {
     docSelectAll = false;
   }
 
+  let approveTimers = [];
+  function clearApproveCascade() {
+    for (const id of approveTimers) clearTimeout(id);
+    approveTimers = [];
+  }
+
   function triggerKeyAction(id) {
     const cur = docHistory[docHistIdx];
     pulseLink('keys');
+    clearApproveCascade();
     if (id === 'copy') {
       docClipboard = cur[Math.min(1, cur.length - 1)] || 'Ship free beta to testers';
       keysFocus = 'doc';
@@ -925,13 +973,32 @@ function initTryWorkbench(root) {
       if (keysToast) keysToast.textContent = keysFocus === 'agent' ? 'Last app: switched focus to Agent.' : 'Last app: switched focus to release-notes.md.';
     } else if (id === 'approve') {
       keysFocus = 'agent';
-      if (agentPill) {
-        agentPill.textContent = 'Passed';
-        agentPill.className = 'try-agent-pill is-ok';
-        pulseTap(agentPill);
-      }
-      if (agentMsg) agentMsg.textContent = 'Approved. All checks passed.';
       if (keysToast) keysToast.textContent = 'Approve sent to coding agent.';
+      if (isReduced()) {
+        if (agentPill) {
+          agentPill.textContent = 'Passed';
+          agentPill.className = 'try-agent-pill is-ok';
+        }
+        if (agentMsg) agentMsg.textContent = 'Approved. All checks passed.';
+      } else {
+        if (agentPill) {
+          agentPill.textContent = 'Running';
+          agentPill.className = 'try-agent-pill';
+          pulseTap(agentPill);
+        }
+        if (agentMsg) agentMsg.textContent = 'Checking Bluetooth... ok';
+        approveTimers.push(setTimeout(() => {
+          if (agentMsg) agentMsg.textContent = 'Checking Wi-Fi... ok';
+        }, 120));
+        approveTimers.push(setTimeout(() => {
+          if (agentPill) {
+            agentPill.textContent = 'Passed';
+            agentPill.className = 'try-agent-pill is-ok';
+            pulseTap(agentPill);
+          }
+          if (agentMsg) agentMsg.textContent = 'Approved. All checks passed.';
+        }, 250));
+      }
     } else if (id === 'stop') {
       keysFocus = 'agent';
       if (agentPill) {
@@ -1301,7 +1368,7 @@ function initTryWorkbench(root) {
           const step = tvSwipeX > 0 ? 1 : -1;
           tvSelectedIdx = matches[(cur + step + matches.length) % matches.length];
           pulseLink('tv');
-          syncTvView();
+          syncTvView(true);
         }
         tvSwipeX = 0;
       }
@@ -1349,7 +1416,7 @@ function initTryWorkbench(root) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') tvSelectedIdx = matches[(cur + 1) % matches.length];
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') tvSelectedIdx = matches[(cur - 1 + matches.length) % matches.length];
       pulseLink('tv');
-      syncTvView();
+      syncTvView(true);
       return;
     }
     const step = 0.07;
@@ -1438,6 +1505,8 @@ function initTryWorkbench(root) {
 
     const state = { t: 0 };
     let lastPulseCount = 0;
+    let demoTargetX = 0.46;
+    let demoTargetY = 0.50;
 
     demoTl = createTimeline({
       loop: false,
@@ -1479,8 +1548,8 @@ function initTryWorkbench(root) {
           } else if (t < 4750) {
             const u = utils.clamp((t - 2750) / 1450, 0, 1);
             const e = u < 0.5 ? 2 * u * u : 1 - ((-2 * u + 2) ** 2) / 2;
-            ptrX = 0.66 + (0.50 - 0.66) * e;
-            ptrY = 0.42 + (0.72 - 0.42) * e;
+            ptrX = 0.66 + (demoTargetX - 0.66) * e;
+            ptrY = 0.36 + (demoTargetY - 0.36) * e;
             renderPointer();
             placeDemoTouch(0.58 - 0.14 * e, 0.36 + 0.14 * e, t > 2750 && t < 4450 ? 1 : 0, 0.9);
           } else if (t < 7000) {
@@ -1490,7 +1559,16 @@ function initTryWorkbench(root) {
           }
         }
       }, 0)
-      .call(() => { mode = 'glance'; syncViews(true); pulseLink('glance'); }, 2700)
+      .call(() => {
+        mode = 'glance';
+        syncViews(true);
+        demoTargetX = ptrX;
+        demoTargetY = ptrY;
+        ptrX = 0.66;
+        ptrY = 0.36;
+        renderPointer(true);
+        pulseLink('glance');
+      }, 2700)
       .call(() => { popRipple(); pulseLink('glance'); triggerGlanceReply(); }, 4350)
       .call(() => { mode = 'keys'; syncViews(true); renderKeysDoc(); pulseLink('keys'); }, 5500)
       .call(() => { triggerKeyAction('approve'); }, 6050);
@@ -1542,7 +1620,7 @@ function initTryWorkbench(root) {
   // Preload workbench phone screens so mode transitions and 1-shot demo never wait on decode
   const preloadWorkbenchScreens = () => {
     const t = isDark() ? 'dark' : 'light';
-    for (const s of [`assets/s-tv-${t}.webp`, `assets/s-pc-${t}.webp`, 'assets/s-glance-light.webp', `assets/s-keys-everyday-${t}.webp`, `assets/s-slides-${t}.webp`]) {
+    for (const s of [`assets/s-tv-${t}.webp`, `assets/s-pc-${t}.webp`, `assets/s-glance-${t}.webp`, `assets/s-keys-everyday-${t}.webp`, `assets/s-slides-${t}.webp`]) {
       const im = new Image();
       im.src = s;
     }
@@ -1575,10 +1653,20 @@ function initCollapseStage(root) {
   const readoutEl = root.querySelector('[data-collapse-readout], [data-collapse-label]');
   if (!svgEl || !devices.length || !core) return;
 
-  const coreOutline = core.querySelectorAll('.collapse-phone-outline, .c-core-stroke');
   const coreFill = core.querySelectorAll('.collapse-screen-panel, .c-core-fill, [data-collapse-screen]');
+  const coreScreen = root.querySelector('[data-collapse-screen]');
+  const coreRing = root.querySelector('.collapse-ring');
   const coreDots = [...core.querySelectorAll('.collapse-dot, .c-core-dot')];
   const guides = [...svgEl.querySelectorAll('.c-guide, .collapse-guide')];
+
+  function syncCoreScreenTheme() {
+    if (!coreScreen) return;
+    const src = isDark() ? 'assets/s-tv-dark.webp' : 'assets/s-tv-light.webp';
+    if (coreScreen.tagName.toLowerCase() === 'image') coreScreen.setAttribute('href', src);
+    else coreScreen.src = src;
+  }
+  syncCoreScreenTheme();
+  DARK_MQ.addEventListener('change', syncCoreScreenTheme);
 
   // Parse each remote's original SVG translate(tx ty) attribute once so CSS transforms never jump to (0, 0)
   const origAttrs = devices.map((dev) => dev.getAttribute('transform') || '');
@@ -1650,7 +1738,7 @@ function initCollapseStage(root) {
           el.style.transform = '';
           el.style.opacity = isCollapsed ? '0.24' : '0.92';
         });
-        core.style.opacity = isCollapsed ? '1' : '0.52';
+        core.style.opacity = isCollapsed ? '1' : '0.84';
         core.style.transform = '';
         syncToggleUI(isCollapsed ? 1 : 0);
       };
@@ -1697,39 +1785,45 @@ function initCollapseStage(root) {
       }, 140 + idx * 24);
     });
 
-    tl.set(core, { scale: 0.92, opacity: 0.54 }, 0);
+    // Keep central titanium phone chassis 100% intact & legible at progress=0 (zero half-drawn outline)
+    tl.set(core, { scale: 0.96, opacity: 0.94 }, 0);
     tl.add(core, {
-      scale: [0.92, 1],
-      opacity: [0.54, 1],
+      scale: [0.96, 1],
+      opacity: [0.94, 1],
       duration: 420,
       ease: 'out(3)'
-    }, 500);
-
-    if (coreOutline.length) {
-      const coreDraw = svg.createDrawable(coreOutline, 0.22, 0.78);
-      tl.add(coreDraw, {
-        draw: ['0.22 0.78', '0 1'],
-        duration: 360,
-        ease: 'out(3)'
-      }, 520);
-    }
+    }, 480);
 
     if (coreFill.length) {
+      tl.set(coreFill, { opacity: 0.74 }, 0);
       tl.add(coreFill, {
-        opacity: [0.22, 1],
-        duration: 320,
+        opacity: [0.74, 1],
+        duration: 360,
         ease: 'out(2)'
-      }, 620);
+      }, 560);
+    }
+
+    if (coreRing) {
+      coreRing.style.transformBox = 'fill-box';
+      coreRing.style.transformOrigin = '50% 50%';
+      tl.set(coreRing, { scale: 0.92, opacity: 0 }, 0);
+      tl.add(coreRing, {
+        scale: [0.92, 1.09],
+        opacity: [0, 0.55, 0],
+        duration: 340,
+        ease: 'out(3)'
+      }, 720);
     }
 
     if (coreDots.length) {
+      tl.set(coreDots, { scale: 0.78, opacity: 0.65 }, 0);
       tl.add(coreDots, {
-        scale: [0.6, 1],
-        opacity: [0.35, 1],
+        scale: [0.78, 1],
+        opacity: [0.65, 1],
         duration: 240,
         delay: stagger(28),
         ease: 'out(3)'
-      }, 700);
+      }, 680);
     }
 
     // Initial paint sits cleanly at progress=0: all 6 silhouettes visible at exact drafted positions
@@ -1811,7 +1905,9 @@ function initFeatureExplorer(root) {
   const subPills = root.querySelector('[data-exp-views], [data-exp-subpills]');
   const platformsEl = root.querySelector('[data-exp-platforms]');
   const busSvg = root.querySelector('[data-exp-bus-svg], .exp-bus-svg');
+  const stageVisual = root.querySelector('.studio-stage, [data-exp-visual]');
   const frameEl = root.querySelector('[data-exp-frame], .exp-phone-frame');
+  const sheenEl = frameEl?.querySelector('[data-studio-sheen]');
   const imgA = root.querySelector('[data-exp-img-a], [data-exp-img]');
   const imgB = root.querySelector('[data-exp-img-b]');
   const captionEl = root.querySelector('[data-exp-caption]');
@@ -1820,6 +1916,7 @@ function initFeatureExplorer(root) {
 
   const domainKeyOf = (t) => t.dataset.expDomain || t.dataset.exp;
   const swapStageImg = createImageCrossfader(imgA, imgB);
+  const studioTilt = attachStudioTilt(stageVisual, frameEl, sheenEl, { maxDeg: 3.0, perspective: 1100 });
 
   let curKey = 'rooms';
   let curViewIdx = 0;
@@ -1913,6 +2010,7 @@ function initFeatureExplorer(root) {
     const frameChanged = nextFrameKind !== lastFrameKind;
 
     if (frameChanged && animateMorph && !isReduced()) {
+      studioTilt.setSuspended(true);
       const before = frameEl.getBoundingClientRect();
       utils.remove(frameEl);
       frameEl.style.transform = '';
@@ -1942,8 +2040,11 @@ function initFeatureExplorer(root) {
           rotate: [rotFrom, 0],
           scaleX: [sxFrom, 1],
           scaleY: [syFrom, 1],
-          ease: SPRING.chassis()
+          ease: SPRING.chassis(),
+          onComplete: () => studioTilt.setSuspended(false)
         });
+      } else {
+        studioTilt.setSuspended(false);
       }
     } else {
       frameEl.dataset.expFrame = nextFrameKind;
@@ -1951,7 +2052,7 @@ function initFeatureExplorer(root) {
 
     lastFrameKind = nextFrameKind;
     const src = isDark() ? view.dark : view.light;
-    swapStageImg(src, view.alt, { immediate: !animateMorph, scaleFrom: 0.985 });
+    swapStageImg(src, view.alt, { immediate: !animateMorph, scaleFrom: 0.985, crossDissolve: frameChanged });
 
     if (captionEl) captionEl.textContent = view.caption;
     if (transportEl) transportEl.textContent = domain.transport;
@@ -2040,6 +2141,7 @@ function initScreenToggle(root) {
   const reticle = root.querySelector('[data-scr-reticle], .scr-desk-reticle');
   const tetherSvg = root.querySelector('[data-scr-tether], .scr-tether-svg');
   const tetherLine = root.querySelector('[data-scr-tether-line], .scr-tether-line');
+  const tetherBead = root.querySelector('[data-scr-tether-bead], .scr-tether-bead');
   const phone = root.querySelector('[data-scr-phone], .scr-morph-phone');
   const aperture = root.querySelector('[data-scr-aperture], .scr-phone-glance');
   const mirror = root.querySelector('[data-scr-mirror]');
@@ -2082,7 +2184,9 @@ function initScreenToggle(root) {
   function syncMirrorContent() {
     if (!mirror || !deskMail) return;
     const clone = deskMail.cloneNode(true);
+    clone.style.width = '100%';
     clone.style.height = '100%';
+    clone.style.margin = '0';
     for (const el of clone.querySelectorAll('[id], [data-scr-action], [data-scr-mail], [data-scr-reticle]')) {
       el.removeAttribute('id');
       el.removeAttribute('data-scr-action');
@@ -2109,7 +2213,8 @@ function initScreenToggle(root) {
       const rx = cx - reticle.offsetWidth / 2;
       const ry = cy - reticle.offsetHeight / 2;
       if (immediate || isReduced() || !reticleAnim) {
-        reticle.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+        if (reticleAnim) { reticleAnim.x(rx, 0); reticleAnim.y(ry, 0); }
+        else reticle.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
       } else {
         reticleAnim.x(rx);
         reticleAnim.y(ry);
@@ -2124,28 +2229,41 @@ function initScreenToggle(root) {
     if (aperture && mirror && mirror.firstElementChild) {
       const ar = aperture.getBoundingClientRect();
       const mr = (deskMail || desk).getBoundingClientRect();
-      if (ar.width && ar.height && mr.width && mr.height) {
-        const scaler = mirror.firstElementChild;
-        const mirrorScale = Math.max(0.88, (ar.width / mr.width) * 3.1);
+      const scaler = mirror.firstElementChild;
+      const clone = scaler.firstElementChild;
+      if (ar.width && ar.height && mr.width && mr.height && clone) {
+        const mirrorScale = utils.clamp((ar.width / mr.width) * 4.8, 1.42, 2.15);
+        // Match outer scaler width to live .scr-desk-canvas so every cqw font/padding resolves identically
         scaler.style.position = 'relative';
-        scaler.style.display = 'flex';
-        scaler.style.flexDirection = 'column';
-        scaler.style.width = `${mr.width}px`;
-        scaler.style.height = `${mr.height}px`;
+        scaler.style.display = 'block';
+        scaler.style.width = `${dr.width}px`;
+        scaler.style.height = `${dr.height}px`;
         scaler.style.containerType = 'inline-size';
         scaler.style.color = '#111216';
-        scaler.style.background = '#F4F5F8';
+        scaler.style.background = 'transparent';
         scaler.style.transformOrigin = '0 0';
         scaler.style.transform = `scale(${mirrorScale.toFixed(4)})`;
 
+        clone.style.position = 'absolute';
+        clone.style.left = '0';
+        clone.style.top = '0';
+        clone.style.width = `${mr.width}px`;
+        clone.style.height = `${mr.height}px`;
+        clone.style.margin = '0';
+
         // Map desktop focal point directly into cloned deskMail's exact local coordinates (zero bar Y-offset)
-        const mx = (dr.left + cx) - mr.left;
-        const my = (dr.top + cy) - mr.top;
-        const tx = ar.width * 0.5 - mx * mirrorScale;
-        const ty = ar.height * 0.5 - my * mirrorScale;
+        const mx = utils.clamp((dr.left + cx) - mr.left, mr.width * 0.06, mr.width * 0.94);
+        const my = utils.clamp((dr.top + cy) - mr.top, mr.height * 0.06, mr.height * 0.94);
+        const minTx = ar.width - mr.width * mirrorScale;
+        const minTy = ar.height - mr.height * mirrorScale;
+        const rawTx = ar.width * 0.5 - mx * mirrorScale;
+        const rawTy = ar.height * 0.5 - my * mirrorScale;
+        const tx = minTx < 0 ? utils.clamp(rawTx, minTx, 0) : rawTx;
+        const ty = minTy < 0 ? utils.clamp(rawTy, minTy, 0) : rawTy;
 
         if (immediate || isReduced() || !mirrorAnim) {
-          mirror.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+          if (mirrorAnim) { mirrorAnim.x(tx, 0); mirrorAnim.y(ty, 0); }
+          else mirror.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
         } else {
           mirrorAnim.x(tx);
           mirrorAnim.y(ty);
@@ -2162,8 +2280,24 @@ function initScreenToggle(root) {
     }
   }
 
+  function fireTetherPhoton() {
+    if (!tetherBead || !tetherLine || isReduced()) return;
+    tetherBead.setAttribute('cx', '0');
+    tetherBead.setAttribute('cy', '0');
+    utils.remove(tetherBead);
+    const mp = svg.createMotionPath(tetherLine);
+    animate(tetherBead, {
+      ...mp,
+      opacity: [0, 1, 0],
+      duration: 280,
+      reversed: true,
+      ease: 'out(3)'
+    });
+  }
+
   function triggerDeskAction(kind) {
     const t = GLANCE_THREADS[threadIdx] || GLANCE_THREADS[1];
+    fireTetherPhoton();
     if (kind === 'archive' && archiveBtn) {
       pulseTap(archiveBtn);
       if (cueEl) cueEl.textContent = `Archived "${t.subject}" at 2.2x magnification inside Glance.`;
@@ -2387,6 +2521,7 @@ function initScreenToggle(root) {
 // Lock #3: Sentence-case HUD (Left stick, Right stick, Last input: Ready; ZERO IDLE/L2/glyphs)
 // =============================================================================
 function initGamePad(root) {
+  const landPhone = root.querySelector('.land-phone');
   const layer = root.querySelector('.pad-hotspots');
   const readout = root.querySelector('[data-pad-readout]');
   const chips = [...root.querySelectorAll('[data-pad-layout], .pad-chip')];
@@ -2395,6 +2530,12 @@ function initGamePad(root) {
   const hudInput = root.querySelector('[data-hud-input]');
   const hudLeftDot = root.querySelector('[data-hud-dot-left], [data-hud-left-dot]');
   const hudRightDot = root.querySelector('[data-hud-dot-right], [data-hud-right-dot]');
+  const hudLeftVec = root.querySelector('[data-hud-vec-left]');
+  const hudRightVec = root.querySelector('[data-hud-vec-right]');
+  const hudLeftRing = root.querySelector('[data-hud-ring-left]');
+  const hudRightRing = root.querySelector('[data-hud-ring-right]');
+  const hudLt = root.querySelector('[data-hud-lt]');
+  const hudRt = root.querySelector('[data-hud-rt]');
   if (!layer || !readout) return;
 
   let activePad = 'standard';
@@ -2405,14 +2546,55 @@ function initGamePad(root) {
     return `${sign}${Math.abs(clean).toFixed(2)}`;
   }
 
+  function kickChassis(dx, dy) {
+    if (!landPhone || isReduced()) return;
+    utils.remove(landPhone);
+    animate(landPhone, {
+      x: [dx, 0],
+      y: [dy, 0],
+      ease: SPRING.tap()
+    });
+  }
+
+  function setTriggerBar(barEl, pressed, pulse = false) {
+    if (!barEl) return;
+    if (isReduced()) {
+      barEl.style.transform = `scaleX(${pressed ? 1 : 0})`;
+      return;
+    }
+    utils.remove(barEl);
+    if (pulse) {
+      animate(barEl, { scaleX: [0, 1, 0], duration: 320, ease: 'out(3)' });
+    } else if (pressed) {
+      animate(barEl, { scaleX: 1, duration: 140, ease: 'out(2)' });
+    } else {
+      animate(barEl, { scaleX: 0, ease: SPRING.stick() });
+    }
+  }
+
   function updateHudAxis(side, nx, ny) {
     const text = `${fmtAxis(nx)}, ${fmtAxis(ny)}`;
+    const mag = Math.min(1, Math.hypot(nx, ny));
+    const px = nx * 7.5;
+    const py = -ny * 7.5;
     if (side === 'left') {
       if (hudLeft) hudLeft.textContent = text;
-      if (hudLeftDot) hudLeftDot.style.transform = `translate3d(${(nx * 8).toFixed(1)}px, ${(-ny * 8).toFixed(1)}px, 0)`;
+      if (hudLeftDot) hudLeftDot.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+      if (hudLeftVec) {
+        hudLeftVec.setAttribute('x2', (14 + px).toFixed(1));
+        hudLeftVec.setAttribute('y2', (14 + py).toFixed(1));
+        hudLeftVec.style.opacity = mag > 0.02 ? '0.9' : '0';
+      }
+      if (hudLeftRing) hudLeftRing.style.opacity = (0.28 + mag * 0.68).toFixed(2);
     } else {
       if (hudRight) hudRight.textContent = text;
-      if (hudRightDot) hudRightDot.style.transform = `translate3d(${(nx * 8).toFixed(1)}px, ${(-ny * 8).toFixed(1)}px, 0)`;
+      if (hudRightDot) hudRightDot.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+      if (hudRightVec) {
+        hudRightVec.setAttribute('x2', (14 + px).toFixed(1));
+        hudRightVec.setAttribute('y2', (14 + py).toFixed(1));
+        hudRightVec.style.opacity = mag > 0.02 ? '0.9' : '0';
+      }
+      if (hudRightRing) hudRightRing.style.opacity = (0.28 + mag * 0.68).toFixed(2);
     }
   }
 
@@ -2462,12 +2644,33 @@ function initGamePad(root) {
   }
 
   for (const btn of existingBtns) {
-    const label = btn.getAttribute('aria-label') || btn.dataset.padLabel || btn.dataset.padBtn || 'Button';
-    btn.addEventListener('pointerdown', () => {
+    const baseLabel = btn.getAttribute('aria-label') || btn.dataset.padLabel || btn.dataset.padBtn || 'Button';
+    const isLt = /left trigger/i.test(baseLabel) || btn.dataset.padBtn === 'lt';
+    const isRt = /right trigger/i.test(baseLabel) || btn.dataset.padBtn === 'rt';
+    const isDpad = /d-pad/i.test(baseLabel) || btn.dataset.padBtn === 'dpad';
+
+    btn.addEventListener('pointerdown', (e) => {
       btn.classList.add('is-pressed');
+      let label = baseLabel;
+      let tiltX = 0;
+      let tiltY = 0;
+      if (isDpad) {
+        const r = btn.getBoundingClientRect();
+        const ox = (e.clientX - (r.left + r.width / 2)) / Math.max(1, r.width / 2);
+        const oy = (e.clientY - (r.top + r.height / 2)) / Math.max(1, r.height / 2);
+        if (Math.abs(ox) > Math.abs(oy)) {
+          label = ox < 0 ? 'D-pad left' : 'D-pad right';
+          tiltY = ox < 0 ? -7 : 7;
+        } else {
+          label = oy < 0 ? 'D-pad up' : 'D-pad down';
+          tiltX = oy < 0 ? 7 : -7;
+        }
+      }
+      if (isLt) { setTriggerBar(hudLt, true); kickChassis(-0.8, 0.5); }
+      if (isRt) { setTriggerBar(hudRt, true); kickChassis(0.8, 0.5); }
       if (!isReduced()) {
         utils.remove(btn);
-        animate(btn, { scale: 0.92, duration: 90, ease: 'out(2)' });
+        animate(btn, { scale: 0.92, rotateX: tiltX, rotateY: tiltY, duration: 90, ease: 'out(2)' });
       }
       spawnRipple(btn);
       setLastInput(label);
@@ -2475,23 +2678,26 @@ function initGamePad(root) {
     });
     const releaseBtn = () => {
       btn.classList.remove('is-pressed');
+      if (isLt) setTriggerBar(hudLt, false);
+      if (isRt) setTriggerBar(hudRt, false);
       if (!isReduced()) {
         utils.remove(btn);
-        animate(btn, { scale: 1, ease: SPRING.tap() });
+        animate(btn, { scale: 1, rotateX: 0, rotateY: 0, ease: SPRING.tap() });
       }
     };
     btn.addEventListener('pointerup', releaseBtn);
     btn.addEventListener('pointercancel', releaseBtn);
     btn.addEventListener('pointerleave', releaseBtn);
     btn.addEventListener('click', (e) => {
-      // Keyboard Enter/Space activation
       if (e.detail === 0) {
         btn.classList.add('is-pressed');
         setTimeout(() => btn.classList.remove('is-pressed'), 180);
+        if (isLt) setTriggerBar(hudLt, true, true);
+        if (isRt) setTriggerBar(hudRt, true, true);
         pulseTap(btn);
         spawnRipple(btn);
-        setLastInput(label);
-        readout.textContent = `Standard pad: ${label} pressed.`;
+        setLastInput(baseLabel);
+        readout.textContent = `Standard pad: ${baseLabel} pressed.`;
       }
     });
   }
@@ -2549,6 +2755,11 @@ function initGamePad(root) {
 
     function snapCenter() {
       gimbal.classList.remove('is-dragging');
+      const rMax = maxRadius();
+      const mag = Math.min(1, Math.hypot(state.x, state.y) / rMax);
+      if (mag > 0.65) {
+        kickChassis(-Math.sign(state.x) * 0.9, -Math.sign(state.y) * 0.9);
+      }
       if (isReduced()) {
         applyOffset(0, 0, 1);
         return;
@@ -2677,7 +2888,9 @@ function initPrivacyShield(root) {
   const toggleBtn = root.querySelector('[data-shield-toggle]');
   const paths = [...root.querySelectorAll('.priv-conduit, [data-priv-path], .priv-path')];
   const beads = [...root.querySelectorAll('[data-priv-bead], .priv-bead')];
+  const peerDots = [...root.querySelectorAll('.shield-peer .mode-dot')];
   const probe = root.querySelector('[data-priv-probe], .priv-probe-path, .priv-probe');
+  const deflectRing = root.querySelector('[data-priv-deflect], .priv-deflect');
   const shieldBar = root.querySelector('[data-shield-barrier], [data-priv-shield], .shield-barrier');
 
   if (!paths.length) return;
@@ -2720,13 +2933,13 @@ function initPrivacyShield(root) {
   });
 
   const pulsePlan = [
-    { key: 'pc', path: pathById.pc, startAt: 0, dur: 1050, reversed: false },
-    { key: 'tv', path: pathById.tv, startAt: 900, dur: 1050, reversed: false },
-    { key: 'ack', path: pathById.pc, startAt: 1250, dur: 960, reversed: true },
-    { key: 'stick', path: pathById.stick, startAt: 1850, dur: 1050, reversed: false }
+    { key: 'pc', path: pathById.pc, dotIdx: 0, startAt: 0, dur: 1050, reversed: false },
+    { key: 'tv', path: pathById.tv, dotIdx: 1, startAt: 900, dur: 1050, reversed: false },
+    { key: 'ack', path: pathById.pc, dotIdx: -1, startAt: 1250, dur: 960, reversed: true },
+    { key: 'stick', path: pathById.stick, dotIdx: 2, startAt: 1850, dur: 1050, reversed: false }
   ];
 
-  pulsePlan.forEach(({ key, path, startAt, dur, reversed }) => {
+  pulsePlan.forEach(({ key, path, dotIdx, startAt, dur, reversed }) => {
     if (!path) return;
     const bead = beads.find((b) => b.dataset.privBead === key);
     if (!reversed) {
@@ -2747,16 +2960,35 @@ function initPrivacyShield(root) {
         ease: 'inOut(2)'
       }, startAt);
     }
+    if (dotIdx >= 0 && peerDots[dotIdx]) {
+      tl.add(peerDots[dotIdx], {
+        scale: [1, 1.55, 1],
+        duration: 320,
+        ease: 'out(3)'
+      }, startAt + dur - 140);
+    }
   });
 
   if (probe) {
     const [probeDraw] = svg.createDrawable(probe, 0, 0);
     tl.add(probeDraw, {
-      draw: ['0 0', '0 0.28', '0.28 0.28'],
-      opacity: [0, 0.55, 0],
-      duration: 780,
+      draw: ['0 0', '0.28 1', '1 1'],
+      opacity: [0, 0.72, 0],
+      duration: 680,
       ease: 'out(3)'
-    }, 2700);
+    }, 2680);
+  }
+
+  if (deflectRing) {
+    deflectRing.style.transformBox = 'fill-box';
+    deflectRing.style.transformOrigin = '50% 50%';
+    tl.set(deflectRing, { scale: 0.4, opacity: 0 }, 0);
+    tl.add(deflectRing, {
+      scale: [0.4, 1.5],
+      opacity: [0.82, 0],
+      duration: 460,
+      ease: 'out(3)'
+    }, 2900);
   }
 
   if (shieldBar) {

@@ -77,6 +77,7 @@ export function wireTablistKeys(items, activate, vertical = false) {
 export function decodeSrc(imgEl, src, alt) {
   if (!imgEl) return Promise.resolve();
   if (alt !== undefined) imgEl.alt = alt;
+  if (imgEl.loading === 'lazy') imgEl.loading = 'eager';
   const same = imgEl.getAttribute('src') === src;
   if (!same) imgEl.src = src;
   if (imgEl.complete && imgEl.naturalWidth > 0) {
@@ -89,37 +90,63 @@ export function decodeSrc(imgEl, src, alt) {
   });
 }
 
-// Dual-buffer spring crossfade (handles single-image fallback cleanly)
+// Dual-buffer crossfade (handles single-image fallback, rapid-click safety, and silhouette cross-dissolve)
 export function createImageCrossfader(imgA, imgB) {
   let token = 0;
-  return async function swap(src, alt, { immediate = false, scaleFrom = 0.988 } = {}) {
+  let pendingSrc = null;
+  let pendingAlt = undefined;
+  return async function swap(src, alt, { immediate = false, scaleFrom = 0.988, crossDissolve = false } = {}) {
     if (!imgA) return;
     const myToken = ++token;
     if (!imgB || immediate || isReduced()) {
       await decodeSrc(imgA, src, alt);
       if (myToken !== token) return;
+      pendingSrc = null;
       if (imgB) {
         utils.remove(imgB);
         imgB.style.opacity = '0';
+        imgB.style.transform = '';
       }
+      utils.remove(imgA);
       imgA.style.opacity = '1';
       imgA.style.transform = '';
       return;
     }
 
+    // If interrupting an in-flight fade where imgB is already mostly visible, promote it to imgA first
+    if (pendingSrc && parseFloat(getComputedStyle(imgB).opacity) > 0.45) {
+      imgA.src = pendingSrc;
+      if (pendingAlt !== undefined) imgA.alt = pendingAlt;
+      imgA.style.opacity = '1';
+    }
+
     await decodeSrc(imgB, src, alt);
     if (myToken !== token) return;
 
+    pendingSrc = src;
+    pendingAlt = alt;
+    utils.remove(imgA);
     utils.remove(imgB);
+    imgA.style.opacity = '1';
     imgB.style.opacity = '0';
     imgB.style.transform = `scale(${scaleFrom})`;
+
+    if (crossDissolve) {
+      animate(imgA, {
+        opacity: [1, 0],
+        duration: 240,
+        ease: 'out(2)'
+      });
+    }
 
     animate(imgB, {
       opacity: [0, 1],
       scale: [scaleFrom, 1],
-      ease: SPRING.stage(),
+      duration: 340,
+      ease: 'out(3)',
       onComplete: () => {
         if (myToken !== token) return;
+        pendingSrc = null;
         imgA.src = src;
         if (alt !== undefined) imgA.alt = alt;
         imgA.style.opacity = '1';
@@ -152,6 +179,76 @@ export function pulseTap(el) {
     scale: [1, 0.91, 1],
     ease: SPRING.tap()
   });
+}
+
+// Fine-pointer-only 3D studio perspective tilt + subtle softbox specular sheen.
+// Strictly GPU transform/opacity only, zero .glass drift, zero mobile/reduced-motion overhead.
+export function attachStudioTilt(stageEl, targetEl, sheenEl, { maxDeg = 3.2, perspective = 1100 } = {}) {
+  const noop = { reset() {}, setSuspended() {} };
+  if (!stageEl || !targetEl) return noop;
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return noop;
+
+  let suspended = false;
+  let active = false;
+
+  stageEl.style.perspective = `${perspective}px`;
+  targetEl.style.transformStyle = 'preserve-3d';
+
+  const rotAnim = createAnimatable(targetEl, {
+    rotateX: 210,
+    rotateY: 210,
+    ease: 'out(3)'
+  });
+  const sheenAnim = sheenEl
+    ? createAnimatable(sheenEl, { x: 180, y: 180, opacity: 220, ease: 'out(3)' })
+    : null;
+
+  function reset(immediate = false) {
+    active = false;
+    if (immediate || isReduced()) {
+      rotAnim.rotateX(0, 0);
+      rotAnim.rotateY(0, 0);
+      if (sheenAnim) sheenAnim.opacity(0, 0);
+      return;
+    }
+    utils.remove(targetEl);
+    animate(targetEl, { rotateX: 0, rotateY: 0, ease: SPRING.stage() });
+    if (sheenAnim) sheenAnim.opacity(0);
+  }
+
+  stageEl.addEventListener('pointermove', (e) => {
+    if (suspended || isReduced() || e.pointerType !== 'mouse') return;
+    const r = stageEl.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    active = true;
+    const nx = utils.clamp((e.clientX - r.left) / r.width, 0, 1);
+    const ny = utils.clamp((e.clientY - r.top) / r.height, 0, 1);
+    const ry = (nx - 0.5) * 2 * maxDeg;
+    const rx = (0.5 - ny) * 2 * maxDeg;
+    rotAnim.rotateX(rx);
+    rotAnim.rotateY(ry);
+    if (sheenAnim && sheenEl) {
+      sheenAnim.x((nx - 0.5) * r.width * 0.65);
+      sheenAnim.y((ny - 0.5) * r.height * 0.65);
+      sheenAnim.opacity(1);
+    }
+  });
+
+  stageEl.addEventListener('pointerleave', () => {
+    if (active) reset(false);
+  });
+
+  REDUCE_MQ.addEventListener('change', () => {
+    if (isReduced()) reset(true);
+  });
+
+  return {
+    reset,
+    setSuspended(flag) {
+      suspended = !!flag;
+      if (suspended) reset(true);
+    }
+  };
 }
 
 // Shared 4-arc infrared optical wave choreography (used by Home #stick and /stick/#how)
@@ -232,12 +329,20 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
   const imgA = root.querySelector('[data-stick-img-a], #stick-hero-img, #home-stick-img');
   const imgB = root.querySelector('[data-stick-img-b]');
   const label = root.querySelector('[data-stick-name], #stick-color-name, #home-stick-color');
+  const allBtn = root.querySelector('[data-stick-all]');
   const plinth = root.querySelector('.stick-plinth, .stick-stage-card') || (root instanceof Element ? root : group);
+  const canvasStage = plinth?.querySelector('.stick-plinth-canvas, .stick-render-frame');
+  const tiltTarget = plinth?.querySelector('.stick-tilt-wrap');
+  const sheenEl = plinth?.querySelector('[data-studio-sheen]');
   if (!group || !imgA) return null;
 
   const radios = [...group.querySelectorAll('[role="radio"]')];
   const crossfade = createImageCrossfader(imgA, imgB);
   const preloaded = new Set();
+
+  if (canvasStage && tiltTarget) {
+    attachStudioTilt(canvasStage, tiltTarget, sheenEl, { maxDeg: 3.0, perspective: 1100 });
+  }
 
   function preloadAll() {
     for (const c of STICK_COLORS) {
@@ -245,6 +350,11 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
       preloaded.add(c.id);
       const im = new Image();
       im.src = `${assetPrefix}stick-${c.id}.webp`;
+    }
+    if (allBtn && !preloaded.has('__row')) {
+      preloaded.add('__row');
+      const im = new Image();
+      im.src = `${assetPrefix}stick-row.webp`;
     }
   }
 
@@ -257,12 +367,30 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
   }
 
   let currentIdx = initialIdx;
+  let showingAll = false;
+
+  function setLabelText(text, animateLabel) {
+    if (!label) return;
+    label.textContent = text;
+    if (animateLabel && !isReduced()) {
+      utils.remove(label);
+      animate(label, { opacity: [0.35, 1], y: [4, 0], duration: 220, ease: 'out(3)' });
+    }
+  }
 
   function select(idx, moveFocus = false) {
     const c = STICK_COLORS[idx];
     if (!c) return;
-    const changed = idx !== currentIdx;
+    const wasAll = showingAll;
+    const changed = idx !== currentIdx || wasAll;
     currentIdx = idx;
+    showingAll = false;
+
+    plinth.classList.remove('is-all');
+    if (allBtn) {
+      allBtn.classList.remove('is-active');
+      allBtn.setAttribute('aria-pressed', 'false');
+    }
 
     const src = `${assetPrefix}stick-${c.id}.webp`;
     const alt = `Handspan Stick in ${c.name}, rendered from our design files, showing pairing code 472 913 on its small screen`;
@@ -270,16 +398,10 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
     plinth.style.setProperty('--active-stick', c.hex);
 
     if (changed) {
-      crossfade(src, alt, { scaleFrom: 0.986 });
+      crossfade(src, alt, { scaleFrom: 0.986, crossDissolve: wasAll });
     }
 
-    if (label) {
-      label.textContent = c.name;
-      if (changed && !isReduced()) {
-        utils.remove(label);
-        animate(label, { opacity: [0.35, 1], y: [4, 0], duration: 220, ease: 'out(3)' });
-      }
-    }
+    setLabelText(c.name, changed);
 
     radios.forEach((btn, i) => {
       const active = i === idx;
@@ -292,6 +414,32 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
     });
 
     if (moveFocus) radios[idx].focus();
+  }
+
+  function toggleAllFinishes() {
+    if (!allBtn) return;
+    pulseTap(allBtn);
+    if (showingAll) {
+      select(currentIdx, false);
+      return;
+    }
+    showingAll = true;
+    plinth.classList.add('is-all');
+    allBtn.classList.add('is-active');
+    allBtn.setAttribute('aria-pressed', 'true');
+    radios.forEach((btn, i) => {
+      btn.setAttribute('aria-checked', 'false');
+      btn.tabIndex = i === currentIdx ? 0 : -1;
+    });
+    const src = allBtn.dataset.allSrc || `${assetPrefix}stick-row.webp`;
+    const alt = 'All ten colors of Handspan Stick lined up side by side, rendered from our design files';
+    crossfade(src, alt, { scaleFrom: 0.986, crossDissolve: true });
+    setLabelText('All 10 finishes', true);
+  }
+
+  if (allBtn) {
+    allBtn.addEventListener('pointerenter', preloadAll, { once: true });
+    allBtn.addEventListener('click', toggleAllFinishes);
   }
 
   radios.forEach((btn, idx) => {
@@ -310,7 +458,7 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
     });
   });
 
-  return { select };
+  return { select, toggleAllFinishes };
 }
 
 // ISO/IEC 18004 Version 2-L QR SVG (100% local, zero external network calls)

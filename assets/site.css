@@ -434,11 +434,16 @@ main { display: block; }
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 @media (prefers-color-scheme: dark) {
   .jump-pills a { background: var(--surface); }
 }
 .jump-pills a:hover { background: var(--hover); }
+
+.beta-jump-pills { gap: 6px; }
+.beta-jump-pills a,
+.beta-jump-pill { padding: 0 13px; font-size: 13.5px; }
 
 .card {
   border-radius: var(--radius-card);

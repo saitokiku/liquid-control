@@ -62,8 +62,11 @@
 
       <div class="stick-plinth stick-stage-card" data-stick-plinth style="--active-stick:#7B2948">
         <div class="stick-plinth-canvas stick-render-frame">
-          <img id="stick-hero-img" data-stick-img-a src="../assets/stick-berry.webp" width="1600" height="900" alt="Handspan Stick in Berry, rendered from our design files, showing pairing code 472 913 on its small screen">
-          <img class="stick-img-b" data-stick-img-b src="../assets/stick-berry.webp" width="1600" height="900" alt="" aria-hidden="true">
+          <div class="stick-tilt-wrap" data-stick-tilt>
+            <img id="stick-hero-img" data-stick-img-a src="../assets/stick-berry.webp" width="1600" height="900" alt="Handspan Stick in Berry, rendered from our design files, showing pairing code 472 913 on its small screen">
+            <img class="stick-img-b" data-stick-img-b src="../assets/stick-berry.webp" width="1600" height="900" alt="" aria-hidden="true">
+          </div>
+          <span class="studio-sheen" data-studio-sheen aria-hidden="true"></span>
         </div>
         <div class="stick-color-bar">
           <div class="color-group" role="radiogroup" aria-label="Handspan Stick colors" data-stick-colors>
@@ -78,7 +81,10 @@
             <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Slate" tabindex="-1" style="--swatch:#566371"></button>
             <button type="button" class="color-swatch" role="radio" aria-checked="false" aria-label="Lilac" tabindex="-1" style="--swatch:#B8A2E6"></button>
           </div>
-          <span class="color-name" id="stick-color-name" data-stick-name aria-live="polite">Berry</span>
+          <div class="stick-bar-meta">
+            <span class="color-name" id="stick-color-name" data-stick-name aria-live="polite">Berry</span>
+            <button type="button" class="stick-all-btn" data-stick-all data-all-src="../assets/stick-row.webp" aria-pressed="false">All 10 finishes</button>
+          </div>
         </div>
       </div>
 
