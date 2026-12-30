@@ -200,6 +200,14 @@ const EXPLORER_DOMAINS = {
     transport: 'Direct Bluetooth with nothing installed. Optional desktop helper adds universal Unicode typing.',
     views: [
       {
+        label: 'Trackpad',
+        frame: 'portrait',
+        light: 'assets/s-trackpad-light.webp',
+        dark: 'assets/s-trackpad-dark.webp',
+        alt: 'Handspan iPhone trackpad connected to Gaming PC with Trackpad, Keys, Controller, Type, voice, Click, and Right-click',
+        caption: 'Glide with one finger, tap to click, scroll with two fingers, or hold the mic to dictate on device.'
+      },
+      {
         label: 'Device switcher',
         frame: 'portrait',
         light: 'assets/s-menu-light.webp',
@@ -216,7 +224,7 @@ const EXPLORER_DOMAINS = {
         caption: 'Type saved logins from AutoFill directly as key presses into a computer, never sent to TVs.'
       },
       {
-        label: 'Slides remote',
+        label: 'Slides',
         frame: 'portrait',
         light: 'assets/s-slides-light.webp',
         dark: 'assets/s-slides-dark.webp',
@@ -316,7 +324,7 @@ const EXPLORER_DOMAINS = {
     transport: 'Works from your wrist, Lock Screen, Control Center, Siri, and your local Home Assistant.',
     views: [
       {
-        label: 'Watch: coding agents',
+        label: 'Agent keys',
         frame: 'watch',
         light: 'assets/s-watch-agent.webp',
         dark: 'assets/s-watch-agent.webp',
@@ -324,7 +332,7 @@ const EXPLORER_DOMAINS = {
         caption: 'Approve or stop coding agents straight from your wrist with hold-to-press Watch buttons and Talk.'
       },
       {
-        label: 'Watch: Living Room TV',
+        label: 'TV remote',
         frame: 'watch',
         light: 'assets/s-watch-tv.webp',
         dark: 'assets/s-watch-tv.webp',
@@ -332,7 +340,7 @@ const EXPLORER_DOMAINS = {
         caption: 'Swipe the watch face, turn the Digital Crown for volume, or tap Talk to search your TV.'
       },
       {
-        label: 'Watch: Mac trackpad',
+        label: 'Mac pad',
         frame: 'watch',
         light: 'assets/s-watch-mac.webp',
         dark: 'assets/s-watch-mac.webp',
@@ -340,7 +348,7 @@ const EXPLORER_DOMAINS = {
         caption: 'Nudge the Mac pointer, click, or dictate text from across the room without reaching for your phone.'
       },
       {
-        label: 'Add any device',
+        label: 'Add device',
         frame: 'portrait',
         light: 'assets/s-add-light.webp',
         dark: 'assets/s-add-dark.webp',
@@ -361,6 +369,10 @@ function initTryWorkbench(root) {
   const screenImgB = root.querySelector('[data-try-screen-b]');
   const padZone = root.querySelector('[data-try-pad], .try-pad-zone');
   const clickBtn = root.querySelector('.try-click-btn');
+  const micBtn = root.querySelector('[data-try-mic], .try-mic-btn');
+  const voiceToast = root.querySelector('[data-try-voice], .try-voice-toast');
+  const voiceText = voiceToast?.querySelector('[data-try-voice-text], .try-voice-text');
+  const voiceBars = voiceToast ? [...voiceToast.querySelectorAll('.try-voice-bars i')] : [];
   const typeBtn = root.querySelector('.try-type-btn');
   const searchBtn = root.querySelector('.try-search-btn');
   const tabBtns = [...root.querySelectorAll('.try-tab-btn')];
@@ -536,11 +548,11 @@ function initTryWorkbench(root) {
     if (mode === 'tv') {
       return tvKeyboard
         ? 'Type on your keyboard or tap keys on the phone to search the TV.'
-        : 'Drag the swipe pad to pick a scene, or tap Type to search.';
+        : 'Drag the swipe pad to pick a scene, tap the mic to speak, or tap Type.';
     }
-    if (mode === 'pc') return 'Drag on the phone trackpad to move the pointer, then tap to open a photo.';
-    if (mode === 'glance') return 'Drag on the Glance trackpad to pan the magnified lens around your pointer.';
-    if (mode === 'keys') return 'Tap Copy, Save, Undo, or Approve right on the phone.';
+    if (mode === 'pc') return 'Drag the trackpad to move, tap to open a photo, or tap the mic to speak.';
+    if (mode === 'glance') return 'Drag on the Glance trackpad to aim the lens, or tap the mic to reply by voice.';
+    if (mode === 'keys') return 'Tap Copy, Save, Undo, Approve, or the mic for spoken code words.';
     return 'Tap the pad for the next slide. Press and hold the pad to point.';
   }
 
@@ -677,6 +689,7 @@ function initTryWorkbench(root) {
     padZone.hidden = isTvKb || mode === 'keys';
     padZone.classList.toggle('is-slides', mode === 'slides');
     if (clickBtn) clickBtn.hidden = mode !== 'pc' && mode !== 'glance';
+    if (micBtn) micBtn.hidden = isTvKb || mode === 'slides';
     if (typeBtn) typeBtn.hidden = mode !== 'tv' || isTvKb;
     if (searchBtn) searchBtn.hidden = mode !== 'tv' || isTvKb;
     for (const t of tabBtns) t.hidden = mode === 'tv';
@@ -1094,7 +1107,153 @@ function initTryWorkbench(root) {
     }
   }
 
+  let voiceToken = 0;
+  let voiceListenTimer = null;
+  let voiceHideTimer = null;
+  let voiceTvStep = 0;
+  let voicePcStep = 0;
+
+  function stopVoiceBars() {
+    if (!voiceBars.length) return;
+    utils.remove(voiceBars);
+    for (const bar of voiceBars) bar.style.transform = 'scaleY(0.42)';
+  }
+
+  function cancelVoiceDictation() {
+    voiceToken++;
+    clearTimeout(voiceListenTimer);
+    clearTimeout(voiceHideTimer);
+    stopVoiceBars();
+    if (micBtn) {
+      micBtn.classList.remove('is-listening');
+      micBtn.setAttribute('aria-pressed', 'false');
+    }
+    if (voiceToast) {
+      utils.remove(voiceToast);
+      voiceToast.classList.remove('is-active', 'is-listening');
+      voiceToast.hidden = true;
+    }
+  }
+
+  function triggerVoiceDictation() {
+    if (mode === 'slides' || (mode === 'tv' && tvKeyboard)) return;
+    takeControl();
+    cancelVoiceDictation();
+    const myToken = ++voiceToken;
+    const activeMode = mode;
+
+    pulseTap(micBtn);
+    pulseLink(activeMode);
+
+    if (micBtn) {
+      micBtn.classList.add('is-listening');
+      micBtn.setAttribute('aria-pressed', 'true');
+    }
+
+    if (voiceToast) {
+      voiceToast.hidden = false;
+      voiceToast.classList.add('is-active', 'is-listening');
+      if (voiceText) voiceText.textContent = 'Listening on device...';
+      if (!isReduced()) {
+        utils.remove(voiceToast);
+        animate(voiceToast, { opacity: [0, 1], y: [8, 0], ease: SPRING.tab() });
+        if (voiceBars.length) {
+          utils.remove(voiceBars);
+          animate(voiceBars, {
+            scaleY: [0.3, 1, 0.36],
+            duration: 320,
+            delay: stagger(65),
+            loop: true,
+            alternate: true,
+            ease: 'inOut(2)'
+          });
+        }
+      }
+    }
+
+    const completeVoice = () => {
+      if (myToken !== voiceToken) return;
+      stopVoiceBars();
+      if (micBtn) {
+        micBtn.classList.remove('is-listening');
+        micBtn.setAttribute('aria-pressed', 'false');
+      }
+      if (voiceToast) voiceToast.classList.remove('is-listening');
+      pulseLink(activeMode);
+
+      let toastCopy = '';
+      if (activeMode === 'tv') {
+        const phrases = ['mountain trail', 'coast road'];
+        const phrase = phrases[voiceTvStep % phrases.length];
+        voiceTvStep++;
+        tvQuery = phrase;
+        tvPlaying = null;
+        const matches = matchingTvIndices();
+        if (matches.length) tvSelectedIdx = matches[0];
+        syncTvView(true);
+        toastCopy = `On-device voice: "${phrase}"`;
+        if (coachEl) coachEl.textContent = `Spoke "${phrase}" on device to search the TV.`;
+      } else if (activeMode === 'pc') {
+        const order = [PC_PHOTOS[1], PC_PHOTOS[0], PC_PHOTOS[2]];
+        const item = order[voicePcStep % order.length];
+        voicePcStep++;
+        openPcPhoto(item.id);
+        toastCopy = `On-device voice: "Open ${item.title}"`;
+        if (coachEl) coachEl.textContent = `Spoke "Open ${item.title}" on device.`;
+      } else if (activeMode === 'glance') {
+        const t = GLANCE_THREADS[glanceThreadIdx] || GLANCE_THREADS[1];
+        const spoken = glanceThreadIdx === 1 ? 'Yes, book the 8:42' : 'Looks good, go ahead';
+        aimTryAtReply();
+        renderPointer();
+        popRipple();
+        glanceReplied = true;
+        if (glanceReply) {
+          glanceReply.textContent = `${t.cta} sent`;
+          pulseTap(glanceReply);
+        }
+        if (glanceStatus) glanceStatus.textContent = `Dictated on device: "${spoken}"`;
+        syncGlanceMirrorDOM();
+        toastCopy = `On-device voice: "${spoken}"`;
+        if (coachEl) coachEl.textContent = 'Dictated a reply straight through Glance, processed on your phone.';
+      } else if (activeMode === 'keys') {
+        triggerKeyAction('approve');
+        toastCopy = 'Spoken code word: "Approve checks"';
+        if (coachEl) coachEl.textContent = 'Triggered Approve with a custom spoken code word on device.';
+      }
+
+      if (voiceText && toastCopy) voiceText.textContent = toastCopy;
+
+      voiceHideTimer = setTimeout(() => {
+        if (myToken !== voiceToken || !voiceToast) return;
+        if (isReduced()) {
+          voiceToast.classList.remove('is-active');
+          voiceToast.hidden = true;
+        } else {
+          utils.remove(voiceToast);
+          animate(voiceToast, {
+            opacity: [1, 0],
+            y: [0, 6],
+            duration: 240,
+            ease: 'out(2)',
+            onComplete: () => {
+              if (myToken !== voiceToken) return;
+              voiceToast.classList.remove('is-active');
+              voiceToast.hidden = true;
+            }
+          });
+        }
+      }, 2800);
+    };
+
+    if (isReduced()) {
+      completeVoice();
+    } else {
+      voiceListenTimer = setTimeout(completeVoice, 560);
+    }
+  }
+
   function setMode(next, fromUser = false) {
+    cancelVoiceDictation();
     const changed = next !== mode;
     mode = next;
     if (next === 'tv') {
@@ -1428,9 +1587,10 @@ function initTryWorkbench(root) {
   });
 
   clickBtn?.addEventListener('click', () => { takeControl(); pulseTap(clickBtn); performClick(); });
-  typeBtn?.addEventListener('click', () => { takeControl(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
-  searchBtn?.addEventListener('click', () => { takeControl(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
-  tvTypeToggle?.addEventListener('click', () => { takeControl(); tvKeyboard = !tvKeyboard; syncViews(true); syncTvView(); updateCoach(); });
+  micBtn?.addEventListener('click', () => triggerVoiceDictation());
+  typeBtn?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
+  searchBtn?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
+  tvTypeToggle?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = !tvKeyboard; syncViews(true); syncTvView(); updateCoach(); });
 
   pcCards.forEach((c) => c.addEventListener('click', () => { takeControl(); pulseLink('pc'); openPcPhoto(c.dataset.photo); }));
   lightboxClose?.addEventListener('click', () => { takeControl(); closePcPhoto(); });
@@ -1468,6 +1628,7 @@ function initTryWorkbench(root) {
   }
 
   function runOneShotDemo() {
+    cancelVoiceDictation();
     if (demoTl) demoTl.pause();
     demoRunning = true;
     mode = 'tv';

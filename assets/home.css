@@ -44,7 +44,7 @@
 .hero-top {
   display: grid;
   gap: 8px 44px;
-  align-items: end;
+  align-items: start;
 }
 
 .hero-headline h1,
@@ -61,6 +61,9 @@
   font-size: clamp(15.5px, .38vw + 14.5px, 19.5px);
   line-height: 1.42;
   max-width: 42ch;
+}
+@media (min-width: 960px) {
+  .hero-lede { padding-top: 4px; }
 }
 
 .hero-btn-row {
@@ -803,10 +806,69 @@
   pointer-events: none;
 }
 
+/* Interactive on-device voice dictation waveform toast inside #try screen */
+.try-voice-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2cqw;
+  transform: translateX(-50%);
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3cqw;
+  max-width: 88%;
+  padding: 1.1cqw 2.2cqw;
+  border-radius: 999px;
+  background: rgba(14, 16, 22, .9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 10px 28px rgba(0, 0, 0, .5);
+  color: #FFFFFF;
+  font: 500 clamp(9.5px, 1.55cqw, 13.5px)/1.2 var(--font);
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+.try-voice-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 14px;
+  flex: none;
+}
+.try-voice-bars i {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  border-radius: 999px;
+  background: #4F8BFF;
+  transform-origin: center;
+  transform: scaleY(.38);
+}
+.try-voice-bars i:nth-child(2) { transform: scaleY(.82); }
+.try-voice-bars i:nth-child(3) { transform: scaleY(.58); }
+.try-voice-bars i:nth-child(4) { transform: scaleY(.92); }
+.try-voice-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, .94);
+}
+.try-voice-toast.is-done .try-voice-bars i,
+.try-voice-toast.is-active:not(.is-listening) .try-voice-bars i { background: #3DDC97; transform: scaleY(.55); }
+
 @media (prefers-reduced-motion: no-preference) {
   .try-tv-caret { animation: try-blink 1.1s steps(1) infinite; }
   .try-ripple.is-pop { animation: try-pop .38s ease-out; }
+  .try-voice-toast.is-listening .try-voice-bars i { animation: try-voice-wave .72s ease-in-out infinite alternate; }
+  .try-voice-toast.is-listening .try-voice-bars i:nth-child(2) { animation-delay: .12s; }
+  .try-voice-toast.is-listening .try-voice-bars i:nth-child(3) { animation-delay: .24s; }
+  .try-voice-toast.is-listening .try-voice-bars i:nth-child(4) { animation-delay: .36s; }
   .try-photo-card, .try-tv-tile, .try-tv-thumb { transition: border-color .15s ease, opacity .2s ease; }
+}
+@keyframes try-voice-wave {
+  from { transform: scaleY(.28); }
+  to { transform: scaleY(1); }
 }
 @keyframes try-blink { 50% { opacity: 0; } }
 @keyframes try-pop {
@@ -905,18 +967,26 @@
 .try-pad-zone:focus-visible { outline: 2.5px solid var(--link); outline-offset: -2px; }
 
 .try-click-btn,
+.try-mic-btn,
 .try-type-btn,
 .try-search-btn,
 .try-tab-btn { position: absolute; padding: 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer; }
 .try-click-btn { left: 4%; top: 86.2%; width: 28%; height: 11%; }
+.try-mic-btn { left: 34%; top: 85.8%; width: 32%; height: 11.4%; }
 .try-type-btn { left: 4%; top: 79.6%; width: 35%; height: 6.4%; }
 .try-search-btn { left: 5.5%; top: 64.5%; width: 15%; height: 7.2%; }
 .try-tab-btn[data-try-tab="pc"] { left: 4%; top: 74.2%; width: 30%; height: 5.5%; }
 .try-tab-btn[data-try-tab="keys"] { left: 35%; top: 74.2%; width: 30%; height: 5.5%; }
 .try-click-btn:hover,
+.try-mic-btn:hover,
 .try-type-btn:hover,
 .try-search-btn:hover,
-.try-tab-btn:hover { background: rgba(120, 140, 200, .16); }
+.try-tab-btn:hover { background: rgba(120, 140, 200, .18); }
+.try-mic-btn.is-listening {
+  background: rgba(79, 139, 255, .22);
+  box-shadow: 0 0 0 3px rgba(79, 139, 255, .42), inset 0 0 0 2px rgba(255, 255, 255, .78);
+}
+.try-mic-btn:focus-visible { outline: 2.5px solid var(--link); outline-offset: 2px; }
 
 .try-kb-layer { position: absolute; inset: 0; z-index: 5; display: none; }
 .try-kb-layer.is-open { display: block; pointer-events: none; }
@@ -1277,15 +1347,16 @@
 }
 
 .exp-stage-top { display: flex; flex-direction: column; gap: 10px; }
-.exp-sub-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.exp-sub-pills { display: flex; flex-wrap: wrap; gap: 5px; }
 .exp-sub-btn {
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 34px;
+  padding: 0 11px;
   border: .5px solid var(--edge);
   border-radius: 999px;
   background: transparent;
   color: var(--text-2);
-  font: 600 13.5px/1 var(--font);
+  font: 600 13px/1 var(--font);
+  white-space: nowrap;
   cursor: pointer;
 }
 .exp-sub-btn:hover { color: var(--text); background: var(--hover); }
@@ -1432,6 +1503,52 @@
 @media (prefers-color-scheme: dark) { .mini-phone-face { background: #121214; } }
 .mini-phone-face img { width: 100%; height: 100%; object-fit: contain; }
 
+/* ---------- 3b. Home: Open Swiss 3x2 Everyday Benefits Matrix (#benefits) ---------- */
+
+.benefits-section { position: relative; }
+
+.benefits-grid {
+  display: grid;
+  gap: clamp(24px, 3vw, 36px) clamp(28px, 3.6vw, 48px);
+}
+@media (min-width: 680px) {
+  .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .benefits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.benefit-item {
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.benefit-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.benefit-ico {
+  width: 20px;
+  height: 20px;
+  color: var(--text);
+  flex: none;
+}
+.benefit-item h3 {
+  font-size: clamp(17.5px, .35vw + 15px, 19.5px);
+  font-weight: 700;
+  letter-spacing: -.024em;
+  line-height: 1.2;
+}
+.benefit-item p {
+  color: var(--text-2);
+  font-size: 15.5px;
+  line-height: 1.5;
+  max-width: 36ch;
+}
+
 /* ---------- 4. Home: Full-Bleed Obsidian Optical Bench (#screen) ---------- */
 
 .obsidian-bay {
@@ -1449,10 +1566,17 @@
 .bay-head {
   display: grid;
   gap: 18px 48px;
-  align-items: end;
+  align-items: stretch;
 }
 @media (min-width: 920px) {
   .bay-head { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+}
+
+.bay-head-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
 .bay-head-left h2 {
@@ -1463,11 +1587,11 @@
   color: var(--bay-text);
 }
 
-/* Neutral hairline status capsule — NEVER link blue */
+/* Neutral hairline status capsule — NEVER link blue; bottom-aligned with mode pills */
 .bay-status-pill {
   display: inline-block;
-  margin-top: 14px;
-  padding: 6px 14px;
+  margin-top: 18px;
+  padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, .2);
   background: rgba(255, 255, 255, .06);
@@ -1477,13 +1601,21 @@
   line-height: 1.35;
 }
 
-.bay-head-right { display: flex; flex-direction: column; align-items: flex-start; }
+.bay-head-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
 
 .bay-lede {
   color: var(--bay-text-2);
   font-size: clamp(16.5px, .35vw + 15.5px, 19px);
   line-height: 1.48;
   max-width: 44ch;
+}
+@media (min-width: 920px) {
+  .bay-lede { padding-top: 3px; }
 }
 
 .screen-mode-pills {
@@ -1994,18 +2126,30 @@
   margin-top: clamp(24px, 3vw, 34px);
   border-top: .5px solid var(--divider);
   display: grid;
-  gap: 10px 28px;
+  gap: 10px clamp(28px, 3.6vw, 48px);
   color: var(--text);
   font-size: 15.5px;
   font-weight: 500;
 }
 @media (min-width: 720px) { .game-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.game-limits-row { margin-top: 12px; }
+.game-foot-bar,
+.game-limits-row {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: .5px solid var(--divider);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.game-foot-note { color: var(--text-2); font-size: 14.5px; line-height: 1.45; }
+.game-foot-bar .text-link { min-height: 36px; }
 
 /* ---------- 6. Home: Works With (Open Swiss 3-Column Architectural Ledger) ---------- */
 
 .works-groups { display: grid; gap: 32px; }
-.works-groups > div { padding-top: 18px; border-top: 1px solid var(--divider); }
+.works-groups > div { padding-top: 20px; border-top: 1px solid var(--divider); }
 .works-groups h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--text-2); }
 .works-list { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 0; }
 .works-list li {
@@ -2018,7 +2162,7 @@
 }
 .works-list li:last-child { border-bottom: 0; }
 .works-detail { margin-top: 12px; color: var(--text-2); font-size: 15px; line-height: 1.48; max-width: 36ch; }
-@media (min-width: 700px) { .works-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 3.5vw, 52px); } }
+@media (min-width: 700px) { .works-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 3.6vw, 48px); } }
 @media (min-width: 960px) { .works-groups-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .works-foot { margin-top: 22px; padding-top: 16px; border-top: .5px solid var(--divider); color: var(--text-2); font-size: 15px; }
 
@@ -2187,18 +2331,19 @@
 .stick-showcase-main h2 { font-size: clamp(26px, 1.8vw + 18px, 38px); font-weight: 700; letter-spacing: -.03em; }
 .stick-showcase-main > p { margin-top: 12px; color: var(--text-2); font-size: 17px; max-width: 46ch; }
 
-.stick-specs { list-style: none; padding: 16px 0 0; margin-top: 18px; border-top: .5px solid var(--divider); display: grid; gap: 12px 20px; }
+.stick-specs { list-style: none; padding: 16px 0 0; margin-top: 18px; border-top: .5px solid var(--divider); display: grid; gap: 12px 24px; }
 @media (min-width: 600px) { .stick-specs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .stick-specs strong { display: block; font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.25; }
-.stick-specs span { display: block; margin-top: 3px; font-size: 13.5px; color: var(--text-2); line-height: 1.38; }
+.stick-specs span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--text-2); line-height: 1.4; }
 .stick-showcase-main .actions { margin-top: 20px; }
-.stick-showcase-body .fcc { margin-top: 0; }
+.stick-showcase-body .fcc { margin-top: 6px; }
 
 /* ---------- 8. Home: What's Coming Next (Open 3-Column Hairline Triptych) ---------- */
 
 .roadmap { position: relative; }
-.roadmap-grid { display: grid; gap: 24px 36px; }
-@media (min-width: 820px) { .roadmap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.roadmap-grid { display: grid; gap: clamp(24px, 3vw, 36px) clamp(28px, 3.6vw, 48px); }
+@media (min-width: 960px) { .roadmap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 680px) and (max-width: 959px) { .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .roadmap-item { padding-top: 20px; border-top: 1px solid var(--divider); }
 .roadmap-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .roadmap-title-wrap { display: inline-flex; align-items: center; gap: 10px; }
@@ -2687,8 +2832,8 @@
 .stick-mid-card form { margin-top: 18px; }
 .stick-mid-card .actions { margin-top: 20px; }
 
-/* Stick: The Facts (Open 3-Column Swiss Hairline Ledger) */
-.facts-grid { display: grid; gap: 28px 36px; }
+/* Stick: The Facts (Open 3-Column Swiss Hairline Ledger — matched to #benefits/#works/#next rails) */
+.facts-grid { display: grid; gap: 28px clamp(28px, 3.6vw, 48px); }
 @media (min-width: 860px) { .facts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .fact-cluster { padding-top: 20px; border-top: 1px solid var(--divider); }
 .fact-cluster h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
@@ -2715,8 +2860,11 @@
 
 /* ---------- Get Page (/get/) ---------- */
 
-.get-top { display: grid; gap: 24px; align-items: end; padding-top: clamp(36px, 5.5vw, 72px); margin-bottom: clamp(32px, 4vw, 48px); }
-@media (min-width: 860px) { .get-top { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; } }
+.get-top { display: grid; gap: 24px; align-items: start; padding-top: clamp(36px, 5.5vw, 72px); margin-bottom: clamp(32px, 4vw, 48px); }
+@media (min-width: 860px) {
+  .get-top { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; }
+  .get-top .qr-pedestal { margin-top: 8px; }
+}
 .get-top .page-head { padding-top: 0; margin-bottom: 0; }
 
 .get-grid,

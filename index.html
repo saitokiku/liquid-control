@@ -323,11 +323,15 @@
                 <div class="try-laser" data-slide-laser data-slides-laser aria-hidden="true"></div>
               </div>
 
-              <!-- Pointer + click ripple -->
+              <!-- Pointer + click ripple + live on-device voice dictation toast -->
               <svg class="try-pointer" data-try-pointer viewBox="0 0 24 34" aria-hidden="true" hidden>
                 <path d="M2 2v25l6.2-5.6 4.1 10 4.5-1.8-4.1-9.9h8.8z" fill="#0B0B0C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
               </svg>
               <div class="try-ripple" data-try-ripple aria-hidden="true"></div>
+              <div class="try-voice-toast" data-try-voice aria-live="polite" hidden>
+                <span class="try-voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="try-voice-text" data-try-voice-text>Listening on device…</span>
+              </div>
             </div>
           </div>
 
@@ -356,6 +360,7 @@
                   <button type="button" class="try-dev-btn" data-try-dev="tv" aria-label="Switch to Living Room TV" aria-pressed="true"></button>
                   <div class="try-pad-zone" data-try-pad role="application" tabindex="0" aria-label="Phone pad: drag to move, tap to act" hidden></div>
                   <button type="button" class="try-click-btn" aria-label="Click" hidden></button>
+                  <button type="button" class="try-mic-btn" data-try-mic aria-label="Dictate by voice on device" hidden></button>
                   <button type="button" class="try-type-btn" aria-label="Open TV keyboard" hidden></button>
                   <button type="button" class="try-search-btn" aria-label="Search TV" hidden></button>
                   <button type="button" class="try-tab-btn" data-try-tab="pc" aria-label="Trackpad tab" hidden></button>
@@ -662,6 +667,58 @@
       </div>
     </section>
 
+    <!-- 3b. Open Swiss 3x2 Benefit Matrix: Real Everyday Payoffs -->
+    <section class="section wrap benefits-section" id="benefits" aria-labelledby="benefits-title">
+      <div class="sec-head">
+        <h2 id="benefits-title">Why people keep reaching for it</h2>
+        <p>The quiet daily payoffs folded inside one calm glass surface, ready the moment you pick up your phone.</p>
+      </div>
+      <div class="benefits-grid">
+        <article class="benefit-item">
+          <div class="benefit-head">
+            <svg class="benefit-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+            <h3>Type and speak without hunting</h3>
+          </div>
+          <p>Use your phone keyboard, on-device voice typing, or custom spoken code words instead of pecking arrow keys.</p>
+        </article>
+        <article class="benefit-item">
+          <div class="benefit-head">
+            <svg class="benefit-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/><circle cx="12" cy="15" r="1.2"/></svg>
+            <h3>AutoFill logins safely</h3>
+          </div>
+          <p>Fill saved iOS and Android passwords straight into computers as key presses, never stored and never sent to TVs.</p>
+        </article>
+        <article class="benefit-item">
+          <div class="benefit-head">
+            <svg class="benefit-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c2.2-3.4 4.2-3.4 5.6 0 1.4-2.2 2.8-2.2 4.2 0h6.2"/><path d="M14.5 5.5l4 4L10 18H6v-4l8.5-8.5z"/></svg>
+            <h3>Sign and send from your hand</h3>
+          </div>
+          <p>Copy and paste across devices, drop photos and files over home Wi&#8209;Fi, or sign documents with your finger.</p>
+        </article>
+        <article class="benefit-item">
+          <div class="benefit-head">
+            <svg class="benefit-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 9.5L10.5 12l-3 2.5M12.5 14.5h4"/></svg>
+            <h3>Approve coding agents anywhere</h3>
+          </div>
+          <p>Tap hold-to-press Approve, Stop, or Control C keys, or run live SSH commands from across the room.</p>
+        </article>
+        <article class="benefit-item">
+          <div class="benefit-head">
+            <svg class="benefit-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="5.5" width="11" height="13" rx="3"/><path d="M9 5.5V3h6v2.5M9 18.5V21h6v-2.5M17.5 9.5h1.5v3h-1.5"/></svg>
+            <h3>Control straight from your wrist</h3>
+          </div>
+          <p>Turn the Digital Crown for volume, dictate notes, and trigger Siri, Apple Shortcuts, or local Home Assistant.</p>
+        </article>
+        <article class="benefit-item">
+          <div class="benefit-head">
+            <svg class="benefit-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M8 10.5h8M9.5 16.5L12 13l2.5 3.5"/></svg>
+            <h3>Made for every hand</h3>
+          </div>
+          <p>Flip for left-handed reach, dim the screen in dark rooms, and use VoiceOver, TalkBack, and Dynamic Type.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- 4. Full-Bleed Obsidian Optical Bench: Live Glance & Full-Screen Studio -->
     <section class="band-full obsidian-bay" id="screen" data-screen-toggle aria-labelledby="screen-title">
       <div class="wrap bay-inner">
@@ -859,7 +916,10 @@
         <li>Pairs to Windows and Linux PCs over Bluetooth with nothing installed</li>
         <li>Move and resize any control, or pass through a physical controller</li>
       </ul>
-      <p class="game-limits-row"><a class="text-link" href="support/#controller">Controller setup and limits</a></p>
+      <div class="game-foot-bar game-limits-row">
+        <span class="game-foot-note">Every layout can be mirrored, resized, and saved per device.</span>
+        <a class="text-link" href="support/#controller">Controller setup and limits</a>
+      </div>
     </section>
 
     <!-- 6. Works With: Open Swiss 3-Column Architectural Spec Ledger -->
@@ -951,8 +1011,8 @@
             <h2 id="stick-title">Handspan Stick, when the TV is off</h2>
             <p>A small USB stick in ten colors with four infrared lights, a small battery, and a pairing screen for off TVs and USB computers.</p>
             <ul class="stick-specs">
-              <li><strong>Four infrared lights and battery</strong><span>Wakes powered-off TVs across the room</span></li>
-              <li><strong>Built-in pairing screen</strong><span>Shows a six-digit code right on the Stick</span></li>
+              <li><strong>Infrared and battery</strong><span>Four infrared lights wake switched-off TVs across the room</span></li>
+              <li><strong>Pairing screen</strong><span>Shows a six-digit code right on the Stick</span></li>
               <li><strong>USB plug</strong><span>Acts as a hardware keyboard, mouse, and pad from startup</span></li>
             </ul>
 
