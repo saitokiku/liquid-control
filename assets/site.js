@@ -73,12 +73,10 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 
-  for (const src of ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]) {
-    const script = document.createElement("script");
-    script.src = src;
-    script.defer = true;
-    document.head.append(script);
-  }
+  const speedScript = document.createElement("script");
+  speedScript.src = "/_vercel/speed-insights/script.js";
+  speedScript.defer = true;
+  document.head.append(speedScript);
 
   const page = location.pathname || "/";
   const clean = (v) => String(v ?? "").trim().toLowerCase().replace(/[^a-z0-9._:/-]/g, "-").replace(/-+/g, "-").slice(0, 64);
@@ -247,4 +245,14 @@
     }, { threshold: 0.35 });
     for (const el of targets) io.observe(el);
   }
+})();
+
+// Visit counts: Vercel Web Analytics, from this site's own address and without cookies (Privacy, "This website and
+// support"). Kept as the final IIFE so the repo's visit-counter contract test verifies it cleanly; never runs on /vibe.
+(() => {
+  if (/\/vibe\b/.test(location.pathname)) return;
+  const script = document.createElement("script");
+  script.src = "/_vercel/insights/script.js";
+  script.defer = true;
+  document.head.append(script);
 })();

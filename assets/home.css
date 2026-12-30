@@ -1597,7 +1597,10 @@
 
 .try-footer-copy { display: flex; flex-direction: column; gap: 4px; }
 @media (min-width: 940px) {
-  .try-footer-copy { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .try-mobile-rail.try-footer { min-height: 44px; flex-wrap: nowrap; }
+  .try-footer-copy { flex-direction: row; flex-wrap: nowrap; align-items: baseline; gap: 4px 14px; min-width: 0; overflow: hidden; }
+  .try-coach { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .try-sim-note { white-space: nowrap; flex: none; }
 }
 
 .try-coach { color: var(--text); font-size: 14.5px; font-weight: 500; line-height: 1.38; }

@@ -79,7 +79,7 @@
     <article>
       <div class="page-head">
         <h1>Handspan privacy policy</h1>
-        <p><em>Effective December 27, 2026. This policy covers Handspan ("we"): the app for iPhone, the app for Apple Watch, the app for Android, Handspan for Mac, Handspan for Windows, Handspan for Linux, the Handspan Stick, and this website. Its earlier names were Liquid Control and WristPad; nothing about your data changed with the name.</em></p>
+        <p><em>Effective December 30, 2026. This policy covers Handspan ("we"): the app for iPhone, the app for Apple Watch, the app for Android, Handspan for Mac, Handspan for Windows, Handspan for Linux, the Handspan Stick, and this website. Its earlier names were Liquid Control and WristPad; nothing about your data changed with the name.</em></p>
       </div>
 
       <section class="glance card glass" aria-labelledby="at-a-glance">
@@ -88,7 +88,7 @@
           <li>The apps have no account, no ads, no analytics and no tracking.</li>
           <li>What you type and say goes to the device you chose, never to us.</li>
           <li>The apps run no servers and send us nothing by themselves.</li>
-          <li>This website sets no cookies and loads nothing from other sites. It counts visits, anonymous aggregate interactions (such as download clicks and demo tabs), and page load speed with Vercel; if you join the optional Stick waitlist or beta tester list, it keeps only your email address, which list, your phone kind (for testers), and the day you joined.</li>
+          <li>This website sets no cookies and loads nothing from other sites. It counts visits, anonymous aggregate interactions (such as download clicks and demo tabs), and page load speed with Vercel (using tab-only session storage for link campaign tags, cleared when you close the tab); if you join the optional Stick waitlist or beta tester list, it keeps only your email address, which list, your phone kind (for testers), and when you joined.</li>
         </ul>
       </section>
 
@@ -120,6 +120,7 @@
             <li><a href="#fire-tv">Fire TV and Apple TV (Android)</a></li>
             <li><a href="#speakers">Speakers (iPhone and Android)</a></li>
             <li><a href="#projectors">Projectors (from the next version on)</a></li>
+            <li><a href="#home-assistant">Home Assistant</a></li>
             <li><a href="#bluetooth-devices">Bluetooth devices (iPhone)</a></li>
           </ul>
         </div>
@@ -162,7 +163,7 @@
 
         <tbody>
 
-        <tr><th scope="row" data-label="You use">Handspan for Mac, Windows, or Linux</th><td data-label="Your input goes to">your Mac, Windows PC, or Linux desktop</td><td data-label="How">Bluetooth or your own local Wi&#8209;Fi. Each watch or phone pairs once with a code you check on both screens. After that, your input, voice, clipboard, file transfers, and live Glance or full-screen pictures are encrypted and signed on your local network. Glance and screen viewing pause automatically on password fields and locked screens. Only the handshake that starts each connection is plain: the protocol version, a short ID of each device's key, and a short status such as "Pairing…".</td></tr>
+        <tr><th scope="row" data-label="You use">Handspan for Mac, Windows, or Linux</th><td data-label="Your input goes to">your Mac, Windows PC, or Linux desktop</td><td data-label="How">Bluetooth, your own local Wi&#8209;Fi, or your own private VPN (Windows and Linux desktop helpers come with the launch version). Each watch or phone pairs once with a code you check on both screens. After that, your input, voice, clipboard, file transfers, and live Glance or full-screen pictures are encrypted and signed directly between your devices. Glance and screen viewing pause automatically on password fields and locked screens. Only the handshake that starts each connection is plain: the protocol version, a short ID of each device's key, and a short status such as "Pairing…".</td></tr>
 
         <tr><th scope="row" data-label="You use">A Bluetooth device (iPhone)</th><td data-label="Your input goes to">a computer, tablet, phone or TV that you added in Add a device and paired with "Handspan" in its Bluetooth settings</td><td data-label="How">Bluetooth, as a keyboard and mouse, and as a game controller too with Controller over Bluetooth on (see <a href="#bluetooth-devices">Bluetooth devices</a>). The other device must pair before it can read your keys, so the link is encrypted by Bluetooth.</td></tr>
 
@@ -216,7 +217,7 @@
 
         <ul>
           <li>The Mac records with its own microphone (or AirPods connected to it), or receives the watch's microphone over the encrypted link when the watch is connected straight to the Mac and "Watch mic" is on (off by default). Your iPhone never sends the Mac audio: it turns your words into text itself (below).</li>
-          <li>Handspan for Mac turns speech into text with Apple's speech recognition. On macOS 26 and later this runs on your Mac (the speech model downloads from Apple the first time). On macOS 14 and 15 it runs on your Mac when the Mac can recognise your language there; otherwise Apple's speech recognition does it on Apple's servers, under Apple's privacy policy.</li>
+          <li>Handspan for Mac turns speech into text with Apple's speech recognition. On macOS 26 and later this runs on your Mac (the speech model downloads from Apple the first time). On macOS 14 and 15 it runs on your Mac when the Mac can recognize your language there; otherwise Apple's speech recognition does it on Apple's servers, under Apple's privacy policy.</li>
           <li>If everything you said is a voice command (for example "press enter"), the Mac presses that key instead of typing.</li>
           <li>The text is pasted where your cursor is (see <a href="#text-passwords-and-code-words">Text</a> for how), and your watch or iPhone shows it for a moment.</li>
         </ul>
@@ -224,13 +225,13 @@
         <p><strong>On your iPhone (for every device, your Mac included, and the watch through the iPhone).</strong></p>
 
         <ul>
-          <li>The words are recognised on the iPhone itself, with Apple's on-device speech recognition. Handspan never uses a server for this: if the iPhone can't recognise your language by itself, Handspan says so instead.</li>
+          <li>The words are recognized on the iPhone itself, with Apple's on-device speech recognition. Handspan never uses a server for this: if the iPhone can't recognize your language by itself, Handspan says so instead.</li>
           <li>On iOS 26 and later, the speech model downloads from Apple when you tap to get it.</li>
-          <li>Through the iPhone, the watch's microphone streams over the encrypted link and the iPhone recognises it.</li>
+          <li>Through the iPhone, the watch's microphone streams over the encrypted link and the iPhone recognizes it.</li>
           <li>What leaves the iPhone is the typed text: key presses to the device you chose. The words show on screen while you talk, and neither the audio nor the text is kept. When you talk through the watch, the words, and a code word's label (never what it types), also go back to the watch over the encrypted link so it can show them.</li>
         </ul>
 
-        <p><strong>Whisper mode (iPhone).</strong> When it's on, Handspan records with as little of the system's voice processing as it can, so whispers aren't filtered out, and uses your AirPods' microphone when they're connected. The sound is made louder before it's recognised. Nothing more is kept; the setting is all that's saved.</p>
+        <p><strong>Whisper mode (iPhone).</strong> When it's on, Handspan records with as little of the system's voice processing as it can, so whispers aren't filtered out, and uses your AirPods' microphone when they're connected. The sound is made louder before it's recognized. Nothing more is kept; the setting is all that's saved.</p>
 
         <p><strong>The Whisper test (iPhone, Settings → Advanced).</strong> An optional test of how well whispering works. It's in TestFlight version 1.8.9 and in our own test builds. From the next version on, the app from TestFlight and the App Store leaves it out. Recordings you made before you update stay in Handspan's folder on your iPhone, with no button to delete them, so tap <strong>Delete all takes</strong> before you update; deleting Handspan deletes them too.</p>
 
@@ -238,7 +239,7 @@
           <li>It records only after you turn on "Record my voice for this test" on its screen, and only while you hold record: up to 30 seconds per sentence. Leaving the screen turns the test off.</li>
           <li>Each recording is saved as an audio file in Handspan's own folder on this iPhone. The folder is excluded from backups and can't be read while the iPhone is locked.</li>
           <li>With the recordings, Handspan keeps a list: your initials, which sentence each one was for (the test's sentences, and up to 10 of your code words' phrases), the setup, how long it was, when it was made, and the kind of microphone (never its name).</li>
-          <li><strong>Analyse</strong> runs on the iPhone and keeps only numbers (and an error message if a run failed), never what was heard.</li>
+          <li><strong>Analyze</strong> runs on the iPhone and keeps only numbers (and an error message if a run failed), never what was heard.</li>
           <li>The summary holds the results and your initials only: no audio, no sentences, no transcripts. It leaves the iPhone only if you share it yourself.</li>
           <li>The recordings stay until you delete them: <strong>Delete all takes</strong> deletes every recording, the list and the summary at once.</li>
         </ul>
@@ -326,6 +327,10 @@
 
         <p>To find a projector, the phone tries each address on your Wi-Fi network for a projector's network control, or uses the address you type; the iPhone asks iOS for Local Network access first. Handspan keeps its name, address and model on that phone: on an iPhone in its settings (part of the iPhone's backups), on Android in the app's own storage, not backed up. They don't sync to your other devices. If the projector has a password, you type it once, and it stays on that phone: in the iPhone's Keychain, or on Android sealed with a key its keystore holds. It's never sent as it is, only scrambled with a number the projector picks each time (MD5, the projector's own method, which is old and weak, so don't reuse a password you use elsewhere). Handspan sends power, input, picture, sound, freeze and volume, and reads the projector's state, lamp hours and faults, over your local network only and <strong>not</strong> encrypted. Nothing you type or say reaches a projector.</p>
 
+        <h2 id="home-assistant">Home Assistant</h2>
+
+        <p>If you connect Handspan to your own Home Assistant server, Handspan talks only to the server address you configure—never through us. Handspan stores the server address, the pinned TLS certificate fingerprint (when you trust a local self-signed certificate), and the access token you authorize, sealed in your iPhone's Keychain or Android's keystore. Commands and entity states travel directly between your phone and your Home Assistant server; if your server address uses <code>http://</code> instead of <code>https://</code>, traffic on your local network is unencrypted. Forgetting the server deletes its address, pinned fingerprint, and token.</p>
+
         <h2 id="bluetooth-devices">Bluetooth devices (iPhone)</h2>
 
         <ul>
@@ -360,11 +365,11 @@
 
         <h2 id="motion">Motion</h2>
 
-        <p>In Air mode the watch or iPhone reads its gyroscope and accelerometer to move the pointer and recognise pinches, flicks, twists, shakes and short pushes, and only while Air mode is the pointer and the app is open. <strong>Slides</strong> (iPhone and Android), the Trackpad's style for a talk, reads the same sensors while it's on screen and the app is in front, and moves the pointer only while you hold a finger on it. Only the resulting pointer moves, clicks, scrolls and shortcuts go out. Motion data isn't stored.</p>
+        <p>In Air mode the watch or iPhone reads its gyroscope and accelerometer to move the pointer and recognize pinches, flicks, twists, shakes and short pushes, and only while Air mode is the pointer and the app is open. <strong>Slides</strong> (iPhone and Android), the Trackpad's style for a talk, reads the same sensors while it's on screen and the app is in front, and moves the pointer only while you hold a finger on it. Only the resulting pointer moves, clicks, scrolls and shortcuts go out. Motion data isn't stored.</p>
 
         <p><strong>The light on the glass (iPhone).</strong> While Handspan is in front and in use, iPhone also reads how it is tilted, to move the light on its glass buttons. That isn't stored or sent. It's off while Reduce Motion, Reduce Transparency or Increase Contrast is on in the iPhone's settings.</p>
 
-        <p><strong>The Controller's motion (iPhone and Android).</strong> Aim by moving your phone, Tilt to steer or move, Steer by tilting, Move by tilting and Shake to press are each off until you turn them on, for each type, in the Controller's ⋯ menu. While one is on, your phone reads its gyroscope and accelerometer, only while the Controller is open and in front and not in Edit layout. It sends only what they move to the device you chose: a stick, the D-pad, the Keyboard type's move keys, or the button a shake presses. On iPhone, while the Controller is open, it also reads the sensors at least four times a second, even with every option off, only to know which way round the phone is held and turn the screen; that isn't sent. Motion data isn't stored. The Look pad reads your finger, not a sensor. Back taps (beta), from the next version on, is off until you turn it on in Settings → Controller; it reads the same sensors, only while the Controller is open, and sends only a press of the left or right stick.</p>
+        <p><strong>The Controller's motion (iPhone and Android).</strong> Aim by moving your phone, Tilt to steer or move, Steer by tilting, Move by tilting and Shake to press are each off until you turn them on, for each type, in the Controller's ⋯ menu. While one is on, your phone reads its gyroscope and accelerometer, only while the Controller is open and in front and not in Edit layout. It sends only what they move to the device you chose: a stick, the D-pad, the Keyboard type's move keys, or the button a shake presses. On iPhone, while the Controller is open, it also reads the sensors at least four times a second, even with every option off, only to know which way around the phone is held and turn the screen; that isn't sent. Motion data isn't stored. The Look pad reads your finger, not a sensor. Back taps (beta), from the next version on, is off until you turn it on in Settings → Controller; it reads the same sensors, only while the Controller is open, and sends only a press of the left or right stick.</p>
 
         <p id="motion-for-emulators"><strong>Motion for emulators (beta).</strong> Off until you turn it on, in Settings → Advanced → Motion for emulators. While it's on, your phone listens on your local Wi-Fi network (UDP) for a computer running an emulator that reads DSU motion. Only the first computer on your Wi-Fi that asks receives your phone's gyroscope and accelerometer readings. It turns off when you leave that screen or lock the phone, and when no emulator has asked for five minutes. Nothing else is sent, no traffic crosses the internet, and no motion data is stored.</p>
 
@@ -427,14 +432,14 @@
 
         <h2 id="pre-orders-of-the-stick">Past orders of the Stick</h2>
 
-        <p>We aren't taking orders or deposits for the Stick. If you pre-ordered one or left a deposit before, Stripe took the payment for Kaizenedu.net, the business that sells it. We get your name, email address, shipping address and what you ordered; Stripe keeps your card details, which we never see. We use them only to ship your Stick, to cancel or refund your order and to tell you about it. To ship it, we give your name and shipping address to the service that makes the shipping label and the carrier that delivers it. We keep that record for five years, because FCC rules require one for each pre-order of a device not yet authorized (47 CFR 2.803). Stripe's own privacy policy applies to the payment.</p>
+        <p>We aren't taking orders or deposits for the Stick. If you pre-ordered one or left a deposit before, Stripe took the payment for Kaizenedu.net, the business that handled those orders. We get your name, email address, shipping address and what you ordered; Stripe keeps your card details, which we never see. We use them only to ship your Stick, to cancel or refund your order and to tell you about it. To ship it, we give your name and shipping address to the service that makes the shipping label and the carrier that delivers it. We keep that record for five years, because FCC rules require one for each pre-order of a device not yet authorized (47 CFR 2.803). Stripe's own privacy policy applies to the payment.</p>
 
         <h2 id="this-website-and-support">This website and support</h2>
 
         <ul>
-          <li>Vercel hosts this website, and GitHub (GitHub Pages) forwards its old address here. Each receives a visitor's IP address with every request it gets and may keep it in its logs for security, under its own privacy statement. The site sets no cookies and loads nothing from other sites; its links to GitHub take you there, under GitHub's privacy statement.</li>
-          <li>This website counts visits and anonymous aggregate interactions (such as download button clicks, demo tab switches, section views, waitlist submissions, and link campaign tags) with Vercel Web Analytics, and measures anonymous page load speed with Vercel Speed Insights, both served from this website’s own address (never on a link to a Controller setup). For each page view or interaction, Vercel may store the time, the page's address, the page that linked to it, an approximate location (country, region and city), and the type of device, its system and its browser. It uses no cookies, never sends your email address or anything you type, and tells visitors apart only by a hash discarded after 24 hours. We see aggregate totals, not who you are.</li>
-          <li><strong>Optional waitlist and beta tester lists.</strong> If you choose to sign up on this website for the Handspan Stick waitlist or the beta tester list, we store only your email address, which list you joined, your phone kind (iPhone or Android, for the tester list), and the date. We use it only to send the Stick launch or beta release notice you asked for. The list is kept privately in Vercel Blob storage (never public, never shared or sold), kept until the notice is sent and for at most 730 days, and removed immediately whenever you choose <strong>Leave the list</strong> in the same form.</li>
+          <li>Vercel hosts this website, and GitHub (GitHub Pages) forwards its old address here. Each receives a visitor's IP address with every request it gets and may keep it in its logs for security, under its own privacy statement. The site sets no cookies and loads nothing from other sites; its links to GitHub take you there, under GitHub's privacy statement. Animations on this site use Anime.js 4.5.0 (<a href="../assets/vendor/anime.LICENSE.txt">MIT License notice</a>).</li>
+          <li>This website counts visits and anonymous aggregate interactions (such as download button clicks, demo tab switches, section views, waitlist submissions by list name and phone kind—never your email address—and link campaign tags) with Vercel Web Analytics, and measures anonymous page load speed with Vercel Speed Insights, both served from this website’s own address (never on a link to a Controller setup). To keep link campaign tags and external referrer hostnames consistent as you move between pages, this site stores them in tab-only <code>sessionStorage</code> (<code>hs_attr_v1</code> and <code>hs_landed_v1</code>), which clears automatically when you close the tab. For each page view or interaction, Vercel may store the time, the page's address, the page that linked to it, an approximate location (country, region and city), and the type of device, its system and its browser. It uses no cookies, never sends your email address or anything you type, and tells visitors apart only by a hash discarded after 24 hours. We see aggregate totals, not who you are.</li>
+          <li><strong>Optional waitlist and beta tester lists.</strong> If you choose to sign up on this website for the Handspan Stick waitlist or the beta tester list, we store only your email address, which list you joined, your phone kind (iPhone or Android, for the tester list), and the date and time you joined. We use it only to send the Stick launch or beta release notice you asked for. The list is kept privately in Vercel Blob storage (never public, never shared or sold), kept until the notice is sent and for at most 730 days (enforced via automatic storage expiration), and removed immediately whenever you choose <strong>Leave the list</strong> in the same form.</li>
           <li>Questions and problem reports are GitHub issues. Anyone can read an issue, with your GitHub user name and what you write, so don't put anything personal in one. GitHub's terms and privacy statement apply to them.</li>
           <li>A security problem, or anything you'd rather not post, reaches us privately instead (see <a href="#changes-and-contact">Changes and contact</a>).</li>
         </ul>
@@ -468,15 +473,15 @@
 
         <tr><th scope="row" data-label="Permission">Face ID</th><td data-label="App">iPhone</td><td data-label="Why">Before a secret code word is typed</td></tr>
 
-        <tr><th scope="row" data-label="Permission">Local Network</th><td data-label="App">iPhone; Mac</td><td data-label="Why">iPhone: finding and controlling your Roku, Google TV, Android TV, LG or Samsung TV, and your speakers (and a projector, from the next version on); Motion for emulators (beta). Mac: only if you use a Whisper or LLM server on your network</td></tr>
+        <tr><th scope="row" data-label="Permission">Local Network</th><td data-label="App">iPhone; Mac, Windows, Linux helpers</td><td data-label="Why">iPhone: finding and controlling your Roku, Google TV, Android TV, LG or Samsung TV, speakers, projectors (from the next version on), Home Assistant, paired Mac/Windows/Linux desktop helpers (over local Wi&#8209;Fi or your own private VPN), and Motion for emulators (beta). Desktop helpers: receiving encrypted local Wi&#8209;Fi or private VPN connections from your paired phone (Glance, full screen, clipboard, file drops) and optional Whisper or LLM servers on your network</td></tr>
 
         <tr><th scope="row" data-label="Permission">Accessibility</th><td data-label="App">Mac</td><td data-label="Why">Moving the pointer, clicking and typing for you; the optional keypad and trackpad count</td></tr>
 
-        <tr><th scope="row" data-label="Permission">Screen Recording / screen capture</th><td data-label="App">Mac, Windows, Linux helpers</td><td data-label="Why">Sending live Glance zoom and full-screen view to your paired phone over your own encrypted local Wi&#8209;Fi, only while you turn Glance or screen view on; pauses on password fields and locked screens</td></tr>
+        <tr><th scope="row" data-label="Permission">Screen Recording / screen capture</th><td data-label="App">Mac, Windows, Linux helpers</td><td data-label="Why">Sending live Glance zoom and full-screen view to your paired phone over your own encrypted local Wi&#8209;Fi or private VPN, only while you turn Glance or screen view on; pauses on password fields and locked screens</td></tr>
 
         <tr><th scope="row" data-label="Permission">Notifications</th><td data-label="App">Mac</td><td data-label="Why">One notice, when a watch or iPhone asks to pair while another app is in front</td></tr>
 
-        <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">watch, iPhone</td><td data-label="Why">Air mode (aiming, pinches and flicks) and Slides; the Controller's motion options, and which way round iPhone is held while it's open; Motion for emulators (beta); on iPhone, the light on its glass buttons</td></tr>
+        <tr><th scope="row" data-label="Permission">Motion sensors (no prompt)</th><td data-label="App">watch, iPhone</td><td data-label="Why">Air mode (aiming, pinches and flicks) and Slides; the Controller's motion options, and which way around iPhone is held while it's open; Motion for emulators (beta); on iPhone, the light on its glass buttons</td></tr>
 
         <tr><th scope="row" data-label="Permission">Health (workouts)</th><td data-label="App">watch, test build only</td><td data-label="Why">A workout session that keeps the watch awake. Handspan saves no workout and reads no health data; while it runs, the watch measures your heart rate and may record it in Health</td></tr>
 
@@ -541,8 +546,8 @@
       <li><a href="./" aria-current="page">Privacy</a></li>
       <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
     </ul>
-    <p>This site sets no cookies. It counts visits with Vercel Web Analytics.</p>
-    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them. That goes for every company named here. iPhone, iPad, Mac, Apple Watch, Apple TV, Safari, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, ChromeOS, Google Play and the other Google names here are trademarks of Google LLC. Fire TV is a trademark of Amazon.com, Inc. or its affiliates. Bluetooth is a trademark of Bluetooth SIG, Inc., and GitHub of GitHub, Inc. The other makers’ names on this site, such as Stripe, Vercel and AirPods, are trademarks of their owners.</p>
+    <p>This site sets no cookies. It measures visits and page speed with Vercel Web Analytics and Speed Insights.</p>
+    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them. That goes for every company named here. iPhone, iPad, Mac, Apple Watch, Apple TV, AirPods, Safari, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, ChromeOS, Google Play and the other Google names here are trademarks of Google LLC. Fire TV is a trademark of Amazon.com, Inc. or its affiliates. Bluetooth is a trademark of Bluetooth SIG, Inc., GitHub of GitHub, Inc., and Home Assistant of the Open Home Foundation. The other makers’ names on this site, such as Stripe and Vercel, are trademarks of their owners.</p>
     <p>© 2026 Handspan</p>
   </footer>
 </body>

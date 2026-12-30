@@ -10,11 +10,11 @@ export const GET = () =>
     : Response.json({ open: false }, { status: 200, headers: { "Cache-Control": "no-store" } });
 
 export async function POST(request) {
-  if (!ready()) return Response.json({ error: "Sign-up isn't open yet." }, { status: 503 });
+  if (!ready()) return Response.json({ error: "Sign-up isn't open yet." }, { status: 503, headers: { "Cache-Control": "no-store" } });
   try {
     return await signup(request, { put, del });
   } catch (error) {
     console.error("sign-up failed:", error?.name); // never the address
-    return Response.json({ error: "That didn't work. Try again in a minute." }, { status: 500 });
+    return Response.json({ error: "That didn't work. Try again in a minute." }, { status: 500, headers: { "Cache-Control": "no-store" } });
   }
 }

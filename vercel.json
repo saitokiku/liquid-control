@@ -3,7 +3,7 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/liquid-control/", "destination": "/", "permanent": true },
-    { "source": "/liquid-control/:path([a-z0-9][a-z0-9._/-]*)", "destination": "/:path", "permanent": true },
+    { "source": "/liquid-control/:path([A-Za-z0-9][A-Za-z0-9._/-]*)", "destination": "/:path", "permanent": true },
     { "source": "/compare/", "destination": "/", "permanent": true },
     { "source": "/alternatives/unified-remote/", "destination": "/", "permanent": true },
     { "source": "/alternatives/remote-mouse/", "destination": "/", "permanent": true },
@@ -24,7 +24,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "DENY" },
@@ -38,15 +38,21 @@
       ]
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/assets/(.*)\\.(webp|png|jpg|jpeg|ico|svg)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)\\.(css|js|mjs)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
       ]
     },
     {
       "source": "/motion/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
       ]
     }
   ]

@@ -944,7 +944,7 @@ function initTryWorkbench(root) {
       if (claudePromptBox) claudePromptBox.hidden = true;
       if (claudeOutEl) {
         claudeOutEl.hidden = false;
-        claudeOutEl.textContent = '❯ Run release guards and summarize diff\n● Checking free_guard.py and release_guard.py…\n✓ All checks green';
+        claudeOutEl.textContent = '❯ Run release checks and summarize diff\n● Checking build and release checks…\n✓ All checks green';
       }
       if (agentPill) { agentPill.textContent = 'Sent'; agentPill.className = 'try-agent-pill is-ok'; pulseTap(agentPill); }
       if (keysToast) keysToast.textContent = 'Send (⌘Return) submitted prompt to Claude Code.';

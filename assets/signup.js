@@ -2,7 +2,7 @@
 // Forms stay hidden until GET /api/signup/ answers 204 (private list configured).
 // Zero external requests, zero cookies, zero stored examples.
 
-const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>".]+(\.[^\s@<>".]+)+$/;
+const EMAIL_RE = /^[^\s@<>"\x00-\x1f]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,}$/;
 
 export function validateEmail(raw) {
   const value = String(raw ?? "").trim().toLowerCase();
@@ -36,7 +36,7 @@ function wireBox(box, fetchFn) {
     const raw = emailInput?.value ?? "";
     if (!validateEmail(raw)) {
       if (statusEl) {
-        statusEl.textContent = "That address doesn't look complete.";
+        statusEl.textContent = raw.trim() ? "That address doesn't look complete." : "Enter your email address first.";
         statusEl.dataset.state = "error";
       }
       emailInput?.focus();
