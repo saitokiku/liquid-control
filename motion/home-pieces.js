@@ -1,12 +1,13 @@
 // Handspan Home & Get interactive physics module (Anime.js v4.5.0).
-// Powers all 7 signature set-pieces:
-// 1. Hero Kinetic Workbench (#try): spring mode rail, optical link pulse, live 2.2x Glance mirror, Keys, Slides, 1-shot demo.
-// 2. TBWA Six Remotes Collapse Into One Glass (#collapse): normal-flow onScroll + svg.createDrawable convergence.
-// 3. 6-Domain Feature Studio (#everything): GPU FLIP portrait/landscape morph + optical platform bus (rooms default).
-// 4. Interactive Glance & Full-Screen Studio (#screen): live 2.2x spring optical magnifier + 90deg flip.
-// 5. Tactile Liquid-Glass Game Pad (#play): dual draggable spring thumbsticks, live sentence-case HUD, 6 layouts.
-// 6. Handspan Stick Studio (#stick): 10-color spring studio plinth + Flash infrared wave.
-// 7. Local-Only Privacy Signal Shield (#private): looped encrypted room pulses + 0-byte barrier.
+// Powers all 7 signature set-pieces + Phase 6 interactive upgrades:
+// 1. Hero Kinetic Workbench (#try): calm 1.4s TV intro, full 26-key + live phone controls, dedicated Voice mode, SSH toggle, Slides.
+// 2. TBWA Six Remotes Collapse Into One Glass (#collapse): interactive hover/click silhouette previews + normal-flow onScroll convergence.
+// 3. 6-Domain Feature Studio (#everything): instant frame-safe FLIP morph, prev/next view steppers, 3D tilt, optical platform bus.
+// 4. 3-Mode Obsidian Optical Studio (#screen): Glance 2.2x lens, Full screen 1.8x zoom pan, live Sign and send finger ink + Wi-Fi transfer.
+// 5. Tactile Liquid-Glass Game Pad (#play): dual draggable spring thumbsticks, live vector & trigger HUD, 4-way D-pad, 6 layouts.
+// 6. Handspan Stick Studio (#stick): 10-color plinth, All 10 finishes toggle, 3D tilt, Flash infrared wave + TV awake LED.
+// 7. Local-Only Privacy Signal Shield (#private): looped room pulses, peer flashes, barrier deflection ring, Pause/Play.
+// Plus: #benefits deep-jump demo triggers, .nav scroll-spy, OS-aware CTAs, and local ISO/IEC 18004 QR renderer.
 
 import {
   animate,
@@ -39,7 +40,7 @@ const PLAY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.6
 const BAR_SLOTS = {
   tv: { keys: { left: 4, width: 13 }, pc: { left: 17.5, width: 12.5 }, tv: { left: 44, width: 52 } },
   pc: { keys: { left: 4, width: 13 }, pc: { left: 18, width: 49 }, tv: { left: 83, width: 13 } },
-  glance: { keys: { left: 4, width: 52 }, pc: { left: 68, width: 13 }, tv: { left: 83, width: 13 } },
+  voice: { keys: { left: 4, width: 13 }, pc: { left: 18, width: 49 }, tv: { left: 83, width: 13 } },
   keys: { keys: { left: 4, width: 49 }, pc: { left: 56, width: 13 }, tv: { left: 83, width: 13 } },
   slides: { keys: { left: 4, width: 49 }, pc: { left: 56, width: 13 }, tv: { left: 83, width: 13 } }
 };
@@ -47,7 +48,7 @@ const BAR_SLOTS = {
 const MODE_META = {
   tv: { color: 'var(--tv)', dev: 'Living Room TV', via: 'Home Wi-Fi' },
   pc: { color: 'var(--pc)', dev: 'Work PC', via: 'Bluetooth' },
-  glance: { color: 'var(--stick)', dev: 'Windows, Mac, Linux', via: 'Local Wi-Fi' },
+  voice: { color: 'var(--stick)', dev: 'On-device voice', via: 'runs on phone' },
   keys: { color: 'var(--mac)', dev: 'Mac', via: 'Bluetooth' },
   slides: { color: 'var(--edge-strong)', dev: 'Room screen', via: 'Bluetooth' }
 };
@@ -91,11 +92,48 @@ const TV_ITEMS = [
   { id: 'town', title: 'Cliffside Town', tags: 'cliffside town coast evening', img: 'assets/tile-3.webp', sub: 'Travel, 34 min' }
 ];
 
+const TV_INPUTS = ['Living Room TV', 'Input 1', 'Input 2'];
+
 const PC_PHOTOS = [
   { id: 'nebula', title: 'Carina Nebula', sub: 'NASA, ESA, CSA, STScI', img: 'assets/photo-nebula.webp', split: false },
   { id: 'coast', title: 'Coast Road', sub: 'Evening light on the ridge', img: 'assets/photo-coast.webp', split: false },
   { id: 'highland', title: 'Highland Ridge', sub: 'Overcast afternoon', img: 'assets/tile-1.webp', split: true }
 ];
+
+const VOICE_SCENARIOS = {
+  tv: {
+    heard: '"Search mountain trail"',
+    target: 'Living Room TV',
+    result: 'Filtered TV search to Mountain Trail (2 matches)',
+    meta: 'Dictated on your phone and sent directly over home Wi-Fi.',
+    color: 'var(--tv)'
+  },
+  agent: {
+    heard: '"Approve checks"',
+    target: 'Mac coding agent',
+    result: 'Approved. All local checks passed.',
+    meta: 'Matched your custom spoken code word on device, sent over Bluetooth.',
+    color: 'var(--mac)'
+  },
+  home: {
+    heard: '"Dim living room lights"',
+    target: 'Home Assistant',
+    result: 'Living room lamps dimmed to 35%',
+    meta: 'Sent straight to your local Home Assistant on your own Wi-Fi.',
+    color: 'var(--pc)'
+  }
+};
+
+const SSH_COMMANDS = {
+  uptime: {
+    out: '14:22 up 6 days, 1 user, load average: 0.42',
+    toast: 'SSH command sent: uptime.'
+  },
+  git: {
+    out: 'On branch main\nnothing to commit, working tree clean',
+    toast: 'SSH command sent: git status.'
+  }
+};
 
 const GLANCE_THREADS = [
   {
@@ -132,6 +170,41 @@ const GLANCE_THREADS = [
   }
 ];
 
+const SAMPLE_SIGNATURE_PATH = 'M 38 66 C 54 22, 66 20, 62 66 C 72 44, 88 38, 94 58 C 102 44, 114 40, 120 58 C 132 24, 144 26, 140 62 C 154 44, 174 42, 184 56 C 198 40, 218 44, 232 58 C 248 52, 266 48, 284 52';
+
+const COLLAPSE_SURFACES = [
+  {
+    id: 'tv',
+    asset: (t) => `assets/s-tv-${t}.webp`,
+    caption: 'TV clicker: swipe pad or arrow buttons, phone keyboard search, power, input, and volume over home Wi-Fi.'
+  },
+  {
+    id: 'trackpad',
+    asset: (t) => `assets/s-trackpad-${t}.webp`,
+    caption: 'Trackpad: one-finger pointing, tap to click, two-finger scroll, joystick, and air mouse over Bluetooth.'
+  },
+  {
+    id: 'keyboard',
+    asset: (t) => `assets/s-composer-tv-${t}.webp`,
+    caption: 'Desk keyboard: type straight from your phone keyboard or dictate privately on device.'
+  },
+  {
+    id: 'slides',
+    asset: (t) => `assets/s-slides-${t}.webp`,
+    caption: 'Slide pointer: tap anywhere for the next slide, hold to shine a live pointer, or blank the screen.'
+  },
+  {
+    id: 'gamepad',
+    asset: (t) => `assets/s-controller-card-${t}.webp`,
+    caption: 'Game pad: six customizable glass layouts over Bluetooth, or pass through a physical controller.'
+  },
+  {
+    id: 'keys',
+    asset: (t) => `assets/s-keys-agent-${t}.webp`,
+    caption: 'Shortcut deck: hold-to-press coding agent keys, ready shortcut sets, custom builders, and live SSH.'
+  }
+];
+
 const PAD_BUTTONS = [
   { id: 'lt', label: 'Left trigger', left: 8, top: 2, w: 15, h: 13 },
   { id: 'rt', label: 'Right trigger', left: 76.5, top: 2, w: 15, h: 13 },
@@ -161,7 +234,7 @@ const PAD_DESCRIPTIONS = {
   keyboard: 'Keyboard layout: sends arrow and letter keys over Bluetooth for Mac and iPad (Standard pad shown above).'
 };
 
-// 6-Domain Feature Studio catalog (Lock #2: `rooms` default, everyday-first order)
+// 6-Domain Feature Studio catalog (everyday-first order, every domain <= 4 concise single-row pills)
 const EXPLORER_DOMAINS = {
   rooms: {
     accent: 'var(--tv)',
@@ -208,7 +281,7 @@ const EXPLORER_DOMAINS = {
         caption: 'Glide with one finger, tap to click, scroll with two fingers, or hold the mic to dictate on device.'
       },
       {
-        label: 'Device switcher',
+        label: 'Devices',
         frame: 'portrait',
         light: 'assets/s-menu-light.webp',
         dark: 'assets/s-menu-dark.webp',
@@ -262,7 +335,7 @@ const EXPLORER_DOMAINS = {
     transport: 'Runs over Bluetooth, desktop helper, or Stick. Live SSH terminal connects over your own network.',
     views: [
       {
-        label: 'Coding agents',
+        label: 'Agents',
         frame: 'portrait',
         light: 'assets/s-keys-agent-light.webp',
         dark: 'assets/s-keys-agent-dark.webp',
@@ -270,15 +343,23 @@ const EXPLORER_DOMAINS = {
         caption: 'Large hold-to-press keys built for coding agents: Approve, Stop, Yes, Send, Mode, Control C, and 1 2 3.'
       },
       {
-        label: 'Everyday keys',
+        label: 'Everyday',
         frame: 'portrait',
         light: 'assets/s-keys-everyday-light.webp',
         dark: 'assets/s-keys-everyday-dark.webp',
         alt: 'Handspan Everyday shortcut keys with Copy, Paste, Cut, Undo, Redo, Save, Find, and agent row',
-        caption: 'Ready sets for Everyday, Browse, Media, Slides, Mac, Windows, and Numbers fold up when you need them.'
+        caption: 'Ready sets for Everyday, Agent, Browse, Media, Slides, Mac, Windows, and Numbers fold up when you need them.'
       },
       {
-        label: 'Customize keys',
+        label: 'Browse',
+        frame: 'portrait',
+        light: 'assets/s-keys-browse-light.webp',
+        dark: 'assets/s-keys-browse-dark.webp',
+        alt: 'Handspan Mac Browse key set with Back, Forward, Reload, New tab, Close tab, Reopen tab, Previous tab, Next tab, Find, and Address',
+        caption: 'Jump across tabs, reload pages, reopen closed tabs, or focus the address bar in one tap from the couch.'
+      },
+      {
+        label: 'Customize',
         frame: 'portrait',
         light: 'assets/s-keys-customize-light.webp',
         dark: 'assets/s-keys-customize-dark.webp',
@@ -293,7 +374,7 @@ const EXPLORER_DOMAINS = {
     transport: 'Pairs to Windows and Linux PCs as a Bluetooth controller with nothing installed, or through the Stick.',
     views: [
       {
-        label: 'Six pad cards',
+        label: '6 layouts',
         frame: 'portrait',
         light: 'assets/s-controller-card-light.webp',
         dark: 'assets/s-controller-card-dark.webp',
@@ -301,7 +382,7 @@ const EXPLORER_DOMAINS = {
         caption: 'Choose Standard, Racing, Retro, Arcade, Motion, or Keyboard, then drag or resize any control.'
       },
       {
-        label: 'Standard pad',
+        label: 'Standard',
         frame: 'landscape',
         light: 'assets/s-play-light.webp',
         dark: 'assets/s-play-dark.webp',
@@ -309,7 +390,15 @@ const EXPLORER_DOMAINS = {
         caption: 'Turn sideways for a full-screen glass pad over Bluetooth with custom button sizing and crisp haptics.'
       },
       {
-        label: 'Real controller',
+        label: 'Stick keys',
+        frame: 'portrait',
+        light: 'assets/s-controller-keys-light.webp',
+        dark: 'assets/s-controller-keys-dark.webp',
+        alt: 'Handspan Stick controller screen showing six layouts with Retro mapping arrows, Space, Z, X, and C',
+        caption: 'Switch between real game controller input and keyboard-mapped retro layouts for Mac, iPad, or Stick.'
+      },
+      {
+        label: 'Passthrough',
         frame: 'portrait',
         light: 'assets/s-pass-through-dark.webp',
         dark: 'assets/s-pass-through-dark.webp',
@@ -369,10 +458,17 @@ function initTryWorkbench(root) {
   const screenImgB = root.querySelector('[data-try-screen-b]');
   const padZone = root.querySelector('[data-try-pad], .try-pad-zone');
   const clickBtn = root.querySelector('.try-click-btn');
+  const rclickBtn = root.querySelector('[data-try-rclick]');
   const micBtn = root.querySelector('[data-try-mic], .try-mic-btn');
-  const voiceToast = root.querySelector('[data-try-voice], .try-voice-toast');
-  const voiceText = voiceToast?.querySelector('[data-try-voice-text], .try-voice-text');
-  const voiceBars = voiceToast ? [...voiceToast.querySelectorAll('.try-voice-bars i')] : [];
+  const tvPowerBtn = root.querySelector('[data-try-tv-power]');
+  const tvInputBtn = root.querySelector('[data-try-tv-input]');
+  const tvMuteBtn = root.querySelector('[data-try-tv-mute]');
+  const tvPlayBtn = root.querySelector('[data-try-tv-play]');
+  const tvBackBtn = root.querySelector('[data-try-tv-back]');
+  const tvHomeBtn = root.querySelector('[data-try-tv-home]');
+  const tvVolBtns = [...root.querySelectorAll('[data-try-tv-vol]')];
+  const escBtn = root.querySelector('[data-try-esc]');
+  const pcTypeBtn = root.querySelector('[data-try-pc-type]');
   const typeBtn = root.querySelector('.try-type-btn');
   const searchBtn = root.querySelector('.try-search-btn');
   const tabBtns = [...root.querySelectorAll('.try-tab-btn')];
@@ -384,6 +480,9 @@ function initTryWorkbench(root) {
   const touchDot = root.querySelector('[data-try-touch-dot], .try-touch-dot');
   const pointerEl = root.querySelector('[data-try-pointer], .try-pointer');
   const rippleEl = root.querySelector('[data-try-ripple], .try-ripple');
+  const voiceToast = root.querySelector('[data-try-voice], .try-voice-toast');
+  const voiceText = voiceToast?.querySelector('[data-try-voice-text], .try-voice-text');
+  const voiceBars = voiceToast ? [...voiceToast.querySelectorAll('.try-voice-bars i')] : [];
   const coachEl = root.querySelector('[data-try-coach], .try-coach');
   const playBtn = root.querySelector('[data-try-demo], .round-ctrl');
   const tvTypeToggle = root.querySelector('[data-try-tv-toggle], .try-input-btn');
@@ -399,35 +498,19 @@ function initTryWorkbench(root) {
     tv: root.querySelector('[data-try-dev="tv"]')
   };
 
-  if (!viewport || !screenImgA || !padZone) return;
+  if (!viewport || !screenImgA || !padZone) return null;
 
   const swapPhoneScreen = createImageCrossfader(screenImgA, screenImgB);
   const modeOfBtn = (b) => b.dataset.tryMode || b.dataset.mode;
   const modeOfView = (v) => v.dataset.tryView || v.dataset.view;
 
-  // Work PC Photos refs
-  const pcCards = [...root.querySelectorAll('.try-photo-card')];
-  const lightbox = root.querySelector('.try-lightbox, [data-pc-lightbox]');
-  const lightboxImg = lightbox?.querySelector('img');
-  const lightboxTitle = lightbox?.querySelector('.try-lightbox-title');
-  const lightboxSub = lightbox?.querySelector('.try-lightbox-sub');
-  const lightboxClose = lightbox?.querySelector('[data-pc-close]');
-
-  // Glance refs (desktop + live 2.2x phone mirror)
-  const glanceDesk = root.querySelector('.try-glance-desk, [data-glance-desk]');
-  const glanceMailWin = root.querySelector('.try-mail-win');
-  const glanceItems = [...root.querySelectorAll('.try-mail-item, [data-glance-mail]')];
-  const glanceLoupe = root.querySelector('[data-glance-loupe]');
-  const glanceReply = root.querySelector('[data-glance-reply]');
-  const glanceStatus = root.querySelector('[data-glance-status]');
-  const phoneGlanceBox = root.querySelector('[data-try-phone-glance], .try-phone-glance');
-  const phoneGlanceMirror = root.querySelector('[data-try-glance-mirror]');
-
-  // Living Room TV refs
+  // TV refs
   const tvSearchBox = root.querySelector('.try-tv-search, [data-tv-search]');
   const tvQueryEl = root.querySelector('.try-tv-query, [data-tv-query]');
   const tvPhEl = root.querySelector('.try-tv-ph, [data-tv-ph]');
   const tvCountEl = root.querySelector('.try-tv-count, [data-tv-count]');
+  const tvStateEl = root.querySelector('[data-tv-state]');
+  const tvStandbyEl = root.querySelector('[data-tv-standby]');
   const tvTiles = [...root.querySelectorAll('.try-tv-tile, [data-tv-idx]')];
   const tvNow = root.querySelector('.try-tv-now, [data-tv-now]');
   const tvNowImg = tvNow?.querySelector('img');
@@ -435,12 +518,37 @@ function initTryWorkbench(root) {
   const tvNowSub = tvNow?.querySelector('span');
   const tvNowBack = tvNow?.querySelector('[data-tv-back]');
 
-  // Keys workspace refs
+  // Work PC refs
+  const pcCards = [...root.querySelectorAll('.try-photo-card')];
+  const pcMenu = root.querySelector('[data-pc-menu]');
+  const pcMenuBtns = pcMenu ? [...pcMenu.querySelectorAll('[data-pc-menu-act]')] : [];
+  const lightbox = root.querySelector('.try-lightbox, [data-pc-lightbox]');
+  const lightboxImg = lightbox?.querySelector('img');
+  const lightboxTitle = lightbox?.querySelector('.try-lightbox-title');
+  const lightboxSub = lightbox?.querySelector('.try-lightbox-sub');
+  const lightboxClose = lightbox?.querySelector('[data-pc-close]');
+
+  // Dedicated Voice stage refs
+  const voiceBox = root.querySelector('[data-voice-box]');
+  const voiceStageBars = [...root.querySelectorAll('[data-voice-wave] i')];
+  const voiceHeardEl = root.querySelector('[data-voice-heard]');
+  const voiceChips = [...root.querySelectorAll('[data-voice-phrase]')];
+  const voiceOutcomeEl = root.querySelector('[data-voice-outcome]');
+  const voiceTargetEl = root.querySelector('[data-voice-target]');
+  const voiceResultEl = root.querySelector('[data-voice-result]');
+  const voiceMetaEl = root.querySelector('[data-voice-meta]');
+
+  // Keys + SSH workspace refs
   const docPane = root.querySelector('[data-keys-pane="doc"]');
   const agentPane = root.querySelector('[data-keys-pane="agent"]');
   const docLinesEl = root.querySelector('[data-keys-lines]');
   const savePill = root.querySelector('[data-keys-saved]');
   const findBar = root.querySelector('[data-keys-find]');
+  const termTabs = [...root.querySelectorAll('[data-term-mode]')];
+  const agentPanel = root.querySelector('[data-agent-panel]');
+  const sshPanel = root.querySelector('[data-ssh-panel]');
+  const sshChips = [...root.querySelectorAll('[data-ssh-cmd]')];
+  const sshOut = root.querySelector('[data-ssh-out]');
   const agentPill = root.querySelector('[data-agent-pill]');
   const agentMsg = root.querySelector('[data-agent-msg]');
   const keysToast = root.querySelector('[data-keys-toast]');
@@ -452,23 +560,11 @@ function initTryWorkbench(root) {
   const slideBlackEl = root.querySelector('[data-slide-black]');
   const laserEl = root.querySelector('[data-slide-laser]');
 
-  // GPU animatables for pointer, loupe, phone 2.2x mirror, laser, and touch dot
-  if (pointerEl) {
-    pointerEl.style.left = '0px';
-    pointerEl.style.top = '0px';
-  }
-  if (touchDot) {
-    touchDot.style.left = '0px';
-    touchDot.style.top = '0px';
-  }
-  if (laserEl) {
-    laserEl.style.left = '0px';
-    laserEl.style.top = '0px';
-  }
+  if (pointerEl) { pointerEl.style.left = '0px'; pointerEl.style.top = '0px'; }
+  if (touchDot) { touchDot.style.left = '0px'; touchDot.style.top = '0px'; }
+  if (laserEl) { laserEl.style.left = '0px'; laserEl.style.top = '0px'; }
 
   const pointerAnim = pointerEl ? createAnimatable(pointerEl, { x: 48, y: 48, ease: 'out(3)' }) : null;
-  const loupeAnim = glanceLoupe ? createAnimatable(glanceLoupe, { x: 88, y: 88, ease: 'out(3)' }) : null;
-  const mirrorAnim = phoneGlanceMirror ? createAnimatable(phoneGlanceMirror, { x: 88, y: 88, ease: 'out(3)' }) : null;
   const laserAnim = laserEl ? createAnimatable(laserEl, { x: 85, y: 85, ease: 'out(3)' }) : null;
 
   // State
@@ -477,12 +573,19 @@ function initTryWorkbench(root) {
   let tvQuery = 'mountain';
   let tvSelectedIdx = 0;
   let tvPlaying = null;
-  let pcOpenId = null;
-  let ptrX = 0.56;
-  let ptrY = 0.54;
-  let glanceThreadIdx = 1;
-  let glanceReplied = false;
+  let tvStandby = false;
+  let tvMuted = false;
+  let tvVolume = 42;
+  let tvInputIdx = 0;
+  let tvPaused = false;
+  let tvStateTimer = null;
 
+  let pcOpenId = null;
+  let pcMenuTargetId = 'nebula';
+  let ptrX = 0.54;
+  let ptrY = 0.52;
+
+  let termMode = 'agent';
   const baseLines = ['Handspan beta notes', 'Ship free beta to testers', 'Verify Bluetooth and TV Wi-Fi'];
   let docHistory = [[...baseLines]];
   let docHistIdx = 0;
@@ -503,14 +606,29 @@ function initTryWorkbench(root) {
   let demoTl = null;
   let lastPhoneSrc = '';
 
-  function pulseLink(customMode) {
+  function pulseLink(customMode, customColor) {
     const info = MODE_META[customMode || mode] || MODE_META.tv;
-    fireOpticalPulse(linkPulse, info.color, 300);
+    const col = customColor || info.color;
+    fireOpticalPulse(linkPulse, col, 300);
     if (screenGlint && !isReduced()) {
-      screenGlint.style.setProperty('--glint-color', info.color);
+      screenGlint.style.setProperty('--glint-color', col);
       utils.remove(screenGlint);
       animate(screenGlint, { opacity: [0, 0.78, 0], duration: 360, ease: 'out(3)' });
     }
+  }
+
+  function showTvState(text) {
+    if (!tvStateEl) return;
+    clearTimeout(tvStateTimer);
+    tvStateEl.textContent = text;
+    tvStateEl.hidden = false;
+    if (!isReduced()) {
+      utils.remove(tvStateEl);
+      animate(tvStateEl, { opacity: [0, 1], y: [-4, 0], duration: 200, ease: 'out(3)' });
+    }
+    tvStateTimer = setTimeout(() => {
+      tvStateEl.hidden = true;
+    }, 2400);
   }
 
   function syncModePill(immediate = false) {
@@ -544,15 +662,15 @@ function initTryWorkbench(root) {
   }
 
   function coachForMode() {
-    if (demoRunning) return 'Playing once. Touch the phone any time.';
+    if (demoRunning) return 'Playing demo. Touch the phone any time to take over.';
     if (mode === 'tv') {
       return tvKeyboard
         ? 'Type on your keyboard or tap keys on the phone to search the TV.'
-        : 'Drag the swipe pad to pick a scene, tap the mic to speak, or tap Type.';
+        : 'Drag the swipe pad, tap Power, Mute, Input, Volume, or the mic to speak.';
     }
-    if (mode === 'pc') return 'Drag the trackpad to move, tap to open a photo, or tap the mic to speak.';
-    if (mode === 'glance') return 'Drag on the Glance trackpad to aim the lens, or tap the mic to reply by voice.';
-    if (mode === 'keys') return 'Tap Copy, Save, Undo, Approve, or the mic for spoken code words.';
+    if (mode === 'pc') return 'Drag the trackpad to move, tap Click or Right-click, or tap the mic.';
+    if (mode === 'voice') return 'Tap the phone mic or pick a spoken phrase to test on-device voice.';
+    if (mode === 'keys') return 'Tap Copy, Save, Approve, or switch the terminal pane to live SSH.';
     return 'Tap the pad for the next slide. Press and hold the pad to point.';
   }
 
@@ -563,135 +681,48 @@ function initTryWorkbench(root) {
   function phoneAssetFor() {
     const theme = isDark() ? 'dark' : 'light';
     if (mode === 'tv') return tvKeyboard ? `assets/s-composer-tv-${theme}.webp` : `assets/s-tv-${theme}.webp`;
-    if (mode === 'pc') return `assets/s-pc-${theme}.webp`;
-    if (mode === 'glance') return `assets/s-glance-${theme}.webp`;
+    if (mode === 'pc' || mode === 'voice') return `assets/s-pc-${theme}.webp`;
     if (mode === 'keys') return `assets/s-keys-everyday-${theme}.webp`;
     return `assets/s-slides-${theme}.webp`;
   }
 
-  function syncGlanceMirrorDOM() {
-    if (!phoneGlanceMirror || !glanceMailWin) return;
-    const clone = glanceMailWin.cloneNode(true);
-    clone.removeAttribute('data-glance-mail');
-    clone.style.width = '100%';
-    clone.style.height = '100%';
-    clone.style.margin = '0';
-    for (const el of clone.querySelectorAll('[id], [data-glance-reply], [data-glance-item]')) {
-      el.removeAttribute('id');
-      el.removeAttribute('data-glance-reply');
-      el.removeAttribute('data-glance-item');
-      el.setAttribute('tabindex', '-1');
-    }
-    phoneGlanceMirror.innerHTML = '';
-    const scaler = document.createElement('div');
-    scaler.className = 'try-glance-scale';
-    scaler.appendChild(clone);
-    phoneGlanceMirror.appendChild(scaler);
-    updateGlanceMirrorTransform(true);
-  }
-
-  function updateGlanceMirrorTransform(immediate = false) {
-    if (mode !== 'glance' || !phoneGlanceBox || !phoneGlanceMirror || !glanceDesk) return;
-    const targetNode = glanceMailWin || glanceDesk;
-    const mr = targetNode.getBoundingClientRect();
-    const ar = phoneGlanceBox.getBoundingClientRect();
-    const vr = viewport.getBoundingClientRect();
-    if (!mr.width || !mr.height || !ar.width || !ar.height || !vr.width) return;
-
-    const scaler = phoneGlanceMirror.firstElementChild;
-    const clone = scaler?.firstElementChild;
-    if (!scaler || !clone) return;
-    const mirrorScale = utils.clamp((ar.width / mr.width) * 4.8, 1.38, 2.15);
-    // Match outer scaler width to live .try-viewport so every cqw font/padding resolves identically to desktop
-    scaler.style.position = 'relative';
-    scaler.style.width = `${vr.width}px`;
-    scaler.style.height = `${vr.height}px`;
-    scaler.style.containerType = 'inline-size';
-    scaler.style.color = '#111216';
-    scaler.style.background = 'transparent';
-    scaler.style.transformOrigin = '0 0';
-    scaler.style.transform = `scale(${mirrorScale.toFixed(4)})`;
-
-    clone.style.position = 'absolute';
-    clone.style.left = '0';
-    clone.style.top = '0';
-    clone.style.width = `${mr.width}px`;
-    clone.style.height = `${mr.height}px`;
-    clone.style.margin = '0';
-
-    const mx = utils.clamp((vr.left + ptrX * vr.width) - mr.left, mr.width * 0.06, mr.width * 0.94);
-    const my = utils.clamp((vr.top + ptrY * vr.height) - mr.top, mr.height * 0.06, mr.height * 0.94);
-
-    const minTx = ar.width - mr.width * mirrorScale;
-    const minTy = ar.height - mr.height * mirrorScale;
-    const rawTx = ar.width * 0.5 - mx * mirrorScale;
-    const rawTy = ar.height * 0.5 - my * mirrorScale;
-    const tx = minTx < 0 ? utils.clamp(rawTx, minTx, 0) : rawTx;
-    const ty = minTy < 0 ? utils.clamp(rawTy, minTy, 0) : rawTy;
-
-    if (immediate || isReduced() || !mirrorAnim) {
-      if (mirrorAnim) { mirrorAnim.x(tx, 0); mirrorAnim.y(ty, 0); }
-      else phoneGlanceMirror.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
-    } else {
-      mirrorAnim.x(tx);
-      mirrorAnim.y(ty);
-    }
-  }
-
-  function applyGlanceThread(idx, resetReply = true) {
-    glanceThreadIdx = idx;
-    if (resetReply) glanceReplied = false;
-    const t = GLANCE_THREADS[idx] || GLANCE_THREADS[1];
-    glanceItems.forEach((item, i) => item.classList.toggle('is-sel', i === idx));
-    const bodyEl = glanceMailWin?.querySelector('.try-mail-body');
-    if (bodyEl) {
-      const strong = bodyEl.querySelector('strong');
-      const ps = bodyEl.querySelectorAll('p');
-      if (strong) strong.textContent = t.subject;
-      if (ps[0]) ps[0].textContent = t.greeting;
-      if (ps[1]) ps[1].textContent = t.body;
-      if (ps[2]) ps[2].textContent = t.question;
-    }
-    if (glanceReply) glanceReply.textContent = glanceReplied ? `${t.cta} sent` : t.cta;
-    syncGlanceMirrorDOM();
-  }
-
-  function triggerGlanceReply() {
-    const t = GLANCE_THREADS[glanceThreadIdx] || GLANCE_THREADS[1];
-    glanceReplied = !glanceReplied;
-    if (glanceReply) {
-      glanceReply.textContent = glanceReplied ? `${t.cta} sent` : t.cta;
-      pulseTap(glanceReply);
-    }
-    if (glanceStatus) {
-      glanceStatus.textContent = glanceReplied
-        ? `Tapped ${t.cta} right through Glance on your trackpad.`
-        : 'Drag on the phone trackpad to aim Glance, then tap Reply.';
-    }
-    syncGlanceMirrorDOM();
-  }
-
   function syncHotspots() {
-    const slots = BAR_SLOTS[mode];
+    const slots = BAR_SLOTS[mode] || BAR_SLOTS.tv;
     for (const key of ['keys', 'pc', 'tv']) {
       const btn = devBtns[key];
       if (!btn) continue;
       btn.style.left = `${slots[key].left}%`;
       btn.style.width = `${slots[key].width}%`;
-      btn.setAttribute('aria-pressed', String(mode === key || ((mode === 'slides' || mode === 'glance') && key === 'keys')));
+      btn.setAttribute('aria-pressed', String(mode === key || (mode === 'slides' && key === 'keys') || (mode === 'voice' && key === 'pc')));
     }
+
     const isTvKb = mode === 'tv' && tvKeyboard;
+    const isTvPad = mode === 'tv' && !tvKeyboard;
+    const isCompPad = mode === 'pc' || mode === 'voice' || mode === 'keys';
+
     kbLayer?.classList.toggle('is-open', isTvKb);
     if (keysLayer) keysLayer.hidden = mode !== 'keys';
     if (slidesLayer) slidesLayer.hidden = mode !== 'slides';
-    if (phoneGlanceBox) phoneGlanceBox.hidden = mode !== 'glance';
 
     padZone.hidden = isTvKb || mode === 'keys';
     padZone.classList.toggle('is-slides', mode === 'slides');
-    if (clickBtn) clickBtn.hidden = mode !== 'pc' && mode !== 'glance';
+
+    if (clickBtn) clickBtn.hidden = !isCompPad;
+    if (rclickBtn) rclickBtn.hidden = !isCompPad;
     if (micBtn) micBtn.hidden = isTvKb || mode === 'slides';
-    if (typeBtn) typeBtn.hidden = mode !== 'tv' || isTvKb;
-    if (searchBtn) searchBtn.hidden = mode !== 'tv' || isTvKb;
+    if (escBtn) escBtn.hidden = !isCompPad;
+    if (pcTypeBtn) pcTypeBtn.hidden = !isCompPad && mode !== 'slides';
+
+    if (tvPowerBtn) tvPowerBtn.hidden = !isTvPad;
+    if (tvInputBtn) tvInputBtn.hidden = !isTvPad;
+    if (tvMuteBtn) tvMuteBtn.hidden = !isTvPad;
+    if (tvPlayBtn) tvPlayBtn.hidden = !isTvPad;
+    if (tvBackBtn) tvBackBtn.hidden = !isTvPad;
+    if (tvHomeBtn) tvHomeBtn.hidden = !isTvPad;
+    for (const vb of tvVolBtns) vb.hidden = !isTvPad;
+    if (typeBtn) typeBtn.hidden = !isTvPad;
+    if (searchBtn) searchBtn.hidden = !isTvPad;
+
     for (const t of tabBtns) t.hidden = mode === 'tv';
 
     if (tvTypeToggle) {
@@ -704,8 +735,14 @@ function initTryWorkbench(root) {
         ? 'TV swipe pad: drag to pick a tile, tap to open'
         : mode === 'slides'
           ? 'Slides pad: tap for next slide, press and hold to point'
-          : 'Phone trackpad: drag to move pointer, tap to click'
+          : mode === 'voice'
+            ? 'Voice touch pad: tap to speak a phrase'
+            : 'Phone trackpad: drag to move pointer, tap to click'
     );
+  }
+
+  function closePcMenu() {
+    if (pcMenu) pcMenu.hidden = true;
   }
 
   function syncViews(animateSwap = false) {
@@ -728,34 +765,23 @@ function initTryWorkbench(root) {
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-selected', String(active));
     }
-    if (pointerEl) pointerEl.hidden = mode !== 'pc' && mode !== 'glance';
+    if (pointerEl) pointerEl.hidden = mode !== 'pc';
     if (mode !== 'slides' && laserEl) laserEl.classList.remove('is-on');
+    if (mode !== 'pc') closePcMenu();
     syncHotspots();
     syncLinkLabel();
     syncModePill(!animateSwap);
-    if (mode === 'glance') {
-      aimTryAtReply();
-      syncGlanceMirrorDOM();
-    }
-    renderPointer(mode === 'glance' || !animateSwap);
+    renderPointer(!animateSwap);
   }
 
   function getPointerTargets() {
-    if (mode === 'pc') {
-      if (pcOpenId && lightboxClose) return [{ el: lightboxClose, act: () => closePcPhoto() }];
-      return pcCards.map((el) => ({ el, act: () => openPcPhoto(el.dataset.photo) }));
-    }
-    if (mode === 'glance') {
-      const list = [];
-      if (glanceReply) list.push({ el: glanceReply, act: () => triggerGlanceReply() });
-      glanceItems.forEach((el, idx) => list.push({ el, act: () => applyGlanceThread(idx, true) }));
-      return list;
-    }
-    return [];
+    if (mode !== 'pc') return [];
+    if (pcOpenId && lightboxClose) return [{ el: lightboxClose, act: () => closePcPhoto() }];
+    return pcCards.map((el) => ({ el, id: el.dataset.photo, act: () => openPcPhoto(el.dataset.photo) }));
   }
 
   function findTargetAtPointer() {
-    if (mode !== 'pc' && mode !== 'glance') return null;
+    if (mode !== 'pc') return null;
     const vr = viewport.getBoundingClientRect();
     if (!vr.width || !vr.height) return null;
     const px = vr.left + ptrX * vr.width;
@@ -768,7 +794,7 @@ function initTryWorkbench(root) {
   }
 
   function renderPointer(immediate = false) {
-    if (mode !== 'pc' && mode !== 'glance') return;
+    if (mode !== 'pc') return;
     const vr = viewport.getBoundingClientRect();
     const px = ptrX * vr.width;
     const py = ptrY * vr.height;
@@ -783,42 +809,19 @@ function initTryWorkbench(root) {
       }
     }
 
-    if (mode === 'glance' && glanceLoupe && glanceDesk) {
-      const dr = glanceDesk.getBoundingClientRect();
-      if (dr.width && dr.height) {
-        const lx = utils.clamp((vr.left + px - dr.left), dr.width * 0.16, dr.width * 0.84);
-        const ly = utils.clamp((vr.top + py - dr.top), dr.height * 0.22, dr.height * 0.80);
-        const rx = lx - glanceLoupe.offsetWidth / 2;
-        const ry = ly - glanceLoupe.offsetHeight / 2;
-        glanceLoupe.style.left = '0px';
-        glanceLoupe.style.top = '0px';
-        if (immediate || isReduced() || !loupeAnim) {
-          if (loupeAnim) { loupeAnim.x(rx, 0); loupeAnim.y(ry, 0); }
-          else glanceLoupe.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-        } else {
-          loupeAnim.x(rx);
-          loupeAnim.y(ry);
-        }
-      }
-      updateGlanceMirrorTransform(immediate);
-    }
-
     const hit = findTargetAtPointer();
-    const hoverables = [...pcCards, ...glanceItems];
+    const hoverables = [...pcCards];
     if (lightboxClose) hoverables.push(lightboxClose);
-    if (glanceReply) hoverables.push(glanceReply);
     for (const el of hoverables) {
       el.classList.toggle('is-hover', !!(hit && hit.el === el));
     }
   }
 
   function popRipple() {
-    if (!rippleEl || (mode !== 'pc' && mode !== 'glance')) return;
+    if (!rippleEl || mode !== 'pc') return;
     const vr = viewport.getBoundingClientRect();
-    const rx = ptrX * vr.width;
-    const ry = ptrY * vr.height;
-    rippleEl.style.left = `${rx.toFixed(1)}px`;
-    rippleEl.style.top = `${ry.toFixed(1)}px`;
+    rippleEl.style.left = `${(ptrX * vr.width).toFixed(1)}px`;
+    rippleEl.style.top = `${(ptrY * vr.height).toFixed(1)}px`;
     if (isReduced()) return;
     utils.remove(rippleEl);
     animate(rippleEl, { scale: [0.35, 1.75], opacity: [0.92, 0], duration: 360, ease: 'out(3)' });
@@ -826,6 +829,7 @@ function initTryWorkbench(root) {
 
   function openPcPhoto(id) {
     if (!lightbox) return;
+    closePcMenu();
     const item = PC_PHOTOS.find((p) => p.id === id) || PC_PHOTOS[0];
     pcOpenId = item.id;
     if (lightboxImg) {
@@ -850,6 +854,21 @@ function initTryWorkbench(root) {
     renderPointer();
   }
 
+  function openPcContextMenu() {
+    if (!pcMenu) return;
+    if (pcOpenId) closePcPhoto();
+    const hit = findTargetAtPointer();
+    pcMenuTargetId = hit?.id || 'nebula';
+    pcMenu.hidden = false;
+    pcMenu.style.left = `${utils.clamp(ptrX * 100, 12, 62).toFixed(1)}%`;
+    pcMenu.style.top = `${utils.clamp(ptrY * 100, 22, 60).toFixed(1)}%`;
+    if (!isReduced()) {
+      utils.remove(pcMenu);
+      animate(pcMenu, { opacity: [0, 1], scale: [0.94, 1], duration: 180, ease: 'out(3)' });
+    }
+    if (coachEl) coachEl.textContent = 'Right-click menu opened on Work PC.';
+  }
+
   function matchingTvIndices() {
     const q = tvQuery.trim().toLowerCase();
     if (!q) return TV_ITEMS.map((_, i) => i);
@@ -868,6 +887,7 @@ function initTryWorkbench(root) {
     if (kbFieldText) kbFieldText.textContent = q;
     if (tvPhEl) tvPhEl.hidden = q.length > 0;
     tvSearchBox?.classList.toggle('is-focused', tvKeyboard);
+    if (tvStandbyEl) tvStandbyEl.hidden = !tvStandby;
 
     const matches = matchingTvIndices();
     if (matches.length && !matches.includes(tvSelectedIdx)) tvSelectedIdx = matches[0];
@@ -891,15 +911,47 @@ function initTryWorkbench(root) {
     }
 
     if (tvNow) {
-      if (tvPlaying) {
+      if (tvPlaying && !tvStandby) {
         if (tvNowImg) { tvNowImg.src = tvPlaying.img; tvNowImg.alt = tvPlaying.title; }
         if (tvNowTitle) tvNowTitle.textContent = tvPlaying.title;
-        if (tvNowSub) tvNowSub.textContent = tvPlaying.sub;
+        if (tvNowSub) tvNowSub.textContent = tvPaused ? `${tvPlaying.sub} (Paused)` : tvPlaying.sub;
         tvNow.classList.add('is-open');
       } else {
         tvNow.classList.remove('is-open');
       }
     }
+  }
+
+  function setTermMode(next) {
+    termMode = next === 'ssh' ? 'ssh' : 'agent';
+    termTabs.forEach((tab) => {
+      const on = tab.dataset.termMode === termMode;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', String(on));
+    });
+    if (agentPanel) agentPanel.hidden = termMode !== 'agent';
+    if (sshPanel) sshPanel.hidden = termMode !== 'ssh';
+    if (termMode === 'ssh' && agentPill) {
+      agentPill.textContent = 'SSH live';
+      agentPill.className = 'try-agent-pill is-ok';
+    }
+  }
+
+  function runSshCommand(cmdKey) {
+    const entry = SSH_COMMANDS[cmdKey] || SSH_COMMANDS.uptime;
+    setTermMode('ssh');
+    keysFocus = 'agent';
+    sshChips.forEach((c) => c.classList.toggle('is-active', c.dataset.sshCmd === cmdKey));
+    if (sshOut) {
+      sshOut.textContent = entry.out;
+      if (!isReduced()) {
+        utils.remove(sshOut);
+        animate(sshOut, { opacity: [0.35, 1], y: [4, 0], duration: 220, ease: 'out(3)' });
+      }
+    }
+    if (keysToast) keysToast.textContent = entry.toast;
+    pulseLink('keys');
+    renderKeysDoc();
   }
 
   function renderKeysDoc() {
@@ -985,49 +1037,33 @@ function initTryWorkbench(root) {
       keysFocus = keysFocus === 'doc' ? 'agent' : 'doc';
       if (keysToast) keysToast.textContent = keysFocus === 'agent' ? 'Last app: switched focus to Agent.' : 'Last app: switched focus to release-notes.md.';
     } else if (id === 'approve') {
+      setTermMode('agent');
       keysFocus = 'agent';
       if (keysToast) keysToast.textContent = 'Approve sent to coding agent.';
       if (isReduced()) {
-        if (agentPill) {
-          agentPill.textContent = 'Passed';
-          agentPill.className = 'try-agent-pill is-ok';
-        }
+        if (agentPill) { agentPill.textContent = 'Passed'; agentPill.className = 'try-agent-pill is-ok'; }
         if (agentMsg) agentMsg.textContent = 'Approved. All checks passed.';
       } else {
-        if (agentPill) {
-          agentPill.textContent = 'Running';
-          agentPill.className = 'try-agent-pill';
-          pulseTap(agentPill);
-        }
+        if (agentPill) { agentPill.textContent = 'Running'; agentPill.className = 'try-agent-pill'; pulseTap(agentPill); }
         if (agentMsg) agentMsg.textContent = 'Checking Bluetooth... ok';
         approveTimers.push(setTimeout(() => {
           if (agentMsg) agentMsg.textContent = 'Checking Wi-Fi... ok';
         }, 120));
         approveTimers.push(setTimeout(() => {
-          if (agentPill) {
-            agentPill.textContent = 'Passed';
-            agentPill.className = 'try-agent-pill is-ok';
-            pulseTap(agentPill);
-          }
+          if (agentPill) { agentPill.textContent = 'Passed'; agentPill.className = 'try-agent-pill is-ok'; pulseTap(agentPill); }
           if (agentMsg) agentMsg.textContent = 'Approved. All checks passed.';
         }, 250));
       }
     } else if (id === 'stop') {
+      setTermMode('agent');
       keysFocus = 'agent';
-      if (agentPill) {
-        agentPill.textContent = 'Stopped';
-        agentPill.className = 'try-agent-pill is-stop';
-        pulseTap(agentPill);
-      }
+      if (agentPill) { agentPill.textContent = 'Stopped'; agentPill.className = 'try-agent-pill is-stop'; pulseTap(agentPill); }
       if (agentMsg) agentMsg.textContent = 'Stopped with Esc. Ready for your next step.';
       if (keysToast) keysToast.textContent = 'Stop sent to coding agent.';
     } else if (id === 'ctrlc') {
+      setTermMode('agent');
       keysFocus = 'agent';
-      if (agentPill) {
-        agentPill.textContent = 'Waiting';
-        agentPill.className = 'try-agent-pill';
-        pulseTap(agentPill);
-      }
+      if (agentPill) { agentPill.textContent = 'Waiting'; agentPill.className = 'try-agent-pill'; pulseTap(agentPill); }
       if (agentMsg) agentMsg.textContent = 'Control C sent. Command stopped cleanly.';
       if (keysToast) keysToast.textContent = 'Control C sent to terminal.';
     }
@@ -1071,59 +1107,37 @@ function initTryWorkbench(root) {
   function triggerSlideAction(id) {
     let dir = 0;
     pulseLink('slides');
-    if (id === 'next') {
-      slideBlack = false;
-      slideIdx = (slideIdx + 1) % slideCards.length;
-      dir = 1;
-    } else if (id === 'prev') {
-      slideBlack = false;
-      slideIdx = (slideIdx - 1 + slideCards.length) % slideCards.length;
-      dir = -1;
-    } else if (id === 'black') {
-      slideBlack = !slideBlack;
-    } else if (id === 'start') {
-      slideBlack = false;
-      slideIdx = 0;
-      slideSeconds = 0;
-      startSlideTimer();
-    } else if (id === 'timer') {
-      slideSeconds = 0;
-      startSlideTimer();
-    } else if (id === 'end') {
-      slideRunning = false;
-      slideBlack = false;
-      slideIdx = 0;
-    }
+    if (id === 'next') { slideBlack = false; slideIdx = (slideIdx + 1) % slideCards.length; dir = 1; }
+    else if (id === 'prev') { slideBlack = false; slideIdx = (slideIdx - 1 + slideCards.length) % slideCards.length; dir = -1; }
+    else if (id === 'black') { slideBlack = !slideBlack; }
+    else if (id === 'start') { slideBlack = false; slideIdx = 0; slideSeconds = 0; startSlideTimer(); }
+    else if (id === 'timer') { slideSeconds = 0; startSlideTimer(); }
+    else if (id === 'end') { slideRunning = false; slideBlack = false; slideIdx = 0; }
     syncSlides(dir);
   }
 
-  function aimTryAtReply() {
-    if (!glanceReply) return;
-    const vr = viewport.getBoundingClientRect();
-    const rr = glanceReply.getBoundingClientRect();
-    if (vr.width && vr.height && rr.width && rr.height) {
-      ptrX = utils.clamp((rr.left + rr.width * 0.5 - vr.left) / vr.width, 0.14, 0.86);
-      ptrY = utils.clamp((rr.top + rr.height * 0.5 - vr.top) / vr.height, 0.18, 0.84);
-    }
-  }
-
+  // On-device Voice Dictation (both dedicated Voice mode & live phone Mic across TV/Trackpad/Keys)
   let voiceToken = 0;
   let voiceListenTimer = null;
   let voiceHideTimer = null;
   let voiceTvStep = 0;
   let voicePcStep = 0;
+  let voiceStageStep = 0;
+  const voiceKeys = ['tv', 'agent', 'home'];
 
-  function stopVoiceBars() {
-    if (!voiceBars.length) return;
-    utils.remove(voiceBars);
-    for (const bar of voiceBars) bar.style.transform = 'scaleY(0.42)';
+  function stopVoiceBars(bars, restScale = 0.42) {
+    if (!bars.length) return;
+    utils.remove(bars);
+    for (const bar of bars) bar.style.transform = `scaleY(${restScale})`;
   }
 
   function cancelVoiceDictation() {
     voiceToken++;
     clearTimeout(voiceListenTimer);
     clearTimeout(voiceHideTimer);
-    stopVoiceBars();
+    stopVoiceBars(voiceBars, 0.42);
+    stopVoiceBars(voiceStageBars, 0.36);
+    voiceBox?.classList.remove('is-listening');
     if (micBtn) {
       micBtn.classList.remove('is-listening');
       micBtn.setAttribute('aria-pressed', 'false');
@@ -1135,9 +1149,73 @@ function initTryWorkbench(root) {
     }
   }
 
+  function triggerVoiceStage(phraseKey) {
+    const key = VOICE_SCENARIOS[phraseKey] ? phraseKey : voiceKeys[voiceStageStep % voiceKeys.length];
+    voiceStageStep = (voiceKeys.indexOf(key) + 1) % voiceKeys.length;
+    const sc = VOICE_SCENARIOS[key];
+
+    cancelVoiceDictation();
+    const myToken = ++voiceToken;
+
+    voiceChips.forEach((chip) => {
+      const on = chip.dataset.voicePhrase === key;
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', String(on));
+    });
+
+    if (micBtn) {
+      micBtn.classList.add('is-listening');
+      micBtn.setAttribute('aria-pressed', 'true');
+    }
+    voiceBox?.classList.add('is-listening');
+    if (voiceHeardEl) voiceHeardEl.textContent = 'Listening on device...';
+    pulseLink('voice', sc.color);
+
+    if (voiceStageBars.length && !isReduced()) {
+      utils.remove(voiceStageBars);
+      animate(voiceStageBars, {
+        scaleY: [0.24, 1, 0.34],
+        duration: 310,
+        delay: stagger(55),
+        loop: true,
+        alternate: true,
+        ease: 'inOut(2)'
+      });
+    }
+
+    const finishStage = () => {
+      if (myToken !== voiceToken) return;
+      stopVoiceBars(voiceStageBars, 0.36);
+      voiceBox?.classList.remove('is-listening');
+      if (micBtn) {
+        micBtn.classList.remove('is-listening');
+        micBtn.setAttribute('aria-pressed', 'false');
+      }
+      if (voiceHeardEl) voiceHeardEl.textContent = sc.heard;
+      if (voiceTargetEl) voiceTargetEl.textContent = sc.target;
+      if (voiceResultEl) voiceResultEl.textContent = sc.result;
+      if (voiceMetaEl) voiceMetaEl.textContent = sc.meta;
+      if (voiceOutcomeEl && !isReduced()) {
+        utils.remove(voiceOutcomeEl);
+        animate(voiceOutcomeEl, { opacity: [0.4, 1], y: [6, 0], duration: 240, ease: 'out(3)' });
+      }
+      pulseLink('voice', sc.color);
+      if (coachEl) coachEl.textContent = `Processed ${sc.heard} locally on your phone.`;
+    };
+
+    if (isReduced()) finishStage();
+    else voiceListenTimer = setTimeout(finishStage, 480);
+  }
+
   function triggerVoiceDictation() {
     if (mode === 'slides' || (mode === 'tv' && tvKeyboard)) return;
     takeControl();
+    if (mode === 'voice') {
+      pulseTap(micBtn);
+      triggerVoiceStage();
+      return;
+    }
+
     cancelVoiceDictation();
     const myToken = ++voiceToken;
     const activeMode = mode;
@@ -1173,7 +1251,7 @@ function initTryWorkbench(root) {
 
     const completeVoice = () => {
       if (myToken !== voiceToken) return;
-      stopVoiceBars();
+      stopVoiceBars(voiceBars, 0.42);
       if (micBtn) {
         micBtn.classList.remove('is-listening');
         micBtn.setAttribute('aria-pressed', 'false');
@@ -1186,6 +1264,7 @@ function initTryWorkbench(root) {
         const phrases = ['mountain trail', 'coast road'];
         const phrase = phrases[voiceTvStep % phrases.length];
         voiceTvStep++;
+        tvStandby = false;
         tvQuery = phrase;
         tvPlaying = null;
         const matches = matchingTvIndices();
@@ -1200,21 +1279,6 @@ function initTryWorkbench(root) {
         openPcPhoto(item.id);
         toastCopy = `On-device voice: "Open ${item.title}"`;
         if (coachEl) coachEl.textContent = `Spoke "Open ${item.title}" on device.`;
-      } else if (activeMode === 'glance') {
-        const t = GLANCE_THREADS[glanceThreadIdx] || GLANCE_THREADS[1];
-        const spoken = glanceThreadIdx === 1 ? 'Yes, book the 8:42' : 'Looks good, go ahead';
-        aimTryAtReply();
-        renderPointer();
-        popRipple();
-        glanceReplied = true;
-        if (glanceReply) {
-          glanceReply.textContent = `${t.cta} sent`;
-          pulseTap(glanceReply);
-        }
-        if (glanceStatus) glanceStatus.textContent = `Dictated on device: "${spoken}"`;
-        syncGlanceMirrorDOM();
-        toastCopy = `On-device voice: "${spoken}"`;
-        if (coachEl) coachEl.textContent = 'Dictated a reply straight through Glance, processed on your phone.';
       } else if (activeMode === 'keys') {
         triggerKeyAction('approve');
         toastCopy = 'Spoken code word: "Approve checks"';
@@ -1245,22 +1309,17 @@ function initTryWorkbench(root) {
       }, 2800);
     };
 
-    if (isReduced()) {
-      completeVoice();
-    } else {
-      voiceListenTimer = setTimeout(completeVoice, 560);
-    }
+    if (isReduced()) completeVoice();
+    else voiceListenTimer = setTimeout(completeVoice, 520);
   }
 
   function setMode(next, fromUser = false) {
+    if (!MODE_META[next]) return;
     cancelVoiceDictation();
     const changed = next !== mode;
     mode = next;
     if (next === 'tv') {
       tvPlaying = null;
-    } else if (next === 'glance') {
-      ptrX = 0.48;
-      ptrY = 0.52;
     } else if (next === 'slides' && !slideRunning && fromUser) {
       startSlideTimer();
     }
@@ -1276,13 +1335,14 @@ function initTryWorkbench(root) {
 
   function typeChar(ch) {
     if (mode !== 'tv') setMode('tv', true);
+    tvStandby = false;
     tvKeyboard = true;
     tvPlaying = null;
     if (ch === 'Backspace') {
       tvQuery = tvQuery.slice(0, -1);
     } else if (ch === 'Enter') {
       const matches = matchingTvIndices();
-      if (matches.length) tvPlaying = TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]];
+      if (matches.length) { tvPlaying = TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]; tvPaused = false; }
     } else if (ch.length === 1 && tvQuery.length < 18) {
       tvQuery += ch.toLowerCase();
     }
@@ -1296,19 +1356,19 @@ function initTryWorkbench(root) {
     popRipple();
     pulseLink();
     if (mode === 'pc') {
+      closePcMenu();
       const hit = findTargetAtPointer();
       if (hit) hit.act();
       else if (pcOpenId) closePcPhoto();
       else openPcPhoto('nebula');
-    } else if (mode === 'glance') {
-      const hit = findTargetAtPointer();
-      if (hit) hit.act();
-      else triggerGlanceReply();
+    } else if (mode === 'voice') {
+      triggerVoiceStage();
     } else if (mode === 'tv') {
-      if (tvPlaying) tvPlaying = null;
+      if (tvStandby) { tvStandby = false; showTvState('Living Room TV awake'); }
+      else if (tvPlaying) tvPlaying = null;
       else {
         const matches = matchingTvIndices();
-        if (matches.length) tvPlaying = TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]];
+        if (matches.length) { tvPlaying = TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]; tvPaused = false; }
       }
       syncTvView();
     } else if (mode === 'slides') {
@@ -1433,13 +1493,189 @@ function initTryWorkbench(root) {
   }
   buildSlidesOverlay();
 
+  // Wire tabs, device pills, voice chips, SSH terminal tabs/commands, and ALL phone buttons
   modeBtns.forEach((btn) => btn.addEventListener('click', () => { takeControl(); setMode(modeOfBtn(btn), true); }));
   wireTablistKeys(modeBtns, (btn) => { takeControl(); setMode(modeOfBtn(btn), true); });
+
   for (const key of ['keys', 'pc', 'tv']) {
     devBtns[key]?.addEventListener('click', () => { takeControl(); setMode(key, true); });
   }
-  tabBtns.forEach((btn) => btn.addEventListener('click', () => { takeControl(); setMode(btn.dataset.tryTab, true); }));
 
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      const target = btn.dataset.tryTab;
+      if (target === 'controller') {
+        pulseTap(btn);
+        document.getElementById('play')?.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
+      if (MODE_META[target]) setMode(target, true);
+    });
+  });
+
+  voiceChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      takeControl();
+      pulseTap(chip);
+      triggerVoiceStage(chip.dataset.voicePhrase);
+    });
+  });
+
+  termTabs.forEach((tab) => tab.addEventListener('click', () => { takeControl(); pulseTap(tab); setTermMode(tab.dataset.termMode); }));
+  wireTablistKeys(termTabs, (tab) => { takeControl(); setTermMode(tab.dataset.termMode); });
+  sshChips.forEach((chip) => chip.addEventListener('click', () => { takeControl(); pulseTap(chip); runSshCommand(chip.dataset.sshCmd); }));
+
+  // Live TV swipe pad hardware buttons (Power, Input, Mute, Vol +/-, Play/Pause, Back, Home)
+  tvPowerBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(tvPowerBtn);
+    pulseLink('tv');
+    tvStandby = !tvStandby;
+    if (tvStandby) tvPlaying = null;
+    syncTvView();
+    showTvState(tvStandby ? 'TV in standby' : 'Living Room TV awake');
+    if (coachEl) coachEl.textContent = tvStandby ? 'TV placed in standby. Tap Power to wake.' : 'TV awake and ready.';
+  });
+
+  tvInputBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(tvInputBtn);
+    pulseLink('tv');
+    tvStandby = false;
+    tvInputIdx = (tvInputIdx + 1) % TV_INPUTS.length;
+    const label = TV_INPUTS[tvInputIdx];
+    syncTvView();
+    showTvState(`Input: ${label}`);
+    if (coachEl) coachEl.textContent = `Switched TV input to ${label}.`;
+  });
+
+  tvMuteBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(tvMuteBtn);
+    pulseLink('tv');
+    tvMuted = !tvMuted;
+    showTvState(tvMuted ? 'Volume muted' : `Volume ${tvVolume}`);
+    if (coachEl) coachEl.textContent = tvMuted ? 'Muted TV volume.' : `Unmuted TV volume (${tvVolume}).`;
+  });
+
+  tvVolBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      pulseTap(btn);
+      pulseLink('tv');
+      tvMuted = false;
+      const delta = btn.dataset.tryTvVol === 'up' ? 8 : -8;
+      tvVolume = utils.clamp(tvVolume + delta, 0, 100);
+      showTvState(`Volume ${tvVolume}`);
+      if (coachEl) coachEl.textContent = `TV volume set to ${tvVolume}.`;
+    });
+  });
+
+  tvPlayBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(tvPlayBtn);
+    pulseLink('tv');
+    tvStandby = false;
+    if (!tvPlaying) {
+      const matches = matchingTvIndices();
+      if (matches.length) { tvPlaying = TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]; tvPaused = false; }
+      showTvState('Playing');
+    } else {
+      tvPaused = !tvPaused;
+      showTvState(tvPaused ? 'Paused' : 'Playing');
+    }
+    syncTvView();
+  });
+
+  tvBackBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(tvBackBtn);
+    pulseLink('tv');
+    if (tvPlaying) {
+      tvPlaying = null;
+      showTvState('Back to results');
+    } else if (tvQuery) {
+      tvQuery = '';
+      showTvState('Cleared search');
+    }
+    syncTvView();
+  });
+
+  tvHomeBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(tvHomeBtn);
+    pulseLink('tv');
+    tvStandby = false;
+    tvPlaying = null;
+    tvQuery = '';
+    tvSelectedIdx = 0;
+    syncTvView(true);
+    showTvState('TV home');
+  });
+
+  // Live computer-mode phone controls (Click, Right-click, Mic, Esc, Type)
+  clickBtn?.addEventListener('click', () => { takeControl(); pulseTap(clickBtn); performClick(); });
+  micBtn?.addEventListener('click', () => triggerVoiceDictation());
+
+  rclickBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(rclickBtn);
+    pulseLink();
+    if (mode === 'pc') {
+      openPcContextMenu();
+    } else if (mode === 'keys') {
+      if (keysToast) keysToast.textContent = 'Right-click sent to Mac.';
+    } else if (mode === 'voice') {
+      triggerVoiceStage();
+    }
+  });
+
+  pcMenuBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      const act = btn.dataset.pcMenuAct;
+      closePcMenu();
+      if (act === 'open') {
+        pulseLink('pc');
+        openPcPhoto(pcMenuTargetId);
+      } else if (act === 'copy') {
+        pulseLink('pc');
+        const item = PC_PHOTOS.find((p) => p.id === pcMenuTargetId) || PC_PHOTOS[0];
+        if (coachEl) coachEl.textContent = `Copied "${item.title}" to clipboard.`;
+      }
+    });
+  });
+
+  escBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(escBtn);
+    pulseLink();
+    cancelVoiceDictation();
+    if (mode === 'pc') {
+      closePcMenu();
+      closePcPhoto();
+      if (coachEl) coachEl.textContent = 'Esc sent to Work PC.';
+    } else if (mode === 'keys') {
+      docFind = false;
+      docSelectAll = false;
+      triggerKeyAction('stop');
+    } else if (mode === 'voice') {
+      if (voiceHeardEl) voiceHeardEl.textContent = 'Tap the mic on the phone, or pick a spoken phrase below.';
+    }
+  });
+
+  pcTypeBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(pcTypeBtn);
+    setMode('voice', true);
+  });
+
+  typeBtn?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
+  searchBtn?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
+  tvTypeToggle?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = !tvKeyboard; syncViews(true); syncTvView(); updateCoach(); });
+
+  // Pad drag & Slides laser pointer
   let dragId = null;
   let lastX = 0;
   let lastY = 0;
@@ -1534,12 +1770,14 @@ function initTryWorkbench(root) {
       return;
     }
 
-    const zr = padZone.getBoundingClientRect();
-    const scaleX = zr.width ? 1.35 / zr.width : 0.005;
-    const scaleY = zr.height ? 1.25 / zr.height : 0.004;
-    ptrX = utils.clamp(ptrX + dx * scaleX, 0.05, 0.94);
-    ptrY = utils.clamp(ptrY + dy * scaleY, 0.12, 0.92);
-    renderPointer();
+    if (mode === 'pc') {
+      const zr = padZone.getBoundingClientRect();
+      const scaleX = zr.width ? 1.35 / zr.width : 0.005;
+      const scaleY = zr.height ? 1.25 / zr.height : 0.004;
+      ptrX = utils.clamp(ptrX + dx * scaleX, 0.05, 0.94);
+      ptrY = utils.clamp(ptrY + dy * scaleY, 0.12, 0.92);
+      renderPointer();
+    }
   });
 
   const endPad = (e) => {
@@ -1578,29 +1816,24 @@ function initTryWorkbench(root) {
       syncTvView(true);
       return;
     }
-    const step = 0.07;
-    if (e.key === 'ArrowLeft') ptrX = utils.clamp(ptrX - step, 0.05, 0.94);
-    if (e.key === 'ArrowRight') ptrX = utils.clamp(ptrX + step, 0.05, 0.94);
-    if (e.key === 'ArrowUp') ptrY = utils.clamp(ptrY - step, 0.12, 0.92);
-    if (e.key === 'ArrowDown') ptrY = utils.clamp(ptrY + step, 0.12, 0.92);
-    renderPointer();
+    if (mode === 'pc') {
+      const step = 0.07;
+      if (e.key === 'ArrowLeft') ptrX = utils.clamp(ptrX - step, 0.05, 0.94);
+      if (e.key === 'ArrowRight') ptrX = utils.clamp(ptrX + step, 0.05, 0.94);
+      if (e.key === 'ArrowUp') ptrY = utils.clamp(ptrY - step, 0.12, 0.92);
+      if (e.key === 'ArrowDown') ptrY = utils.clamp(ptrY + step, 0.12, 0.92);
+      renderPointer();
+    }
   });
-
-  clickBtn?.addEventListener('click', () => { takeControl(); pulseTap(clickBtn); performClick(); });
-  micBtn?.addEventListener('click', () => triggerVoiceDictation());
-  typeBtn?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
-  searchBtn?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
-  tvTypeToggle?.addEventListener('click', () => { takeControl(); cancelVoiceDictation(); tvKeyboard = !tvKeyboard; syncViews(true); syncTvView(); updateCoach(); });
 
   pcCards.forEach((c) => c.addEventListener('click', () => { takeControl(); pulseLink('pc'); openPcPhoto(c.dataset.photo); }));
   lightboxClose?.addEventListener('click', () => { takeControl(); closePcPhoto(); });
-  glanceReply?.addEventListener('click', () => { takeControl(); pulseLink('glance'); triggerGlanceReply(); });
-  glanceItems.forEach((el, idx) => el.addEventListener('click', () => { takeControl(); pulseLink('glance'); applyGlanceThread(idx, true); }));
-  tvTiles.forEach((t, i) => t.addEventListener('click', () => { takeControl(); pulseLink('tv'); tvSelectedIdx = i; tvPlaying = TV_ITEMS[i]; syncTvView(); }));
+  tvTiles.forEach((t, i) => t.addEventListener('click', () => { takeControl(); pulseLink('tv'); tvStandby = false; tvSelectedIdx = i; tvPlaying = TV_ITEMS[i]; tvPaused = false; syncTvView(); }));
   tvNowBack?.addEventListener('click', () => { takeControl(); tvPlaying = null; syncTvView(); });
-  tvSearchBox?.addEventListener('click', () => { takeControl(); tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
+  tvSearchBox?.addEventListener('click', () => { takeControl(); tvStandby = false; tvKeyboard = true; syncViews(true); syncTvView(); updateCoach(); });
+  tvStandbyEl?.addEventListener('click', () => { takeControl(); tvStandby = false; syncTvView(); showTvState('Living Room TV awake'); });
 
-  // Safe global TV typing listener (never hijacks focused controls or Space outside #try)
+  // Safe global TV typing listener (never hijacks focused interactive controls or Space outside #try)
   document.addEventListener('keydown', (e) => {
     if (mode !== 'tv') return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -1620,6 +1853,11 @@ function initTryWorkbench(root) {
   });
 
   const WORD = 'mountain';
+  const keyPts = [
+    [0.80, 0.83], [0.85, 0.71], [0.65, 0.71], [0.70, 0.83],
+    [0.45, 0.71], [0.11, 0.77], [0.75, 0.71], [0.70, 0.83]
+  ];
+
   function syncPlayBtn() {
     if (!playBtn) return;
     playBtn.innerHTML = demoRunning
@@ -1627,24 +1865,74 @@ function initTryWorkbench(root) {
       : PLAY_ICON + '<span>Show me</span>';
   }
 
-  function runOneShotDemo() {
+  // Calm 1.4s 1-shot TV-only intro on first view (NEVER yanks tabs away from user!)
+  function runCalmTvIntro() {
+    if (demoTl) demoTl.pause();
+    cancelVoiceDictation();
+    demoRunning = true;
+    mode = 'tv';
+    tvKeyboard = true;
+    tvStandby = false;
+    tvPlaying = null;
+    tvQuery = '';
+    syncViews();
+    syncTvView();
+    syncPlayBtn();
+
+    const faceRect = () => padZone.parentElement.getBoundingClientRect();
+    const state = { t: 0 };
+    let lastPulseCount = 0;
+
+    demoTl = createTimeline({
+      loop: false,
+      autoplay: false,
+      onComplete: () => {
+        demoRunning = false;
+        if (touchDot) touchDot.style.opacity = '0';
+        tvQuery = WORD;
+        syncTvView();
+        syncPlayBtn();
+        updateCoach();
+      }
+    });
+
+    demoTl.add(state, {
+      t: [0, 1400],
+      duration: 1400,
+      ease: 'linear',
+      onUpdate: () => {
+        const idx = Math.floor((state.t - 100) / 145);
+        const count = utils.clamp(idx + 1, 0, WORD.length);
+        const want = WORD.slice(0, count);
+        if (tvQuery !== want) {
+          tvQuery = want;
+          syncTvView();
+          if (count > lastPulseCount) {
+            lastPulseCount = count;
+            pulseLink('tv');
+          }
+        }
+        const pt = keyPts[utils.clamp(idx, 0, keyPts.length - 1)];
+        const r = faceRect();
+        setTouchDot(pt[0] * r.width, pt[1] * r.height, state.t > 80 && state.t < 1300 ? 1 : 0, 0.86);
+      }
+    }, 0);
+
+    demoTl.play();
+  }
+
+  // Explicit multi-mode guided tour (runs ONLY when user clicks "Show me")
+  function runFullGuidedDemo() {
     cancelVoiceDictation();
     if (demoTl) demoTl.pause();
     demoRunning = true;
     mode = 'tv';
     tvKeyboard = true;
+    tvStandby = false;
     tvPlaying = null;
     tvQuery = '';
     pcOpenId = null;
-    glanceThreadIdx = 1;
-    glanceReplied = false;
-    applyGlanceThread(1, true);
-    ptrX = 0.66;
-    ptrY = 0.42;
-    if (agentPill) {
-      agentPill.textContent = 'Waiting';
-      agentPill.className = 'try-agent-pill';
-    }
+    if (agentPill) { agentPill.textContent = 'Waiting'; agentPill.className = 'try-agent-pill'; }
     if (agentMsg) agentMsg.textContent = 'Ready to run checks. Tap Approve or Stop on the phone.';
     closePcPhoto();
     syncViews();
@@ -1654,20 +1942,13 @@ function initTryWorkbench(root) {
     updateCoach();
 
     const faceRect = () => padZone.parentElement.getBoundingClientRect();
-    const placeDemoTouch = (fx, fy, op = 1, sc = 0.92) => {
+    const placeDemoTouch = (fx, fy, op = 1, sc = 0.9) => {
       const r = faceRect();
       setTouchDot(fx * r.width, fy * r.height, op, sc);
     };
 
-    const keyPts = [
-      [0.80, 0.83], [0.85, 0.71], [0.65, 0.71], [0.70, 0.83],
-      [0.45, 0.71], [0.11, 0.77], [0.75, 0.71], [0.70, 0.83]
-    ];
-
     const state = { t: 0 };
     let lastPulseCount = 0;
-    let demoTargetX = 0.46;
-    let demoTargetY = 0.50;
 
     demoTl = createTimeline({
       loop: false,
@@ -1677,62 +1958,45 @@ function initTryWorkbench(root) {
         if (touchDot) touchDot.style.opacity = '0';
         mode = 'tv';
         tvKeyboard = true;
-        tvQuery = 'mountain';
+        tvQuery = WORD;
         syncViews(true);
         syncTvView();
         syncPlayBtn();
-        if (coachEl) coachEl.textContent = 'Your turn. Type to search the TV, or switch to Trackpad, Glance, Keys, or Slides.';
+        if (coachEl) coachEl.textContent = 'Your turn. Search the TV, try Voice, Trackpad, Keys, or Slides.';
       }
     });
 
     demoTl
       .add(state, {
-        t: [0, 7400],
-        duration: 7400,
+        t: [0, 6200],
+        duration: 6200,
         ease: 'linear',
         onUpdate: () => {
           const t = state.t;
-          if (t < 2450) {
-            const idx = Math.floor((t - 250) / 240);
+          if (t < 2000) {
+            const idx = Math.floor((t - 180) / 200);
             const count = utils.clamp(idx + 1, 0, WORD.length);
             const want = WORD.slice(0, count);
             if (tvQuery !== want) {
               tvQuery = want;
               syncTvView();
-              if (count > lastPulseCount) {
-                lastPulseCount = count;
-                pulseLink('tv');
-              }
+              if (count > lastPulseCount) { lastPulseCount = count; pulseLink('tv'); }
             }
             const pt = keyPts[utils.clamp(idx, 0, keyPts.length - 1)];
-            placeDemoTouch(pt[0], pt[1], t > 200 && t < 2250 ? 1 : 0, 0.86);
-          } else if (t < 4750) {
-            const u = utils.clamp((t - 2750) / 1450, 0, 1);
-            const e = u < 0.5 ? 2 * u * u : 1 - ((-2 * u + 2) ** 2) / 2;
-            ptrX = 0.66 + (demoTargetX - 0.66) * e;
-            ptrY = 0.36 + (demoTargetY - 0.36) * e;
-            renderPointer();
-            placeDemoTouch(0.58 - 0.14 * e, 0.36 + 0.14 * e, t > 2750 && t < 4450 ? 1 : 0, 0.9);
-          } else if (t < 7000) {
-            placeDemoTouch(0.20, 0.62, t > 5850 && t < 6450 ? 1 : 0, 0.84);
+            placeDemoTouch(pt[0], pt[1], t > 160 && t < 1850 ? 1 : 0, 0.86);
+          } else if (t < 4000) {
+            placeDemoTouch(0.50, 0.91, t > 2450 && t < 3100 ? 1 : 0, 0.88);
+          } else if (t < 5800) {
+            placeDemoTouch(0.20, 0.62, t > 4650 && t < 5250 ? 1 : 0, 0.84);
           } else if (touchDot) {
             touchDot.style.opacity = '0';
           }
         }
       }, 0)
-      .call(() => {
-        mode = 'glance';
-        syncViews(true);
-        demoTargetX = ptrX;
-        demoTargetY = ptrY;
-        ptrX = 0.66;
-        ptrY = 0.36;
-        renderPointer(true);
-        pulseLink('glance');
-      }, 2700)
-      .call(() => { popRipple(); pulseLink('glance'); triggerGlanceReply(); }, 4350)
-      .call(() => { mode = 'keys'; syncViews(true); renderKeysDoc(); pulseLink('keys'); }, 5500)
-      .call(() => { triggerKeyAction('approve'); }, 6050);
+      .call(() => { mode = 'voice'; syncViews(true); pulseLink('voice'); }, 2200)
+      .call(() => { triggerVoiceStage('home'); }, 2550)
+      .call(() => { mode = 'keys'; syncViews(true); renderKeysDoc(); pulseLink('keys'); }, 4350)
+      .call(() => { triggerKeyAction('approve'); }, 4750);
 
     demoTl.play();
   }
@@ -1740,7 +2004,7 @@ function initTryWorkbench(root) {
   playBtn?.addEventListener('click', () => {
     pulseTap(playBtn);
     if (demoRunning) { takeControl(); updateCoach(); }
-    else { userEngaged = false; runOneShotDemo(); }
+    else { userEngaged = false; runFullGuidedDemo(); }
   });
 
   let startedOnScroll = false;
@@ -1750,7 +2014,7 @@ function initTryWorkbench(root) {
       onEnter: () => {
         if (!startedOnScroll && !userEngaged) {
           startedOnScroll = true;
-          runOneShotDemo();
+          runCalmTvIntro();
         }
       },
       onLeave: () => {
@@ -1778,10 +2042,9 @@ function initTryWorkbench(root) {
     syncViews(false);
   });
 
-  // Preload workbench phone screens so mode transitions and 1-shot demo never wait on decode
   const preloadWorkbenchScreens = () => {
     const t = isDark() ? 'dark' : 'light';
-    for (const s of [`assets/s-tv-${t}.webp`, `assets/s-pc-${t}.webp`, `assets/s-glance-${t}.webp`, `assets/s-keys-everyday-${t}.webp`, `assets/s-slides-${t}.webp`]) {
+    for (const s of [`assets/s-tv-${t}.webp`, `assets/s-pc-${t}.webp`, `assets/s-keys-everyday-${t}.webp`, `assets/s-slides-${t}.webp`]) {
       const im = new Image();
       im.src = s;
     }
@@ -1796,22 +2059,27 @@ function initTryWorkbench(root) {
   updateCoach();
 
   const reqMode = new URLSearchParams(location.search).get('mode');
-  if (reqMode && ['tv', 'pc', 'glance', 'keys', 'slides'].includes(reqMode)) {
+  if (reqMode && MODE_META[reqMode]) {
     takeControl();
     setMode(reqMode, true);
   }
+
+  return {
+    setMode: (next, fromUser = true) => { takeControl(); setMode(next, fromUser); },
+    triggerVoice: (key) => { takeControl(); setMode('voice', true); triggerVoiceStage(key); }
+  };
 }
 
 // =============================================================================
 // SET-PIECE 2: TBWA "Six Remotes Collapse Into One Glass" (#collapse)
-// Lock #1: Normal-flow drafting band, ZERO 210vh / sticky trap, museum-grade initial frame!
+// Interactive hover/click silhouettes preview real Handspan screens + normal-flow onScroll convergence.
 // =============================================================================
 function initCollapseStage(root) {
   const svgEl = root.querySelector('svg');
   const devices = [...root.querySelectorAll('.collapse-dev, [data-remote-idx]')];
   const core = root.querySelector('[data-collapse-core], .collapse-core');
   const toggleBtn = root.querySelector('[data-collapse-toggle]');
-  const readoutEl = root.querySelector('[data-collapse-readout], [data-collapse-label]');
+  const captionEl = root.querySelector('[data-collapse-caption], [data-collapse-readout]');
   if (!svgEl || !devices.length || !core) return;
 
   const coreFill = core.querySelectorAll('.collapse-screen-panel, .c-core-fill, [data-collapse-screen]');
@@ -1820,16 +2088,81 @@ function initCollapseStage(root) {
   const coreDots = [...core.querySelectorAll('.collapse-dot, .c-core-dot')];
   const guides = [...svgEl.querySelectorAll('.c-guide, .collapse-guide')];
 
-  function syncCoreScreenTheme() {
-    if (!coreScreen) return;
-    const src = isDark() ? 'assets/s-tv-dark.webp' : 'assets/s-tv-light.webp';
-    if (coreScreen.tagName.toLowerCase() === 'image') coreScreen.setAttribute('href', src);
-    else coreScreen.src = src;
-  }
-  syncCoreScreenTheme();
-  DARK_MQ.addEventListener('change', syncCoreScreenTheme);
+  const defaultCaption = captionEl?.textContent.trim() || 'Your living room collects a TV clicker, trackpad, desk keyboard, slide pointer, game pad, and shortcut deck. Hover or tap any device above to preview its Handspan surface.';
+  let activeSurfaceIdx = 0;
+  let userSelectedSurface = false;
 
-  // Parse each remote's original SVG translate(tx ty) attribute once so CSS transforms never jump to (0, 0)
+  function applySurfacePreview(idx, fromInteraction = false) {
+    const surface = COLLAPSE_SURFACES[idx] || COLLAPSE_SURFACES[0];
+    activeSurfaceIdx = idx;
+    if (fromInteraction) userSelectedSurface = true;
+
+    const theme = isDark() ? 'dark' : 'light';
+    const src = surface.asset(theme);
+    if (coreScreen) {
+      if (coreScreen.tagName.toLowerCase() === 'image') coreScreen.setAttribute('href', src);
+      else coreScreen.src = src;
+    }
+
+    devices.forEach((dev, i) => dev.classList.toggle('is-active', fromInteraction && i === idx));
+    guides.forEach((g, i) => {
+      const lit = fromInteraction && i === idx;
+      g.classList.toggle('is-lit', lit);
+      if (lit) {
+        g.style.strokeDasharray = 'none';
+        g.style.strokeDashoffset = '0';
+        g.style.opacity = '1';
+      } else if (fromInteraction) {
+        g.style.strokeDasharray = '';
+        g.style.strokeDashoffset = '';
+        g.style.opacity = '0.32';
+      }
+    });
+
+    if (fromInteraction && captionEl) {
+      captionEl.textContent = surface.caption;
+    }
+
+    if (fromInteraction && coreRing && !isReduced()) {
+      utils.remove(coreRing);
+      animate(coreRing, {
+        scale: [0.96, 1.07],
+        opacity: [0.55, 0],
+        duration: 360,
+        ease: 'out(3)'
+      });
+    }
+  }
+
+  applySurfacePreview(0, false);
+  DARK_MQ.addEventListener('change', () => applySurfacePreview(activeSurfaceIdx, userSelectedSurface));
+
+  // Preload all 6 surface thumbnails lazily on intersection
+  observeInView(root, {
+    threshold: 0.05,
+    onEnter: () => {
+      const t = isDark() ? 'dark' : 'light';
+      for (const s of COLLAPSE_SURFACES) {
+        const im = new Image();
+        im.src = s.asset(t);
+      }
+    }
+  });
+
+  // Wire hover, focus, click, and Enter/Space on every Braun hardware silhouette
+  devices.forEach((dev, idx) => {
+    dev.style.cursor = 'pointer';
+    dev.addEventListener('pointerenter', () => applySurfacePreview(idx, true));
+    dev.addEventListener('focus', () => applySurfacePreview(idx, true));
+    dev.addEventListener('click', () => applySurfacePreview(idx, true));
+    dev.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        applySurfacePreview(idx, true);
+      }
+    });
+  });
+
   const origAttrs = devices.map((dev) => dev.getAttribute('transform') || '');
 
   function parseTranslate(attr, fallbackX, fallbackY) {
@@ -1851,14 +2184,7 @@ function initCollapseStage(root) {
     return devices.map((dev, idx) => {
       const [bx, by] = parseTranslate(origAttrs[idx], idx < 3 ? 160 : 800, 88 + (idx % 3) * 122);
       dev.style.transformOrigin = '0 0';
-      return {
-        el: dev,
-        bx,
-        by,
-        coreX,
-        coreY,
-        rot: idx < 3 ? 8 : -8
-      };
+      return { el: dev, bx, by, coreX, coreY, rot: idx < 3 ? 8 : -8 };
     });
   }
 
@@ -1868,13 +2194,13 @@ function initCollapseStage(root) {
     const isCollapsed = progress >= 0.65;
     collapsedManual = isCollapsed;
     if (toggleBtn) {
-      toggleBtn.textContent = isCollapsed ? 'See all six remotes' : 'Collapse into one phone';
+      toggleBtn.textContent = isCollapsed ? 'Inspect all six' : 'Collapse all six';
       toggleBtn.setAttribute('aria-pressed', String(isCollapsed));
     }
-    if (readoutEl) {
-      readoutEl.textContent = isCollapsed
-        ? 'One calm instrument. Tap a device at the top bar and the surface reshapes under your thumb.'
-        : 'Six everyday devices on your table. Tap to collapse them into one phone.';
+    if (captionEl && !userSelectedSurface) {
+      captionEl.textContent = isCollapsed
+        ? 'One calm instrument. Tap any device at the top bar and the surface reshapes under your thumb.'
+        : defaultCaption;
     }
   }
 
@@ -1892,14 +2218,13 @@ function initCollapseStage(root) {
     core.style.transformOrigin = '50% 50%';
 
     if (reduce) {
-      // Static calm equilibrium composition: crisp core + subtle 24% flanking remotes
       const applyStatic = (isCollapsed) => {
         vecs.forEach(({ el }, i) => {
           if (origAttrs[i]) el.setAttribute('transform', origAttrs[i]);
           el.style.transform = '';
-          el.style.opacity = isCollapsed ? '0.24' : '0.92';
+          el.style.opacity = isCollapsed ? '0.28' : '0.94';
         });
-        core.style.opacity = isCollapsed ? '1' : '0.84';
+        core.style.opacity = isCollapsed ? '1' : '0.9';
         core.style.transform = '';
         syncToggleUI(isCollapsed ? 1 : 0);
       };
@@ -1910,11 +2235,10 @@ function initCollapseStage(root) {
       return () => toggleBtn?.removeEventListener('click', onClick);
     }
 
-    // Move base translation cleanly into CSS transform coordinates so x/y animate smoothly from (bx, by) -> (coreX, coreY)
     vecs.forEach(({ el, bx, by }) => {
       el.removeAttribute('transform');
       el.style.transform = `translate(${bx}px, ${by}px) rotate(0deg) scale(1)`;
-      el.style.opacity = '0.92';
+      el.style.opacity = '0.94';
     });
 
     const tl = createTimeline({
@@ -1923,71 +2247,46 @@ function initCollapseStage(root) {
     });
 
     if (guides.length) {
-      const guideDraw = svg.createDrawable(guides, 0, 0);
-      tl.add(guideDraw, {
-        draw: ['0 0', '0.2 0.9', '1 1'],
-        opacity: [0, 0.55, 0],
+      tl.add(guides, {
+        opacity: [0.48, 0.75, 0],
         duration: 460,
         delay: stagger(20)
-      }, 60);
+      }, 120);
     }
 
-    // Six remotes start crisp at their exact drafted positions (bx, by) at t=0 and converge into center core (coreX, coreY)
     vecs.forEach(({ el, bx, by, coreX, coreY, rot }, idx) => {
-      tl.set(el, { x: bx, y: by, scale: 1, rotate: 0, opacity: 0.92 }, 0);
+      tl.set(el, { x: bx, y: by, scale: 1, rotate: 0, opacity: 0.94 }, 0);
       tl.add(el, {
         x: [bx, coreX],
         y: [by, coreY],
         scale: [1, 0.28],
         rotate: [0, rot],
-        opacity: [0.92, 0.92, 0],
+        opacity: [0.94, 0.94, 0],
         duration: 560,
         ease: 'inOut(3)'
       }, 140 + idx * 24);
     });
 
-    // Keep central titanium phone chassis 100% intact & legible at progress=0 (zero half-drawn outline)
     tl.set(core, { scale: 0.96, opacity: 0.94 }, 0);
-    tl.add(core, {
-      scale: [0.96, 1],
-      opacity: [0.94, 1],
-      duration: 420,
-      ease: 'out(3)'
-    }, 480);
+    tl.add(core, { scale: [0.96, 1], opacity: [0.94, 1], duration: 420, ease: 'out(3)' }, 480);
 
     if (coreFill.length) {
-      tl.set(coreFill, { opacity: 0.74 }, 0);
-      tl.add(coreFill, {
-        opacity: [0.74, 1],
-        duration: 360,
-        ease: 'out(2)'
-      }, 560);
+      tl.set(coreFill, { opacity: 0.78 }, 0);
+      tl.add(coreFill, { opacity: [0.78, 1], duration: 360, ease: 'out(2)' }, 560);
     }
 
     if (coreRing) {
       coreRing.style.transformBox = 'fill-box';
       coreRing.style.transformOrigin = '50% 50%';
       tl.set(coreRing, { scale: 0.92, opacity: 0 }, 0);
-      tl.add(coreRing, {
-        scale: [0.92, 1.09],
-        opacity: [0, 0.55, 0],
-        duration: 340,
-        ease: 'out(3)'
-      }, 720);
+      tl.add(coreRing, { scale: [0.92, 1.09], opacity: [0, 0.55, 0], duration: 340, ease: 'out(3)' }, 720);
     }
 
     if (coreDots.length) {
       tl.set(coreDots, { scale: 0.78, opacity: 0.65 }, 0);
-      tl.add(coreDots, {
-        scale: [0.78, 1],
-        opacity: [0.65, 1],
-        duration: 240,
-        delay: stagger(28),
-        ease: 'out(3)'
-      }, 680);
+      tl.add(coreDots, { scale: [0.78, 1], opacity: [0.65, 1], duration: 240, delay: stagger(28), ease: 'out(3)' }, 680);
     }
 
-    // Initial paint sits cleanly at progress=0: all 6 silhouettes visible at exact drafted positions
     tl.seek(0);
     syncToggleUI(0);
 
@@ -2002,6 +2301,15 @@ function initCollapseStage(root) {
       debug: false,
       onUpdate: (obs) => {
         if (manualLocked) return;
+        if (obs.progress > 0.15 && userSelectedSurface) {
+          userSelectedSurface = false;
+          devices.forEach((dev) => dev.classList.remove('is-active'));
+          guides.forEach((g) => {
+            g.classList.remove('is-lit');
+            g.style.strokeDasharray = '';
+            g.style.strokeDashoffset = '';
+          });
+        }
         syncToggleUI(obs.progress);
       }
     });
@@ -2019,6 +2327,14 @@ function initCollapseStage(root) {
     let manualAnim = null;
     const onToggle = () => {
       pulseTap(toggleBtn);
+      userSelectedSurface = false;
+      devices.forEach((dev) => dev.classList.remove('is-active'));
+      guides.forEach((g) => {
+        g.classList.remove('is-lit');
+        g.style.strokeDasharray = '';
+        g.style.strokeDashoffset = '';
+        g.style.opacity = '';
+      });
       const targetProgress = collapsedManual ? 0 : 1;
       manualLocked = true;
       lastScrollY = window.scrollY;
@@ -2057,13 +2373,15 @@ function initCollapseStage(root) {
 
 // =============================================================================
 // SET-PIECE 3: 6-Domain Feature Studio Orientation Morph (#everything)
-// Lock #2: `rooms` default active, optical platform bus below phone frame.
+// Fixes frame-mismatch crossfade race + wires prev/next steppers & 3D tilt.
 // =============================================================================
 function initFeatureExplorer(root) {
   const tabs = [...root.querySelectorAll('[data-exp-domain], .exp-tab')];
   const railEl = root.querySelector('[data-exp-rail], .exp-active-rail');
   const navEl = root.querySelector('.studio-index, .explorer-nav');
   const subPills = root.querySelector('[data-exp-views], [data-exp-subpills]');
+  const prevBtn = root.querySelector('[data-exp-prev]');
+  const nextBtn = root.querySelector('[data-exp-next]');
   const platformsEl = root.querySelector('[data-exp-platforms]');
   const busSvg = root.querySelector('[data-exp-bus-svg], .exp-bus-svg');
   const stageVisual = root.querySelector('.studio-stage, [data-exp-visual]');
@@ -2073,7 +2391,7 @@ function initFeatureExplorer(root) {
   const imgB = root.querySelector('[data-exp-img-b]');
   const captionEl = root.querySelector('[data-exp-caption]');
   const transportEl = root.querySelector('[data-exp-transport]');
-  if (!tabs.length || !imgA || !frameEl) return;
+  if (!tabs.length || !imgA || !frameEl) return null;
 
   const domainKeyOf = (t) => t.dataset.expDomain || t.dataset.exp;
   const swapStageImg = createImageCrossfader(imgA, imgB);
@@ -2136,31 +2454,14 @@ function initFeatureExplorer(root) {
 
     if (traceEls.length) {
       const drawables = svg.createDrawable(traceEls, 0, 0);
-      animate(drawables, {
-        draw: ['0 0', '0 1'],
-        duration: 380,
-        delay: stagger(32),
-        ease: 'out(3)'
-      });
+      animate(drawables, { draw: ['0 0', '0 1'], duration: 380, delay: stagger(32), ease: 'out(3)' });
     }
     if (nodeEls.length) {
-      animate(nodeEls, {
-        scale: [0.4, 1],
-        opacity: [0, 1],
-        duration: 280,
-        delay: stagger(32, { start: 120 }),
-        ease: 'out(3)'
-      });
+      animate(nodeEls, { scale: [0.4, 1], opacity: [0, 1], duration: 280, delay: stagger(32, { start: 120 }), ease: 'out(3)' });
     }
     if (beadEl && traceEls[midIdx]) {
       const mp = svg.createMotionPath(traceEls[midIdx]);
-      animate(beadEl, {
-        ...mp,
-        opacity: [0, 1, 0],
-        duration: 420,
-        delay: 140,
-        ease: 'out(3)'
-      });
+      animate(beadEl, { ...mp, opacity: [0, 1, 0], duration: 420, delay: 140, ease: 'out(3)' });
     }
   }
 
@@ -2169,6 +2470,14 @@ function initFeatureExplorer(root) {
     const view = domain.views[curViewIdx] || domain.views[0];
     const nextFrameKind = view.frame;
     const frameChanged = nextFrameKind !== lastFrameKind;
+    const src = isDark() ? view.dark : view.light;
+
+    // Immediately swap image BEFORE chassis shape changes so a phone UI never flashes inside the Watch or landscape bezel
+    if (frameChanged) {
+      swapStageImg(src, view.alt, { immediate: true });
+    } else {
+      swapStageImg(src, view.alt, { immediate: !animateMorph, scaleFrom: 0.985 });
+    }
 
     if (frameChanged && animateMorph && !isReduced()) {
       studioTilt.setSuspended(true);
@@ -2212,8 +2521,6 @@ function initFeatureExplorer(root) {
     }
 
     lastFrameKind = nextFrameKind;
-    const src = isDark() ? view.dark : view.light;
-    swapStageImg(src, view.alt, { immediate: !animateMorph, scaleFrom: 0.985, crossDissolve: frameChanged });
 
     if (captionEl) captionEl.textContent = view.caption;
     if (transportEl) transportEl.textContent = domain.transport;
@@ -2227,10 +2534,18 @@ function initFeatureExplorer(root) {
     }
   }
 
-  function selectDomain(key, animateChange = true) {
+  function stepView(delta) {
+    const domain = EXPLORER_DOMAINS[curKey] || EXPLORER_DOMAINS.rooms;
+    const total = domain.views.length;
+    if (total < 2) return;
+    curViewIdx = (curViewIdx + delta + total) % total;
+    renderView(true);
+  }
+
+  function selectDomain(key, animateChange = true, viewIdx = 0) {
     curKey = EXPLORER_DOMAINS[key] ? key : 'rooms';
-    curViewIdx = 0;
     const domain = EXPLORER_DOMAINS[curKey];
+    curViewIdx = utils.clamp(viewIdx, 0, domain.views.length - 1);
 
     tabs.forEach((t) => {
       const on = domainKeyOf(t) === curKey;
@@ -2275,28 +2590,33 @@ function initFeatureExplorer(root) {
     requestAnimationFrame(() => syncRail(!animateChange));
   }
 
+  prevBtn?.addEventListener('click', () => { pulseTap(prevBtn); stepView(-1); });
+  nextBtn?.addEventListener('click', () => { pulseTap(nextBtn); stepView(1); });
+
   tabs.forEach((t) => {
-    t.addEventListener('click', () => selectDomain(domainKeyOf(t), true));
+    t.addEventListener('click', () => selectDomain(domainKeyOf(t), true, 0));
   });
-  wireTablistKeys(tabs, (t) => selectDomain(domainKeyOf(t), true), true);
+  wireTablistKeys(tabs, (t) => selectDomain(domainKeyOf(t), true, 0), true);
 
   if (typeof ResizeObserver === 'function' && navEl) {
     new ResizeObserver(() => syncRail(true)).observe(navEl);
   }
 
   DARK_MQ.addEventListener('change', () => renderView(false));
-  selectDomain('rooms', false);
+  selectDomain('rooms', false, 0);
 
   const reqExp = new URLSearchParams(location.search).get('exp');
-  if (reqExp && EXPLORER_DOMAINS[reqExp]) selectDomain(reqExp, false);
+  if (reqExp && EXPLORER_DOMAINS[reqExp]) selectDomain(reqExp, false, 0);
+
+  return { selectDomain };
 }
 
 // =============================================================================
-// SET-PIECE 4: Interactive Glance & Full-Screen Optical Magnifier (#screen)
+// SET-PIECE 4: 3-Mode Obsidian Optical Bench (#screen)
+// Glance 2.2x lens (inert cloned buttons), Full screen 1.8x zoom pan, Sign & send live SVG ink.
 // =============================================================================
 function initScreenToggle(root) {
   const pills = [...root.querySelectorAll('[data-screen-mode], [data-scr]')];
-  const panels = [...root.querySelectorAll('[data-scr-panel]')];
   const plinth = root.querySelector('.screen-plinth');
   const desk = root.querySelector('[data-scr-desk], .scr-desk-canvas');
   const reticle = root.querySelector('[data-scr-reticle], .scr-desk-reticle');
@@ -2304,25 +2624,38 @@ function initScreenToggle(root) {
   const tetherLine = root.querySelector('[data-scr-tether-line], .scr-tether-line');
   const tetherBead = root.querySelector('[data-scr-tether-bead], .scr-tether-bead');
   const phone = root.querySelector('[data-scr-phone], .scr-morph-phone');
+  const phoneFace = phone?.querySelector('.scr-phone-face');
   const aperture = root.querySelector('[data-scr-aperture], .scr-phone-glance');
   const mirror = root.querySelector('[data-scr-mirror]');
   const cueEl = root.querySelector('[data-scr-cue], [data-scr-status]');
   const fullImg = root.querySelector('[data-scr-img-full], [data-scr-full-img]');
   const glanceImg = root.querySelector('[data-scr-img-glance], [data-scr-glance-img]');
-  if (!pills.length) return;
+  const zoomBar = root.querySelector('[data-scr-zoom-bar]');
+  const zoomBtns = [...root.querySelectorAll('[data-scr-zoom]')];
+
+  // Sign & send refs
+  const signStage = root.querySelector('[data-scr-sign-stage]');
+  const signPad = root.querySelector('[data-sign-pad]');
+  const signPhonePath = root.querySelector('[data-sign-phone-path]');
+  const signDeskPath = root.querySelector('[data-sign-desk-path]');
+  const signHint = root.querySelector('[data-sign-hint]');
+  const signSampleBtn = root.querySelector('[data-sign-sample]');
+  const signClearBtn = root.querySelector('[data-sign-clear]');
+  const sendPhotoBtn = root.querySelector('[data-send-photo]');
+  const sendClipBtn = root.querySelector('[data-send-clip]');
+  const transferFeed = root.querySelector('[data-transfer-feed]');
+  const transferText = root.querySelector('[data-transfer-text]');
+
+  if (!pills.length) return null;
 
   const modeOf = (p) => p.dataset.screenMode || p.dataset.scr;
-
-  const deskMail = desk?.querySelector('.scr-desk-mail, .scr-mail-win, .try-mail-win') || desk?.firstElementChild;
-  const replyBtn = desk?.querySelector('[data-scr-action="reply"], [data-scr-reply], .scr-btn-reply');
+  const deskMail = desk?.querySelector('.scr-desk-mail, .scr-mail-win') || desk?.firstElementChild;
+  const replyBtn = desk?.querySelector('[data-scr-action="reply"], .scr-btn-reply');
   const archiveBtn = desk?.querySelector('[data-scr-action="archive"]');
   const attachBtn = desk?.querySelector('[data-scr-action="attach"]');
-  const mailRows = desk ? [...desk.querySelectorAll('[data-scr-mail], .scr-mail-row, [data-scr-mail-item]')] : [];
+  const mailRows = desk ? [...desk.querySelectorAll('[data-scr-mail], .scr-mail-row')] : [];
 
-  if (reticle) {
-    reticle.style.left = '0px';
-    reticle.style.top = '0px';
-  }
+  if (reticle) { reticle.style.left = '0px'; reticle.style.top = '0px'; }
   const reticleAnim = reticle ? createAnimatable(reticle, { x: 90, y: 90, ease: 'out(3)' }) : null;
   const mirrorAnim = mirror ? createAnimatable(mirror, { x: 90, y: 90, ease: 'out(3)' }) : null;
 
@@ -2331,6 +2664,9 @@ function initScreenToggle(root) {
   let ny = 0.42;
   let threadIdx = 1;
   let replied = false;
+  let fullZoom = 1;
+  let panX = 0;
+  let panY = 0;
 
   function aimAtReply() {
     if (!desk || !replyBtn) return;
@@ -2345,18 +2681,23 @@ function initScreenToggle(root) {
   function syncMirrorContent() {
     if (!mirror || !deskMail) return;
     const clone = deskMail.cloneNode(true);
+    clone.inert = true;
+    clone.setAttribute('aria-hidden', 'true');
     clone.style.width = '100%';
     clone.style.height = '100%';
     clone.style.margin = '0';
-    for (const el of clone.querySelectorAll('[id], [data-scr-action], [data-scr-mail], [data-scr-reticle]')) {
+    for (const el of clone.querySelectorAll('[id], [data-scr-action], [data-scr-mail], [data-scr-reticle], button, a')) {
       el.removeAttribute('id');
       el.removeAttribute('data-scr-action');
       el.removeAttribute('data-scr-mail');
       el.setAttribute('tabindex', '-1');
+      el.setAttribute('aria-hidden', 'true');
+      if (el.tagName === 'BUTTON') el.disabled = true;
     }
     mirror.innerHTML = '';
     const scaler = document.createElement('div');
     scaler.className = 'scr-glance-scale';
+    scaler.inert = true;
     scaler.appendChild(clone);
     mirror.appendChild(scaler);
     updateLens(true);
@@ -2394,7 +2735,6 @@ function initScreenToggle(root) {
       const clone = scaler.firstElementChild;
       if (ar.width && ar.height && mr.width && mr.height && clone) {
         const mirrorScale = utils.clamp((ar.width / mr.width) * 4.8, 1.42, 2.15);
-        // Match outer scaler width to live .scr-desk-canvas so every cqw font/padding resolves identically
         scaler.style.position = 'relative';
         scaler.style.display = 'block';
         scaler.style.width = `${dr.width}px`;
@@ -2412,7 +2752,6 @@ function initScreenToggle(root) {
         clone.style.height = `${mr.height}px`;
         clone.style.margin = '0';
 
-        // Map desktop focal point directly into cloned deskMail's exact local coordinates (zero bar Y-offset)
         const mx = utils.clamp((dr.left + cx) - mr.left, mr.width * 0.06, mr.width * 0.94);
         const my = utils.clamp((dr.top + cy) - mr.top, mr.height * 0.06, mr.height * 0.94);
         const minTx = ar.width - mr.width * mirrorScale;
@@ -2447,13 +2786,7 @@ function initScreenToggle(root) {
     tetherBead.setAttribute('cy', '0');
     utils.remove(tetherBead);
     const mp = svg.createMotionPath(tetherLine);
-    animate(tetherBead, {
-      ...mp,
-      opacity: [0, 1, 0],
-      duration: 280,
-      reversed: true,
-      ease: 'out(3)'
-    });
+    animate(tetherBead, { ...mp, opacity: [0, 1, 0], duration: 280, reversed: true, ease: 'out(3)' });
   }
 
   function triggerDeskAction(kind) {
@@ -2514,7 +2847,7 @@ function initScreenToggle(root) {
     const t = GLANCE_THREADS[idx] || GLANCE_THREADS[1];
     mailRows.forEach((r, i) => r.classList.toggle('is-sel', i === idx));
     const subjectEl = deskMail?.querySelector('[data-scr-subject]');
-    const bodyEl = deskMail?.querySelector('[data-scr-body], .scr-mail-text, .scr-mail-body');
+    const bodyEl = deskMail?.querySelector('[data-scr-body], .scr-mail-text');
     if (subjectEl) subjectEl.textContent = t.subject;
     if (bodyEl) {
       const ps = bodyEl.querySelectorAll('p');
@@ -2526,7 +2859,7 @@ function initScreenToggle(root) {
     syncMirrorContent();
   }
 
-  // Interactive pointer tracking on desktop preview (hover + click, touch-safe)
+  // Glance interactions
   if (desk) {
     desk.addEventListener('pointermove', (e) => {
       if (activeMode !== 'glance') return;
@@ -2539,15 +2872,9 @@ function initScreenToggle(root) {
     replyBtn?.addEventListener('click', (e) => { e.stopPropagation(); triggerDeskAction('reply'); });
     archiveBtn?.addEventListener('click', (e) => { e.stopPropagation(); triggerDeskAction('archive'); });
     attachBtn?.addEventListener('click', (e) => { e.stopPropagation(); triggerDeskAction('attach'); });
-    mailRows.forEach((row, idx) => {
-      row.addEventListener('click', (e) => {
-        e.stopPropagation();
-        selectThread(idx);
-      });
-    });
+    mailRows.forEach((row, idx) => row.addEventListener('click', (e) => { e.stopPropagation(); selectThread(idx); }));
   }
 
-  // Interactive dragging directly on phone's Glance trackpad aperture
   if (aperture) {
     let dragId = null;
     let lx = 0;
@@ -2591,34 +2918,228 @@ function initScreenToggle(root) {
     });
   }
 
+  // Mode 2: Full-screen 1x / 1.8x zoom pan
+  function applyFullZoom(level, animateZoom = true) {
+    fullZoom = Number(level) > 1.2 ? 1.8 : 1;
+    if (fullZoom === 1) { panX = 0; panY = 0; }
+    zoomBtns.forEach((b) => {
+      const on = Number(b.dataset.scrZoom) === fullZoom;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (phoneFace) phoneFace.style.cursor = fullZoom > 1 ? 'grab' : '';
+    if (!fullImg) return;
+    if (!animateZoom || isReduced()) {
+      utils.remove(fullImg);
+      fullImg.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${fullZoom})`;
+    } else {
+      utils.remove(fullImg);
+      animate(fullImg, { x: panX, y: panY, scale: fullZoom, ease: SPRING.stage() });
+    }
+    if (cueEl && activeMode === 'full') {
+      cueEl.textContent = fullZoom > 1
+        ? 'Zoomed to 1.8x. Drag across the full screen to pan, or tap 1x full view.'
+        : 'Turn sideways to tap, pinch to zoom, type, or speak straight into your full desktop.';
+    }
+  }
+
+  zoomBtns.forEach((btn) => btn.addEventListener('click', () => { pulseTap(btn); applyFullZoom(btn.dataset.scrZoom, true); }));
+
+  if (phoneFace && fullImg) {
+    let panId = null;
+    let lastPx = 0;
+    let lastPy = 0;
+    phoneFace.addEventListener('pointerdown', (e) => {
+      if (activeMode !== 'full' || fullZoom <= 1) return;
+      panId = e.pointerId;
+      lastPx = e.clientX;
+      lastPy = e.clientY;
+      phoneFace.style.cursor = 'grabbing';
+      try { phoneFace.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ }
+    });
+    phoneFace.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== panId) return;
+      const r = phoneFace.getBoundingClientRect();
+      const maxX = r.width * 0.28;
+      const maxY = r.height * 0.26;
+      panX = utils.clamp(panX + (e.clientX - lastPx), -maxX, maxX);
+      panY = utils.clamp(panY + (e.clientY - lastPy), -maxY, maxY);
+      lastPx = e.clientX;
+      lastPy = e.clientY;
+      fullImg.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${fullZoom})`;
+    });
+    const endPan = (e) => {
+      if (e.pointerId !== panId) return;
+      panId = null;
+      if (phoneFace) phoneFace.style.cursor = fullZoom > 1 ? 'grab' : '';
+    };
+    phoneFace.addEventListener('pointerup', endPan);
+    phoneFace.addEventListener('pointercancel', endPan);
+  }
+
+  // Mode 3: Sign & send live SVG finger signature + local Wi-Fi transfer
+  const strokes = [];
+  let drawingId = null;
+  let activePts = null;
+
+  function buildSmoothPath(strokeList) {
+    const segs = [];
+    for (const pts of strokeList) {
+      if (!pts.length) continue;
+      if (pts.length === 1) {
+        segs.push(`M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} l 0.5 0.5`);
+        continue;
+      }
+      let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+        const my = (pts[i][1] + pts[i + 1][1]) / 2;
+        d += ` Q ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+      }
+      const last = pts[pts.length - 1];
+      d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+      segs.push(d);
+    }
+    return segs.join(' ');
+  }
+
+  function setSignPaths(d) {
+    if (signPhonePath) signPhonePath.setAttribute('d', d);
+    if (signDeskPath) signDeskPath.setAttribute('d', d);
+    if (signHint) signHint.hidden = d.length > 0;
+  }
+
+  function pulseTransfer(msg) {
+    if (transferText) transferText.textContent = msg;
+    if (transferFeed) {
+      transferFeed.classList.add('is-sent');
+      if (!isReduced()) {
+        utils.remove(transferFeed);
+        animate(transferFeed, { scale: [0.985, 1.015, 1], duration: 300, ease: 'out(3)' });
+      }
+    }
+  }
+
+  function padSvgPoint(e) {
+    const r = signPad.getBoundingClientRect();
+    const x = utils.clamp(((e.clientX - r.left) / Math.max(1, r.width)) * 320, 4, 316);
+    const y = utils.clamp(((e.clientY - r.top) / Math.max(1, r.height)) * 96, 4, 92);
+    return [x, y];
+  }
+
+  if (signPad) {
+    signPad.addEventListener('pointerdown', (e) => {
+      if (activeMode !== 'sign') return;
+      e.preventDefault();
+      drawingId = e.pointerId;
+      signPad.classList.add('is-drawing');
+      try { signPad.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ }
+      if (signPhonePath) utils.remove(signPhonePath);
+      if (signDeskPath) utils.remove(signDeskPath);
+      if (signPhonePath) signPhonePath.style.strokeDasharray = '';
+      if (signDeskPath) signDeskPath.style.strokeDasharray = '';
+      activePts = [padSvgPoint(e)];
+      strokes.push(activePts);
+      setSignPaths(buildSmoothPath(strokes));
+    });
+    signPad.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== drawingId || !activePts) return;
+      const pt = padSvgPoint(e);
+      const prev = activePts[activePts.length - 1];
+      if (Math.hypot(pt[0] - prev[0], pt[1] - prev[1]) < 1.8) return;
+      activePts.push(pt);
+      setSignPaths(buildSmoothPath(strokes));
+    });
+    const endDraw = (e) => {
+      if (e.pointerId !== drawingId) return;
+      drawingId = null;
+      activePts = null;
+      signPad.classList.remove('is-drawing');
+      pulseTransfer('Live ink mirrored straight onto equipment-release.pdf.');
+    };
+    signPad.addEventListener('pointerup', endDraw);
+    signPad.addEventListener('pointercancel', endDraw);
+    signPad.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        signSampleBtn?.click();
+      }
+    });
+  }
+
+  signSampleBtn?.addEventListener('click', () => {
+    pulseTap(signSampleBtn);
+    strokes.length = 0;
+    setSignPaths(SAMPLE_SIGNATURE_PATH);
+    if (!isReduced() && signPhonePath && signDeskPath) {
+      utils.remove(signPhonePath);
+      utils.remove(signDeskPath);
+      const drawables = svg.createDrawable([signPhonePath, signDeskPath], 0, 0);
+      animate(drawables, { draw: ['0 0', '0 1'], duration: 540, ease: 'inOut(2)' });
+    }
+    pulseTransfer('Sample signature placed live onto equipment-release.pdf.');
+  });
+
+  signClearBtn?.addEventListener('click', () => {
+    pulseTap(signClearBtn);
+    strokes.length = 0;
+    if (signPhonePath) { utils.remove(signPhonePath); signPhonePath.style.strokeDasharray = ''; }
+    if (signDeskPath) { utils.remove(signDeskPath); signDeskPath.style.strokeDasharray = ''; }
+    setSignPaths('');
+    if (transferFeed) transferFeed.classList.remove('is-sent');
+    if (transferText) transferText.textContent = 'Ready for live signature ink, clipboard text, or local photo drop.';
+  });
+
+  sendPhotoBtn?.addEventListener('click', () => {
+    pulseTap(sendPhotoBtn);
+    pulseTransfer('Sent studio-room.webp (1.4 MB) directly to Mac over local Wi-Fi.');
+  });
+
+  sendClipBtn?.addEventListener('click', () => {
+    pulseTap(sendClipBtn);
+    pulseTransfer('Synced clipboard text directly to Mac over local Wi-Fi.');
+  });
+
   function show(id, animateFlip = true) {
-    const changed = id !== activeMode;
-    activeMode = id;
-    root.dataset.activeScreenMode = id;
-    plinth?.classList.toggle('is-full', id === 'full');
-    if (tetherSvg) tetherSvg.hidden = id === 'full';
+    const next = ['glance', 'full', 'sign'].includes(id) ? id : 'glance';
+    const prev = activeMode;
+    const changed = next !== prev;
+    activeMode = next;
+    root.dataset.activeScreenMode = next;
+    plinth?.classList.toggle('is-full', next === 'full');
+    plinth?.classList.toggle('is-sign', next === 'sign');
 
     pills.forEach((p) => {
-      const on = modeOf(p) === id;
+      const on = modeOf(p) === next;
       p.classList.toggle('is-active', on);
       p.setAttribute('aria-selected', String(on));
     });
 
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.scrPanel !== id;
-    });
+    if (zoomBar) zoomBar.hidden = next !== 'full';
+    if (signStage) signStage.hidden = next !== 'sign';
+    if (tetherSvg) tetherSvg.hidden = next !== 'glance';
 
-    if (phone) {
-      const targetFrame = id === 'full' ? 'landscape' : 'portrait';
-      if (changed && animateFlip && !isReduced()) {
+    if (next === 'sign') {
+      if (desk) desk.hidden = true;
+      if (phone) phone.hidden = true;
+      if (changed && animateFlip && signStage && !isReduced()) {
+        utils.remove(signStage);
+        animate(signStage, { opacity: [0, 1], y: [10, 0], duration: 300, ease: 'out(3)' });
+      }
+    } else if (phone) {
+      phone.hidden = false;
+      const targetFrame = next === 'full' ? 'landscape' : 'portrait';
+      const shouldFlip = changed && animateFlip && prev !== 'sign' && !isReduced();
+
+      if (shouldFlip) {
         const before = phone.getBoundingClientRect();
         utils.remove(phone);
         phone.style.transform = '';
         phone.dataset.frame = targetFrame;
-        if (desk) desk.hidden = id === 'full';
-        if (aperture) aperture.hidden = id === 'full';
-        if (glanceImg) glanceImg.hidden = id === 'full';
-        if (fullImg) fullImg.hidden = id !== 'full';
+        if (desk) desk.hidden = next === 'full';
+        if (aperture) aperture.hidden = next === 'full';
+        if (glanceImg) glanceImg.hidden = next === 'full';
+        if (fullImg) fullImg.hidden = next !== 'full';
 
         const after = phone.getBoundingClientRect();
         if (before.width && after.width && before.height && after.height) {
@@ -2627,39 +3148,36 @@ function initScreenToggle(root) {
           const rotFrom = targetFrame === 'landscape' ? 90 : -90;
           const sxFrom = before.height / after.width;
           const syFrom = before.width / after.height;
-          animate(phone, {
-            x: [dx, 0],
-            y: [dy, 0],
-            rotate: [rotFrom, 0],
-            scaleX: [sxFrom, 1],
-            scaleY: [syFrom, 1],
-            ease: SPRING.chassis()
-          });
+          animate(phone, { x: [dx, 0], y: [dy, 0], rotate: [rotFrom, 0], scaleX: [sxFrom, 1], scaleY: [syFrom, 1], ease: SPRING.chassis() });
         }
-        if (id === 'glance' && desk) {
+        if (next === 'glance' && desk) {
           utils.remove(desk);
           animate(desk, { opacity: [0, 1], scale: [0.95, 1], duration: 320, ease: 'out(3)' });
         }
-        if (id === 'full' && fullImg) {
+        if (next === 'full' && fullImg) {
           utils.remove(fullImg);
           animate(fullImg, { opacity: [0, 1], duration: 280, ease: 'out(2)' });
         }
       } else {
         phone.dataset.frame = targetFrame;
-        if (desk) desk.hidden = id === 'full';
-        if (aperture) aperture.hidden = id === 'full';
-        if (glanceImg) glanceImg.hidden = id === 'full';
-        if (fullImg) fullImg.hidden = id !== 'full';
+        if (desk) desk.hidden = next === 'full';
+        if (aperture) aperture.hidden = next === 'full';
+        if (glanceImg) glanceImg.hidden = next === 'full';
+        if (fullImg) fullImg.hidden = next !== 'full';
       }
+
+      if (next === 'full') applyFullZoom(1, false);
     }
 
     if (cueEl) {
-      cueEl.textContent = id === 'full'
-        ? 'Turn sideways to tap, pinch to zoom, type, or speak straight into your full desktop.'
-        : 'Move across the desktop preview or trackpad to steer the 2.2x Glance lens, then tap Reply.';
+      cueEl.textContent = next === 'sign'
+        ? 'Draw your signature on the phone glass to ink the PDF live, or tap Send photo and Sync clipboard.'
+        : next === 'full'
+          ? 'Turn sideways to tap, pinch to zoom, type, or speak straight into your full desktop.'
+          : 'Move across the desktop preview or trackpad to steer the 2.2x Glance lens, then tap Reply.';
     }
 
-    if (id === 'glance') {
+    if (next === 'glance') {
       requestAnimationFrame(() => updateLens(true));
     }
   }
@@ -2675,11 +3193,12 @@ function initScreenToggle(root) {
   syncMirrorContent();
   show('glance', false);
   requestAnimationFrame(() => { aimAtReply(); updateLens(true); });
+
+  return { show };
 }
 
 // =============================================================================
-// SET-PIECE 5: Tactile Liquid-Glass Game Pad with Draggable Spring Thumbsticks (#play)
-// Lock #3: Sentence-case HUD (Left stick, Right stick, Last input: Ready; ZERO IDLE/L2/glyphs)
+// SET-PIECE 5: Tactile Liquid-Glass Game Pad (#play)
 // =============================================================================
 function initGamePad(root) {
   const landPhone = root.querySelector('.land-phone');
@@ -2710,11 +3229,7 @@ function initGamePad(root) {
   function kickChassis(dx, dy) {
     if (!landPhone || isReduced()) return;
     utils.remove(landPhone);
-    animate(landPhone, {
-      x: [dx, 0],
-      y: [dy, 0],
-      ease: SPRING.tap()
-    });
+    animate(landPhone, { x: [dx, 0], y: [dy, 0], ease: SPRING.tap() });
   }
 
   function setTriggerBar(barEl, pressed, pulse = false) {
@@ -2724,13 +3239,9 @@ function initGamePad(root) {
       return;
     }
     utils.remove(barEl);
-    if (pulse) {
-      animate(barEl, { scaleX: [0, 1, 0], duration: 320, ease: 'out(3)' });
-    } else if (pressed) {
-      animate(barEl, { scaleX: 1, duration: 140, ease: 'out(2)' });
-    } else {
-      animate(barEl, { scaleX: 0, ease: SPRING.stick() });
-    }
+    if (pulse) animate(barEl, { scaleX: [0, 1, 0], duration: 320, ease: 'out(3)' });
+    else if (pressed) animate(barEl, { scaleX: 1, duration: 140, ease: 'out(2)' });
+    else animate(barEl, { scaleX: 0, ease: SPRING.stick() });
   }
 
   function updateHudAxis(side, nx, ny) {
@@ -2775,16 +3286,9 @@ function initGamePad(root) {
     rip.setAttribute('aria-hidden', 'true');
     rip.style.cssText = 'position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(79,139,255,.85);pointer-events:none;';
     targetEl.appendChild(rip);
-    animate(rip, {
-      scale: [0.55, 1.5],
-      opacity: [0.78, 0],
-      duration: 320,
-      ease: 'out(3)',
-      onComplete: () => rip.remove()
-    });
+    animate(rip, { scale: [0.55, 1.5], opacity: [0.78, 0], duration: 320, ease: 'out(3)', onComplete: () => rip.remove() });
   }
 
-  // Wire or create the 12 pressable buttons (triggers, bumpers, D-pad, Select, Home, Start, A/B/X/Y)
   let existingBtns = [...root.querySelectorAll('[data-pad-btn]')];
   if (!existingBtns.length) {
     const frag = document.createDocumentFragment();
@@ -2863,7 +3367,6 @@ function initGamePad(root) {
     });
   }
 
-  // Wire or create BOTH draggable spring thumbsticks (Left & Right, multi-touch independent!)
   function wireStick(side) {
     const spec = PAD_STICK_SPECS[side];
     let gimbal = root.querySelector(`[data-pad-stick="${side}"]`);
@@ -2871,7 +3374,7 @@ function initGamePad(root) {
       gimbal = document.createElement('div');
       gimbal.className = `pad-stick pad-stick-${side}`;
       gimbal.dataset.padStick = side;
-      gimbal.setAttribute('role', 'application');
+      gimbal.setAttribute('role', 'slider');
       gimbal.setAttribute('tabindex', '0');
       gimbal.setAttribute('aria-label', `${spec.label}: drag or use arrow keys`);
       gimbal.style.left = `${(spec.left - spec.w / 2).toFixed(2)}%`;
@@ -2918,20 +3421,10 @@ function initGamePad(root) {
       gimbal.classList.remove('is-dragging');
       const rMax = maxRadius();
       const mag = Math.min(1, Math.hypot(state.x, state.y) / rMax);
-      if (mag > 0.65) {
-        kickChassis(-Math.sign(state.x) * 0.9, -Math.sign(state.y) * 0.9);
-      }
-      if (isReduced()) {
-        applyOffset(0, 0, 1);
-        return;
-      }
+      if (mag > 0.65) kickChassis(-Math.sign(state.x) * 0.9, -Math.sign(state.y) * 0.9);
+      if (isReduced()) { applyOffset(0, 0, 1); return; }
       utils.remove(state);
-      animate(state, {
-        x: 0,
-        y: 0,
-        ease: SPRING.stick(),
-        onUpdate: () => applyOffset(state.x, state.y, 1)
-      });
+      animate(state, { x: 0, y: 0, ease: SPRING.stick(), onUpdate: () => applyOffset(state.x, state.y, 1) });
     }
 
     gimbal.addEventListener('pointerdown', (e) => {
@@ -3022,7 +3515,7 @@ function initGamePad(root) {
 }
 
 // =============================================================================
-// SET-PIECE 6 (Home #stick): 10-Color Studio Plinth + Flash Infrared Wave
+// SET-PIECE 6 (Home #stick): 10-Color Plinth + All 10 Finishes + IR TV Wake LED
 // =============================================================================
 function initHomeStick(root) {
   initStickColorStudio(root, { assetPrefix: 'assets/' });
@@ -3030,14 +3523,30 @@ function initHomeStick(root) {
   const irBtn = root.querySelector('[data-ir-trigger]');
   const irSvg = root.querySelector('[data-ir-svg], .ir-wave-svg');
   const irStatus = root.querySelector('[data-ir-status]');
+  const irLed = root.querySelector('[data-ir-tv-led]');
+  let tvAwake = false;
 
   if (irBtn) {
     irBtn.addEventListener('click', () => {
       pulseTap(irBtn);
-      fireIrWave(irSvg, { reverse: false });
-      if (irStatus) {
-        irStatus.textContent = 'Four infrared lights flashed together to wake a switched-off TV.';
-      }
+      tvAwake = !tvAwake;
+      fireIrWave(irSvg, {
+        reverse: !tvAwake,
+        onPeak: () => {
+          if (irLed) {
+            irLed.classList.toggle('is-awake', tvAwake);
+            if (!isReduced()) {
+              utils.remove(irLed);
+              animate(irLed, { scale: [1, 1.38, 1], ease: SPRING.tap() });
+            }
+          }
+          if (irStatus) {
+            irStatus.textContent = tvAwake
+              ? 'Four infrared lights flashed together. TV awake.'
+              : 'Four infrared lights flashed together. TV in standby.';
+          }
+        }
+      });
     });
   }
 }
@@ -3080,18 +3589,13 @@ function initPrivacyShield(root) {
     stick: root.querySelector('#priv-path-stick') || paths[2] || paths[0]
   };
 
-  // Reset bead cx/cy to 0 so svg.createMotionPath translates dead-center along each conduit
   for (const b of beads) {
     b.setAttribute('cx', '0');
     b.setAttribute('cy', '0');
     b.style.opacity = '0';
   }
 
-  tl = createTimeline({
-    loop: true,
-    autoplay: false,
-    defaults: { ease: 'inOut(2)' }
-  });
+  tl = createTimeline({ loop: true, autoplay: false, defaults: { ease: 'inOut(2)' } });
 
   const pulsePlan = [
     { key: 'pc', path: pathById.pc, dotIdx: 0, startAt: 0, dur: 1050, reversed: false },
@@ -3105,76 +3609,39 @@ function initPrivacyShield(root) {
     const bead = beads.find((b) => b.dataset.privBead === key);
     if (!reversed) {
       const [drawable] = svg.createDrawable(path, 0, 1);
-      tl.add(drawable, {
-        draw: ['0 0', '0.25 0.9', '0 1'],
-        duration: dur,
-        ease: 'inOut(2)'
-      }, startAt);
+      tl.add(drawable, { draw: ['0 0', '0.25 0.9', '0 1'], duration: dur, ease: 'inOut(2)' }, startAt);
     }
     if (bead) {
       const mp = svg.createMotionPath(path);
-      tl.add(bead, {
-        ...mp,
-        opacity: [0, 1, 1, 0],
-        duration: dur,
-        reversed,
-        ease: 'inOut(2)'
-      }, startAt);
+      tl.add(bead, { ...mp, opacity: [0, 1, 1, 0], duration: dur, reversed, ease: 'inOut(2)' }, startAt);
     }
     if (dotIdx >= 0 && peerDots[dotIdx]) {
-      tl.add(peerDots[dotIdx], {
-        scale: [1, 1.55, 1],
-        duration: 320,
-        ease: 'out(3)'
-      }, startAt + dur - 140);
+      tl.add(peerDots[dotIdx], { scale: [1, 1.55, 1], duration: 320, ease: 'out(3)' }, startAt + dur - 140);
     }
   });
 
   if (probe) {
     const [probeDraw] = svg.createDrawable(probe, 0, 0);
-    tl.add(probeDraw, {
-      draw: ['0 0', '0.28 1', '1 1'],
-      opacity: [0, 0.72, 0],
-      duration: 680,
-      ease: 'out(3)'
-    }, 2680);
+    tl.add(probeDraw, { draw: ['0 0', '0.28 1', '1 1'], opacity: [0, 0.72, 0], duration: 680, ease: 'out(3)' }, 2680);
   }
 
   if (deflectRing) {
     deflectRing.style.transformBox = 'fill-box';
     deflectRing.style.transformOrigin = '50% 50%';
     tl.set(deflectRing, { scale: 0.4, opacity: 0 }, 0);
-    tl.add(deflectRing, {
-      scale: [0.4, 1.5],
-      opacity: [0.82, 0],
-      duration: 460,
-      ease: 'out(3)'
-    }, 2900);
+    tl.add(deflectRing, { scale: [0.4, 1.5], opacity: [0.82, 0], duration: 460, ease: 'out(3)' }, 2900);
   }
 
   if (shieldBar) {
-    tl.add(shieldBar, {
-      opacity: [0.65, 1, 0.65],
-      scaleY: [1, 1.03, 1],
-      duration: 520,
-      ease: 'out(2)'
-    }, 2920);
+    tl.add(shieldBar, { opacity: [0.65, 1, 0.65], scaleY: [1, 1.03, 1], duration: 520, ease: 'out(2)' }, 2920);
   }
 
   tl.add({}, { duration: 1 }, 4200);
 
   observeInView(root, {
     threshold: 0.15,
-    onEnter: () => {
-      inView = true;
-      if (!userPaused && !isReduced()) tl.play();
-      syncBtn();
-    },
-    onLeave: () => {
-      inView = false;
-      tl.pause();
-      syncBtn();
-    }
+    onEnter: () => { inView = true; if (!userPaused && !isReduced()) tl.play(); syncBtn(); },
+    onLeave: () => { inView = false; tl.pause(); syncBtn(); }
   });
 
   toggleBtn?.addEventListener('click', () => {
@@ -3201,19 +3668,83 @@ function initPrivacyShield(root) {
 }
 
 // =============================================================================
+// Interactive #benefits Deep-Jump Triggers & .nav Scroll-Spy (Zero .glass Motion)
+// =============================================================================
+function initBenefitsJumps({ tryApi, expApi, scrApi }) {
+  const btns = [...document.querySelectorAll('[data-jump-demo]')];
+  if (!btns.length) return;
+
+  const smoothScrollTo = (el) => {
+    if (!el) return;
+    el.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  for (const btn of btns) {
+    btn.addEventListener('click', () => {
+      pulseTap(btn);
+      const spec = (btn.dataset.jumpDemo || '').split(':');
+      const [section, target, sub] = spec;
+      if (section === 'try' && tryApi) {
+        smoothScrollTo(document.getElementById('try'));
+        tryApi.setMode(target || 'tv', true);
+      } else if (section === 'exp' && expApi) {
+        smoothScrollTo(document.getElementById('everything'));
+        expApi.selectDomain(target || 'rooms', true, sub !== undefined ? Number(sub) : 0);
+      } else if (section === 'screen' && scrApi) {
+        smoothScrollTo(document.getElementById('screen'));
+        scrApi.show(target || 'glance', true);
+      }
+    });
+  }
+}
+
+function initNavScrollSpy() {
+  if (typeof IntersectionObserver !== 'function') return;
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  if (!links.length) return;
+
+  const map = new Map();
+  for (const link of links) {
+    const id = link.getAttribute('href')?.slice(1);
+    const sec = id ? document.getElementById(id) : null;
+    if (sec) map.set(sec, link);
+  }
+  if (!map.size) return;
+
+  const visible = new Set();
+  const sync = () => {
+    let activeLink = null;
+    for (const [sec, link] of map.entries()) {
+      if (visible.has(sec)) { activeLink = link; break; }
+    }
+    for (const link of links) link.classList.toggle('is-current', link === activeLink);
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    sync();
+  }, { rootMargin: '-28% 0px -56% 0px', threshold: 0 });
+
+  for (const sec of map.keys()) io.observe(sec);
+}
+
+// =============================================================================
 // Mount All Present Set-Pieces & Page Helpers (Home + /get/)
 // =============================================================================
 const workbench = document.querySelector('[data-try-workbench]');
-if (workbench) initTryWorkbench(workbench);
+const tryApi = workbench ? initTryWorkbench(workbench) : null;
 
 const collapseStage = document.querySelector('[data-collapse-stage]');
 if (collapseStage) initCollapseStage(collapseStage);
 
 const explorer = document.querySelector('[data-feature-explorer]');
-if (explorer) initFeatureExplorer(explorer);
+const expApi = explorer ? initFeatureExplorer(explorer) : null;
 
 const screenToggle = document.querySelector('[data-screen-toggle]');
-if (screenToggle) initScreenToggle(screenToggle);
+const scrApi = screenToggle ? initScreenToggle(screenToggle) : null;
 
 const gamePad = document.querySelector('[data-game-pad]');
 if (gamePad) initGamePad(gamePad);
@@ -3224,4 +3755,6 @@ if (homeStick) initHomeStick(homeStick);
 const privacyShield = document.querySelector('[data-privacy-shield]');
 if (privacyShield) initPrivacyShield(privacyShield);
 
+initBenefitsJumps({ tryApi, expApi, scrApi });
+initNavScrollSpy();
 initPageHelpers();

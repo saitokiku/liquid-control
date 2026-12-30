@@ -337,7 +337,10 @@ kbd {
   font-weight: 500;
   text-decoration: none;
 }
-.nav-links a:hover, .nav-links a[aria-current="page"] { background: var(--hover); }
+.nav-links a:hover,
+.nav-links a[aria-current="page"],
+.nav-links a.is-current { background: var(--hover); }
+.nav-links a.is-current { font-weight: 600; }
 
 .menu-btn {
   display: grid;
@@ -382,7 +385,7 @@ kbd {
 /* ---------- Shared Section & Subpage Primitives ---------- */
 
 main { display: block; }
-.section { padding-top: clamp(76px, 8.5vw, 128px); }
+.section { padding-top: clamp(64px, 7vw, 104px); }
 
 .page-head {
   max-width: 780px;

@@ -434,7 +434,7 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
     const src = allBtn.dataset.allSrc || `${assetPrefix}stick-row.webp`;
     const alt = 'All ten colors of Handspan Stick lined up side by side, rendered from our design files';
     crossfade(src, alt, { scaleFrom: 0.986, crossDissolve: true });
-    setLabelText('All 10 finishes', true);
+    setLabelText('Full lineup', true);
   }
 
   if (allBtn) {

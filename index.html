@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Handspan: the remote you’re already holding</title>
-  <meta name="description" content="Control your TV, Mac, Windows PC, and Linux desktop from your phone. Trackpad, keyboard, voice, keys, slides, Glance, game pads, and Stick.">
+  <meta name="description" content="Control your TV, Mac, Windows PC, and Linux desktop from your phone. Trackpad, keyboard, voice, keys, slides, Glance, signing, game pads, and Stick.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -117,8 +117,8 @@
             <button type="button" role="tab" class="try-mode-btn" data-mode="pc" data-try-mode="pc" aria-selected="false" aria-label="Work PC trackpad and pointer">
               <i class="mode-dot" style="--dot:var(--pc)" aria-hidden="true"></i>Trackpad
             </button>
-            <button type="button" role="tab" class="try-mode-btn" data-mode="glance" data-try-mode="glance" aria-selected="false" aria-label="Live Glance magnifier on the trackpad">
-              <i class="mode-dot" style="--dot:var(--stick)" aria-hidden="true"></i>Glance
+            <button type="button" role="tab" class="try-mode-btn" data-mode="voice" data-try-mode="voice" aria-selected="false" aria-label="On-device voice typing and custom spoken code words">
+              <i class="mode-dot" style="--dot:var(--stick)" aria-hidden="true"></i>Voice
             </button>
             <button type="button" role="tab" class="try-mode-btn" data-mode="keys" data-try-mode="keys" aria-selected="false" aria-label="Everyday and coding agent shortcut keys">
               <i class="mode-dot" style="--dot:var(--mac)" aria-hidden="true"></i>Keys
@@ -139,6 +139,7 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
                   <span class="try-tv-query-wrap"><span class="try-tv-ph" hidden>Search TV</span><span class="try-tv-query" data-tv-query>mountain</span><i class="try-tv-caret" aria-hidden="true"></i></span>
                   <span class="try-tv-count" data-tv-count>2 results</span>
+                  <span class="try-tv-state" data-tv-state hidden></span>
                 </div>
                 <div class="try-tv-grid">
                   <div class="try-tv-tile is-sel" data-tv-idx="0">
@@ -175,6 +176,9 @@
                     <button type="button" class="try-scr-btn" data-tv-back>Back to results</button>
                   </div>
                 </div>
+                <div class="try-tv-standby" data-tv-standby hidden aria-live="polite">
+                  <span>TV in standby. Tap Power on the phone to wake.</span>
+                </div>
               </div>
 
               <!-- Mode 2: Work PC trackpad (Photos) -->
@@ -197,6 +201,11 @@
                     <span>Highland Ridge</span>
                   </div>
                 </div>
+                <div class="try-pc-menu" data-pc-menu hidden role="menu" aria-label="Photo actions">
+                  <button type="button" role="menuitem" data-pc-menu-act="open">Open photo</button>
+                  <button type="button" role="menuitem" data-pc-menu-act="copy">Copy image</button>
+                  <button type="button" role="menuitem" data-pc-menu-act="close">Dismiss</button>
+                </div>
                 <div class="try-lightbox" data-pc-lightbox aria-live="polite">
                   <img src="assets/photo-nebula.webp" width="1280" height="720" alt="Carina Nebula">
                   <div class="try-lightbox-meta">
@@ -209,50 +218,28 @@
                 </div>
               </div>
 
-              <!-- Mode 3: Glance live magnifier across Windows, Mac, Linux -->
-              <div class="try-view try-glance" data-view="glance" data-try-view="glance">
-                <div class="try-glance-desk" data-glance-desk>
-                  <div class="desk-menubar" aria-hidden="true">
-                    <div class="desk-menu-items"><strong>Mail</strong><span>File</span><span>Edit</span><span>View</span></div>
-                    <span class="desk-menu-tag"><i style="--dot:#FFC24D"></i>Windows, Mac, Linux</span>
-                  </div>
-                  <div class="desk-stage-area">
-                    <div class="try-mail-win">
-                      <div class="desk-win-bar" aria-hidden="true">
-                        <span class="desk-dots"><i></i><i></i><i></i></span>
-                        <span class="desk-win-title">Inbox</span>
-                      </div>
-                      <div class="try-mail-cols">
-                        <div class="try-mail-side">
-                          <div class="try-mail-item" data-glance-mail="0"><strong>Print shop</strong><span>Your proof is ready</span></div>
-                          <div class="try-mail-item is-sel" data-glance-mail="1"><strong>Travel desk</strong><span>Train times for Monday</span></div>
-                          <div class="try-mail-item" data-glance-mail="2"><strong>Library</strong><span>Two books due soon</span></div>
-                          <div class="try-mail-item" data-glance-mail="3"><strong>Hardware store</strong><span>Order on its way</span></div>
-                        </div>
-                        <div class="try-mail-body">
-                          <strong data-glance-subject>Train times for Monday</strong>
-                          <div data-glance-copy>
-                            <p>Hello,</p>
-                            <p>The 8:12 is full. The 8:42 still has seats together and gets in at 11:05, in time for your 11:30.</p>
-                            <p>Shall I book the 8:42?</p>
-                          </div>
-                          <button type="button" class="try-mail-reply" data-glance-reply>Reply</button>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="desk-mini-card" aria-hidden="true">
-                      <span class="desk-mini-title">Budget</span>
-                      <div class="desk-mini-bars">
-                        <i style="height:46%"></i>
-                        <i style="height:72%"></i>
-                        <i style="height:58%"></i>
-                        <i style="height:90%"></i>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="try-glance-loupe" data-glance-loupe aria-hidden="true"></div>
+              <!-- Mode 3: On-device Voice typing & custom spoken code words -->
+              <div class="try-view try-voice" data-view="voice" data-try-view="voice">
+                <div class="try-view-bar">
+                  <span class="try-view-title">On-device voice</span>
+                  <span class="try-view-tag"><i style="--dot:#FFC24D"></i>Runs on phone</span>
                 </div>
-                <div class="try-glance-status" data-glance-status aria-live="polite">Drag on the phone trackpad to aim Glance, then tap Reply.</div>
+                <div class="try-voice-stage">
+                  <div class="try-voice-wave-box" data-voice-box>
+                    <span class="try-voice-wave" data-voice-wave aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <p class="try-voice-heard" data-voice-heard>Tap the mic on the phone, or pick a spoken phrase below.</p>
+                  </div>
+                  <div class="try-voice-phrases" role="group" aria-label="Try spoken phrases">
+                    <button type="button" class="try-voice-chip" data-voice-phrase="tv">Search mountain trail</button>
+                    <button type="button" class="try-voice-chip" data-voice-phrase="agent">Approve checks</button>
+                    <button type="button" class="try-voice-chip" data-voice-phrase="home">Dim living room lights</button>
+                  </div>
+                  <div class="try-voice-outcome" data-voice-outcome aria-live="polite">
+                    <span class="try-voice-target" data-voice-target>Living Room TV</span>
+                    <strong data-voice-result>Ready for speech or custom code words</strong>
+                    <span class="try-voice-meta" data-voice-meta>Audio turns into text locally on your phone. Nothing goes to a cloud server.</span>
+                  </div>
+                </div>
               </div>
 
               <!-- Mode 4: Keys & coding agents -->
@@ -276,12 +263,22 @@
                   </div>
                   <div class="try-term" data-keys-pane="agent">
                     <div class="try-pane-head">
-                      <strong>Agent</strong>
+                      <div class="try-term-tabs" role="tablist" aria-label="Terminal view">
+                        <button type="button" role="tab" class="try-term-tab is-active" data-term-mode="agent" aria-selected="true">Agent</button>
+                        <button type="button" role="tab" class="try-term-tab" data-term-mode="ssh" aria-selected="false">SSH</button>
+                      </div>
                       <span class="try-agent-pill" data-agent-pill>Waiting</span>
                     </div>
-                    <div class="try-term-body">
+                    <div class="try-term-body" data-agent-panel>
                       <div class="try-term-cmd">$ run build &amp;&amp; checks</div>
                       <div class="try-term-ask" data-agent-msg>Ready to run checks. Tap Approve or Stop on the phone.</div>
+                    </div>
+                    <div class="try-ssh-body" data-ssh-panel hidden>
+                      <div class="try-ssh-cmds" role="group" aria-label="Run saved SSH commands">
+                        <button type="button" class="try-ssh-chip is-active" data-ssh-cmd="uptime">uptime</button>
+                        <button type="button" class="try-ssh-chip" data-ssh-cmd="git">git status</button>
+                      </div>
+                      <pre class="try-ssh-out" data-ssh-out>14:22 up 6 days, 1 user, load average: 0.42</pre>
                     </div>
                   </div>
                 </div>
@@ -348,12 +345,6 @@
               <div class="try-face">
                 <img class="try-screen-img" data-try-screen-a src="assets/s-composer-tv-light.webp" width="654" height="1422" alt="Handspan TV keyboard on iPhone" fetchpriority="high">
                 <img class="try-screen-img try-screen-img-b" data-try-screen-b src="assets/s-composer-tv-light.webp" width="654" height="1422" alt="" aria-hidden="true">
-                <div class="try-phone-glance" data-try-phone-glance hidden aria-hidden="true">
-                  <div class="try-glance-mirror" data-try-glance-mirror></div>
-                  <svg class="try-glance-crosshair" viewBox="0 0 24 34" aria-hidden="true">
-                    <path d="M2 2v25l6.2-5.6 4.1 10 4.5-1.8-4.1-9.9h8.8z" fill="#0B0B0C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-                  </svg>
-                </div>
                 <div class="try-hotspots">
                   <button type="button" class="try-dev-btn" data-try-dev="keys" aria-label="Switch to Mac Keys" aria-pressed="false"></button>
                   <button type="button" class="try-dev-btn" data-try-dev="pc" aria-label="Switch to Work PC Trackpad" aria-pressed="false"></button>
@@ -361,10 +352,22 @@
                   <div class="try-pad-zone" data-try-pad role="application" tabindex="0" aria-label="Phone pad: drag to move, tap to act" hidden></div>
                   <button type="button" class="try-click-btn" aria-label="Click" hidden></button>
                   <button type="button" class="try-mic-btn" data-try-mic aria-label="Dictate by voice on device" hidden></button>
+                  <button type="button" class="try-rclick-btn" data-try-rclick aria-label="Right-click" hidden></button>
+                  <button type="button" class="try-power-btn" data-try-tv-power aria-label="TV power" hidden></button>
+                  <button type="button" class="try-input-src-btn" data-try-tv-input aria-label="Switch TV input" hidden></button>
+                  <button type="button" class="try-mute-btn" data-try-tv-mute aria-label="Mute TV" hidden></button>
+                  <button type="button" class="try-tv-play-btn" data-try-tv-play aria-label="Play or pause TV" hidden></button>
+                  <button type="button" class="try-tv-back-btn" data-try-tv-back aria-label="TV back" hidden></button>
+                  <button type="button" class="try-tv-home-btn" data-try-tv-home aria-label="TV home" hidden></button>
+                  <button type="button" class="try-tv-vol-btn" data-try-tv-vol="down" aria-label="Volume down" hidden></button>
+                  <button type="button" class="try-tv-vol-btn" data-try-tv-vol="up" aria-label="Volume up" hidden></button>
                   <button type="button" class="try-type-btn" aria-label="Open TV keyboard" hidden></button>
                   <button type="button" class="try-search-btn" aria-label="Search TV" hidden></button>
+                  <button type="button" class="try-esc-btn" data-try-esc aria-label="Escape" hidden></button>
+                  <button type="button" class="try-pc-type-btn" data-try-pc-type aria-label="Open voice typing" hidden></button>
                   <button type="button" class="try-tab-btn" data-try-tab="pc" aria-label="Trackpad tab" hidden></button>
                   <button type="button" class="try-tab-btn" data-try-tab="keys" aria-label="Keys tab" hidden></button>
+                  <button type="button" class="try-tab-btn" data-try-tab="controller" aria-label="Jump to Game Controller" hidden></button>
                 </div>
                 <div class="try-kb-layer is-open">
                   <div class="try-kb-field" aria-hidden="true"><span class="try-kb-field-text">mountain</span><i class="try-kb-field-caret"></i></div>
@@ -415,8 +418,8 @@
               <path class="c-guide" d="M 768 328 Q 624 278 534 236" stroke="var(--stick)"/>
             </g>
 
-            <!-- 0: TV clicker (layered anodized Braun silhouette) -->
-            <g class="collapse-dev" data-remote-idx="0" transform="translate(160 88)">
+            <!-- 0: TV clicker (interactive layered anodized Braun silhouette) -->
+            <g class="collapse-dev" data-remote-idx="0" role="button" tabindex="0" aria-label="Inspect TV clicker surface" transform="translate(160 88)">
               <rect class="c-body" x="-26" y="-52" width="52" height="104" rx="14"/>
               <rect class="c-stroke" x="-26" y="-52" width="52" height="104" rx="14" fill="none" stroke-width="1.5"/>
               <circle class="c-detail" cx="0" cy="-18" r="13"/>
@@ -431,7 +434,7 @@
             </g>
 
             <!-- 1: Trackpad -->
-            <g class="collapse-dev" data-remote-idx="1" transform="translate(116 210)">
+            <g class="collapse-dev" data-remote-idx="1" role="button" tabindex="0" aria-label="Inspect Trackpad surface" transform="translate(116 210)">
               <rect class="c-body" x="-46" y="-32" width="92" height="64" rx="12"/>
               <rect class="c-stroke" x="-46" y="-32" width="92" height="64" rx="12" fill="none" stroke-width="1.5"/>
               <rect class="c-detail" x="-38" y="-24" width="76" height="44" rx="7"/>
@@ -442,7 +445,7 @@
             </g>
 
             <!-- 2: Desk keyboard -->
-            <g class="collapse-dev" data-remote-idx="2" transform="translate(160 332)">
+            <g class="collapse-dev" data-remote-idx="2" role="button" tabindex="0" aria-label="Inspect Desk keyboard surface" transform="translate(160 332)">
               <rect class="c-body" x="-54" y="-26" width="108" height="52" rx="10"/>
               <rect class="c-stroke" x="-54" y="-26" width="108" height="52" rx="10" fill="none" stroke-width="1.5"/>
               <rect class="c-detail" x="-44" y="-17" width="13" height="8" rx="2"/>
@@ -461,7 +464,7 @@
             </g>
 
             <!-- 3: Slide pointer -->
-            <g class="collapse-dev" data-remote-idx="3" transform="translate(800 88)">
+            <g class="collapse-dev" data-remote-idx="3" role="button" tabindex="0" aria-label="Inspect Slide pointer surface" transform="translate(800 88)">
               <rect class="c-body" x="-19" y="-48" width="38" height="96" rx="19"/>
               <rect class="c-stroke" x="-19" y="-48" width="38" height="96" rx="19" fill="none" stroke-width="1.5"/>
               <circle class="c-detail" cx="0" cy="-22" r="9"/>
@@ -474,7 +477,7 @@
             </g>
 
             <!-- 4: Game pad (plain geometric circles only, zero console glyphs) -->
-            <g class="collapse-dev" data-remote-idx="4" transform="translate(844 210)">
+            <g class="collapse-dev" data-remote-idx="4" role="button" tabindex="0" aria-label="Inspect Game pad surface" transform="translate(844 210)">
               <path class="c-body" d="M -32 -24 H 32 C 44 -24 52 -12 49 8 L 46 22 C 44 30 34 32 28 25 L 18 14 H -18 L -28 25 C -34 32 -44 30 -46 22 L -49 8 C -52 -12 -44 -24 -32 -24 Z"/>
               <path class="c-stroke" d="M -32 -24 H 32 C 44 -24 52 -12 49 8 L 46 22 C 44 30 34 32 28 25 L 18 14 H -18 L -28 25 C -34 32 -44 30 -46 22 L -49 8 C -52 -12 -44 -24 -32 -24 Z" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
               <circle class="c-detail" cx="-22" cy="-4" r="9"/>
@@ -489,7 +492,7 @@
             </g>
 
             <!-- 5: Shortcut deck -->
-            <g class="collapse-dev" data-remote-idx="5" transform="translate(800 332)">
+            <g class="collapse-dev" data-remote-idx="5" role="button" tabindex="0" aria-label="Inspect Shortcut deck surface" transform="translate(800 332)">
               <rect class="c-body" x="-44" y="-30" width="88" height="60" rx="11"/>
               <rect class="c-stroke" x="-44" y="-30" width="88" height="60" rx="11" fill="none" stroke-width="1.5"/>
               <rect class="c-detail" x="-32" y="-18" width="16" height="14" rx="3"/>
@@ -520,10 +523,9 @@
 
         <div class="collapse-copy">
           <h2 id="collapse-title" class="display-manifesto">Six remotes, collapsed into one glass</h2>
-          <p class="collapse-sub">Your living room collects a TV clicker, trackpad, desk keyboard, slide pointer, game pad, and shortcut deck. Your phone becomes whichever one you need.</p>
+          <p class="collapse-sub" data-collapse-caption aria-live="polite">Your living room collects a TV clicker, trackpad, desk keyboard, slide pointer, game pad, and shortcut deck. Hover or tap any device above to preview its Handspan surface.</p>
           <div class="collapse-controls">
-            <span class="collapse-readout" data-collapse-readout>One calm instrument. Tap a device at the top bar and the surface reshapes under your thumb.</span>
-            <button type="button" class="btn btn-secondary btn-small" data-collapse-toggle aria-pressed="false">Collapse into one phone</button>
+            <button type="button" class="btn btn-secondary btn-small" data-collapse-toggle aria-pressed="false">Collapse all six</button>
           </div>
         </div>
       </div>
@@ -545,13 +547,13 @@
               <strong>TVs, speakers, and projectors</strong>
               <span class="exp-tab-pill">Wi-Fi and Bluetooth</span>
             </span>
-            <span class="exp-tab-summary">Type searches on your phone keyboard, swipe or click arrows, and control room audio.</span>
-            <ul class="exp-tab-details">
-              <li><strong>Smart TVs on home Wi-Fi:</strong> Google TV, Android TV, LG, Samsung, and Roku, plus Bluetooth TVs and boxes.</li>
-              <li><strong>Swipe pad or arrow buttons:</strong> switch styles any time, with power, input, search, and mute pinned in the corners.</li>
-              <li><strong>Speakers and projectors:</strong> play, skip, volume, and mute on Sonos and Google speakers, plus Wi-Fi projector controls.</li>
-              <li><strong>Phone infrared on Android:</strong> built-in infrared emitter support for older TVs on phones that include one.</li>
-            </ul>
+            <span class="exp-tab-summary">Phone keyboard TV search, swipe or arrow pad, room audio, and projectors.</span>
+            <span class="exp-micro-grid exp-tab-details">
+              <span class="exp-micro"><strong>Smart TVs on Wi&#8209;Fi</strong><span>Google TV, Android TV, LG, Samsung, and Roku.</span></span>
+              <span class="exp-micro"><strong>Swipe or arrow pad</strong><span>Power, input, search, and mute pinned in the corners.</span></span>
+              <span class="exp-micro"><strong>Speakers and projectors</strong><span>Playback and volume on Sonos, Google, and projectors.</span></span>
+              <span class="exp-micro"><strong>Android phone infrared</strong><span>Built-in IR emitter support on phones that have one.</span></span>
+            </span>
           </button>
 
           <button type="button" role="tab" class="exp-tab" data-exp="input" data-exp-domain="input" style="--domain-accent:var(--pc)" aria-selected="false">
@@ -559,13 +561,13 @@
               <strong>Computers, voice, and slides</strong>
               <span class="exp-tab-pill">Trackpad, Voice, Slides</span>
             </span>
-            <span class="exp-tab-summary">Four pointing styles, on-device voice typing, spoken code words, saved logins, and a slides remote.</span>
-            <ul class="exp-tab-details">
-              <li><strong>Four pointing styles:</strong> two-finger trackpad with tap-drag, joystick, air mouse, and Slides with live pointer and timer.</li>
-              <li><strong>On-device voice and code words:</strong> hold the mic or double-tap hands-free to dictate or trigger custom spoken phrases.</li>
-              <li><strong>Saved password typing:</strong> fills logins from iOS or Android AutoFill straight into computers, never stored and never sent to TVs.</li>
-              <li><strong>One-tap device switching:</strong> jump between Mac, Windows, Linux, tablets, and TVs right from the top bar.</li>
-            </ul>
+            <span class="exp-tab-summary">Four pointing modes, private on-device dictation, AutoFill logins, and slides.</span>
+            <span class="exp-micro-grid exp-tab-details">
+              <span class="exp-micro"><strong>Four pointing styles</strong><span>Trackpad, Joystick, Air mouse, and Slides pointer.</span></span>
+              <span class="exp-micro"><strong>On-device voice</strong><span>Dictate text or speak custom code words privately.</span></span>
+              <span class="exp-micro"><strong>Safe AutoFill logins</strong><span>Types saved passwords into computers, never to TVs.</span></span>
+              <span class="exp-micro"><strong>Top-bar switching</strong><span>Jump across Mac, Windows, Linux, tablets, and TVs.</span></span>
+            </span>
           </button>
 
           <button type="button" role="tab" class="exp-tab" data-exp="screen" data-exp-domain="screen" style="--domain-accent:var(--stick)" aria-selected="false">
@@ -573,13 +575,13 @@
               <strong>Glance, screen, files, and signing</strong>
               <span class="exp-tab-pill">Mac, Windows, Linux</span>
             </span>
-            <span class="exp-tab-summary">Live Glance magnifier on the trackpad, full-screen view, file transfer, and finger document signing.</span>
-            <ul class="exp-tab-details">
-              <li><strong>Glance on the trackpad:</strong> magnifies the live area around your pointer across Mac, Windows, and Linux.</li>
-              <li><strong>See the whole screen:</strong> designed for up to 60 pictures a second over your Wi-Fi, with touch, zoom, and typing.</li>
-              <li><strong>Copy, paste, and send files:</strong> move clipboard text, photos, and files either way on your home network.</li>
-              <li><strong>Sign with your finger:</strong> draw your signature on the phone pad and place crisp ink straight onto documents.</li>
-            </ul>
+            <span class="exp-tab-summary">Live Glance lens, 60-picture full screen, file drop, and finger signing.</span>
+            <span class="exp-micro-grid exp-tab-details">
+              <span class="exp-micro"><strong>Live Glance lens</strong><span>Magnifies around your pointer right on the trackpad.</span></span>
+              <span class="exp-micro"><strong>Full-screen desktop</strong><span>Designed for up to 60 pictures a second over Wi&#8209;Fi.</span></span>
+              <span class="exp-micro"><strong>Clipboard and files</strong><span>Copy, paste, and send photos or files either way.</span></span>
+              <span class="exp-micro"><strong>Finger signing</strong><span>Draw your signature on glass straight onto documents.</span></span>
+            </span>
           </button>
 
           <button type="button" role="tab" class="exp-tab" data-exp="keys" data-exp-domain="keys" style="--domain-accent:var(--mac)" aria-selected="false">
@@ -587,13 +589,13 @@
               <strong>Keys, coding agents, and terminal</strong>
               <span class="exp-tab-pill">Ready sets, Agent, SSH</span>
             </span>
-            <span class="exp-tab-summary">Hold-to-press coding agent keys, ready shortcut sets, custom key builder, and live SSH terminal.</span>
-            <ul class="exp-tab-details">
-              <li><strong>Coding-agent pad:</strong> hold-to-press keys for Approve, Stop, Yes, Send, Mode, Control C, and choices 1, 2, 3.</li>
-              <li><strong>Ready sets plus custom keys:</strong> Everyday, Agent, Browse, Media, Slides, Mac, Windows, Numbers, app launchers, and shareable sets.</li>
-              <li><strong>Live SSH terminal and saved commands:</strong> run commands on Mac or Linux from your phone with live output.</li>
-              <li><strong>System keys under your thumb:</strong> hold esc for F1 to F12 and Control keys, plus Lock, Screenshot, and zoom.</li>
-            </ul>
+            <span class="exp-tab-summary">Hold-to-press agent keys, ready sets, custom builder, and live SSH terminal.</span>
+            <span class="exp-micro-grid exp-tab-details">
+              <span class="exp-micro"><strong>Coding-agent pad</strong><span>Hold-to-press Approve, Stop, Yes, Send, Control C.</span></span>
+              <span class="exp-micro"><strong>Ready shortcut sets</strong><span>Everyday, Agent, Browse, Media, Slides, Mac, Windows.</span></span>
+              <span class="exp-micro"><strong>Custom key builder</strong><span>Create text, shortcut, or app launchers and share sets.</span></span>
+              <span class="exp-micro"><strong>Live SSH terminal</strong><span>Run saved commands on Mac or Linux with live output.</span></span>
+            </span>
           </button>
 
           <button type="button" role="tab" class="exp-tab" data-exp="games" data-exp-domain="games" style="--domain-accent:var(--mac)" aria-selected="false">
@@ -601,13 +603,13 @@
               <strong>Games and controllers</strong>
               <span class="exp-tab-pill">6 pads, Motion, Passthrough</span>
             </span>
-            <span class="exp-tab-summary">Six glass touch layouts, drag-and-resize editor, tilt aim, haptics, and real controller passthrough.</span>
-            <ul class="exp-tab-details">
-              <li><strong>Six ready layouts:</strong> Standard, Racing, Retro, Arcade, Motion, and Keyboard for Mac and iPad.</li>
-              <li><strong>Full layout editor:</strong> drag, resize, mirror, hold-toggle, swap A and B, tune stick feel, and save named pads.</li>
-              <li><strong>Tilt, haptics, and back taps:</strong> steer or aim by moving your phone, tune haptics, or tap the back for stick clicks.</li>
-              <li><strong>Hardware controller passthrough:</strong> connect or clip on your own game controller and pass its inputs through Handspan.</li>
-            </ul>
+            <span class="exp-tab-summary">Six clear glass pads, layout editor, tilt aim, and real controller passthrough.</span>
+            <span class="exp-micro-grid exp-tab-details">
+              <span class="exp-micro"><strong>Six glass layouts</strong><span>Standard, Racing, Retro, Arcade, Motion, Keyboard.</span></span>
+              <span class="exp-micro"><strong>Full layout editor</strong><span>Drag, resize, mirror, swap A and B, tune stick feel.</span></span>
+              <span class="exp-micro"><strong>Tilt and back taps</strong><span>Aim by moving your phone, or tap back for stick clicks.</span></span>
+              <span class="exp-micro"><strong>Real controller pass</strong><span>Connect your own controller and pass inputs through.</span></span>
+            </span>
           </button>
 
           <button type="button" role="tab" class="exp-tab" data-exp="watch" data-exp-domain="watch" style="--domain-accent:var(--pc)" aria-selected="false">
@@ -615,13 +617,13 @@
               <strong>Watch, shortcuts, and home</strong>
               <span class="exp-tab-pill">Apple Watch, Siri, Home</span>
             </span>
-            <span class="exp-tab-summary">Apple Watch remote, Siri and Shortcuts, Control Center, Lock Screen widgets, and Home Assistant.</span>
-            <ul class="exp-tab-details">
-              <li><strong>Apple Watch app:</strong> trackpad, TV pad, Digital Crown volume, Talk, coding agent keys, and Double Tap.</li>
-              <li><strong>One tap outside the app:</strong> Siri, Apple Shortcuts, Action button, Control Center, Lock Screen, and Home Screen widgets.</li>
-              <li><strong>Built for every hand:</strong> left-handed flip, VoiceOver and TalkBack, Dynamic Type, screen dimming, and Android wallpaper colors.</li>
-              <li><strong>Local smart home:</strong> control lamps, blinds, heating, and locks through your own Home Assistant on your Wi-Fi.</li>
-            </ul>
+            <span class="exp-tab-summary">Apple Watch controls, Siri and widgets, Home Assistant, and accessibility.</span>
+            <span class="exp-micro-grid exp-tab-details">
+              <span class="exp-micro"><strong>Apple Watch app</strong><span>Trackpad, TV pad, Digital Crown volume, Talk, Agent.</span></span>
+              <span class="exp-micro"><strong>One tap anywhere</strong><span>Siri, Shortcuts, Action button, Control Center, widgets.</span></span>
+              <span class="exp-micro"><strong>Local Home Assistant</strong><span>Control lamps, blinds, heating, and locks over Wi&#8209;Fi.</span></span>
+              <span class="exp-micro"><strong>Built for every hand</strong><span>Left-handed flip, dark dimming, VoiceOver, Dynamic Type.</span></span>
+            </span>
           </button>
         </div>
 
@@ -631,6 +633,14 @@
               <button type="button" class="exp-sub-btn is-active" data-idx="0" aria-pressed="true">Swipe pad</button>
               <button type="button" class="exp-sub-btn" data-idx="1" aria-pressed="false">Arrow buttons</button>
               <button type="button" class="exp-sub-btn" data-idx="2" aria-pressed="false">Living room</button>
+            </div>
+            <div class="exp-step-ctrls">
+              <button type="button" class="exp-step-btn" data-exp-prev aria-label="Previous screen view">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+              </button>
+              <button type="button" class="exp-step-btn" data-exp-next aria-label="Next screen view">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+              </button>
             </div>
           </div>
 
@@ -680,6 +690,7 @@
             <h3>Type and speak without hunting</h3>
           </div>
           <p>Use your phone keyboard, on-device voice typing, or custom spoken code words instead of pecking arrow keys.</p>
+          <button type="button" class="benefit-jump" data-jump-demo="try:voice">Try voice in workbench</button>
         </article>
         <article class="benefit-item">
           <div class="benefit-head">
@@ -687,6 +698,7 @@
             <h3>AutoFill logins safely</h3>
           </div>
           <p>Fill saved iOS and Android passwords straight into computers as key presses, never stored and never sent to TVs.</p>
+          <button type="button" class="benefit-jump" data-jump-demo="exp:input:2">See saved logins</button>
         </article>
         <article class="benefit-item">
           <div class="benefit-head">
@@ -694,6 +706,7 @@
             <h3>Sign and send from your hand</h3>
           </div>
           <p>Copy and paste across devices, drop photos and files over home Wi&#8209;Fi, or sign documents with your finger.</p>
+          <button type="button" class="benefit-jump" data-jump-demo="screen:sign">Try Sign and send</button>
         </article>
         <article class="benefit-item">
           <div class="benefit-head">
@@ -701,6 +714,7 @@
             <h3>Approve coding agents anywhere</h3>
           </div>
           <p>Tap hold-to-press Approve, Stop, or Control C keys, or run live SSH commands from across the room.</p>
+          <button type="button" class="benefit-jump" data-jump-demo="try:keys">Try coding agent keys</button>
         </article>
         <article class="benefit-item">
           <div class="benefit-head">
@@ -708,6 +722,7 @@
             <h3>Control straight from your wrist</h3>
           </div>
           <p>Turn the Digital Crown for volume, dictate notes, and trigger Siri, Apple Shortcuts, or local Home Assistant.</p>
+          <button type="button" class="benefit-jump" data-jump-demo="exp:watch:0">See Watch studio</button>
         </article>
         <article class="benefit-item">
           <div class="benefit-head">
@@ -715,23 +730,25 @@
             <h3>Made for every hand</h3>
           </div>
           <p>Flip for left-handed reach, dim the screen in dark rooms, and use VoiceOver, TalkBack, and Dynamic Type.</p>
+          <button type="button" class="benefit-jump" data-jump-demo="exp:watch:3">See guided device setup</button>
         </article>
       </div>
     </section>
 
-    <!-- 4. Full-Bleed Obsidian Optical Bench: Live Glance & Full-Screen Studio -->
+    <!-- 4. Full-Bleed Obsidian Optical Bench: 3-Mode "See, sign, and send" Studio -->
     <section class="band-full obsidian-bay" id="screen" data-screen-toggle aria-labelledby="screen-title">
       <div class="wrap bay-inner">
         <div class="bay-head">
           <div class="bay-head-left">
-            <h2 id="screen-title">See around your pointer, or the whole screen</h2>
+            <h2 id="screen-title">See, sign, and send locally</h2>
             <p class="bay-status-pill">Optional helper for Mac, Windows, and Linux. Coming with the launch version.</p>
           </div>
           <div class="bay-head-right">
-            <p class="bay-lede">Glance puts a live magnified window around your pointer inside the trackpad. Flip sideways to view, tap, zoom, and type into the full desktop.</p>
-            <div class="screen-mode-pills" role="tablist" aria-label="Screen view modes">
-              <button type="button" role="tab" class="screen-pill is-active" data-scr="glance" data-screen-mode="glance" aria-selected="true">Glance on trackpad</button>
-              <button type="button" role="tab" class="screen-pill" data-scr="full" data-screen-mode="full" aria-selected="false">Full screen view</button>
+            <p class="bay-lede">Magnify around your pointer with Glance, flip sideways for the full screen, or sign a document and drop files over local Wi&#8209;Fi.</p>
+            <div class="screen-mode-pills" role="tablist" aria-label="Screen studio modes">
+              <button type="button" role="tab" class="screen-pill is-active" data-scr="glance" data-screen-mode="glance" aria-selected="true">Glance</button>
+              <button type="button" role="tab" class="screen-pill" data-scr="full" data-screen-mode="full" aria-selected="false">Full screen</button>
+              <button type="button" role="tab" class="screen-pill" data-scr="sign" data-screen-mode="sign" aria-selected="false">Sign and send</button>
             </div>
           </div>
         </div>
@@ -797,6 +814,66 @@
                 <svg class="try-glance-crosshair" viewBox="0 0 24 34" aria-hidden="true">
                   <path d="M2 2v25l6.2-5.6 4.1 10 4.5-1.8-4.1-9.9h8.8z" fill="#0B0B0C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
                 </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="scr-zoom-bar" data-scr-zoom-bar hidden>
+            <button type="button" class="scr-zoom-btn is-active" data-scr-zoom="1" aria-pressed="true">1x full view</button>
+            <button type="button" class="scr-zoom-btn" data-scr-zoom="1.8" aria-pressed="false">1.8x zoom pan</button>
+          </div>
+
+          <div class="scr-sign-stage" data-scr-sign-stage hidden>
+            <div class="scr-sign-desk">
+              <div class="scr-desk-bar desk-menubar">
+                <div class="desk-menu-items" aria-hidden="true"><strong>Preview</strong><span>File</span><span>Edit</span><span>Tools</span></div>
+                <span class="scr-desk-os"><i style="--dot:#3DDC97" aria-hidden="true"></i>Local Wi&#8209;Fi</span>
+              </div>
+              <div class="scr-sign-desk-body">
+                <div class="scr-pdf-doc">
+                  <div class="desk-win-bar" aria-hidden="true">
+                    <span class="desk-dots"><i></i><i></i><i></i></span>
+                    <span class="desk-win-title">equipment-release.pdf</span>
+                  </div>
+                  <div class="scr-pdf-sheet">
+                    <strong>Studio equipment release</strong>
+                    <p>Checked out: Field microphone kit, stand, and cable.</p>
+                    <p>Return date: Monday by 5:00 PM.</p>
+                    <div class="scr-pdf-sig-box">
+                      <span class="scr-pdf-sig-label">Signature</span>
+                      <svg class="scr-pdf-sig-svg" data-sign-desk-svg viewBox="0 0 320 96" aria-hidden="true">
+                        <path data-sign-desk-path d="" fill="none" stroke="#111216" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="scr-drop-tray" data-transfer-feed aria-live="polite">
+                  <span class="scr-drop-dot" aria-hidden="true"></span>
+                  <span data-transfer-text>Ready for live signature ink, clipboard text, or local photo drop.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scr-sign-phone">
+              <div class="scr-sign-phone-face">
+                <div class="scr-sign-phone-top">
+                  <span>Sign on glass</span>
+                  <span class="scr-sign-pill">Live ink</span>
+                </div>
+                <div class="scr-sign-pad" data-sign-pad role="application" tabindex="0" aria-label="Draw your signature on the phone glass">
+                  <svg class="scr-pad-svg" data-sign-phone-svg viewBox="0 0 320 96" aria-hidden="true">
+                    <path data-sign-phone-path d="" fill="none" stroke="#4F8BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="scr-sign-hint" data-sign-hint>Draw here with mouse or finger</span>
+                </div>
+                <div class="scr-sign-actions">
+                  <button type="button" class="scr-pad-btn" data-sign-sample>Sample ink</button>
+                  <button type="button" class="scr-pad-btn" data-sign-clear>Clear</button>
+                </div>
+                <div class="scr-transfer-actions">
+                  <button type="button" class="scr-transfer-btn" data-send-photo>Send photo</button>
+                  <button type="button" class="scr-transfer-btn" data-send-clip>Sync clipboard</button>
+                </div>
               </div>
             </div>
           </div>
@@ -996,12 +1073,16 @@
             </div>
             <div class="stick-bar-meta">
               <span class="color-name" id="home-stick-color" data-stick-name>Sky</span>
+              <button type="button" class="stick-all-btn" data-stick-all data-all-src="assets/stick-row.webp" aria-pressed="false">All 10 finishes</button>
               <button type="button" class="stick-ir-btn" data-ir-trigger>Flash infrared</button>
               <span class="stick-render-note">Rendered from our design files. Not built yet.</span>
             </div>
           </div>
           <div class="stick-ir-foot">
-            <span class="stick-ir-status" data-ir-status aria-live="polite">Four infrared lights flash together to wake a switched-off TV.</span>
+            <span class="stick-ir-live">
+              <span class="stick-tv-led" data-ir-tv-led aria-hidden="true"><i></i></span>
+              <span class="stick-ir-status" data-ir-status aria-live="polite">Four infrared lights flash together to wake a switched-off TV.</span>
+            </span>
             <span class="try-sim-note">Simulated on this page.</span>
           </div>
         </div>
