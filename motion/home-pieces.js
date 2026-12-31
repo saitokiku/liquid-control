@@ -89,39 +89,45 @@ const SLIDES_BUTTONS = [
 
 const TV_ITEMS = [
   {
-    id: 'ridge', title: 'Mountain Ridge', tags: 'mountain ridge alpine hills nature', genre: 'nature', saved: true,
-    img: 'assets/tile-1.webp', sub: 'Nature · 2026 · 4K HDR', quality: '4K HDR',
+    id: 'ridge', title: 'Mountain Ridge', tags: 'mountain ridge alpine hills nature', genre: 'nature', mood: 'alpine', saved: true,
+    img: 'assets/tile-1.webp', sub: 'Nature · 2026 · 4K HDR · 5.1 Surround', quality: '4K HDR',
     desc: 'High-altitude granite ridges filmed at first light across three seasons.',
+    cc: '“At first light, the northern granite wall clears above the valley cloud deck.”',
     elapsedSec: 608, totalSec: 2520
   },
   {
-    id: 'trail', title: 'Mountain Trail', tags: 'mountain trail ridge walk outdoors nature', genre: 'nature', saved: false,
-    img: 'assets/tile-4.webp', sub: 'Outdoors · 2025 · HDR', quality: 'HDR',
+    id: 'trail', title: 'Mountain Trail', tags: 'mountain trail ridge walk outdoors nature', genre: 'nature', mood: 'alpine', saved: false,
+    img: 'assets/tile-4.webp', sub: 'Outdoors · 2025 · HDR · Feature', quality: 'HDR',
     desc: 'A quiet single-take walk across coastal highlands from dawn to dusk.',
+    cc: '“Wind drops along the upper saddle just before the ridge path turns west.”',
     elapsedSec: 245, totalSec: 2280
   },
   {
-    id: 'nebula', title: 'Cosmic Cliffs', tags: 'cosmic cliffs space nebula stars', genre: 'space', saved: true,
-    img: 'assets/photo-nebula.webp', sub: 'Space · 2026 · 4K HDR', quality: '4K HDR',
+    id: 'nebula', title: 'Cosmic Cliffs', tags: 'cosmic cliffs space nebula stars', genre: 'space', mood: 'cosmos', saved: true,
+    img: 'assets/photo-nebula.webp', sub: 'Space · 2026 · 4K HDR · S1 · E3', quality: '4K HDR',
     desc: 'Deep-sky infrared starfields rendered in native 4K from orbital archives.',
+    cc: '“Seven light-years tall, this dust ridge glows from newborn stars just beyond the rim.”',
     elapsedSec: 2074, totalSec: 3240
   },
   {
-    id: 'coast', title: 'Coast Road', tags: 'coast road ocean drive travel', genre: 'travel', saved: true,
-    img: 'assets/photo-coast.webp', sub: 'Travel · 2025 · 4K', quality: '4K',
+    id: 'coast', title: 'Coast Road', tags: 'coast road ocean drive travel', genre: 'travel', mood: 'coastal', saved: true,
+    img: 'assets/photo-coast.webp', sub: 'Travel · 2025 · 4K · Feature', quality: '4K',
     desc: 'Two hundred miles of cliffside coastal highway after a winter storm.',
+    cc: '“After the squall passes, the headland road stays empty for forty miles.”',
     elapsedSec: 412, totalSec: 2760
   },
   {
-    id: 'beach', title: 'Golden Beach', tags: 'golden beach ocean surf travel', genre: 'travel', saved: false,
-    img: 'assets/tile-2.webp', sub: 'Travel · 2024 · HD', quality: 'HD',
+    id: 'beach', title: 'Golden Beach', tags: 'golden beach ocean surf travel', genre: 'travel', mood: 'sunset', saved: false,
+    img: 'assets/tile-2.webp', sub: 'Travel · 2024 · HD · Short film', quality: 'HD',
     desc: 'Low-tide swells and amber light along the southern shore.',
+    cc: '“Low tide uncovers mirror-flat sand across the entire southern cove.”',
     elapsedSec: 180, totalSec: 1740
   },
   {
-    id: 'town', title: 'Cliffside Town', tags: 'cliffside town coast evening travel', genre: 'travel', saved: false,
-    img: 'assets/tile-3.webp', sub: 'Travel · 2026 · HDR', quality: 'HDR',
+    id: 'town', title: 'Cliffside Town', tags: 'cliffside town coast evening travel', genre: 'travel', mood: 'sunset', saved: false,
+    img: 'assets/tile-3.webp', sub: 'Travel · 2026 · HDR · Feature', quality: 'HDR',
     desc: 'Stone terraces, harbor lanterns, and evening bells above the bay.',
+    cc: '“Lanterns light up terrace by terrace as the last ferry clears the breakwater.”',
     elapsedSec: 310, totalSec: 2040
   }
 ];
@@ -168,6 +174,7 @@ const GLANCE_THREADS = [
     cardTitle: 'poster-proof-v3.pdf',
     cardSub: '4.2 MB · Matte 24×36 in · Front counter',
     cardBadge: 'PDF proof',
+    prev: 'You wrote yesterday: “Please run one matte test sheet first.”',
     cta: 'Approve proof'
   },
   {
@@ -182,6 +189,7 @@ const GLANCE_THREADS = [
     cardTitle: '08:42 → 11:05 Express',
     cardSub: 'Car 4, Seats 12A–12B · 25 min before 11:30',
     cardBadge: '2 seats held',
+    prev: 'You wrote at 8:52 AM: “Can we aim to arrive before the 11:30 review?”',
     cta: 'Reply'
   },
   {
@@ -196,6 +204,7 @@ const GLANCE_THREADS = [
     cardTitle: '2 books due Thursday',
     cardSub: '1 hold ready at Desk B · Free 7-day renew',
     cardBadge: 'Due Thu',
+    prev: 'Automated notice · Account ending 4108',
     cta: 'Renew'
   },
   {
@@ -210,6 +219,7 @@ const GLANCE_THREADS = [
     cardTitle: 'Parcel out for delivery',
     cardSub: 'Local depot · Est. 2:00 – 4:00 PM today',
     cardBadge: 'In transit',
+    prev: 'Order #4812 · Aluminum standoffs & matte enclosure screws',
     cta: 'Confirm'
   }
 ];
@@ -344,6 +354,7 @@ function initTryWorkbench(root) {
   }
 
   // TV refs
+  const tvViewEl = root.querySelector('[data-try-view="tv"]');
   const tvSearchBox = root.querySelector('.try-tv-search, [data-tv-search]');
   const tvQueryEl = root.querySelector('.try-tv-query, [data-tv-query]');
   const tvPhEl = root.querySelector('.try-tv-ph, [data-tv-ph]');
@@ -353,6 +364,7 @@ function initTryWorkbench(root) {
   const tvNavBtns = [...root.querySelectorAll('[data-tv-nav]')];
   const tvGenreBtns = [...root.querySelectorAll('[data-tv-genre]')];
   const tvHintEl = root.querySelector('[data-tv-hint]');
+  const tvWatchSelBtn = root.querySelector('[data-tv-watch-sel]');
   const tvInputBadge = root.querySelector('[data-tv-input-badge]');
   const tvVolNum = root.querySelector('[data-tv-vol-num]');
   const tvOsdEl = root.querySelector('[data-tv-osd]');
@@ -364,10 +376,12 @@ function initTryWorkbench(root) {
   const tvNowTitle = tvNow?.querySelector('[data-tv-now-title], strong');
   const tvNowMeta = tvNow?.querySelector('[data-tv-now-meta]');
   const tvNowDesc = tvNow?.querySelector('[data-tv-now-desc]');
+  const tvCcLine = tvNow?.querySelector('[data-tv-cc-line]');
   const tvNowBadge = tvNow?.querySelector('[data-tv-now-badge]');
   const tvNowElapsed = tvNow?.querySelector('[data-tv-now-elapsed]');
   const tvNowTotal = tvNow?.querySelector('[data-tv-now-total]');
   const tvNowFill = tvNow?.querySelector('[data-tv-now-fill]');
+  const tvScrubBar = tvNow?.querySelector('[data-tv-scrub-bar]');
   const tvNowToggle = tvNow?.querySelector('[data-tv-now-toggle]');
   const tvNowSeekBtns = tvNow ? [...tvNow.querySelectorAll('[data-tv-now-seek]')] : [];
   const tvNowCcBtn = tvNow?.querySelector('[data-tv-now-cc]');
@@ -387,6 +401,8 @@ function initTryWorkbench(root) {
   const pcCardTitle = root.querySelector('[data-pc-card-title]');
   const pcCardSub = root.querySelector('[data-pc-card-sub]');
   const pcCardBadge = root.querySelector('[data-pc-card-badge]');
+  const pcPrevEl = root.querySelector('[data-pc-prev]');
+  const pcPrevText = root.querySelector('[data-pc-prev-text]');
   const pcActionsEl = root.querySelector('[data-pc-actions]');
   const pcReplyBtn = root.querySelector('[data-pc-action="reply"]');
   const pcArchiveBtn = root.querySelector('[data-pc-action="archive"]');
@@ -402,6 +418,7 @@ function initTryWorkbench(root) {
   const pcReticle = root.querySelector('[data-pc-reticle]');
   const tryGlanceEl = root.querySelector('[data-try-glance]');
   const tryGlanceMirror = root.querySelector('[data-try-glance-mirror]');
+  const tryGlanceCrosshair = tryGlanceEl?.querySelector('.try-glance-crosshair');
   const pcKbEl = root.querySelector('[data-try-pc-kb]');
   const pcKbTextEl = root.querySelector('[data-pc-kb-text]');
   const pcKbKeysEl = root.querySelector('[data-try-pc-keys]');
@@ -654,13 +671,20 @@ function initTryWorkbench(root) {
   }
 
   function syncHeroGlanceMirror() {
-    if (!tryGlanceMirror || !pcMailWin) return;
-    const clone = pcMailWin.cloneNode(true);
+    if (!tryGlanceMirror || !pcDesk) return;
+    const clone = pcDesk.cloneNode(true);
     clone.inert = true;
     clone.setAttribute('aria-hidden', 'true');
+    clone.classList.add('is-active');
+    clone.style.position = 'absolute';
+    clone.style.left = '0';
+    clone.style.top = '0';
     clone.style.width = '100%';
     clone.style.height = '100%';
     clone.style.margin = '0';
+    clone.style.opacity = '1';
+    clone.style.transform = 'none';
+    clone.querySelectorAll('[data-pc-reticle]').forEach((el) => el.remove());
     for (const el of clone.querySelectorAll('[id], [data-pc-action], [data-pc-mail], [data-pc-send], [data-pc-cancel], button, a')) {
       el.removeAttribute('id');
       el.removeAttribute('data-pc-action');
@@ -684,6 +708,7 @@ function initTryWorkbench(root) {
     if (pcReplyBox) pcReplyBox.hidden = !pcReplyOpen;
     if (pcActionsEl) pcActionsEl.hidden = pcReplyOpen;
     if (pcCardEl) pcCardEl.hidden = pcReplyOpen;
+    if (pcPrevEl) pcPrevEl.hidden = pcReplyOpen;
     if (pcReplyText) pcReplyText.textContent = pcReplyDraft;
     if (pcKbTextEl) pcKbTextEl.textContent = pcReplyDraft;
     if (pcReplyPh) pcReplyPh.hidden = pcReplyDraft.length > 0;
@@ -758,6 +783,7 @@ function initTryWorkbench(root) {
     if (pcCardTitle) pcCardTitle.textContent = t.cardTitle;
     if (pcCardSub) pcCardSub.textContent = t.cardSub;
     if (pcCardBadge) pcCardBadge.textContent = t.cardBadge;
+    if (pcPrevText) pcPrevText.textContent = t.prev;
     if (pcReplyBtn) pcReplyBtn.textContent = t.cta;
     syncHotspots();
     syncPcReplyUI();
@@ -848,30 +874,22 @@ function initTryWorkbench(root) {
       }
     }
 
-    if (pcReticle && pcDesk) {
-      const stageRect = pcReticle.parentElement?.getBoundingClientRect() || vr;
-      const rx = (vr.left + px - stageRect.left) - pcReticle.offsetWidth / 2;
-      const ry = (vr.top + py - stageRect.top) - pcReticle.offsetHeight / 2;
-      if (immediate || isReduced() || !pcReticleAnim) {
-        if (pcReticleAnim) { pcReticleAnim.x(rx, 0); pcReticleAnim.y(ry, 0); }
-        else pcReticle.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-      } else {
-        pcReticleAnim.x(rx);
-        pcReticleAnim.y(ry);
-      }
-    }
+    let cropX = px - vr.width * 0.12;
+    let cropY = py - vr.height * 0.15;
+    let cropW = vr.width * 0.24;
+    let cropH = vr.height * 0.31;
 
-    if (tryGlanceEl && tryGlanceMirror && tryGlanceMirror.firstElementChild && pcMailWin) {
+    if (tryGlanceEl && tryGlanceMirror && tryGlanceMirror.firstElementChild && pcDesk) {
       const ar = tryGlanceEl.getBoundingClientRect();
-      const mr = pcMailWin.getBoundingClientRect();
+      const dr = pcDesk.getBoundingClientRect();
       const scaler = tryGlanceMirror.firstElementChild;
       const clone = scaler.firstElementChild;
-      if (ar.width && ar.height && mr.width && mr.height && clone) {
-        const mirrorScale = utils.clamp((ar.width / mr.width) * 4.2, 1.35, 2.05);
+      if (ar.width && ar.height && dr.width && dr.height && clone) {
+        const mirrorScale = utils.clamp((ar.width / dr.width) * 4.5, 1.55, 2.25);
         scaler.style.position = 'relative';
         scaler.style.display = 'block';
-        scaler.style.width = `${mr.width}px`;
-        scaler.style.height = `${mr.height}px`;
+        scaler.style.width = `${dr.width}px`;
+        scaler.style.height = `${dr.height}px`;
         scaler.style.containerType = 'inline-size';
         scaler.style.color = '#111216';
         scaler.style.background = 'transparent';
@@ -881,18 +899,16 @@ function initTryWorkbench(root) {
         clone.style.position = 'absolute';
         clone.style.left = '0';
         clone.style.top = '0';
-        clone.style.width = `${mr.width}px`;
-        clone.style.height = `${mr.height}px`;
+        clone.style.width = `${dr.width}px`;
+        clone.style.height = `${dr.height}px`;
         clone.style.margin = '0';
 
-        const mx = utils.clamp((vr.left + px) - mr.left, mr.width * 0.06, mr.width * 0.94);
-        const my = utils.clamp((vr.top + py) - mr.top, mr.height * 0.06, mr.height * 0.94);
-        const minTx = ar.width - mr.width * mirrorScale;
-        const minTy = ar.height - mr.height * mirrorScale;
-        const rawTx = ar.width * 0.5 - mx * mirrorScale;
-        const rawTy = ar.height * 0.5 - my * mirrorScale;
-        const tx = minTx < 0 ? utils.clamp(rawTx, minTx, 0) : rawTx;
-        const ty = minTy < 0 ? utils.clamp(rawTy, minTy, 0) : rawTy;
+        const mx = utils.clamp((vr.left + px) - dr.left, 0, dr.width);
+        const my = utils.clamp((vr.top + py) - dr.top, 0, dr.height);
+        const minTx = Math.min(0, ar.width - dr.width * mirrorScale);
+        const minTy = Math.min(0, ar.height - dr.height * mirrorScale);
+        const tx = utils.clamp(ar.width * 0.5 - mx * mirrorScale, minTx, 0);
+        const ty = utils.clamp(ar.height * 0.5 - my * mirrorScale, minTy, 0);
 
         if (immediate || isReduced() || !pcMirrorAnim) {
           if (pcMirrorAnim) { pcMirrorAnim.x(tx, 0); pcMirrorAnim.y(ty, 0); }
@@ -901,6 +917,32 @@ function initTryWorkbench(root) {
           pcMirrorAnim.x(tx);
           pcMirrorAnim.y(ty);
         }
+
+        // Exact optical lock: crosshair sits on the exact magnified pixel under the desktop pointer
+        if (tryGlanceCrosshair) {
+          const cx = utils.clamp(tx + mx * mirrorScale, 6, ar.width - 10);
+          const cy = utils.clamp(ty + my * mirrorScale, 6, ar.height - 10);
+          tryGlanceCrosshair.style.left = `${cx.toFixed(1)}px`;
+          tryGlanceCrosshair.style.top = `${cy.toFixed(1)}px`;
+        }
+
+        // Desktop reticle matches the exact 1:1 rectangle currently magnified in Glance
+        cropW = ar.width / mirrorScale;
+        cropH = ar.height / mirrorScale;
+        cropX = -tx / mirrorScale;
+        cropY = -ty / mirrorScale;
+      }
+    }
+
+    if (pcReticle && pcDesk) {
+      pcReticle.style.width = `${cropW.toFixed(1)}px`;
+      pcReticle.style.height = `${cropH.toFixed(1)}px`;
+      if (immediate || isReduced() || !pcReticleAnim) {
+        if (pcReticleAnim) { pcReticleAnim.x(cropX, 0); pcReticleAnim.y(cropY, 0); }
+        else pcReticle.style.transform = `translate3d(${cropX.toFixed(1)}px, ${cropY.toFixed(1)}px, 0)`;
+      } else {
+        pcReticleAnim.x(cropX);
+        pcReticleAnim.y(cropY);
       }
     }
 
@@ -1004,18 +1046,21 @@ function initTryWorkbench(root) {
         ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
         : '6 titles';
     }
+    const selItem = matches.length ? TV_ITEMS[tvSelectedIdx] : null;
+    if (tvViewEl && selItem?.mood) tvViewEl.dataset.tvMood = selItem.mood;
     if (tvHintEl) {
-      const selItem = matches.length ? TV_ITEMS[tvSelectedIdx] : null;
       tvHintEl.textContent = selItem
-        ? `${selItem.title} · ${selItem.quality} · Press OK`
+        ? `${selItem.title} · ${selItem.quality} · ${Math.round(selItem.totalSec / 60)}m`
         : 'No matches — press Backspace to broaden';
     }
+    if (tvWatchSelBtn) tvWatchSelBtn.hidden = !selItem;
 
     if (tvNow) {
       if (tvPlaying && !tvStandby) {
         if (tvNowImg) { tvNowImg.src = tvPlaying.img; tvNowImg.alt = tvPlaying.title; }
         if (tvNowTitle) tvNowTitle.textContent = tvPlaying.title;
         if (tvNowDesc) tvNowDesc.textContent = tvPlaying.desc;
+        if (tvCcLine) { tvCcLine.textContent = tvPlaying.cc || ''; tvCcLine.hidden = !tvCcOn; }
         if (tvNowMeta) tvNowMeta.textContent = `${tvPlaying.sub} · ${tvCcOn ? 'Subtitles On' : 'Subtitles Off'}`;
         if (tvNowBadge) tvNowBadge.textContent = tvPaused ? `Paused · ${TV_INPUTS[tvInputIdx]}` : `${tvPlaying.quality} · ${TV_INPUTS[tvInputIdx]}`;
         if (tvNowToggle) tvNowToggle.textContent = tvPaused ? 'Resume' : 'Pause';
@@ -1705,6 +1750,23 @@ function initTryWorkbench(root) {
       tvPlaySec = utils.clamp(tvPlaySec + delta, 0, tvPlaying.totalSec - 1);
       syncTvNowBar();
     });
+  });
+
+  tvWatchSelBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(tvWatchSelBtn);
+    const matches = matchingTvIndices();
+    if (matches.length) openTvItem(TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]);
+  });
+
+  tvScrubBar?.addEventListener('pointerdown', (e) => {
+    if (!tvPlaying) return;
+    takeControl();
+    const r = tvScrubBar.getBoundingClientRect();
+    if (!r.width) return;
+    const frac = utils.clamp((e.clientX - r.left) / r.width, 0, 0.99);
+    tvPlaySec = Math.floor(frac * tvPlaying.totalSec);
+    syncTvNowBar();
   });
 
   tvNowCcBtn?.addEventListener('click', () => {
@@ -2849,6 +2911,7 @@ function initScreenToggle(root) {
   const phoneFace = phone?.querySelector('.scr-phone-face');
   const aperture = root.querySelector('[data-scr-aperture], .scr-phone-glance');
   const mirror = root.querySelector('[data-scr-mirror]');
+  const scrCrosshair = aperture?.querySelector('.try-glance-crosshair');
   const cueEl = root.querySelector('[data-scr-cue], [data-scr-status]');
   const fullImg = root.querySelector('[data-scr-img-full], [data-scr-full-img]');
   const glanceImg = root.querySelector('[data-scr-img-glance], [data-scr-glance-img]');
@@ -2901,13 +2964,18 @@ function initScreenToggle(root) {
   }
 
   function syncMirrorContent() {
-    if (!mirror || !deskMail) return;
-    const clone = deskMail.cloneNode(true);
+    if (!mirror || !desk) return;
+    const clone = desk.cloneNode(true);
     clone.inert = true;
+    clone.hidden = false;
     clone.setAttribute('aria-hidden', 'true');
+    clone.style.position = 'absolute';
+    clone.style.left = '0';
+    clone.style.top = '0';
     clone.style.width = '100%';
     clone.style.height = '100%';
     clone.style.margin = '0';
+    clone.querySelectorAll('[data-scr-reticle], .scr-desk-reticle').forEach((el) => el.remove());
     for (const el of clone.querySelectorAll('[id], [data-scr-action], [data-scr-mail], [data-scr-reticle], button, a')) {
       el.removeAttribute('id');
       el.removeAttribute('data-scr-action');
@@ -2930,20 +2998,13 @@ function initScreenToggle(root) {
     const dr = desk.getBoundingClientRect();
     if (!dr.width || !dr.height) return;
 
-    const cx = utils.clamp(nx, 0.12, 0.88) * dr.width;
-    const cy = utils.clamp(ny, 0.14, 0.86) * dr.height;
+    const cx = utils.clamp(nx, 0.04, 0.96) * dr.width;
+    const cy = utils.clamp(ny, 0.06, 0.94) * dr.height;
 
-    if (reticle) {
-      const rx = cx - reticle.offsetWidth / 2;
-      const ry = cy - reticle.offsetHeight / 2;
-      if (immediate || isReduced() || !reticleAnim) {
-        if (reticleAnim) { reticleAnim.x(rx, 0); reticleAnim.y(ry, 0); }
-        else reticle.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-      } else {
-        reticleAnim.x(rx);
-        reticleAnim.y(ry);
-      }
-    }
+    let cropW = dr.width * 0.28;
+    let cropH = dr.height * 0.33;
+    let cropX = cx - cropW * 0.5;
+    let cropY = cy - cropH * 0.5;
 
     if (tetherLine) {
       const startY = Math.round(utils.clamp(ny, 0.14, 0.86) * 240);
@@ -2952,11 +3013,10 @@ function initScreenToggle(root) {
 
     if (aperture && mirror && mirror.firstElementChild) {
       const ar = aperture.getBoundingClientRect();
-      const mr = (deskMail || desk).getBoundingClientRect();
       const scaler = mirror.firstElementChild;
       const clone = scaler.firstElementChild;
-      if (ar.width && ar.height && mr.width && mr.height && clone) {
-        const mirrorScale = utils.clamp((ar.width / mr.width) * 4.8, 1.42, 2.15);
+      if (ar.width && ar.height && clone) {
+        const mirrorScale = utils.clamp((ar.width / dr.width) * 4.5, 1.55, 2.25);
         scaler.style.position = 'relative';
         scaler.style.display = 'block';
         scaler.style.width = `${dr.width}px`;
@@ -2970,18 +3030,14 @@ function initScreenToggle(root) {
         clone.style.position = 'absolute';
         clone.style.left = '0';
         clone.style.top = '0';
-        clone.style.width = `${mr.width}px`;
-        clone.style.height = `${mr.height}px`;
+        clone.style.width = `${dr.width}px`;
+        clone.style.height = `${dr.height}px`;
         clone.style.margin = '0';
 
-        const mx = utils.clamp((dr.left + cx) - mr.left, mr.width * 0.06, mr.width * 0.94);
-        const my = utils.clamp((dr.top + cy) - mr.top, mr.height * 0.06, mr.height * 0.94);
-        const minTx = ar.width - mr.width * mirrorScale;
-        const minTy = ar.height - mr.height * mirrorScale;
-        const rawTx = ar.width * 0.5 - mx * mirrorScale;
-        const rawTy = ar.height * 0.5 - my * mirrorScale;
-        const tx = minTx < 0 ? utils.clamp(rawTx, minTx, 0) : rawTx;
-        const ty = minTy < 0 ? utils.clamp(rawTy, minTy, 0) : rawTy;
+        const minTx = Math.min(0, ar.width - dr.width * mirrorScale);
+        const minTy = Math.min(0, ar.height - dr.height * mirrorScale);
+        const tx = utils.clamp(ar.width * 0.5 - cx * mirrorScale, minTx, 0);
+        const ty = utils.clamp(ar.height * 0.5 - cy * mirrorScale, minTy, 0);
 
         if (immediate || isReduced() || !mirrorAnim) {
           if (mirrorAnim) { mirrorAnim.x(tx, 0); mirrorAnim.y(ty, 0); }
@@ -2990,6 +3046,30 @@ function initScreenToggle(root) {
           mirrorAnim.x(tx);
           mirrorAnim.y(ty);
         }
+
+        if (scrCrosshair) {
+          const px = utils.clamp(tx + cx * mirrorScale, 6, ar.width - 10);
+          const py = utils.clamp(ty + cy * mirrorScale, 6, ar.height - 10);
+          scrCrosshair.style.left = `${px.toFixed(1)}px`;
+          scrCrosshair.style.top = `${py.toFixed(1)}px`;
+        }
+
+        cropW = ar.width / mirrorScale;
+        cropH = ar.height / mirrorScale;
+        cropX = -tx / mirrorScale;
+        cropY = -ty / mirrorScale;
+      }
+    }
+
+    if (reticle) {
+      reticle.style.width = `${cropW.toFixed(1)}px`;
+      reticle.style.height = `${cropH.toFixed(1)}px`;
+      if (immediate || isReduced() || !reticleAnim) {
+        if (reticleAnim) { reticleAnim.x(cropX, 0); reticleAnim.y(cropY, 0); }
+        else reticle.style.transform = `translate3d(${cropX.toFixed(1)}px, ${cropY.toFixed(1)}px, 0)`;
+      } else {
+        reticleAnim.x(cropX);
+        reticleAnim.y(cropY);
       }
     }
 
@@ -3414,7 +3494,7 @@ function initScreenToggle(root) {
     }
 
     if (next === 'glance') {
-      requestAnimationFrame(() => updateLens(true));
+      requestAnimationFrame(() => { aimAtReply(); syncMirrorContent(); });
     }
   }
 
