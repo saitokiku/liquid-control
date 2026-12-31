@@ -739,11 +739,15 @@ function initTryWorkbench(root) {
     phoneEl?.classList.toggle('is-watch', watchOn);
 
     const canWatch = mode === 'tv' || mode === 'pc' || mode === 'keys';
-    if (hwSwitchEl) hwSwitchEl.hidden = !canWatch;
+    if (hwSwitchEl) {
+      hwSwitchEl.classList.toggle('is-off', !canWatch);
+      hwSwitchEl.setAttribute('aria-hidden', String(!canWatch));
+    }
     hwBtns.forEach((b) => {
       const on = b.dataset.tryHw === (watchOn ? 'watch' : 'phone');
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', String(on));
+      b.tabIndex = canWatch ? 0 : -1;
     });
 
     const slots = BAR_SLOTS[mode] || BAR_SLOTS.tv;

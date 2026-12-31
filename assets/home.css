@@ -347,13 +347,9 @@
 
 @media (min-width: 940px) {
   .try-bench {
-    grid-template-columns: minmax(0, 1fr) clamp(70px, 6.8vw, 90px) 216px;
+    grid-template-columns: minmax(0, 1fr) clamp(56px, 5.4vw, 76px) 280px;
     gap: 6px 0;
     align-items: center;
-    transition: grid-template-columns .34s cubic-bezier(.22, 1, .36, 1);
-  }
-  .try-bench.is-landscape {
-    grid-template-columns: minmax(0, 1fr) clamp(56px, 5.4vw, 76px) 326px;
   }
   .try-mobile-rail.try-footer {
     grid-column: 1 / -1;
@@ -496,8 +492,9 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(88% 72% at 18% 14%, rgba(70, 108, 162, .34) 0%, transparent 64%),
-    linear-gradient(180deg, rgba(14, 19, 30, .42) 0%, rgba(12, 16, 24, .64) 100%);
+    radial-gradient(88% 72% at 18% 14%, rgba(74, 126, 198, .38) 0%, transparent 62%),
+    radial-gradient(66% 58% at 86% 84%, rgba(36, 94, 146, .34) 0%, transparent 60%),
+    linear-gradient(165deg, #131B2A 0%, #19263A 52%, #101520 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -2102,6 +2099,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+  min-height: clamp(244px, 29svh, 276px);
 }
 
 .try-hw-switch {
@@ -2110,8 +2108,9 @@
   border-radius: 999px;
   background: var(--surface-2);
   box-shadow: inset 0 0 0 1px var(--line);
+  transition: opacity .18s ease;
 }
-.try-hw-switch[hidden] { display: none; }
+.try-hw-switch.is-off { visibility: hidden; opacity: 0; pointer-events: none; }
 .try-hw-btn {
   min-height: 28px;
   padding: 0 11px;
@@ -2171,7 +2170,7 @@
 .try-phone.is-watch .try-phone-glance { display: none; }
 
 .try-phone.is-landscape {
-  width: min(326px, 100%);
+  width: min(280px, 100%);
   height: auto;
   aspect-ratio: 1422 / 654;
   border-radius: 8.6% / 18.6%;
@@ -2181,13 +2180,14 @@
 .try-phone.is-landscape .try-island { display: none; }
 
 @media (min-width: 940px) {
+  .try-phone-col { min-height: 496px; }
   .try-phone { height: auto; width: 216px; padding: 6.5px; }
   .try-phone.is-watch { width: 194px; padding: 10px; }
-  .try-phone.is-landscape { width: 326px; padding: 6px; }
+  .try-phone.is-landscape { width: 280px; padding: 5.5px; }
 }
 @media (max-width: 939px) {
   .try-phone.is-watch { width: 136px; height: auto; }
-  .try-phone.is-landscape { width: min(210px, 52vw); height: auto; }
+  .try-phone.is-landscape { width: min(176px, 46vw); height: auto; }
 }
 
 .try-phone::before { content: ""; position: absolute; inset: 2px; border-radius: inherit; background: #060608; pointer-events: none; }
