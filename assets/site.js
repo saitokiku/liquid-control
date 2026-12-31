@@ -183,8 +183,8 @@
       if (url.origin === location.origin) {
         const p = url.pathname.replace(/\/+$/, "") || "/";
         if (p === "/get") track("cta_download", { platform: "get_page", location: loc, ...attrFields });
-        else if (p === "/stick") track("nav_intent", { target: "stick", location: loc });
-        else if (p === "/stick/beta") track("nav_intent", { target: "stick_beta", location: loc });
+        else if (p === "/relay" || p === "/stick") track("nav_intent", { target: "relay", location: loc });
+        else if (p === "/relay/beta" || p === "/stick/beta") track("nav_intent", { target: "relay_beta", location: loc });
         else if (p === "/support") track("nav_intent", { target: "support", location: loc });
       }
       return;
@@ -232,7 +232,7 @@
   }, { capture: true });
 
   // Section read-depth funnel via IntersectionObserver (fires once per key section per page load)
-  const WATCH_IDS = ["everything", "works", "stick", "stick-plug", "next", "private", "collapse", "get", "how", "plug", "waitlist", "facts", "list"];
+  const WATCH_IDS = ["everything", "works", "relay", "relay-plug", "next", "private", "collapse", "get", "how", "plug", "waitlist", "facts", "list"];
   const targets = WATCH_IDS.map((id) => document.getElementById(id)).filter(Boolean);
   if (targets.length && typeof IntersectionObserver === "function") {
     const io = new IntersectionObserver((entries) => {

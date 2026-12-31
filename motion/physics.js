@@ -391,7 +391,7 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
     }
 
     const src = `${assetPrefix}stick-${c.id}.webp`;
-    const alt = `Handspan Stick in ${c.name}, rendered from our design files, showing pairing code 472 913 on its small screen`;
+    const alt = `Handspan Relay in ${c.name}, rendered from our design files, showing pairing code 472 913 on its small screen`;
 
     if (changed) {
       crossfade(src, alt, { scaleFrom: 0.986, crossDissolve: wasAll });
@@ -428,7 +428,7 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
       btn.tabIndex = i === currentIdx ? 0 : -1;
     });
     const src = allBtn.dataset.allSrc || `${assetPrefix}stick-row.webp`;
-    const alt = 'All ten colors of Handspan Stick lined up side by side, rendered from our design files';
+    const alt = 'All ten colors of Handspan Relay lined up side by side, rendered from our design files';
     crossfade(src, alt, { scaleFrom: 0.986, crossDissolve: true });
     setLabelText('Full lineup', true);
   }

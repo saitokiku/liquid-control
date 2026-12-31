@@ -5,26 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Beta Stick firmware on your own board: Handspan</title>
-  <meta name="description" content="Install Handspan beta Stick firmware on a Waveshare ESP32-S3-GEEK or LilyGO T-Dongle-S3 board: requirements, limits, SHA-256 files, and notices.">
+  <title>Beta Relay firmware on your own board: Handspan</title>
+  <meta name="description" content="Install Handspan beta Relay firmware on a Waveshare ESP32-S3-GEEK or LilyGO T-Dongle-S3 board: requirements, limits, SHA-256 files, and notices.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Handspan">
-  <meta property="og:title" content="Beta Stick firmware on your own board">
-  <meta property="og:description" content="Run Handspan beta Stick firmware on a Waveshare ESP32-S3-GEEK or LilyGO T-Dongle-S3 board you already own.">
-  <meta property="og:url" content="https://www.handspan.io/stick/beta/">
+  <meta property="og:title" content="Beta Relay firmware on your own board">
+  <meta property="og:description" content="Run Handspan beta Relay firmware on a Waveshare ESP32-S3-GEEK or LilyGO T-Dongle-S3 board you already own.">
+  <meta property="og:url" content="https://www.handspan.io/relay/beta/">
   <meta property="og:image" content="https://www.handspan.io/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Handspan on iPhone beside the Sky blue Handspan Stick, with the line The remote you’re already holding.">
+  <meta property="og:image:alt" content="Handspan on iPhone beside the Sky blue Handspan Relay, with the line The remote you’re already holding.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Beta Stick firmware on your own board: Handspan">
-  <meta name="twitter:description" content="Run Handspan beta Stick firmware on a Waveshare ESP32-S3-GEEK or LilyGO T-Dongle-S3 board you already own.">
+  <meta name="twitter:title" content="Beta Relay firmware on your own board: Handspan">
+  <meta name="twitter:description" content="Run Handspan beta Relay firmware on a Waveshare ESP32-S3-GEEK or LilyGO T-Dongle-S3 board you already own.">
   <meta name="twitter:image" content="https://www.handspan.io/assets/og.png">
-  <meta name="twitter:image:alt" content="Handspan on iPhone beside the Sky blue Handspan Stick, with the line The remote you’re already holding.">
-  <link rel="canonical" href="https://www.handspan.io/stick/beta/">
+  <meta name="twitter:image:alt" content="Handspan on iPhone beside the Sky blue Handspan Relay, with the line The remote you’re already holding.">
+  <link rel="canonical" href="https://www.handspan.io/relay/beta/">
   <link rel="icon" href="../../assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/icon-180.png">
   <link rel="stylesheet" href="../../assets/site.css">
@@ -36,10 +36,10 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "@id": "https://www.handspan.io/stick/beta/#article",
-        "url": "https://www.handspan.io/stick/beta/",
-        "headline": "Beta Stick firmware on your own board",
-        "description": "Install Handspan beta Stick firmware on a Waveshare ESP32-S3-GEEK or LilyGO T-Dongle-S3 board: requirements, limits, SHA-256 files, and notices.",
+        "@id": "https://www.handspan.io/relay/beta/#article",
+        "url": "https://www.handspan.io/relay/beta/",
+        "headline": "Beta Relay firmware on your own board",
+        "description": "Install Handspan beta Relay firmware on a Waveshare ESP32-S3-GEEK or LilyGO T-Dongle-S3 board: requirements, limits, SHA-256 files, and notices.",
         "isPartOf": { "@id": "https://www.handspan.io/#website" },
         "publisher": { "@id": "https://www.handspan.io/#organization" },
         "dateModified": "2026-12-30",
@@ -47,11 +47,11 @@
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://www.handspan.io/stick/beta/#breadcrumb",
+        "@id": "https://www.handspan.io/relay/beta/#breadcrumb",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Handspan", "item": "https://www.handspan.io/" },
-          { "@type": "ListItem", "position": 2, "name": "The Stick", "item": "https://www.handspan.io/stick/" },
-          { "@type": "ListItem", "position": 3, "name": "Beta firmware", "item": "https://www.handspan.io/stick/beta/" }
+          { "@type": "ListItem", "position": 2, "name": "The Relay", "item": "https://www.handspan.io/relay/" },
+          { "@type": "ListItem", "position": 3, "name": "Beta firmware", "item": "https://www.handspan.io/relay/beta/" }
         ]
       }
     ]
@@ -67,7 +67,7 @@
       <ul class="nav-links">
         <li><a href="../../#everything">Features</a></li>
         <li><a href="../../#works">Works with</a></li>
-        <li><a href="../">The Stick</a></li>
+        <li><a href="../">The Relay</a></li>
         <li><a href="../../support/">Support</a></li>
         <li><a href="../../privacy/">Privacy</a></li>
       </ul>
@@ -78,8 +78,8 @@
   <main id="main">
     <div class="wrap">
       <div class="page-head">
-        <h1>Beta Stick firmware on your own board</h1>
-        <p>Turn an off&#8209;the&#8209;shelf ESP32&#8209;S3 USB board into a temporary USB keyboard, mouse, and game pad for Handspan, working from any computer’s startup screen.</p>
+        <h1>Beta Relay firmware on your own board</h1>
+        <p>Turn an off&#8209;the&#8209;shelf ESP32&#8209;S3 USB stick board into a temporary local USB relay for Handspan—sending keyboard, mouse, and game pad cues from any computer’s startup screen.</p>
         <ul class="jump-pills beta-jump-pills" aria-label="On this page">
           <li><a class="beta-jump-pill" href="#boards">Boards</a></li>
           <li><a class="beta-jump-pill" href="#need">What you need</a></li>
@@ -93,10 +93,10 @@
       <!-- Recessed left-accented installer status rail (NO live flash button until R3 app beta ships) -->
       <section class="beta-notice" id="app-requirement" aria-labelledby="app-req-title">
         <h2 id="app-req-title">Installer turns on with the next public app beta</h2>
-        <p>Pairing a beta Stick needs the next public Handspan beta. The browser installer stays off until that build reaches TestFlight and GitHub.</p>
+        <p>Pairing a beta Relay needs the next public Handspan beta. The browser installer stays off until that build reaches TestFlight and GitHub.</p>
         <div class="actions">
           <a class="btn btn-secondary" href="../../get/">Get the Handspan beta</a>
-          <a class="btn btn-secondary" href="../">See the Handspan Stick</a>
+          <a class="btn btn-secondary" href="../">See the Handspan Relay</a>
         </div>
       </section>
 
@@ -169,8 +169,8 @@
       <div class="wrap">
         <div class="beta-split">
           <div class="beta-limits-col">
-            <h2 id="limits-title">What a beta Stick can’t do</h2>
-            <p>Off&#8209;the&#8209;shelf dev boards lack the custom hardware planned for the real Handspan Stick:</p>
+            <h2 id="limits-title">What a beta Relay can’t do</h2>
+            <p>Off&#8209;the&#8209;shelf dev boards lack the custom hardware planned for the real Handspan Relay:</p>
             <ul class="beta-limit-list">
               <li><strong>No infrared:</strong> there are no infrared lights on these boards.</li>
               <li><strong>No battery:</strong> it runs only while the USB port supplies power.</li>
@@ -181,8 +181,8 @@
 
           <div class="beta-until-col" id="until">
             <h2>How long it lasts</h2>
-            <p>A beta Stick is a stopgap until the Handspan Stick. We’ll update it until six months after the Handspan Stick ships, and we’ll post the exact end date here at least 90 days before downloads end.</p>
-            <p>When you want infrared for switched&#8209;off TVs, a small battery, and encrypted Bluetooth updates, see the planned <a href="../">Handspan Stick</a>.</p>
+            <p>A beta Relay is a stopgap until the Handspan Relay. We’ll update it until six months after the Handspan Relay ships, and we’ll post the exact end date here at least 90 days before downloads end.</p>
+            <p>When you want infrared for switched&#8209;off TVs, a small battery, and encrypted Bluetooth updates, see the planned <a href="../">Handspan Relay</a>.</p>
             <p class="fcc">This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>
           </div>
         </div>
@@ -228,7 +228,7 @@
       <section class="section" id="licenses" aria-labelledby="licenses-title">
         <div class="beta-licenses">
           <h2 id="licenses-title">Open&#8209;source notices</h2>
-          <p>The beta Stick firmware and browser installer on this site include open&#8209;source software under their own licenses:</p>
+          <p>The beta Relay firmware and browser installer on this site include open&#8209;source software under their own licenses:</p>
           <ul class="beta-license-list">
             <li><strong>ESP&#8209;IDF</strong> (Espressif Systems): <a href="../../assets/vendor/esptool-js-0.7.1.LICENSE.txt">Apache License 2.0</a>.</li>
             <li><strong>esp_tinyusb and TinyUSB</strong>: <a href="../../assets/vendor/esptool-js-0.7.1.LICENSE.txt">Apache License 2.0</a> and MIT License.</li>
@@ -247,8 +247,8 @@
     <ul class="footer-links">
       <li><a href="../../">Home</a></li>
       <li><a href="../../get/">Get beta</a></li>
-      <li><a href="../">The Stick</a></li>
-      <li><a href="./" aria-current="page">Beta Stick</a></li>
+      <li><a href="../">The Relay</a></li>
+      <li><a href="./" aria-current="page">Beta Relay</a></li>
       <li><a href="../../support/">Support</a></li>
       <li><a href="../../privacy/">Privacy</a></li>
       <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
