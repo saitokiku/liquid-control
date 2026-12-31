@@ -3552,7 +3552,7 @@
 .scr-mail-row-top time {
   font: 500 clamp(6.5px, 1.04cqw, 9.5px)/1 var(--font);
   font-variant-numeric: tabular-nums;
-  color: #777B86;
+  color: #545864;
   flex: none;
 }
 .scr-mail-row-sub {
@@ -3566,17 +3566,17 @@
 .scr-mail-row-snip {
   display: block;
   font: 400 clamp(6.5px, 1.02cqw, 9.4px)/1.22 var(--font);
-  color: #6B6F7A;
+  color: #545864;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.scr-mail-row.is-sel { background: #007AFF; }
-.scr-mail-row.is-sel.has-unread::before { background: rgba(255, 255, 255, .92); }
+.scr-mail-row.is-sel { background: #005FCC; }
+.scr-mail-row.is-sel.has-unread::before { background: rgba(255, 255, 255, .94); }
 .scr-mail-row.is-sel strong,
 .scr-mail-row.is-sel .scr-mail-row-sub { color: #FFFFFF; }
 .scr-mail-row.is-sel time,
-.scr-mail-row.is-sel .scr-mail-row-snip { color: rgba(255, 255, 255, .78); }
+.scr-mail-row.is-sel .scr-mail-row-snip { color: rgba(255, 255, 255, .94); }
 
 .scr-mail-pane {
   padding: 1.55cqw 2cqw;

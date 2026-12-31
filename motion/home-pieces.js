@@ -3135,7 +3135,13 @@ function initTryWorkbench(root) {
       im.src = s;
     }
   };
-  preloadWorkbenchScreens();
+  const schedulePreload = () => {
+    const go = () => preloadWorkbenchScreens();
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 1800);
+  };
+  if (document.readyState === 'complete') schedulePreload();
+  else addEventListener('load', schedulePreload, { once: true });
 
   // Optional Real-Device Local-Wi-Fi WebRTC Sandbox modal (lights up only when /api/sandbox/ is configured)
   const sandboxOpenBtn = root.querySelector('[data-try-sandbox-open]');
