@@ -542,10 +542,19 @@ export function initStickPlugAnatomy(root = document) {
   }
 }
 
-// ISO/IEC 18004 Version 2-L QR SVG (100% local, zero external network calls)
+// ISO/IEC 18004 single-block EC-L QR SVG (Versions 2-L to 5-L, up to 106 bytes, 100% local)
+const QR_VERSIONS = [
+  { max: 32, dataCw: 34, ecCw: 10, N: 25, align: 18 },
+  { max: 53, dataCw: 55, ecCw: 15, N: 29, align: 22 },
+  { max: 78, dataCw: 80, ecCw: 20, N: 33, align: 26 },
+  { max: 106, dataCw: 108, ecCw: 26, N: 37, align: 30 }
+];
+
 export function renderQR(slot, text) {
   const bytes = [...new TextEncoder().encode(text)];
-  if (bytes.length > 32) return;
+  const spec = QR_VERSIONS.find((v) => bytes.length <= v.max);
+  if (!spec) return;
+  const { dataCw, ecCw, N, align } = spec;
   const exp = new Uint8Array(512);
   const log = new Uint8Array(256);
   for (let x = 1, i = 0; i < 255; i++) {
@@ -560,7 +569,7 @@ export function renderQR(slot, text) {
   push(0b0100, 4);
   push(bytes.length, 8);
   for (const b of bytes) push(b, 8);
-  push(0, Math.min(4, 34 * 8 - bits.length));
+  push(0, Math.min(4, dataCw * 8 - bits.length));
   while (bits.length % 8) bits.push(0);
   const data = [];
   for (let i = 0; i < bits.length; i += 8) {
@@ -568,9 +577,9 @@ export function renderQR(slot, text) {
     for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
     data.push(v);
   }
-  for (let p = 0; data.length < 34; p++) data.push(p % 2 ? 0x11 : 0xec);
+  for (let p = 0; data.length < dataCw; p++) data.push(p % 2 ? 0x11 : 0xec);
   let gen = [1];
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < ecCw; i++) {
     const next = new Array(gen.length + 1).fill(0);
     for (let j = 0; j < gen.length; j++) {
       next[j] ^= gen[j];
@@ -578,15 +587,14 @@ export function renderQR(slot, text) {
     }
     gen = next;
   }
-  const ec = new Uint8Array(10);
+  const ec = new Uint8Array(ecCw);
   for (const b of data) {
     const f = b ^ ec[0];
     ec.copyWithin(0, 1);
-    ec[9] = 0;
-    for (let j = 0; j < 10; j++) ec[j] ^= mul(gen[j + 1], f);
+    ec[ecCw - 1] = 0;
+    for (let j = 0; j < ecCw; j++) ec[j] ^= mul(gen[j + 1], f);
   }
   const cw = [...data, ...ec];
-  const N = 25;
   const g = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
   const fn = Array.from({ length: N }, () => new Uint8Array(N));
   const setF = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) { g[r][c] = v; fn[r][c] = 1; } };
@@ -601,21 +609,24 @@ export function renderQR(slot, text) {
     }
   };
   finder(0, 0);
-  finder(0, 18);
-  finder(18, 0);
+  finder(0, N - 7);
+  finder(N - 7, 0);
   for (let r = -2; r <= 2; r++) {
     for (let c = -2; c <= 2; c++) {
-      setF(18 + r, 18 + c, Math.max(Math.abs(r), Math.abs(c)) !== 1 ? 1 : 0);
+      setF(align + r, align + c, Math.max(Math.abs(r), Math.abs(c)) !== 1 ? 1 : 0);
     }
   }
   for (let i = 8; i < N - 8; i++) {
     setF(6, i, i % 2 === 0 ? 1 : 0);
     setF(i, 6, i % 2 === 0 ? 1 : 0);
   }
-  setF(17, 8, 1);
+  setF(N - 8, 8, 1);
   const fmt = 0x77c4;
   const p1 = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
-  const p2 = [[24, 8], [23, 8], [22, 8], [21, 8], [20, 8], [19, 8], [18, 8], [8, 17], [8, 18], [8, 19], [8, 20], [8, 21], [8, 22], [8, 23], [8, 24]];
+  const p2 = [
+    [N - 1, 8], [N - 2, 8], [N - 3, 8], [N - 4, 8], [N - 5, 8], [N - 6, 8], [N - 7, 8],
+    [8, N - 8], [8, N - 7], [8, N - 6], [8, N - 5], [8, N - 4], [8, N - 3], [8, N - 2], [8, N - 1]
+  ];
   for (let i = 0; i < 15; i++) {
     const bit = (fmt >> (14 - i)) & 1;
     setF(p1[i][0], p1[i][1], bit);
@@ -642,7 +653,8 @@ export function renderQR(slot, text) {
       if (g[r][c] === 1) d += `M${c + 2},${r + 2}h1v1h-1z`;
     }
   }
-  slot.innerHTML = `<svg viewBox="0 0 29 29" role="img" aria-label="QR code for ${text}"><path fill="currentColor" d="${d}"/></svg>`;
+  const vb = N + 4;
+  slot.innerHTML = `<svg viewBox="0 0 ${vb} ${vb}" role="img" aria-label="QR code for ${text.replace(/"/g, '')}"><path fill="currentColor" d="${d}"/></svg>`;
 }
 
 // OS-aware primary CTA promotion + local QR hydration

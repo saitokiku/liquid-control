@@ -149,8 +149,16 @@
               Trackpad
               <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
-            <button type="button" role="tab" class="try-mode-btn" data-mode="keys" data-try-mode="keys" aria-selected="false" aria-label="Agent keys for Claude Code and coding agents">
+            <button type="button" role="tab" class="try-mode-btn" data-mode="sonos" data-try-mode="sonos" aria-selected="false" aria-label="Sonos multi-room speaker volume and playback">
+              Sonos
+              <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
+            </button>
+            <button type="button" role="tab" class="try-mode-btn" data-mode="keys" data-try-mode="keys" aria-selected="false" aria-label="Agent keys for Claude Code on iPhone and Apple Watch">
               Agent keys
+              <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
+            </button>
+            <button type="button" role="tab" class="try-mode-btn" data-mode="game" data-try-mode="game" aria-selected="false" aria-label="Landscape Bluetooth game controller">
+              Game
               <span class="try-mode-prog" data-try-prog aria-hidden="true"></span>
             </button>
             <button type="button" role="tab" class="try-mode-btn" data-mode="slides" data-try-mode="slides" aria-selected="false" aria-label="Slides presentation remote and pointer">
@@ -457,7 +465,49 @@
                 <div class="try-glance-reticle" data-pc-reticle aria-hidden="true"></div>
               </div>
 
-              <!-- Mode 3: Claude Code + Coding Agent Keys -->
+              <!-- Mode 3: Sonos Multi-Room Speaker Control -->
+              <div class="try-view try-sonos" data-view="sonos" data-try-view="sonos">
+                <div class="try-sonos-top">
+                  <div class="try-sonos-brand">
+                    <span class="try-sonos-dot" aria-hidden="true"></span>
+                    <strong>Sonos</strong>
+                    <span class="try-sonos-sub" data-sonos-rooms-label>Living Room + Kitchen</span>
+                  </div>
+                  <span class="try-sonos-badge" data-sonos-status>Playing · Home Wi&#8209;Fi</span>
+                </div>
+                <div class="try-sonos-main">
+                  <div class="try-sonos-art">
+                    <img data-sonos-art src="assets/photo-nebula.webp" width="1280" height="720" alt="Current album artwork">
+                    <span class="try-sonos-eq" data-sonos-eq aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="try-sonos-meta">
+                    <span class="try-sonos-eyebrow">Now playing · Lossless</span>
+                    <strong data-sonos-title>Midnight Horizon</strong>
+                    <span class="try-sonos-artist" data-sonos-artist>North Coast Quartet · Studio Sessions</span>
+                    <div class="try-sonos-ctrls">
+                      <button type="button" class="try-sonos-btn" data-sonos-prev aria-label="Previous track">Prev</button>
+                      <button type="button" class="try-sonos-btn is-primary" data-sonos-play aria-label="Pause or play Sonos">Pause</button>
+                      <button type="button" class="try-sonos-btn" data-sonos-next aria-label="Next track">Next</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="try-sonos-foot">
+                  <div class="try-sonos-groups" role="group" aria-label="Sonos rooms">
+                    <button type="button" class="try-sonos-room is-on" data-sonos-room="Living Room" aria-pressed="true">Living Room</button>
+                    <button type="button" class="try-sonos-room is-on" data-sonos-room="Kitchen" aria-pressed="true">Kitchen</button>
+                    <button type="button" class="try-sonos-room" data-sonos-room="Studio" aria-pressed="false">Studio</button>
+                  </div>
+                  <div class="try-sonos-vol-wrap">
+                    <span class="try-sonos-vol-lbl">Volume</span>
+                    <div class="try-sonos-vol-bar" data-sonos-vol-bar role="slider" tabindex="0" aria-label="Sonos speaker volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54">
+                      <i data-sonos-vol-fill style="width:54%"></i>
+                    </div>
+                    <strong class="try-sonos-vol-val" data-sonos-vol-val>54%</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode 4: Claude Code + Coding Agent Keys (Phone & Apple Watch Hold-to-Approve) -->
               <div class="try-view try-keys try-claude" data-view="keys" data-try-view="keys">
                 <div class="try-claude-chrome">
                   <div class="try-claude-left">
@@ -466,6 +516,10 @@
                     <span class="try-claude-cwd">~/handspan</span>
                   </div>
                   <div class="try-claude-right">
+                    <div class="try-claude-scenarios" role="group" aria-label="Claude Code prompt scenarios">
+                      <button type="button" class="try-claude-scen is-active" data-claude-scen="migration">Migration</button>
+                      <button type="button" class="try-claude-scen" data-claude-scen="diff">Code diff</button>
+                    </div>
                     <span class="try-claude-mode" data-claude-mode>Ask before edits</span>
                     <span class="try-agent-pill" data-agent-pill>Waiting</span>
                   </div>
@@ -473,31 +527,61 @@
                 <div class="try-claude-body">
                   <div class="try-claude-user">
                     <span class="try-claude-chevron" aria-hidden="true">❯</span>
-                    <span data-claude-user-prompt>Fix Glance lens offset on trackpad and run checks</span>
+                    <span data-claude-user-prompt>Run pending schema migration and verify zero rows lost</span>
                   </div>
                   <div class="try-claude-step">
                     <span class="try-claude-dot" aria-hidden="true">●</span>
-                    <span>Read(<code>Phone/GlanceLens.swift</code>)</span>
+                    <span data-claude-step-1>Read(<code>db/migrations/20261230_device_keys.sql</code>)</span>
                   </div>
                   <div class="try-claude-step">
                     <span class="try-claude-dot" aria-hidden="true">●</span>
-                    <span>Update(<code>Phone/GlanceLens.swift</code>)</span>
+                    <span data-claude-step-2>Bash(<code>psql --dry-run -f 20261230_device_keys.sql</code>)</span>
                   </div>
-                  <div class="try-claude-diff" aria-label="Proposed code diff">
-                    <div class="try-diff-del">− &nbsp;let frame = pad.insetBy(dx: 14, dy: 14)</div>
-                    <div class="try-diff-add">+ &nbsp;let frame = aperture.alignedFrame(in: pad)</div>
+                  <div class="try-claude-diff" aria-label="Proposed command or diff">
+                    <div class="try-diff-del" data-claude-diff-del>− &nbsp;DROP TABLE legacy_session_tokens;</div>
+                    <div class="try-diff-add" data-claude-diff-add>+ &nbsp;ALTER TABLE paired_devices ADD COLUMN key_fp TEXT NOT NULL;</div>
                   </div>
                   <div class="try-claude-prompt" data-claude-prompt>
-                    <div class="try-claude-ask" data-agent-msg>Do you want to make this edit to GlanceLens.swift?</div>
+                    <div class="try-claude-ask" data-agent-msg>Run destructive migration on prod_primary?</div>
                     <ol class="try-claude-opts" data-claude-opts>
                       <li class="is-sel" data-claude-opt="1"><span>❯</span> 1. Yes</li>
                       <li data-claude-opt="2"><span>&nbsp;</span> 2. Yes, allow all edits during this session (shift+tab)</li>
-                      <li data-claude-opt="3"><span>&nbsp;</span> 3. No, and tell Claude what to do differently (esc)</li>
+                      <li data-claude-opt="3"><span>&nbsp;</span> 3. No, abort and tell Claude what to change (esc)</li>
                     </ol>
                   </div>
                   <div class="try-claude-out" data-claude-out hidden aria-live="polite"></div>
                 </div>
-                <div class="try-keys-toast" data-keys-toast aria-live="polite">Tap Approve, 1, 2, 3, Mode, Send, Stop, or Control C on the phone.</div>
+                <div class="try-keys-toast" data-keys-toast aria-live="polite">Hold Approve (or tap 1, 2, 3, Mode, Stop) on iPhone or Apple Watch.</div>
+              </div>
+
+              <!-- Mode 5: Hero Landscape Game Controller Preview -->
+              <div class="try-view try-hero-game" data-view="game" data-try-view="game">
+                <div class="try-hgame-stage">
+                  <img class="try-hgame-bg" data-hgame-bg src="assets/scene-game-1200.webp" width="1200" height="675" loading="lazy" alt="Clean OLED PC driving viewport controlled over Bluetooth">
+                  <div class="try-hgame-scrim" aria-hidden="true"></div>
+                  <div class="try-hgame-top">
+                    <span class="try-hgame-badge">PC Game · Direct Bluetooth HID</span>
+                    <span class="try-hgame-badge" data-hgame-last>Drag sticks or press A / B / X / Y</span>
+                  </div>
+                  <div class="try-hgame-hud">
+                    <div class="try-hgame-metric">
+                      <span>Speed</span>
+                      <strong data-hgame-speed>68 mph</strong>
+                    </div>
+                    <div class="try-hgame-metric">
+                      <span>Steering</span>
+                      <strong data-hgame-steer>+0.00</strong>
+                    </div>
+                    <div class="try-hgame-metric">
+                      <span>Gear</span>
+                      <strong data-hgame-gear>4th</strong>
+                    </div>
+                    <div class="try-hgame-bars">
+                      <span>Throttle</span>
+                      <div class="try-hgame-bar"><i data-hgame-thr style="width:68%"></i></div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <!-- Mode 5: Slides presentation remote -->
@@ -555,8 +639,14 @@
             <span class="try-link-label" data-try-link-label>Living Room TV</span>
           </div>
 
-          <div class="try-phone-col">
-            <div class="try-phone" role="group" aria-label="Interactive Handspan phone remote">
+          <div class="try-phone-col" data-try-phone-col>
+            <div class="try-hw-switch" data-try-hw-switch role="tablist" aria-label="Handspan controller hardware">
+              <button type="button" role="tab" class="try-hw-btn is-active" data-try-hw="phone" aria-selected="true">iPhone</button>
+              <button type="button" role="tab" class="try-hw-btn" data-try-hw="watch" aria-selected="false">Apple Watch</button>
+            </div>
+            <div class="try-phone" data-try-phone role="group" aria-label="Interactive Handspan phone remote">
+              <span class="try-watch-crown" aria-hidden="true"></span>
+              <span class="try-watch-btn" aria-hidden="true"></span>
               <div class="try-face">
                 <img class="try-screen-img" data-try-screen-a src="assets/s-composer-tv-light.webp" width="654" height="1422" alt="Handspan TV keyboard on iPhone" fetchpriority="high">
                 <img class="try-screen-img try-screen-img-b" data-try-screen-b src="assets/s-composer-tv-light.webp" width="654" height="1422" alt="" aria-hidden="true">
@@ -578,9 +668,16 @@
                   <button type="button" class="try-power-btn" data-try-tv-power aria-label="TV power" hidden></button>
                   <button type="button" class="try-input-src-btn" data-try-tv-input aria-label="Switch TV input" hidden></button>
                   <button type="button" class="try-mute-btn" data-try-tv-mute aria-label="Mute TV" hidden></button>
-                  <button type="button" class="try-tv-play-btn" data-try-tv-play aria-label="Play or pause TV" hidden></button>
-                  <button type="button" class="try-tv-back-btn" data-try-tv-back aria-label="TV back" hidden></button>
-                  <button type="button" class="try-tv-home-btn" data-try-tv-home aria-label="TV home" hidden></button>
+                  <button type="button" class="try-tv-seg-btn" data-try-tv-seg="swipe" aria-label="TV swipe pad" hidden></button>
+                  <button type="button" class="try-tv-seg-btn" data-try-tv-seg="buttons" aria-label="TV directional buttons" hidden></button>
+                  <button type="button" class="try-tv-dpad-btn" data-try-dpad="up" aria-label="Up" hidden></button>
+                  <button type="button" class="try-tv-dpad-btn" data-try-dpad="down" aria-label="Down" hidden></button>
+                  <button type="button" class="try-tv-dpad-btn" data-try-dpad="left" aria-label="Left" hidden></button>
+                  <button type="button" class="try-tv-dpad-btn" data-try-dpad="right" aria-label="Right" hidden></button>
+                  <button type="button" class="try-tv-dpad-btn" data-try-dpad="ok" aria-label="OK" hidden></button>
+                  <button type="button" class="try-tv-play-btn" data-try-tv-play aria-label="Play or pause" hidden></button>
+                  <button type="button" class="try-tv-back-btn" data-try-tv-back aria-label="Back" hidden></button>
+                  <button type="button" class="try-tv-home-btn" data-try-tv-home aria-label="Home" hidden></button>
                   <button type="button" class="try-tv-vol-btn" data-try-tv-vol="down" aria-label="Volume down" hidden></button>
                   <button type="button" class="try-tv-vol-btn" data-try-tv-vol="up" aria-label="Volume up" hidden></button>
                   <button type="button" class="try-type-btn" aria-label="Open TV keyboard" hidden></button>
@@ -589,7 +686,7 @@
                   <button type="button" class="try-pc-type-btn" data-try-pc-type aria-label="Type on keyboard" hidden></button>
                   <button type="button" class="try-tab-btn" data-try-tab="pc" aria-label="Trackpad tab" hidden></button>
                   <button type="button" class="try-tab-btn" data-try-tab="keys" aria-label="Keys tab" hidden></button>
-                  <button type="button" class="try-tab-btn" data-try-tab="controller" aria-label="Jump to Game Controller" hidden></button>
+                  <button type="button" class="try-tab-btn" data-try-tab="game" aria-label="Game controller tab" hidden></button>
                 </div>
                 <div class="try-kb-layer is-open">
                   <div class="try-kb-field" aria-hidden="true"><span class="try-kb-field-text">mountain</span><i class="try-kb-field-caret"></i></div>
@@ -604,6 +701,8 @@
                   <div class="try-pc-kb-grid" data-try-pc-keys></div>
                 </div>
                 <div class="try-keys-layer" data-try-keys-grid hidden></div>
+                <div class="try-watch-layer" data-try-watch-grid hidden></div>
+                <div class="try-hgame-layer" data-try-hgame-grid hidden></div>
                 <div class="try-slides-layer" data-try-slides-grid hidden></div>
                 <div class="try-touch-dot" data-try-touch-dot aria-hidden="true"></div>
                 <div class="try-island" aria-hidden="true"></div>
@@ -617,6 +716,7 @@
               <p class="try-sim-note">Simulated on this page with real app screens.</p>
             </div>
             <div class="try-bar-actions">
+              <button type="button" class="try-sandbox-btn" data-try-sandbox-open hidden>Try on your phone</button>
               <button type="button" class="try-input-btn" data-try-tv-toggle>Show swipe pad</button>
               <button type="button" class="round-ctrl" data-try-demo>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.6c0-.6.65-.95 1.15-.65l8.1 5.4c.45.3.45 1 0 1.3l-8.1 5.4c-.5.3-1.15-.05-1.15-.65V2.6z"/></svg>
@@ -625,6 +725,47 @@
             </div>
           </div>
         </div>
+
+        <dialog class="sandbox-modal" data-sandbox-modal aria-labelledby="sandbox-title">
+          <div class="sandbox-shell">
+            <div class="sandbox-head">
+              <div>
+                <h2 id="sandbox-title">Try Handspan on your own phone</h2>
+                <p class="sandbox-sub">Scan with your phone camera on the same Wi&#8209;Fi. Cursor moves travel directly peer&#8209;to&#8209;peer inside this tab before you install the app.</p>
+              </div>
+              <button type="button" class="sandbox-close" data-sandbox-close aria-label="Close phone sandbox">Close</button>
+            </div>
+            <div class="sandbox-grid">
+              <div class="sandbox-desk" data-sandbox-desk>
+                <div class="sandbox-desk-bar">
+                  <span>Live browser test pad</span>
+                  <span class="sandbox-status" data-sandbox-status>Generating QR code…</span>
+                </div>
+                <div class="sandbox-targets">
+                  <button type="button" class="sandbox-target" data-sandbox-target="1">Click target · <strong data-sandbox-clicks>0</strong></button>
+                  <button type="button" class="sandbox-target" data-sandbox-target="2">Toggle theme card</button>
+                  <div class="sandbox-scroll-box" data-sandbox-scroll>
+                    <p>Scroll with two fingers or the scroll buttons on your phone:</p>
+                    <ul>
+                      <li>1. Pair natively over Bluetooth with nothing installed on your Mac or PC.</li>
+                      <li>2. Control Roku, Google TV, LG, Samsung, and Sonos on home Wi&#8209;Fi.</li>
+                      <li>3. Approve Claude Code or Codex prompts from your phone or Apple Watch.</li>
+                      <li>4. Add the optional desktop helper later for Glance 2.2x and live PDF signing.</li>
+                    </ul>
+                  </div>
+                </div>
+                <svg class="sandbox-cursor" data-sandbox-cursor viewBox="0 0 24 34" aria-hidden="true">
+                  <path d="M2 2v25l6.2-5.6 4.1 10 4.5-1.8-4.1-9.9h8.8z" fill="#0B0B0C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="sandbox-qr-col">
+                <div class="sandbox-qr-box" data-sandbox-qr></div>
+                <p class="sandbox-qr-note" data-sandbox-note>Point your iPhone or Android camera at the code to open the local touch pad.</p>
+                <button type="button" class="btn btn-secondary btn-small" data-sandbox-refresh>New QR code</button>
+              </div>
+            </div>
+          </div>
+        </dialog>
       </div>
     </section>
 

@@ -16,6 +16,7 @@
     { "source": "/package.json", "destination": "/404.html" },
     { "source": "/package-lock.json", "destination": "/404.html" },
     { "source": "/api/_signup.mjs", "destination": "/404.html" },
+    { "source": "/api/_sandbox.mjs", "destination": "/404.html" },
     { "source": "/node_modules/:path*", "destination": "/404.html" }
   ],
   "headers": [

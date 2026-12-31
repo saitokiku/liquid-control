@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Handspan Local Touchpad Preview</title>
+  <meta name="description" content="Pair your phone directly over local Wi-Fi to try a live cursor inside the Handspan desktop tab.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <script src="../assets/site.js" defer></script>
+  <script type="module" src="../motion/sandbox-phone.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <nav class="nav glass" aria-label="Main">
+      <a class="brand" href="../"><img src="../assets/icon-96.webp" width="30" height="30" alt="">Handspan</a>
+      <ul class="nav-links">
+        <li><a href="../#everything">Features</a></li>
+        <li><a href="../stick/">The Stick</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a href="../privacy/">Privacy</a></li>
+      </ul>
+      <a class="btn btn-primary btn-small" href="../get/">Get beta</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap sp-page">
+    <section class="sp-shell" aria-labelledby="sp-title">
+      <div class="sp-head">
+        <h1 id="sp-title">Local touchpad preview</h1>
+        <p class="sp-status" data-sp-status aria-live="polite">Scan the QR code on your computer to pair on the same Wi&#8209;Fi.</p>
+      </div>
+
+      <div class="sp-pad" data-sp-pad role="application" tabindex="0" aria-label="Touchpad surface: drag to steer the cursor on your desktop tab, tap to click">
+        <span class="sp-pad-hint" data-sp-hint>Drag to steer · Tap to click</span>
+        <span class="sp-dot" data-sp-dot aria-hidden="true"></span>
+      </div>
+
+      <div class="sp-actions">
+        <button type="button" class="btn btn-primary sp-btn" data-sp-click>Click</button>
+        <button type="button" class="btn btn-secondary sp-btn" data-sp-scroll="-42">Scroll up</button>
+        <button type="button" class="btn btn-secondary sp-btn" data-sp-scroll="42">Scroll down</button>
+      </div>
+
+      <p class="sp-note">Cursor moves and taps travel directly peer&#8209;to&#8209;peer over your local Wi&#8209;Fi inside your desktop browser tab. For full Bluetooth control across every app on Mac, Windows, Linux, and TVs, install the free beta.</p>
+      <div class="actions" data-os-actions data-os-ctas>
+        <a class="btn btn-primary" data-os="iphone" href="https://testflight.apple.com/join/vBH1M13H">Get iPhone beta</a>
+        <a class="btn btn-secondary" data-os="android" href="https://github.com/saitokiku/liquid-control/releases">Get Android beta</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <ul class="footer-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="../get/">Get beta</a></li>
+      <li><a href="../stick/">The Stick</a></li>
+      <li><a href="../stick/beta/">Beta Stick</a></li>
+      <li><a href="../support/">Support</a></li>
+      <li><a href="../privacy/">Privacy</a></li>
+      <li><a href="https://github.com/saitokiku/liquid-control">GitHub</a></li>
+    </ul>
+    <p>This site sets no cookies. It measures visits and page speed with Vercel Web Analytics and Speed Insights.</p>
+    <p>Roku, Google TV, Android TV, Android, ChromeOS, LG, webOS, Samsung, Sonos, Google Cast, Windows and Linux are trademarks of their owners. Handspan isn't affiliated with or endorsed by any of them. That goes for every company named here. iPhone, iPad, Mac, MacBook Pro, Apple Watch, TestFlight and the other Apple names on this site are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, ChromeOS, Google Play and the other Google names here are trademarks of Google LLC. Bluetooth is a trademark of Bluetooth SIG, Inc., GitHub of GitHub, Inc., and Vercel of Vercel Inc.</p>
+    <p>© 2026 Handspan</p>
+  </footer>
+</body>
+</html>

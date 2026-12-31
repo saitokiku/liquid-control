@@ -30,7 +30,8 @@ import {
   fireIrWave,
   initStickColorStudio,
   initStickPlugAnatomy,
-  initPageHelpers
+  initPageHelpers,
+  renderQR
 } from './physics.js';
 
 const PAUSE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/></svg>';
@@ -39,22 +40,82 @@ const PLAY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.6
 const BAR_SLOTS = {
   tv: { keys: { left: 4, width: 13 }, pc: { left: 17.5, width: 12.5 }, tv: { left: 44, width: 52 } },
   pc: { keys: { left: 4, width: 13 }, pc: { left: 18, width: 49 }, tv: { left: 83, width: 13 } },
+  sonos: { keys: { left: 4, width: 13 }, pc: { left: 17.5, width: 12.5 }, tv: { left: 44, width: 52 } },
   keys: { keys: { left: 4, width: 49 }, pc: { left: 56, width: 13 }, tv: { left: 83, width: 13 } },
+  game: { keys: { left: 4, width: 49 }, pc: { left: 56, width: 13 }, tv: { left: 83, width: 13 } },
   slides: { keys: { left: 4, width: 49 }, pc: { left: 56, width: 13 }, tv: { left: 83, width: 13 } }
 };
 
 const MODE_META = {
   tv: { dev: 'Living Room TV', via: 'Home Wi-Fi' },
   pc: { dev: 'Mac / Work PC', via: 'Bluetooth + Glance' },
-  keys: { dev: 'Claude Code', via: 'Bluetooth' },
+  sonos: { dev: 'Living Room + Kitchen', via: 'Sonos · Wi-Fi' },
+  keys: { dev: 'Claude Code', via: 'iPhone + Watch' },
+  game: { dev: 'PC Game Pad', via: 'Bluetooth HID' },
   slides: { dev: 'Room screen', via: 'Bluetooth' }
 };
 
 const FLOW_BEATS = [
-  { mode: 'tv', duration: 3400, cue: 'Type TV searches in two seconds instead of pecking arrow keys.' },
-  { mode: 'pc', duration: 4800, cue: 'Drag the trackpad for Glance 2.2x, tap Reply, and type straight into Mail.' },
-  { mode: 'keys', duration: 3600, cue: 'Approve edits, switch Plan or Auto mode, or stop Claude Code straight from your phone.' },
-  { mode: 'slides', duration: 3500, cue: 'Shine a live pointer on slides, or flip sideways for a PC game pad.' }
+  { mode: 'tv', duration: 3300, cue: 'Type TV searches in two seconds instead of pecking arrow keys.' },
+  { mode: 'pc', duration: 4600, cue: 'Drag the trackpad for Glance 2.2x, tap Reply, and type straight into Mail.' },
+  { mode: 'sonos', duration: 3100, cue: 'Group Sonos rooms, adjust volume, or skip tracks over home Wi-Fi.' },
+  { mode: 'keys', duration: 3900, cue: 'Hold Approve on iPhone or Apple Watch — Claude Code runs the moment you confirm.' },
+  { mode: 'game', duration: 3300, cue: 'Flip sideways into a Bluetooth game controller — steer, throttle, and shift live.' },
+  { mode: 'slides', duration: 3300, cue: 'Shine a live pointer on slides, or tap Black screen to bring eyes back to you.' }
+];
+
+const HOLD_MS = 380;
+
+const CLAUDE_SCENARIOS = {
+  migration: {
+    userPrompt: 'Run pending schema migration and verify zero rows lost',
+    step1Html: 'Read(<code>db/migrations/20261230_device_keys.sql</code>)',
+    step2Html: 'Bash(<code>psql --dry-run -f 20261230_device_keys.sql</code>)',
+    diffDel: '−  DROP TABLE legacy_session_tokens;',
+    diffAdd: '+  ALTER TABLE paired_devices ADD COLUMN key_fp TEXT NOT NULL;',
+    ask: 'Run destructive migration on prod_primary?',
+    opts: [
+      '1. Yes',
+      '2. Yes, allow all edits during this session (shift+tab)',
+      '3. No, abort and tell Claude what to change (esc)'
+    ],
+    runningOut: '● Executing 20261230_device_keys.sql on prod_primary…\n● Verifying row count and foreign keys…',
+    passedOut: '● Applied 20261230_device_keys.sql on prod_primary\n● Verified 0 rows lost · 14,820 paired devices intact\n✓ Migration committed cleanly in 1.1s',
+    stopOut: '✕ Migration aborted (Esc). prod_primary left untouched.'
+  },
+  diff: {
+    userPrompt: 'Fix Glance lens offset on trackpad and run checks',
+    step1Html: 'Read(<code>Phone/GlanceLens.swift</code>)',
+    step2Html: 'Edit(<code>Phone/GlanceLens.swift</code>)',
+    diffDel: '−  let origin = CGPoint(x: cursor.x, y: cursor.y)',
+    diffAdd: '+  let origin = CGPoint(x: cursor.x - size.width * 0.5, y: cursor.y - size.height * 0.5)',
+    ask: 'Do you want to make this edit to GlanceLens.swift?',
+    opts: [
+      '1. Yes',
+      '2. Yes, allow all edits during this session (shift+tab)',
+      '3. No, and tell Claude what to do differently (esc)'
+    ],
+    runningOut: '● Applied edit to Phone/GlanceLens.swift\n● Bash(swift test)…',
+    passedOut: '● Applied edit to Phone/GlanceLens.swift\n● Bash(swift test)\n✓ 56 tests passed in 2.4s',
+    stopOut: '✕ Edit cancelled (Esc). Waiting for your next instruction.'
+  }
+};
+
+// Mapped directly onto real assets/s-watch-agent.webp buttons
+const WATCH_AGENT_BUTTONS = [
+  { id: 'stop', label: 'Hold Stop on Apple Watch', left: 5.5, top: 27, w: 34.5, h: 24, hold: true },
+  { id: 'approve', label: 'Hold Approve on Apple Watch', left: 42.5, top: 27, w: 51.5, h: 24, hold: true },
+  { id: '1', label: 'Choice 1 on Apple Watch', left: 5.5, top: 53, w: 28, h: 19 },
+  { id: '2', label: 'Choice 2 on Apple Watch', left: 36, top: 53, w: 28, h: 19 },
+  { id: '3', label: 'Choice 3 on Apple Watch', left: 66.5, top: 53, w: 28, h: 19 },
+  { id: 'ctrlc', label: 'Control C on Apple Watch', left: 5.5, top: 74, w: 43, h: 19.5 },
+  { id: 'mode', label: 'Mode on Apple Watch', left: 51.5, top: 74, w: 43, h: 19.5 }
+];
+
+const SONOS_TRACKS = [
+  { title: 'Midnight Horizon', artist: 'North Coast Quartet · Studio Sessions', img: 'assets/photo-nebula.webp' },
+  { title: 'Pacific Drift', artist: 'Harbor Acoustic Trio · Live Tape', img: 'assets/photo-coast.webp' },
+  { title: 'Evening Lanterns', artist: 'Alder & Stone · Room One', img: 'assets/tile-3.webp' }
 ];
 
 const KB_ROWS = [
@@ -72,8 +133,8 @@ const KEYS_BUTTONS = [
   { id: 'mode', label: 'Mode', left: 51, top: 44.5, w: 42.5, h: 6.8 },
   { id: 'send', label: 'Send', left: 6.5, top: 52.0, w: 42.5, h: 6.8 },
   { id: 'yes', label: 'Yes', left: 51, top: 52.0, w: 42.5, h: 6.8 },
-  { id: 'stop', label: 'Stop', left: 6.5, top: 59.5, w: 42.5, h: 12.6 },
-  { id: 'approve', label: 'Approve', left: 51, top: 59.5, w: 42.5, h: 12.6 }
+  { id: 'stop', label: 'Hold Stop', left: 6.5, top: 59.5, w: 42.5, h: 12.6, hold: true },
+  { id: 'approve', label: 'Hold Approve', left: 51, top: 59.5, w: 42.5, h: 12.6, hold: true }
 ];
 
 const CLAUDE_MODES = ['Ask before edits', 'Auto-accept edits', 'Plan mode'];
@@ -292,6 +353,10 @@ const PAD_DESCRIPTIONS = {
 // SET-PIECE 1: Hero Kinetic Workbench (#try)
 // =============================================================================
 function initTryWorkbench(root) {
+  const benchEl = root.querySelector('.try-bench');
+  const phoneEl = root.querySelector('[data-try-phone], .try-phone');
+  const hwSwitchEl = root.querySelector('[data-try-hw-switch]');
+  const hwBtns = [...root.querySelectorAll('[data-try-hw]')];
   const viewport = root.querySelector('.try-viewport');
   const screenGlint = root.querySelector('[data-try-glint], .try-screen-glint');
   const screenImgA = root.querySelector('[data-try-screen-a], .try-screen-img');
@@ -303,6 +368,8 @@ function initTryWorkbench(root) {
   const tvPowerBtn = root.querySelector('[data-try-tv-power]');
   const tvInputBtn = root.querySelector('[data-try-tv-input]');
   const tvMuteBtn = root.querySelector('[data-try-tv-mute]');
+  const tvSegBtns = [...root.querySelectorAll('[data-try-tv-seg]')];
+  const tvDpadBtns = [...root.querySelectorAll('[data-try-dpad]')];
   const tvPlayBtn = root.querySelector('[data-try-tv-play]');
   const tvBackBtn = root.querySelector('[data-try-tv-back]');
   const tvHomeBtn = root.querySelector('[data-try-tv-home]');
@@ -316,6 +383,8 @@ function initTryWorkbench(root) {
   const kbFieldText = root.querySelector('.try-kb-field-text');
   const kbKeysEl = root.querySelector('[data-try-tv-keys], .try-kb-keys');
   const keysLayer = root.querySelector('[data-try-keys-grid], .try-keys-layer');
+  const watchLayer = root.querySelector('[data-try-watch-grid]');
+  const hgameLayer = root.querySelector('[data-try-hgame-grid]');
   const slidesLayer = root.querySelector('[data-try-slides-grid], .try-slides-layer');
   const touchDot = root.querySelector('[data-try-touch-dot], .try-touch-dot');
   const pointerEl = root.querySelector('[data-try-pointer], .try-pointer');
@@ -426,6 +495,11 @@ function initTryWorkbench(root) {
   const pcKbDoneBtn = root.querySelector('[data-pc-kb-done]');
 
   // Claude Code + Coding Agent keys refs
+  const claudeScenBtns = [...root.querySelectorAll('[data-claude-scen]')];
+  const claudeStep1El = root.querySelector('[data-claude-step-1]');
+  const claudeStep2El = root.querySelector('[data-claude-step-2]');
+  const claudeDiffDelEl = root.querySelector('[data-claude-diff-del]');
+  const claudeDiffAddEl = root.querySelector('[data-claude-diff-add]');
   const claudeModeEl = root.querySelector('[data-claude-mode]');
   const claudePromptBox = root.querySelector('[data-claude-prompt]');
   const claudeOpts = [...root.querySelectorAll('[data-claude-opt]')];
@@ -434,6 +508,29 @@ function initTryWorkbench(root) {
   const agentPill = root.querySelector('[data-agent-pill]');
   const agentMsg = root.querySelector('[data-agent-msg]');
   const keysToast = root.querySelector('[data-keys-toast]');
+
+  // Sonos multi-room speaker refs
+  const sonosRoomsLabel = root.querySelector('[data-sonos-rooms-label]');
+  const sonosStatusEl = root.querySelector('[data-sonos-status]');
+  const sonosArtImg = root.querySelector('[data-sonos-art]');
+  const sonosEqEl = root.querySelector('[data-sonos-eq]');
+  const sonosTitleEl = root.querySelector('[data-sonos-title]');
+  const sonosArtistEl = root.querySelector('[data-sonos-artist]');
+  const sonosPrevBtn = root.querySelector('[data-sonos-prev]');
+  const sonosPlayBtn = root.querySelector('[data-sonos-play]');
+  const sonosNextBtn = root.querySelector('[data-sonos-next]');
+  const sonosRoomBtns = [...root.querySelectorAll('[data-sonos-room]')];
+  const sonosVolBar = root.querySelector('[data-sonos-vol-bar]');
+  const sonosVolFill = root.querySelector('[data-sonos-vol-fill]');
+  const sonosVolVal = root.querySelector('[data-sonos-vol-val]');
+
+  // Hero Landscape Game Controller refs
+  const hgameBgEl = root.querySelector('[data-hgame-bg]');
+  const hgameLastEl = root.querySelector('[data-hgame-last]');
+  const hgameSpeedEl = root.querySelector('[data-hgame-speed]');
+  const hgameSteerEl = root.querySelector('[data-hgame-steer]');
+  const hgameGearEl = root.querySelector('[data-hgame-gear]');
+  const hgameThrEl = root.querySelector('[data-hgame-thr]');
 
   // Slides refs
   const slideCards = [...root.querySelectorAll('.try-slide-card, [data-slide]')];
@@ -454,7 +551,9 @@ function initTryWorkbench(root) {
 
   // State
   let mode = 'tv';
+  let hwMode = 'phone';
   let tvKeyboard = true;
+  let tvPadStyle = 'swipe';
   let tvQuery = 'mountain';
   let tvNav = 'search';
   let tvGenre = 'all';
@@ -480,15 +579,29 @@ function initTryWorkbench(root) {
   let ptrX = 0.50;
   let ptrY = 0.56;
 
+  let sonosTrackIdx = 0;
+  let sonosPlaying = true;
+  let sonosMuted = false;
+  let sonosVolume = 54;
+  const sonosRooms = new Set(['Living Room', 'Kitchen']);
+
+  let claudeScenario = 'migration';
   let claudeModeIdx = 0;
   let claudeSelOpt = 1;
   let claudeFollowupSent = false;
+
+  let hgameSteer = 0;
+  let hgameThrottle = 0.68;
+  let hgameSpeed = 68;
+  let hgameGear = 4;
 
   let slideIdx = 0;
   let slideBlack = false;
   let slideSeconds = 0;
   let slideRunning = false;
   let slideTick = null;
+
+  const isWatchActive = () => hwMode === 'watch' && (mode === 'tv' || mode === 'pc' || mode === 'keys');
 
   let userEngaged = false;
   let flowRunning = false;
@@ -572,16 +685,25 @@ function initTryWorkbench(root) {
       return beat.cue;
     }
     if (mode === 'tv') {
-      return tvKeyboard
-        ? 'Type on your keyboard or tap keys on the phone to search the TV.'
-        : 'Drag the swipe pad, tap Power, Mute, Input, Volume, or the mic to speak.';
+      if (isWatchActive()) return 'Swipe the Apple Watch face to browse titles, tap for OK, or tap the mic.';
+      if (tvKeyboard) return 'Type on your keyboard or tap keys on the phone to search the TV.';
+      return tvPadStyle === 'buttons'
+        ? 'Tap the D-pad arrows and OK, or switch back to Swipe pad right on the phone.'
+        : 'Drag the swipe pad, tap Buttons for D-pad, or use Power, Input, Volume, and Mic.';
     }
     if (mode === 'pc') {
+      if (isWatchActive()) return 'Slide on the Apple Watch face to steer the Mac cursor and tap to click.';
       return pcKeyboardOpen
         ? 'Type on the phone or your keyboard, then tap Send.'
         : 'Drag the trackpad to reveal Glance 2.2x, then tap Reply.';
     }
-    if (mode === 'keys') return 'Tap Approve, 1, 2, 3, Mode, Send, Stop, or Control C right on the phone.';
+    if (mode === 'sonos') return 'Toggle Sonos rooms, drag the volume bar, or use Vol +/- and Play on the phone.';
+    if (mode === 'keys') {
+      return isWatchActive()
+        ? 'Hold Approve or Stop on Apple Watch (0.4s), or tap 1, 2, 3, ^C, or Mode.'
+        : 'Hold Approve or Stop on iPhone (0.4s), or switch to Apple Watch right above the phone.';
+    }
+    if (mode === 'game') return 'Drag the left stick to steer, pull Trigger or A/B to accelerate and brake.';
     return 'Tap the pad for the next slide. Press and hold the pad to point.';
   }
 
@@ -591,58 +713,93 @@ function initTryWorkbench(root) {
 
   function phoneAssetFor() {
     const theme = isDark() ? 'dark' : 'light';
-    if (mode === 'tv') return tvKeyboard ? `assets/s-composer-tv-${theme}.webp` : `assets/s-tv-${theme}.webp`;
+    if (isWatchActive()) {
+      if (mode === 'keys') return 'assets/s-watch-agent.webp';
+      if (mode === 'pc') return 'assets/s-watch-mac.webp';
+      return 'assets/s-watch-tv.webp';
+    }
+    if (mode === 'game') return `assets/s-play-${theme}.webp`;
+    if (mode === 'sonos') return `assets/s-tv-${theme}.webp`;
+    if (mode === 'tv') {
+      if (tvKeyboard) return `assets/s-composer-tv-${theme}.webp`;
+      return tvPadStyle === 'buttons' ? `assets/s-tv-buttons-${theme}.webp` : `assets/s-tv-${theme}.webp`;
+    }
     if (mode === 'pc') return `assets/s-trackpad-${theme}.webp`;
     if (mode === 'keys') return `assets/s-keys-agent-${theme}.webp`;
     return `assets/s-slides-${theme}.webp`;
   }
 
   function syncHotspots() {
+    const watchOn = isWatchActive();
+    const isGame = mode === 'game';
+    const isSonos = mode === 'sonos';
+
+    benchEl?.classList.toggle('is-landscape', isGame);
+    phoneEl?.classList.toggle('is-landscape', isGame);
+    phoneEl?.classList.toggle('is-watch', watchOn);
+
+    const canWatch = mode === 'tv' || mode === 'pc' || mode === 'keys';
+    if (hwSwitchEl) hwSwitchEl.hidden = !canWatch;
+    hwBtns.forEach((b) => {
+      const on = b.dataset.tryHw === (watchOn ? 'watch' : 'phone');
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+
     const slots = BAR_SLOTS[mode] || BAR_SLOTS.tv;
     for (const key of ['keys', 'pc', 'tv']) {
       const btn = devBtns[key];
       if (!btn) continue;
+      btn.hidden = watchOn || isGame;
       btn.style.left = `${slots[key].left}%`;
       btn.style.width = `${slots[key].width}%`;
       btn.setAttribute('aria-pressed', String(mode === key || (mode === 'slides' && key === 'keys')));
     }
 
-    const isTvKb = mode === 'tv' && tvKeyboard;
-    const isTvPad = mode === 'tv' && !tvKeyboard;
-    const isPcPad = mode === 'pc' && !pcKeyboardOpen;
-    const isCompFooter = (mode === 'pc' && !pcKeyboardOpen) || mode === 'keys';
+    const isTvKb = mode === 'tv' && tvKeyboard && !watchOn;
+    const isTvPad = mode === 'tv' && !tvKeyboard && !watchOn;
+    const isTvDpad = isTvPad && tvPadStyle === 'buttons';
+    const isPcPad = mode === 'pc' && !pcKeyboardOpen && !watchOn;
+    const isCompFooter = ((mode === 'pc' && !pcKeyboardOpen) || mode === 'keys') && !watchOn;
 
     kbLayer?.classList.toggle('is-open', isTvKb);
-    if (pcKbEl) pcKbEl.hidden = !(mode === 'pc' && pcKeyboardOpen);
-    if (keysLayer) keysLayer.hidden = mode !== 'keys';
+    if (pcKbEl) pcKbEl.hidden = !(mode === 'pc' && pcKeyboardOpen && !watchOn);
+    if (keysLayer) keysLayer.hidden = !(mode === 'keys' && !watchOn);
+    if (watchLayer) {
+      watchLayer.hidden = !watchOn;
+      if (watchOn) buildWatchOverlay();
+    }
+    if (hgameLayer) hgameLayer.hidden = !isGame;
     if (slidesLayer) slidesLayer.hidden = mode !== 'slides';
 
-    padZone.hidden = isTvKb || mode === 'keys' || (mode === 'pc' && pcKeyboardOpen);
+    padZone.hidden = isGame || isTvKb || isTvDpad || mode === 'keys' || (mode === 'pc' && pcKeyboardOpen && !watchOn);
     padZone.classList.toggle('is-slides', mode === 'slides');
 
     if (clickBtn) clickBtn.hidden = !isCompFooter;
     if (rclickBtn) rclickBtn.hidden = !isCompFooter;
-    if (micBtn) micBtn.hidden = isTvKb || mode === 'slides' || (mode === 'pc' && pcKeyboardOpen);
+    if (micBtn) micBtn.hidden = watchOn || isGame || isTvKb || mode === 'slides' || (mode === 'pc' && pcKeyboardOpen);
     if (escBtn) escBtn.hidden = !isCompFooter;
-    if (pcTypeBtn) pcTypeBtn.hidden = !isPcPad && mode !== 'keys';
+    if (pcTypeBtn) pcTypeBtn.hidden = watchOn || (!isPcPad && mode !== 'keys');
 
     if (tvPowerBtn) tvPowerBtn.hidden = !isTvPad;
     if (tvInputBtn) tvInputBtn.hidden = !isTvPad;
-    if (tvMuteBtn) tvMuteBtn.hidden = !isTvPad;
-    if (tvPlayBtn) tvPlayBtn.hidden = !isTvPad;
-    if (tvBackBtn) tvBackBtn.hidden = !isTvPad;
-    if (tvHomeBtn) tvHomeBtn.hidden = !isTvPad;
-    for (const vb of tvVolBtns) vb.hidden = !isTvPad;
+    if (tvMuteBtn) tvMuteBtn.hidden = !(isTvPad || isSonos);
+    if (tvPlayBtn) tvPlayBtn.hidden = !(isTvPad || isSonos);
+    if (tvBackBtn) tvBackBtn.hidden = !(isTvPad || isSonos);
+    if (tvHomeBtn) tvHomeBtn.hidden = !(isTvPad || isSonos);
+    for (const vb of tvVolBtns) vb.hidden = !(isTvPad || isSonos);
+    for (const sb of tvSegBtns) sb.hidden = !isTvPad;
+    for (const db of tvDpadBtns) db.hidden = !isTvDpad;
     if (typeBtn) typeBtn.hidden = !isTvPad;
     if (searchBtn) searchBtn.hidden = !isTvPad;
 
-    for (const t of tabBtns) t.hidden = mode === 'tv' || (mode === 'pc' && pcKeyboardOpen);
+    for (const t of tabBtns) t.hidden = watchOn || isGame || mode === 'tv' || isSonos || (mode === 'pc' && pcKeyboardOpen);
 
     if (tvTypeToggle) {
-      if (mode === 'tv') {
+      if (mode === 'tv' && !watchOn) {
         tvTypeToggle.hidden = false;
         tvTypeToggle.textContent = isTvKb ? 'Show swipe pad' : 'Open TV keyboard';
-      } else if (mode === 'pc') {
+      } else if (mode === 'pc' && !watchOn) {
         tvTypeToggle.hidden = false;
         tvTypeToggle.textContent = pcKeyboardOpen ? 'Back to trackpad' : 'Type email reply';
       } else {
@@ -653,9 +810,11 @@ function initTryWorkbench(root) {
       'aria-label',
       mode === 'tv'
         ? 'TV swipe pad: drag to pick a tile, tap to open'
-        : mode === 'slides'
-          ? 'Slides pad: tap for next slide, press and hold to point'
-          : 'Phone trackpad: drag to reveal Glance and steer pointer, tap to click'
+        : mode === 'sonos'
+          ? 'Sonos swipe pad: drag left or right to skip track, tap to pause or play'
+          : mode === 'slides'
+            ? 'Slides pad: tap for next slide, press and hold to point'
+            : 'Phone trackpad: drag to reveal Glance and steer pointer, tap to click'
     );
   }
 
@@ -1095,17 +1254,32 @@ function initTryWorkbench(root) {
 
   function resetClaudePrompt() {
     clearApproveCascade();
+    const sc = CLAUDE_SCENARIOS[claudeScenario] || CLAUDE_SCENARIOS.migration;
     claudeSelOpt = 1;
     claudeFollowupSent = false;
+    claudeScenBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.claudeScen === claudeScenario));
     if (claudePromptBox) claudePromptBox.hidden = false;
     if (claudeOutEl) { claudeOutEl.hidden = true; claudeOutEl.textContent = ''; }
     if (agentPill) { agentPill.textContent = 'Waiting'; agentPill.className = 'try-agent-pill'; }
-    if (agentMsg) agentMsg.textContent = 'Do you want to make this edit to GlanceLens.swift?';
-    if (claudeUserPromptEl) claudeUserPromptEl.textContent = 'Fix Glance lens offset on trackpad and run checks';
+    if (agentMsg) agentMsg.textContent = sc.ask;
+    if (claudeUserPromptEl) claudeUserPromptEl.textContent = sc.userPrompt;
+    if (claudeStep1El) claudeStep1El.innerHTML = sc.step1Html;
+    if (claudeStep2El) claudeStep2El.innerHTML = sc.step2Html;
+    if (claudeDiffDelEl) claudeDiffDelEl.textContent = sc.diffDel;
+    if (claudeDiffAddEl) claudeDiffAddEl.textContent = sc.diffAdd;
+    claudeOpts.forEach((li, i) => {
+      const lead = li.querySelector('span');
+      const txt = sc.opts[i];
+      if (txt && lead) {
+        li.textContent = '';
+        li.append(lead, ' ' + txt);
+      }
+    });
     renderKeysDoc();
   }
 
   function runClaudeApprove({ autoAccept = false } = {}) {
+    const sc = CLAUDE_SCENARIOS[claudeScenario] || CLAUDE_SCENARIOS.migration;
     if (autoAccept) claudeModeIdx = 1;
     claudeSelOpt = autoAccept ? 2 : 1;
     renderKeysDoc();
@@ -1113,41 +1287,43 @@ function initTryWorkbench(root) {
     if (claudeOutEl) claudeOutEl.hidden = false;
     if (isReduced()) {
       if (agentPill) { agentPill.textContent = 'Passed'; agentPill.className = 'try-agent-pill is-ok'; }
-      if (claudeOutEl) claudeOutEl.textContent = '● Bash(swift test)\n✓ Updated GlanceLens.swift · 56 tests passed in 2.4s';
+      if (claudeOutEl) claudeOutEl.textContent = sc.passedOut;
       return;
     }
     if (agentPill) { agentPill.textContent = 'Running'; agentPill.className = 'try-agent-pill'; pulseTap(agentPill); }
-    if (claudeOutEl) claudeOutEl.textContent = '● Applied edit to Phone/GlanceLens.swift\n● Bash(swift test)…';
+    if (claudeOutEl) claudeOutEl.textContent = sc.runningOut;
     approveTimers.push(setTimeout(() => {
       if (agentPill) { agentPill.textContent = 'Passed'; agentPill.className = 'try-agent-pill is-ok'; pulseTap(agentPill); }
-      if (claudeOutEl) claudeOutEl.textContent = '● Applied edit to Phone/GlanceLens.swift\n● Bash(swift test)\n✓ 56 tests passed in 2.4s';
-    }, 320));
+      if (claudeOutEl) claudeOutEl.textContent = sc.passedOut;
+    }, 340));
   }
 
   function triggerKeyAction(id) {
+    const sc = CLAUDE_SCENARIOS[claudeScenario] || CLAUDE_SCENARIOS.migration;
+    const src = isWatchActive() ? 'Apple Watch' : 'iPhone';
     pulseLink();
     clearApproveCascade();
     if (id === '1' || id === 'yes' || id === 'approve') {
       runClaudeApprove({ autoAccept: false });
-      if (keysToast) keysToast.textContent = id === 'approve' ? 'Approve (Return) sent to Claude Code.' : `${id === '1' ? '1' : 'Yes'} sent to Claude Code.`;
+      if (keysToast) keysToast.textContent = id === 'approve' ? `Hold Approve (Return) sent from ${src} to Claude Code.` : `${id === '1' ? '1' : 'Yes'} sent from ${src} to Claude Code.`;
     } else if (id === '2') {
       runClaudeApprove({ autoAccept: true });
-      if (keysToast) keysToast.textContent = '2 sent: approved and switched Claude Code to Auto-accept edits.';
+      if (keysToast) keysToast.textContent = `2 sent from ${src}: approved and switched Claude Code to Auto-accept edits.`;
     } else if (id === '3' || id === 'stop') {
       claudeSelOpt = 3;
       renderKeysDoc();
       if (claudePromptBox) claudePromptBox.hidden = true;
       if (claudeOutEl) {
         claudeOutEl.hidden = false;
-        claudeOutEl.textContent = '✕ Edit cancelled (Esc). Waiting for your next instruction.';
+        claudeOutEl.textContent = sc.stopOut;
       }
       if (agentPill) { agentPill.textContent = 'Stopped'; agentPill.className = 'try-agent-pill is-stop'; pulseTap(agentPill); }
-      if (keysToast) keysToast.textContent = id === 'stop' ? 'Stop (Esc) sent to Claude Code.' : '3 sent: declined edit cleanly.';
+      if (keysToast) keysToast.textContent = id === 'stop' ? `Stop (Esc) sent from ${src} to Claude Code.` : `3 sent from ${src}: declined cleanly.`;
     } else if (id === 'mode') {
       claudeModeIdx = (claudeModeIdx + 1) % CLAUDE_MODES.length;
       renderKeysDoc();
       if (claudeModeEl) pulseTap(claudeModeEl);
-      if (keysToast) keysToast.textContent = `Mode (⇧Tab): switched Claude Code to ${CLAUDE_MODES[claudeModeIdx]}.`;
+      if (keysToast) keysToast.textContent = `Mode (⇧Tab) from ${src}: switched Claude Code to ${CLAUDE_MODES[claudeModeIdx]}.`;
     } else if (id === 'send') {
       claudeFollowupSent = !claudeFollowupSent;
       if (claudePromptBox) claudePromptBox.hidden = true;
@@ -1156,11 +1332,166 @@ function initTryWorkbench(root) {
         claudeOutEl.textContent = '❯ Run release checks and summarize diff\n● Checking build and release checks…\n✓ All checks green';
       }
       if (agentPill) { agentPill.textContent = 'Sent'; agentPill.className = 'try-agent-pill is-ok'; pulseTap(agentPill); }
-      if (keysToast) keysToast.textContent = 'Send (⌘Return) submitted prompt to Claude Code.';
+      if (keysToast) keysToast.textContent = `Send (⌘Return) submitted prompt from ${src}.`;
     } else if (id === 'ctrlc') {
       resetClaudePrompt();
-      if (keysToast) keysToast.textContent = 'Control C sent: interrupted cleanly and returned to prompt.';
+      if (keysToast) keysToast.textContent = `Control C from ${src}: interrupted cleanly and reset prompt.`;
     }
+  }
+
+  function syncSonosView() {
+    const tr = SONOS_TRACKS[sonosTrackIdx % SONOS_TRACKS.length];
+    const roomNames = [...sonosRooms];
+    const groupText = roomNames.length ? roomNames.join(' + ') : 'Select a room';
+    if (sonosRoomsLabel) sonosRoomsLabel.textContent = groupText;
+    if (sonosArtImg) { sonosArtImg.src = tr.img; sonosArtImg.alt = tr.title; }
+    if (sonosTitleEl) sonosTitleEl.textContent = tr.title;
+    if (sonosArtistEl) sonosArtistEl.textContent = tr.artist;
+    if (sonosPlayBtn) sonosPlayBtn.textContent = sonosPlaying ? 'Pause' : 'Play';
+    if (sonosEqEl) sonosEqEl.classList.toggle('is-paused', !sonosPlaying || sonosMuted);
+    if (sonosStatusEl) {
+      sonosStatusEl.textContent = sonosMuted
+        ? 'Muted · Home Wi-Fi'
+        : sonosPlaying ? 'Playing · Home Wi-Fi' : 'Paused · Home Wi-Fi';
+    }
+    const lvl = sonosMuted ? 0 : sonosVolume;
+    if (sonosVolFill) sonosVolFill.style.width = `${lvl}%`;
+    if (sonosVolVal) sonosVolVal.textContent = sonosMuted ? 'Muted' : `${sonosVolume}%`;
+    if (sonosVolBar) sonosVolBar.setAttribute('aria-valuenow', String(lvl));
+    sonosRoomBtns.forEach((b) => {
+      const on = sonosRooms.has(b.dataset.sonosRoom);
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    MODE_META.sonos.dev = groupText;
+    if (mode === 'sonos') syncLinkLabel();
+  }
+
+  function stepSonosTrack(dir) {
+    sonosTrackIdx = (sonosTrackIdx + dir + SONOS_TRACKS.length) % SONOS_TRACKS.length;
+    sonosPlaying = true;
+    pulseLink();
+    syncSonosView();
+  }
+
+  function syncHeroGame(lastText) {
+    const steerClamped = utils.clamp(hgameSteer, -1, 1);
+    const thrClamped = utils.clamp(hgameThrottle, 0.12, 1);
+    const gearLabels = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
+    if (hgameSpeedEl) hgameSpeedEl.textContent = `${Math.round(hgameSpeed)} mph`;
+    if (hgameSteerEl) hgameSteerEl.textContent = `${steerClamped >= 0 ? '+' : ''}${steerClamped.toFixed(2)}`;
+    if (hgameGearEl) hgameGearEl.textContent = gearLabels[utils.clamp(hgameGear - 1, 0, 5)];
+    if (hgameThrEl) hgameThrEl.style.width = `${Math.round(thrClamped * 100)}%`;
+    if (hgameLastEl && lastText) hgameLastEl.textContent = lastText;
+    if (hgameBgEl && !isReduced()) {
+      const shiftX = -steerClamped * 22;
+      const tilt = -steerClamped * 1.4;
+      const zoom = 1.05 + thrClamped * 0.04;
+      hgameBgEl.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0) scale(${zoom.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
+    }
+  }
+
+  function triggerHeroGameButton(id, label) {
+    pulseLink();
+    if (id === 'rt' || id === 'a') {
+      hgameThrottle = utils.clamp(hgameThrottle + 0.18, 0.18, 1);
+      hgameSpeed = utils.clamp(hgameSpeed + 14, 24, 128);
+      if (hgameSpeed > 88 && hgameGear < 5) hgameGear = 5;
+      if (hgameSpeed > 110) hgameGear = 6;
+    } else if (id === 'lt' || id === 'b') {
+      hgameThrottle = utils.clamp(hgameThrottle - 0.24, 0.14, 1);
+      hgameSpeed = utils.clamp(hgameSpeed - 18, 22, 128);
+      if (hgameSpeed < 54 && hgameGear > 3) hgameGear = 3;
+    } else if (id === 'rb' || id === 'y') {
+      hgameGear = utils.clamp(hgameGear + 1, 1, 6);
+    } else if (id === 'lb' || id === 'x') {
+      hgameGear = utils.clamp(hgameGear - 1, 1, 6);
+    } else if (id === 'dpad') {
+      hgameSteer = hgameSteer >= 0.25 ? -0.45 : 0.45;
+    }
+    syncHeroGame(`${label} · sent over Bluetooth HID`);
+  }
+
+  function attachHoldButton(btn, id, onTrigger) {
+    btn.classList.add('is-hold-btn');
+    btn.dataset.holdId = id;
+    const fill = document.createElement('span');
+    fill.className = 'try-hold-fill';
+    fill.setAttribute('aria-hidden', 'true');
+    btn.appendChild(fill);
+
+    let rafId = 0;
+    let startAt = 0;
+    let holding = false;
+    let completed = false;
+    let suppressClick = false;
+
+    const resetFill = () => {
+      cancelAnimationFrame(rafId);
+      holding = false;
+      fill.style.transform = 'scaleX(0)';
+    };
+
+    const tick = (now) => {
+      if (!holding) return;
+      const p = utils.clamp((now - startAt) / HOLD_MS, 0, 1);
+      fill.style.transform = `scaleX(${p.toFixed(4)})`;
+      if (p >= 1) {
+        holding = false;
+        completed = true;
+        suppressClick = true;
+        btn.classList.add('is-hit');
+        pulseTap(btn);
+        onTrigger();
+        setTimeout(() => {
+          btn.classList.remove('is-hit');
+          fill.style.transform = 'scaleX(0)';
+        }, 200);
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    btn.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      takeControl();
+      if (isReduced()) return;
+      completed = false;
+      suppressClick = false;
+      holding = true;
+      startAt = performance.now();
+      try { btn.setPointerCapture(e.pointerId); } catch { /* synthetic */ }
+      rafId = requestAnimationFrame(tick);
+    });
+
+    const abortHold = () => {
+      if (!holding) return;
+      resetFill();
+      if (!completed) {
+        suppressClick = true;
+        if (keysToast) {
+          keysToast.textContent = id === 'approve'
+            ? 'Hold Approve briefly (0.4s) to confirm — prevents accidental pocket taps.'
+            : 'Hold Stop briefly (0.4s) to abort safely.';
+        }
+      }
+    };
+    btn.addEventListener('pointerup', abortHold);
+    btn.addEventListener('pointercancel', abortHold);
+    btn.addEventListener('lostpointercapture', abortHold);
+
+    btn.addEventListener('click', (e) => {
+      if (suppressClick && e.detail > 0) {
+        suppressClick = false;
+        return;
+      }
+      suppressClick = false;
+      takeControl();
+      btn.classList.add('is-hit');
+      setTimeout(() => btn.classList.remove('is-hit'), 180);
+      pulseTap(btn);
+      onTrigger();
+    });
   }
 
   function formatTimer(sec) {
@@ -1343,6 +1674,9 @@ function initTryWorkbench(root) {
     cancelVoiceDictation();
     const changed = next !== mode;
     mode = next;
+    if (next === 'sonos' || next === 'game' || next === 'slides') {
+      hwMode = 'phone';
+    }
     if (next === 'tv') {
       tvPlaying = null;
     } else if (next === 'pc') {
@@ -1353,11 +1687,15 @@ function initTryWorkbench(root) {
       setHeroGlanceVisible(false);
     } else if (next === 'keys') {
       resetClaudePrompt();
+    } else if (next === 'game') {
+      hgameSteer = 0;
+      syncHeroGame('Drag sticks or press A / B / X / Y');
     } else if (next === 'slides' && !slideRunning && fromUser) {
       startSlideTimer();
     }
     syncViews(changed);
     syncTvView();
+    syncSonosView();
     if (next === 'pc') {
       syncPcReplyUI();
       requestAnimationFrame(() => { aimHeroPointerAt(pcReplyBtn); renderPointer(true); });
@@ -1406,6 +1744,9 @@ function initTryWorkbench(root) {
         if (matches.length) openTvItem(TV_ITEMS[matches.includes(tvSelectedIdx) ? tvSelectedIdx : matches[0]]);
       }
       syncTvView();
+    } else if (mode === 'sonos') {
+      sonosPlaying = !sonosPlaying;
+      syncSonosView();
     } else if (mode === 'slides') {
       triggerSlideAction('next');
     }
@@ -1557,18 +1898,161 @@ function initTryWorkbench(root) {
       b.style.width = `${k.w}%`;
       b.style.height = `${k.h}%`;
       b.setAttribute('aria-label', k.label);
-      b.addEventListener('click', () => {
-        takeControl();
-        b.classList.add('is-hit');
-        setTimeout(() => b.classList.remove('is-hit'), 180);
-        pulseTap(b);
-        triggerKeyAction(k.id);
-      });
+      if (k.hold) {
+        attachHoldButton(b, k.id, () => triggerKeyAction(k.id));
+      } else {
+        b.addEventListener('click', () => {
+          takeControl();
+          b.classList.add('is-hit');
+          setTimeout(() => b.classList.remove('is-hit'), 180);
+          pulseTap(b);
+          triggerKeyAction(k.id);
+        });
+      }
       frag.appendChild(b);
     }
     keysLayer.appendChild(frag);
   }
   buildKeysOverlay();
+
+  let builtWatchMode = '';
+  function buildWatchOverlay() {
+    if (!watchLayer || builtWatchMode === mode) return;
+    builtWatchMode = mode;
+    watchLayer.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    if (mode === 'keys') {
+      for (const k of WATCH_AGENT_BUTTONS) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'try-hot-btn';
+        b.style.left = `${k.left}%`;
+        b.style.top = `${k.top}%`;
+        b.style.width = `${k.w}%`;
+        b.style.height = `${k.h}%`;
+        b.style.borderRadius = '999px';
+        b.setAttribute('aria-label', k.label);
+        if (k.hold) {
+          attachHoldButton(b, k.id, () => triggerKeyAction(k.id));
+        } else {
+          b.addEventListener('click', () => {
+            takeControl();
+            b.classList.add('is-hit');
+            setTimeout(() => b.classList.remove('is-hit'), 180);
+            pulseTap(b);
+            triggerKeyAction(k.id);
+          });
+        }
+        frag.appendChild(b);
+      }
+    } else if (mode === 'pc' || mode === 'tv') {
+      const footer = mode === 'pc'
+        ? [
+            { label: 'Switch Apple Watch to Agent keys', left: 9, top: 77.5, w: 20, h: 17, act: () => setMode('keys', true) },
+            { label: 'Dictate on Apple Watch', left: 33, top: 77.5, w: 34, h: 17, act: () => triggerVoiceDictation() },
+            { label: 'Right-click from Apple Watch', left: 71, top: 77.5, w: 20, h: 17, act: () => { pulseLink(); if (coachEl) coachEl.textContent = 'Right-click sent from Apple Watch.'; } }
+          ]
+        : [
+            { label: 'TV Back on Apple Watch', left: 9, top: 77.5, w: 20, h: 17, act: () => { if (tvPlaying) closeTvItem(); else { tvQuery = ''; syncTvView(); } pulseLink(); } },
+            { label: 'Dictate TV search on Apple Watch', left: 33, top: 77.5, w: 34, h: 17, act: () => triggerVoiceDictation() },
+            { label: 'TV Play or pause on Apple Watch', left: 71, top: 77.5, w: 20, h: 17, act: () => { tvPlayBtn?.click(); } }
+          ];
+      for (const f of footer) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'try-hot-btn';
+        b.style.left = `${f.left}%`;
+        b.style.top = `${f.top}%`;
+        b.style.width = `${f.w}%`;
+        b.style.height = `${f.h}%`;
+        b.style.borderRadius = '999px';
+        b.setAttribute('aria-label', f.label);
+        b.addEventListener('click', () => { takeControl(); pulseTap(b); f.act(); });
+        frag.appendChild(b);
+      }
+    }
+    watchLayer.appendChild(frag);
+  }
+
+  function buildHeroGameOverlay() {
+    if (!hgameLayer) return;
+    hgameLayer.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    for (const btn of PAD_BUTTONS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'try-hot-btn';
+      b.style.left = `${btn.left}%`;
+      b.style.top = `${btn.top}%`;
+      b.style.width = `${btn.w}%`;
+      b.style.height = `${btn.h}%`;
+      b.style.borderRadius = '999px';
+      b.setAttribute('aria-label', btn.label);
+      b.addEventListener('click', () => {
+        takeControl();
+        b.classList.add('is-hit');
+        setTimeout(() => b.classList.remove('is-hit'), 180);
+        pulseTap(b);
+        triggerHeroGameButton(btn.id, btn.label);
+      });
+      frag.appendChild(b);
+    }
+    for (const [side, spec] of Object.entries(PAD_STICK_SPECS)) {
+      const zone = document.createElement('div');
+      zone.className = 'try-hgame-stick';
+      zone.style.left = `${spec.left - spec.w * 0.5}%`;
+      zone.style.top = `${spec.top - spec.h * 0.5}%`;
+      zone.style.width = `${spec.w}%`;
+      zone.style.height = `${spec.h}%`;
+      zone.setAttribute('role', 'application');
+      zone.setAttribute('tabindex', '0');
+      zone.setAttribute('aria-label', `${spec.label}: drag to steer or look`);
+      const knob = document.createElement('span');
+      knob.className = 'try-hgame-knob';
+      zone.appendChild(knob);
+
+      let pid = null;
+      const updateStick = (e) => {
+        const r = zone.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const dx = utils.clamp((e.clientX - (r.left + r.width / 2)) / (r.width * 0.45), -1, 1);
+        const dy = utils.clamp((e.clientY - (r.top + r.height / 2)) / (r.height * 0.45), -1, 1);
+        knob.style.transform = `translate3d(${(dx * r.width * 0.28).toFixed(1)}px, ${(dy * r.height * 0.28).toFixed(1)}px, 0)`;
+        if (side === 'left') {
+          hgameSteer = dx;
+          hgameThrottle = utils.clamp(0.68 - dy * 0.32, 0.2, 1);
+          hgameSpeed = utils.clamp(68 + (hgameThrottle - 0.5) * 86, 26, 126);
+          syncHeroGame(`Left stick (${dx >= 0 ? '+' : ''}${dx.toFixed(2)}) · Bluetooth HID`);
+        } else {
+          syncHeroGame(`Right stick camera (${dx >= 0 ? '+' : ''}${dx.toFixed(2)})`);
+        }
+      };
+      zone.addEventListener('pointerdown', (e) => {
+        takeControl();
+        pid = e.pointerId;
+        zone.classList.add('is-active');
+        try { zone.setPointerCapture(pid); } catch { /* synthetic */ }
+        updateStick(e);
+        pulseLink();
+      });
+      zone.addEventListener('pointermove', (e) => { if (e.pointerId === pid) updateStick(e); });
+      const releaseStick = (e) => {
+        if (e.pointerId !== pid) return;
+        pid = null;
+        zone.classList.remove('is-active');
+        knob.style.transform = 'translate3d(0, 0, 0)';
+        if (side === 'left') {
+          hgameSteer = 0;
+          syncHeroGame('Stick centered · Bluetooth HID');
+        }
+      };
+      zone.addEventListener('pointerup', releaseStick);
+      zone.addEventListener('pointercancel', releaseStick);
+      frag.appendChild(zone);
+    }
+    hgameLayer.appendChild(frag);
+  }
+  buildHeroGameOverlay();
 
   function buildSlidesOverlay() {
     if (!slidesLayer) return;
@@ -1596,9 +2080,105 @@ function initTryWorkbench(root) {
   }
   buildSlidesOverlay();
 
-  // Wire tabs, device pills, voice chips, and ALL phone buttons
+  // Wire tabs, hardware switcher, Claude scenarios, TV Swipe/Buttons, Sonos, and ALL phone buttons
   modeBtns.forEach((btn) => btn.addEventListener('click', () => { takeControl(); setMode(modeOfBtn(btn), true); }));
   wireTablistKeys(modeBtns, (btn) => { takeControl(); setMode(modeOfBtn(btn), true); });
+
+  hwBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      pulseTap(btn);
+      hwMode = btn.dataset.tryHw === 'watch' ? 'watch' : 'phone';
+      builtWatchMode = '';
+      if (hwMode === 'watch') {
+        tvKeyboard = false;
+        pcKeyboardOpen = false;
+      }
+      syncViews(true);
+      updateCoach();
+    });
+  });
+
+  claudeScenBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      pulseTap(btn);
+      claudeScenario = btn.dataset.claudeScen === 'diff' ? 'diff' : 'migration';
+      resetClaudePrompt();
+      if (keysToast) keysToast.textContent = 'Hold Approve or Stop (0.4s) on iPhone or Apple Watch.';
+    });
+  });
+
+  tvSegBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      pulseTap(btn);
+      tvPadStyle = btn.dataset.tryTvSeg === 'buttons' ? 'buttons' : 'swipe';
+      syncViews(true);
+      updateCoach();
+    });
+  });
+
+  tvDpadBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      pulseTap(btn);
+      pulseLink('tv');
+      const dir = btn.dataset.tryDpad;
+      if (dir === 'ok') {
+        performClick();
+        return;
+      }
+      const matches = matchingTvIndices();
+      if (!matches.length) return;
+      const cur = Math.max(0, matches.indexOf(tvSelectedIdx));
+      const delta = dir === 'right' ? 1 : dir === 'left' ? -1 : dir === 'down' ? 3 : -3;
+      tvSelectedIdx = matches[(cur + delta + matches.length * 4) % matches.length];
+      syncTvView(true);
+    });
+  });
+
+  sonosPrevBtn?.addEventListener('click', () => { takeControl(); pulseTap(sonosPrevBtn); stepSonosTrack(-1); });
+  sonosNextBtn?.addEventListener('click', () => { takeControl(); pulseTap(sonosNextBtn); stepSonosTrack(1); });
+  sonosPlayBtn?.addEventListener('click', () => {
+    takeControl();
+    pulseTap(sonosPlayBtn);
+    pulseLink();
+    sonosPlaying = !sonosPlaying;
+    syncSonosView();
+  });
+  sonosRoomBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      takeControl();
+      pulseTap(btn);
+      pulseLink();
+      const name = btn.dataset.sonosRoom;
+      if (!name) return;
+      if (sonosRooms.has(name) && sonosRooms.size > 1) sonosRooms.delete(name);
+      else sonosRooms.add(name);
+      syncSonosView();
+    });
+  });
+  const setSonosVolFromClientX = (clientX) => {
+    if (!sonosVolBar) return;
+    const r = sonosVolBar.getBoundingClientRect();
+    if (!r.width) return;
+    sonosMuted = false;
+    sonosVolume = Math.round(utils.clamp((clientX - r.left) / r.width, 0, 1) * 100);
+    pulseLink();
+    syncSonosView();
+  };
+  sonosVolBar?.addEventListener('pointerdown', (e) => {
+    takeControl();
+    setSonosVolFromClientX(e.clientX);
+  });
+  sonosVolBar?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault(); takeControl(); sonosMuted = false; sonosVolume = utils.clamp(sonosVolume + 6, 0, 100); syncSonosView();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault(); takeControl(); sonosMuted = false; sonosVolume = utils.clamp(sonosVolume - 6, 0, 100); syncSonosView();
+    }
+  });
 
   for (const key of ['keys', 'pc', 'tv']) {
     devBtns[key]?.addEventListener('click', () => { takeControl(); setMode(key, true); });
@@ -1610,7 +2190,7 @@ function initTryWorkbench(root) {
       const target = btn.dataset.tryTab;
       if (target === 'controller') {
         pulseTap(btn);
-        document.getElementById('play')?.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'start' });
+        setMode('game', true);
         return;
       }
       if (MODE_META[target]) setMode(target, true);
@@ -1644,7 +2224,13 @@ function initTryWorkbench(root) {
   tvMuteBtn?.addEventListener('click', () => {
     takeControl();
     pulseTap(tvMuteBtn);
-    pulseLink('tv');
+    pulseLink();
+    if (mode === 'sonos') {
+      sonosMuted = !sonosMuted;
+      syncSonosView();
+      if (coachEl) coachEl.textContent = sonosMuted ? 'Muted Sonos rooms.' : `Unmuted Sonos (${sonosVolume}%).`;
+      return;
+    }
     tvMuted = !tvMuted;
     syncTvView();
     showTvState(tvMuted ? 'Volume muted' : `Volume ${tvVolume}`, { osd: true, level: tvMuted ? 0 : tvVolume });
@@ -1655,9 +2241,16 @@ function initTryWorkbench(root) {
     btn.addEventListener('click', () => {
       takeControl();
       pulseTap(btn);
-      pulseLink('tv');
-      tvMuted = false;
+      pulseLink();
       const delta = btn.dataset.tryTvVol === 'up' ? 8 : -8;
+      if (mode === 'sonos') {
+        sonosMuted = false;
+        sonosVolume = utils.clamp(sonosVolume + delta, 0, 100);
+        syncSonosView();
+        if (coachEl) coachEl.textContent = `Sonos volume set to ${sonosVolume}%.`;
+        return;
+      }
+      tvMuted = false;
       tvVolume = utils.clamp(tvVolume + delta, 0, 100);
       syncTvView();
       showTvState(`Volume ${tvVolume}`, { osd: true, level: tvVolume });
@@ -1668,7 +2261,12 @@ function initTryWorkbench(root) {
   tvPlayBtn?.addEventListener('click', () => {
     takeControl();
     pulseTap(tvPlayBtn);
-    pulseLink('tv');
+    pulseLink();
+    if (mode === 'sonos') {
+      sonosPlaying = !sonosPlaying;
+      syncSonosView();
+      return;
+    }
     tvStandby = false;
     if (!tvPlaying) {
       const matches = matchingTvIndices();
@@ -1684,7 +2282,11 @@ function initTryWorkbench(root) {
   tvBackBtn?.addEventListener('click', () => {
     takeControl();
     pulseTap(tvBackBtn);
-    pulseLink('tv');
+    pulseLink();
+    if (mode === 'sonos') {
+      stepSonosTrack(-1);
+      return;
+    }
     if (tvPlaying) {
       closeTvItem();
       showTvState('Back to results');
@@ -1700,7 +2302,11 @@ function initTryWorkbench(root) {
   tvHomeBtn?.addEventListener('click', () => {
     takeControl();
     pulseTap(tvHomeBtn);
-    pulseLink('tv');
+    pulseLink();
+    if (mode === 'sonos') {
+      stepSonosTrack(1);
+      return;
+    }
     tvStandby = false;
     closeTvItem();
     tvQuery = '';
@@ -1938,9 +2544,14 @@ function initTryWorkbench(root) {
       return;
     }
 
-    if (mode === 'tv') {
+    if (mode === 'tv' || mode === 'sonos') {
       tvSwipeX += dx;
       if (Math.abs(tvSwipeX) >= 32) {
+        if (mode === 'sonos') {
+          stepSonosTrack(tvSwipeX > 0 ? 1 : -1);
+          tvSwipeX = 0;
+          return;
+        }
         const matches = matchingTvIndices();
         if (matches.length) {
           const cur = Math.max(0, matches.indexOf(tvSelectedIdx));
@@ -2103,7 +2714,9 @@ function initTryWorkbench(root) {
 
     if (beat.mode === 'tv') {
       mode = 'tv';
+      hwMode = 'phone';
       tvKeyboard = true;
+      tvPadStyle = 'swipe';
       tvStandby = false;
       tvNav = 'search';
       tvGenre = 'all';
@@ -2147,6 +2760,7 @@ function initTryWorkbench(root) {
       }, 0);
     } else if (beat.mode === 'pc') {
       mode = 'pc';
+      hwMode = 'phone';
       pcKeyboardOpen = false;
       pcReplyOpen = false;
       pcReplySent = false;
@@ -2191,8 +2805,6 @@ function initTryWorkbench(root) {
           const t = state.t;
           updateProg(t);
           if (reduced) return;
-          // 0..340ms: calm blank trackpad (Glance NOT there yet!)
-          // 340..1580ms: finger touches pad -> Glance dynamically APPEARS and tracks onto Reply
           if (t >= 340 && t <= 1580) {
             if (!showedGlance) {
               showedGlance = true;
@@ -2218,7 +2830,6 @@ function initTryWorkbench(root) {
             }
             placeFaceTouch(0.58, 0.50, 1, t >= 1660 && t < 1800 ? 0.76 : 0.90);
           } else if (t >= 1920 && t < 3750) {
-            // Phone keyboard types the email reply into Mail live
             const frac = utils.clamp((t - 1920) / 1680, 0, 1);
             const count = Math.floor(frac * REPLY_TEXT.length);
             if (count !== lastTyped) {
@@ -2239,14 +2850,68 @@ function initTryWorkbench(root) {
           }
         }
       }, 0);
+    } else if (beat.mode === 'sonos') {
+      mode = 'sonos';
+      hwMode = 'phone';
+      sonosMuted = false;
+      sonosPlaying = true;
+      sonosVolume = 46;
+      sonosRooms.clear();
+      sonosRooms.add('Living Room');
+      sonosRooms.add('Kitchen');
+      syncViews(true);
+      syncSonosView();
+      pulseLink();
+
+      let addedStudio = reduced;
+      let skipped = reduced;
+      if (reduced) {
+        sonosRooms.add('Studio');
+        sonosVolume = 66;
+        syncSonosView();
+      }
+      flowTl.add(state, {
+        t: [0, dur],
+        duration: dur,
+        ease: 'linear',
+        onUpdate: () => {
+          const t = state.t;
+          updateProg(t);
+          if (reduced) return;
+          if (t >= 400 && t < 1300) {
+            const u = utils.clamp((t - 400) / 900, 0, 1);
+            const v = Math.round(46 + u * 22);
+            if (v !== sonosVolume) {
+              sonosVolume = v;
+              syncSonosView();
+            }
+            placeFaceTouch(0.77, 0.828, 1, 0.84);
+          } else if (t >= 1400 && !addedStudio) {
+            addedStudio = true;
+            sonosRooms.add('Studio');
+            pulseLink();
+            syncSonosView();
+          } else if (t >= 2050 && !skipped) {
+            skipped = true;
+            stepSonosTrack(1);
+            placeFaceTouch(0.82, 0.915, 1, 0.82);
+          } else if (t >= 2350 && touchDot) {
+            touchDot.style.opacity = '0';
+          }
+        }
+      }, 0);
     } else if (beat.mode === 'keys') {
       mode = 'keys';
+      hwMode = 'watch';
+      builtWatchMode = '';
+      claudeScenario = 'migration';
       resetClaudePrompt();
       syncViews(true);
       pulseLink('keys');
       if (reduced) triggerKeyAction('approve');
 
-      const approveBtn = keysLayer?.querySelector('[aria-label="Approve"]');
+      const watchApproveBtn = watchLayer?.querySelector('[data-hold-id="approve"]');
+      const watchFill = watchApproveBtn?.querySelector('.try-hold-fill');
       let approved = reduced;
       flowTl.add(state, {
         t: [0, dur],
@@ -2256,24 +2921,65 @@ function initTryWorkbench(root) {
           const t = state.t;
           updateProg(t);
           if (reduced) return;
-          if (t >= 320 && t < 1100) {
-            placeFaceTouch(0.72, 0.658, 1, t >= 580 && t < 840 ? 0.78 : 0.92);
-          } else if (t >= 1100 && touchDot) {
-            touchDot.style.opacity = '0';
-          }
-          if (!approved && t >= 620) {
-            approved = true;
-            if (approveBtn) {
-              approveBtn.classList.add('is-hit');
-              setTimeout(() => approveBtn.classList.remove('is-hit'), 240);
-              pulseTap(approveBtn);
+          if (t >= 460 && t < 1120) {
+            placeFaceTouch(0.68, 0.39, 1, 0.82);
+            const fillP = utils.clamp((t - 520) / HOLD_MS, 0, 1);
+            if (watchFill) watchFill.style.transform = `scaleX(${fillP.toFixed(4)})`;
+            if (!approved && fillP >= 1) {
+              approved = true;
+              if (watchApproveBtn) {
+                watchApproveBtn.classList.add('is-hit');
+                pulseTap(watchApproveBtn);
+                setTimeout(() => {
+                  watchApproveBtn.classList.remove('is-hit');
+                  if (watchFill) watchFill.style.transform = 'scaleX(0)';
+                }, 220);
+              }
+              triggerKeyAction('approve');
             }
-            triggerKeyAction('approve');
+          } else if (t >= 1120) {
+            if (touchDot) touchDot.style.opacity = '0';
+            if (watchFill && approved) watchFill.style.transform = 'scaleX(0)';
+          }
+        }
+      }, 0);
+    } else if (beat.mode === 'game') {
+      mode = 'game';
+      hwMode = 'phone';
+      hgameSteer = 0;
+      hgameThrottle = 0.62;
+      hgameSpeed = 64;
+      hgameGear = 4;
+      syncViews(true);
+      syncHeroGame('Flipped sideways · Bluetooth HID');
+      pulseLink();
+
+      flowTl.add(state, {
+        t: [0, dur],
+        duration: dur,
+        ease: 'linear',
+        onUpdate: () => {
+          const t = state.t;
+          updateProg(t);
+          if (reduced) return;
+          if (t >= 340 && t < 2500) {
+            const p = utils.clamp((t - 340) / 2160, 0, 1);
+            hgameSteer = Math.sin(p * Math.PI * 2) * 0.72;
+            hgameThrottle = 0.62 + Math.sin(p * Math.PI) * 0.34;
+            hgameSpeed = 64 + Math.sin(p * Math.PI) * 38;
+            hgameGear = hgameSpeed > 88 ? 5 : 4;
+            syncHeroGame(hgameSpeed > 88 ? 'Right Trigger · 5th gear' : 'Left stick steering · Bluetooth HID');
+            placeFaceTouch(0.19 + hgameSteer * 0.05, 0.51, 1, 0.84);
+          } else if (t >= 2500) {
+            hgameSteer = 0;
+            syncHeroGame('Drag sticks or press A / B / X / Y');
+            if (touchDot) touchDot.style.opacity = '0';
           }
         }
       }, 0);
     } else {
       mode = 'slides';
+      hwMode = 'phone';
       slideIdx = 0;
       slideBlack = false;
       syncSlides();
@@ -2414,16 +3120,220 @@ function initTryWorkbench(root) {
 
   const preloadWorkbenchScreens = () => {
     const t = isDark() ? 'dark' : 'light';
-    for (const s of [`assets/s-tv-${t}.webp`, `assets/s-trackpad-${t}.webp`, `assets/s-keys-agent-${t}.webp`, `assets/s-slides-${t}.webp`]) {
+    for (const s of [
+      `assets/s-tv-${t}.webp`,
+      `assets/s-tv-buttons-${t}.webp`,
+      `assets/s-trackpad-${t}.webp`,
+      `assets/s-keys-agent-${t}.webp`,
+      `assets/s-play-${t}.webp`,
+      `assets/s-slides-${t}.webp`,
+      'assets/s-watch-agent.webp',
+      'assets/s-watch-mac.webp',
+      'assets/s-watch-tv.webp'
+    ]) {
       const im = new Image();
       im.src = s;
     }
   };
   preloadWorkbenchScreens();
 
+  // Optional Real-Device Local-Wi-Fi WebRTC Sandbox modal (lights up only when /api/sandbox/ is configured)
+  const sandboxOpenBtn = root.querySelector('[data-try-sandbox-open]');
+  const sandboxModal = root.querySelector('[data-sandbox-modal]');
+  const sandboxCloseBtn = sandboxModal?.querySelector('[data-sandbox-close]');
+  const sandboxRefreshBtn = sandboxModal?.querySelector('[data-sandbox-refresh]');
+  const sandboxDesk = sandboxModal?.querySelector('[data-sandbox-desk]');
+  const sandboxStatusEl = sandboxModal?.querySelector('[data-sandbox-status]');
+  const sandboxCursorEl = sandboxModal?.querySelector('[data-sandbox-cursor]');
+  const sandboxQrEl = sandboxModal?.querySelector('[data-sandbox-qr]');
+  const sandboxNoteEl = sandboxModal?.querySelector('[data-sandbox-note]');
+  const sandboxTargets = sandboxModal ? [...sandboxModal.querySelectorAll('[data-sandbox-target]')] : [];
+  const sandboxClicksEl = sandboxModal?.querySelector('[data-sandbox-clicks]');
+  const sandboxScrollEl = sandboxModal?.querySelector('[data-sandbox-scroll]');
+
+  if (sandboxOpenBtn && sandboxModal && typeof RTCPeerConnection === 'function') {
+    let sbPc = null;
+    let sbPollTimer = null;
+    let sbIceTimer = null;
+    let sbSession = 0;
+    let sbX = 140;
+    let sbY = 78;
+    let sbClicks = 0;
+
+    const setSandboxStatus = (text, live = false) => {
+      if (!sandboxStatusEl) return;
+      sandboxStatusEl.textContent = text;
+      sandboxStatusEl.classList.toggle('is-live', live);
+    };
+
+    const placeSandboxCursor = () => {
+      if (!sandboxCursorEl || !sandboxDesk) return;
+      const dr = sandboxDesk.getBoundingClientRect();
+      if (dr.width && dr.height) {
+        sbX = utils.clamp(sbX, 12, dr.width - 18);
+        sbY = utils.clamp(sbY, 44, dr.height - 18);
+      }
+      sandboxCursorEl.style.transform = `translate3d(${sbX.toFixed(1)}px, ${sbY.toFixed(1)}px, 0)`;
+      if (!dr.width) return;
+      const absX = dr.left + sbX;
+      const absY = dr.top + sbY;
+      for (const el of sandboxTargets) {
+        const r = el.getBoundingClientRect();
+        el.classList.toggle('is-hover', absX >= r.left && absX <= r.right && absY >= r.top && absY <= r.bottom);
+      }
+    };
+
+    const triggerSandboxTarget = (el) => {
+      if (!el) return;
+      pulseTap(el);
+      if (el.dataset.sandboxTarget === '1') {
+        sbClicks++;
+        if (sandboxClicksEl) sandboxClicksEl.textContent = String(sbClicks);
+      } else {
+        el.classList.toggle('is-alt');
+      }
+    };
+    sandboxTargets.forEach((el) => el.addEventListener('click', () => triggerSandboxTarget(el)));
+
+    const teardownSandbox = () => {
+      sbSession++;
+      clearInterval(sbPollTimer);
+      clearTimeout(sbIceTimer);
+      sbPollTimer = null;
+      sbIceTimer = null;
+      if (sbPc) {
+        try { sbPc.close(); } catch { /* noop */ }
+        sbPc = null;
+      }
+    };
+
+    const gatherComplete = (pc, maxMs = 2400) => new Promise((resolve) => {
+      if (pc.iceGatheringState === 'complete') { resolve(); return; }
+      const done = () => { clearTimeout(t); pc.removeEventListener('icegatheringstatechange', onState); resolve(); };
+      const onState = () => { if (pc.iceGatheringState === 'complete') done(); };
+      const t = setTimeout(done, maxMs);
+      pc.addEventListener('icegatheringstatechange', onState);
+    });
+
+    const startSandboxSession = async () => {
+      teardownSandbox();
+      const mySession = ++sbSession;
+      setSandboxStatus('Generating QR code…', false);
+      if (sandboxNoteEl) sandboxNoteEl.textContent = 'Point your iPhone or Android camera at the code to open the local touch pad.';
+
+      const buf = new Uint8Array(16);
+      crypto.getRandomValues(buf);
+      const token = [...buf].map((b) => b.toString(16).padStart(2, '0')).join('');
+      const url = `${location.origin}/try/#${token}`;
+      if (sandboxQrEl) renderQR(sandboxQrEl, url);
+
+      try {
+        const pc = new RTCPeerConnection({ iceServers: [] });
+        sbPc = pc;
+        const dc = pc.createDataChannel('handspan', { ordered: true });
+        dc.addEventListener('open', () => {
+          if (mySession !== sbSession) return;
+          clearTimeout(sbIceTimer);
+          setSandboxStatus('Phone connected · Local Wi-Fi', true);
+          if (sandboxNoteEl) sandboxNoteEl.textContent = 'Connected peer-to-peer on your Wi-Fi. Drag, tap, or scroll on your phone.';
+        });
+        dc.addEventListener('close', () => {
+          if (mySession !== sbSession) return;
+          setSandboxStatus('Phone disconnected', false);
+        });
+        dc.addEventListener('message', (ev) => {
+          if (mySession !== sbSession) return;
+          let msg;
+          try { msg = JSON.parse(String(ev.data || '')); } catch { return; }
+          if (msg.t === 'm') {
+            sbX += Number(msg.dx || 0) * 1.45;
+            sbY += Number(msg.dy || 0) * 1.45;
+            placeSandboxCursor();
+          } else if (msg.t === 'c' && sandboxDesk) {
+            const dr = sandboxDesk.getBoundingClientRect();
+            const absX = dr.left + sbX;
+            const absY = dr.top + sbY;
+            const hit = sandboxTargets.find((el) => {
+              const r = el.getBoundingClientRect();
+              return absX >= r.left && absX <= r.right && absY >= r.top && absY <= r.bottom;
+            });
+            triggerSandboxTarget(hit || sandboxTargets[0]);
+          } else if (msg.t === 's' && sandboxScrollEl) {
+            sandboxScrollEl.scrollTop += Number(msg.dy || 0) * 2.2;
+          }
+        });
+
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        await gatherComplete(pc);
+        if (mySession !== sbSession) return;
+
+        const res = await fetch('/api/sandbox/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token, role: 'offer', sdp: pc.localDescription?.sdp || '' })
+        });
+        if (!res.ok) {
+          setSandboxStatus('Pairing unavailable right now', false);
+          return;
+        }
+        setSandboxStatus('Scan QR on same Wi-Fi…', false);
+
+        const started = Date.now();
+        sbPollTimer = setInterval(async () => {
+          if (mySession !== sbSession) return;
+          if (Date.now() - started > 55000) {
+            clearInterval(sbPollTimer);
+            setSandboxStatus('QR expired — tap New QR code', false);
+            return;
+          }
+          try {
+            const ansRes = await fetch(`/api/sandbox/?token=${token}&role=answer`, { cache: 'no-store' });
+            if (ansRes.status !== 200) return;
+            const data = await ansRes.json();
+            if (!data?.sdp || mySession !== sbSession) return;
+            clearInterval(sbPollTimer);
+            setSandboxStatus('Connecting over local Wi-Fi…', false);
+            await pc.setRemoteDescription({ type: 'answer', sdp: data.sdp });
+            sbIceTimer = setTimeout(() => {
+              if (mySession !== sbSession || dc.readyState === 'open') return;
+              setSandboxStatus('Blocked by Wi-Fi isolation', false);
+              if (sandboxNoteEl) {
+                sandboxNoteEl.textContent = 'This Wi-Fi router blocks device-to-device packets. Use the interactive workbench above or install the beta app for direct Bluetooth.';
+              }
+            }, 6000);
+          } catch { /* retry next tick */ }
+        }, 1200);
+      } catch {
+        setSandboxStatus('Could not start local pairing', false);
+      }
+    };
+
+    sandboxOpenBtn.addEventListener('click', () => {
+      takeControl();
+      sandboxModal.showModal();
+      placeSandboxCursor();
+      startSandboxSession();
+    });
+    sandboxCloseBtn?.addEventListener('click', () => sandboxModal.close());
+    sandboxRefreshBtn?.addEventListener('click', () => startSandboxSession());
+    sandboxModal.addEventListener('close', teardownSandbox);
+    sandboxModal.addEventListener('click', (e) => {
+      if (e.target === sandboxModal) sandboxModal.close();
+    });
+
+    fetch('/api/sandbox/', { cache: 'no-store' })
+      .then((r) => {
+        if (r.status === 204) sandboxOpenBtn.hidden = false;
+      })
+      .catch(() => { /* keep hidden when unavailable */ });
+  }
+
   syncViews(false);
   syncTvView();
   syncPcReplyUI();
+  syncSonosView();
+  syncHeroGame('Drag sticks or press A / B / X / Y');
   renderKeysDoc();
   syncSlides();
   syncPlayBtn();
