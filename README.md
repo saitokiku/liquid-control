@@ -1,21 +1,21 @@
-# Handspan
+# Open Controller
 
-The website of Handspan, at https://www.handspan.io/ (served by Vercel; handspan.io forwards to it). Its first
+The website of Open Controller, at https://opencontroller.app/ (served by Vercel; opencontroller.app forwards to it). Its first
 address, https://saitokiku.github.io/liquid-control/, forwards there too: apps already installed open it.
 
-Handspan turns your iPhone and Apple Watch, or your Android phone, into the trackpad, keyboard and voice typing for
+Open Controller turns your iPhone and Apple Watch, or your Android phone, into the trackpad, keyboard and voice typing for
 the screens around you: free, with no ads and no account. This repository holds the site and, in its Releases, the
-downloads. The apps' source code is private. The site names the devices Handspan
+downloads. The apps' source code is private. The site names the devices Open Controller
 supports, plainly, and never says tested, certified, official or endorsed (the owner's decision 20).
 
-- Get it: https://www.handspan.io/get/
-- Hardware: https://www.handspan.io/stick/
+- Get it: https://opencontroller.app/get/
+- Hardware: https://opencontroller.app/stick/
 - Support and questions: https://github.com/saitokiku/liquid-control/issues/new/choose (issues are public)
 - Security problems: report them privately, as https://github.com/saitokiku/liquid-control/security/policy says
-- Privacy policy: https://www.handspan.io/privacy/
+- Privacy policy: https://opencontroller.app/privacy/
 
 The site is plain HTML and CSS with a few lines of JavaScript, served with no build step by Vercel at the root of
-handspan.io. It has no cookies and loads nothing from anywhere else. `assets/site.js` loads Vercel Web
+opencontroller.app. It has no cookies and loads nothing from anywhere else. `assets/site.js` loads Vercel Web
 Analytics from the site's own address (`/_vercel/insights/`, there once it's on in the Vercel project) to count visits. The `CNAME` file names the
 domain to GitHub Pages, which then forwards every `saitokiku.github.io/liquid-control/…` address to it: **don't
 delete that file, or rename this repository or its account**, because installed apps open those addresses for the
@@ -63,4 +63,4 @@ until their rows have passed. `assets/vendor/esptool-js-0.7.1.mjs` is Espressif'
 published by hand: the files from a tagged run of the Stick firmware workflow go in `flash/firmware/<version>/`, and
 `flash/firmware/manifest.json` names each one's file, size and SHA-256.
 
-© 2026 Handspan
+© 2026 Open Controller

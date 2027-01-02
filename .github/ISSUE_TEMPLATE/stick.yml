@@ -1,5 +1,5 @@
 name: Get notified about the Stick
-description: Hear when there's news about the Handspan Stick, the USB receiver for computers that can't pair over Bluetooth.
+description: Hear when there's news about the Open Controller Relay, the USB receiver for computers that can't pair over Bluetooth.
 title: "Stick: notify me"
 labels: ["stick"]
 body:
@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         **Issues are public. Don't include passwords, emails or anything personal.**
-        Pre-orders of the Stick are paused: none is sold or delivered before it completes FCC equipment authorization, and [Get it](https://www.handspan.io/get/#stick) has the details. This form doesn't order one. Submit it and GitHub will notify you when this issue gets the news. Your GitHub name is public here, and we ask for no email.
+        Pre-orders of the Stick are paused: none is sold or delivered before it completes FCC equipment authorization, and [Get it](https://opencontroller.app/get/#stick) has the details. This form doesn't order one. Submit it and GitHub will notify you when this issue gets the news. Your GitHub name is public here, and we ask for no email.
   - type: dropdown
     id: computer
     attributes:

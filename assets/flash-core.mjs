@@ -17,8 +17,8 @@ export const STATUS = {
   connecting: "Connecting to the board…",
   erasing: "Erasing the board. This takes about half a minute.",
   installing: (n) => `Installing… ${n}%`,
-  doneFresh: "Done. Unplug the board and plug it back in: it starts as a Handspan Stick. Then in Handspan, tap + and " +
-    "add a Handspan Stick.",
+  doneFresh: "Done. Unplug the board and plug it back in: it starts as a Handspan Stick. Then in Open Controller, tap + and " +
+    "add an Open Controller Relay.",
   doneUpdate: "Done. Unplug the Stick and plug it back in. Its pairings are still there.",
 };
 
@@ -29,7 +29,7 @@ export const ERRORS = {
   inUse: "Another tab or app is using the board. Close it, then try again.",
   noAnswer: "The board didn’t answer. Unplug it, hold BOOT while you plug it back in, and try again. Another USB port " +
     "or cable can help.",
-  wrongChip: "This board isn’t an ESP32-S3, so Handspan can’t run on it. Nothing was written.",
+  wrongChip: "This board isn’t an ESP32-S3, so Open Controller can’t run on it. Nothing was written.",
   badDownload: "The firmware didn’t arrive whole, so nothing was written. Reload the page and try again.",
   stopped: "Installing stopped part way. The board isn’t harmed: unplug it, hold BOOT while you plug it back in, and " +
     "start again.",

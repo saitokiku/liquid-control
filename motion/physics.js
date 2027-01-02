@@ -1,4 +1,4 @@
-// Handspan shared Anime.js v4.5.0 physics, optical signal, and accessibility primitives.
+// Open Controller shared Anime.js v4.5.0 physics, optical signal, and accessibility primitives.
 // Strictly uses canonical v4.5.0 `spring()` (never deprecated `createSpring()`),
 // GPU-only properties (transform, opacity, SVG stroke-dashoffset), zero external URLs.
 
@@ -391,7 +391,7 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
     }
 
     const src = `${assetPrefix}stick-${c.id}.webp`;
-    const alt = `Handspan Relay in ${c.name}, rendered from our design files, showing pairing code 472 913 on its small screen`;
+    const alt = `Open Controller Relay in ${c.name}, rendered from our design files, showing pairing code 472 913 on its small screen`;
 
     if (changed) {
       crossfade(src, alt, { scaleFrom: 0.986, crossDissolve: wasAll });
@@ -428,7 +428,7 @@ export function initStickColorStudio(root, { assetPrefix = 'assets/' } = {}) {
       btn.tabIndex = i === currentIdx ? 0 : -1;
     });
     const src = allBtn.dataset.allSrc || `${assetPrefix}stick-row.webp`;
-    const alt = 'All ten colors of Handspan Relay lined up side by side, rendered from our design files';
+    const alt = 'All ten colors of Open Controller Relay lined up side by side, rendered from our design files';
     crossfade(src, alt, { scaleFrom: 0.986, crossDissolve: true });
     setLabelText('Full lineup', true);
   }

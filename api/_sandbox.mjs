@@ -41,7 +41,7 @@ export async function sandboxGet(request, store, now = new Date()) {
 export async function sandboxPost(request, store, now = new Date()) {
   const host = originHost(request.headers.get("origin"));
   if (!host || host !== new URL(request.url).host) {
-    return say(403, { error: "Open handspan.io and try again." });
+    return say(403, { error: "Open opencontroller.app and try again." });
   }
   const lenHeader = request.headers.get("content-length");
   if (lenHeader !== null && (!/^\d+$/.test(lenHeader) || Number(lenHeader) > MAX_BODY_BYTES)) {

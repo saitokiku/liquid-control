@@ -1,22 +1,22 @@
-# Handspan
+# Open Controller
 
-> One local remote app for your TV, Mac, Windows PC, Linux desktop, speakers, projectors, Home Assistant, Apple Watch, and planned USB-C Handspan Relay (a compact USB stick that works as a local relay to send your phone's cues). Free beta, no account, no ads, no tracking, and zero Handspan cloud servers.
+> One local remote app for your TV, Mac, Windows PC, Linux desktop, speakers, projectors, Home Assistant, Apple Watch, and planned USB-C Open Controller Relay (a compact USB stick that works as a local relay to send your phone's cues). Free beta, no account, no ads, no tracking, and zero Open Controller cloud servers.
 
-## What Handspan Does
+## What Open Controller Does
 - **TV, Speaker, Projector & Smart Home Control**: Controls Roku, Google TV, Android TV, LG, Samsung, Fire TV (Android), Apple TV (Bluetooth keyboard), Sonos, Google Cast speakers, Wi-Fi projectors (launch version), and Home Assistant over your local network or Bluetooth, including full-speed phone keyboard typing for TV search.
 - **Trackpad, Keyboard & Glance**: Works as a Bluetooth trackpad and keyboard for Mac, Windows, and Linux with nothing to install on the computer to start. With the optional desktop helper (coming with the launch version), Glance magnifies around the cursor on your phone screen, alongside full-screen viewing, finger signing, clipboard sync, file drops, and remote viewing over your own private VPN.
 - **On-Device Voice & Code Words**: Speech recognition runs on your phone. Spoken code words map harmless words to saved text, shortcuts, or Keychain-protected secrets unlocked with Face ID, Touch ID, or screen lock.
 - **Agent Keys & Slides**: One-tap shortcut grids for coding agents such as Claude Code and terminal workflows, plus a gyroscope slide presenter pointer.
 - **Game Controller & Clip-On Passthrough**: Six touch game pads over Bluetooth with nothing installed, or clip-on controller passthrough (such as Razer Kishi) sent over Bluetooth or Relay, with local game streaming and secondary Info Deck planned for the launch desktop helper.
-- **Privacy First**: Zero accounts, zero ads, zero app analytics, and zero Handspan servers. Input goes straight from your phone or watch to the device you chose—encrypted over Bluetooth, desktop helpers, Relay, and modern TVs, with plain local Wi-Fi devices (Roku, Sonos, projectors, and older TVs) blocked from receiving saved passwords or secret code words.
+- **Privacy First**: Zero accounts, zero ads, zero app analytics, and zero Open Controller servers. Input goes straight from your phone or watch to the device you chose—encrypted over Bluetooth, desktop helpers, Relay, and modern TVs, with plain local Wi-Fi devices (Roku, Sonos, projectors, and older TVs) blocked from receiving saved passwords or secret code words.
 
 ## Primary Pages
-- [Home](https://www.handspan.io/): Interactive live feature workbench, full feature showcase, compatibility matrix, and privacy overview.
-- [Get beta](https://www.handspan.io/get/): Free beta install links (iPhone & Apple Watch via TestFlight; Android via GitHub Releases) and pairing steps.
-- [The Relay](https://www.handspan.io/relay/): Planned USB-C/USB-A stick that works as a local relay to send your phone's cues, with four infrared lights for waking switched-off TVs and controlling computers from BIOS/startup screens. This device has not been authorized as required by the rules of the Federal Communications Commission and is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
-- [Beta Relay firmware](https://www.handspan.io/relay/beta/): Developer firmware documentation for Waveshare ESP32-S3-GEEK and LilyGO T-Dongle-S3 boards.
-- [Support](https://www.handspan.io/support/): Pairing guides for Mac, Windows 11, Linux, smart TVs, Bluetooth controllers, and issue reporting.
-- [Privacy policy](https://www.handspan.io/privacy/): Complete protocol-by-protocol data flow and encryption documentation.
+- [Home](https://opencontroller.app/): Interactive live feature workbench, full feature showcase, compatibility matrix, and privacy overview.
+- [Get beta](https://opencontroller.app/get/): Free beta install links (iPhone & Apple Watch via TestFlight; Android via GitHub Releases) and pairing steps.
+- [The Relay](https://opencontroller.app/relay/): Planned USB-C/USB-A stick that works as a local relay to send your phone's cues, with four infrared lights for waking switched-off TVs and controlling computers from BIOS/startup screens. This device has not been authorized as required by the rules of the Federal Communications Commission and is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+- [Beta Relay firmware](https://opencontroller.app/relay/beta/): Developer firmware documentation for Waveshare ESP32-S3-GEEK and LilyGO T-Dongle-S3 boards.
+- [Support](https://opencontroller.app/support/): Pairing guides for Mac, Windows 11, Linux, smart TVs, Bluetooth controllers, and issue reporting.
+- [Privacy policy](https://opencontroller.app/privacy/): Complete protocol-by-protocol data flow and encryption documentation.
 
 ## Platforms & Availability
 - **Phone & Watch**: iPhone (iOS 17+), Apple Watch (watchOS 10+), Android (Android 12+, 64-bit ARM).

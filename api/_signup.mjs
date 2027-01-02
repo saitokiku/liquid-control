@@ -13,7 +13,7 @@ const originHost = (raw) => {
 
 export async function signup(request, store, now = new Date()) {
   const host = originHost(request.headers.get("origin"));
-  if (!host || host !== new URL(request.url).host) return say(403, { error: "Open handspan.io and try again." });
+  if (!host || host !== new URL(request.url).host) return say(403, { error: "Open opencontroller.app and try again." });
   const lenHeader = request.headers.get("content-length");
   if (lenHeader !== null && (!/^\d+$/.test(lenHeader) || Number(lenHeader) > 2000)) {
     return say(413, { error: "That is too long." });

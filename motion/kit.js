@@ -1,4 +1,4 @@
-// Handspan shared motion kit — built directly from motion/motion.js.
+// Open Controller shared motion kit — built directly from motion/motion.js.
 // Provides the responsive stage (wide 16:9 desktop, tall screen-above-phone mobile < 700 px),
 // exact 353 x 737 true-shaped phone (150.0 x 71.9 mm, never stretched), Retina dot-wave canvas,
 // IntersectionObserver start/stop, 44 px Pause/Play/Replay button, and prefers-reduced-motion support.

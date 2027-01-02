@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.handspan.io/</loc>
+    <loc>https://opencontroller.app/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://www.handspan.io/get/</loc>
+    <loc>https://opencontroller.app/get/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://www.handspan.io/relay/</loc>
+    <loc>https://opencontroller.app/relay/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://www.handspan.io/relay/beta/</loc>
+    <loc>https://opencontroller.app/relay/beta/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://www.handspan.io/support/</loc>
+    <loc>https://opencontroller.app/support/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://www.handspan.io/privacy/</loc>
+    <loc>https://opencontroller.app/privacy/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

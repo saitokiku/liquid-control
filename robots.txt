@@ -1,4 +1,4 @@
-# Handspan (https://www.handspan.io/)
+# Open Controller (https://opencontroller.app/)
 # Public documentation and product site: search engines and AI assistants are welcome.
 
 User-agent: *
@@ -31,4 +31,4 @@ User-agent: Applebot
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://www.handspan.io/sitemap.xml
+Sitemap: https://opencontroller.app/sitemap.xml

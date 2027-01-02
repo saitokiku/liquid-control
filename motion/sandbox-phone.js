@@ -1,4 +1,4 @@
-// Handspan mobile local-Wi-Fi WebRTC touchpad client (/try/#<token>).
+// Open Controller mobile local-Wi-Fi WebRTC touchpad client (/try/#<token>).
 // Connects peer-to-peer with iceServers: [] so pointer & click events stay strictly on local Wi-Fi.
 
 const TOKEN_RE = /^[a-f0-9]{24,48}$/;
@@ -21,7 +21,7 @@ function initPhoneSandbox() {
 
   const token = (location.hash || '').replace(/^#/, '').trim();
   if (!TOKEN_RE.test(token)) {
-    setStatus('Open handspan.io on your computer and tap "Try on your phone" to scan a live QR code.');
+    setStatus('Open opencontroller.app on your computer and tap "Try on your phone" to scan a live QR code.');
     return;
   }
 

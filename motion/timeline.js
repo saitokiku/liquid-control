@@ -1,4 +1,4 @@
-// Handspan's own small timeline engine (createTimeline, stagger, spring).
+// Open Controller's own small timeline engine (createTimeline, stagger, spring).
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const NUM_RE = /-?\d*\.?\d+(?:e[-+]?\d+)?/gi;
 const UNIT_RE = /^(-?\d*\.?\d+(?:e[-+]?\d+)?)([a-z%]*)$/i;

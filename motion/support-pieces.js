@@ -1,4 +1,4 @@
-// Handspan Support (S1, S2) and Privacy (P1) visual pieces built on motion/kit.js.
+// Open Controller Support (S1, S2) and Privacy (P1) visual pieces built on motion/kit.js.
 
 import { mountStage, phoneShell, screenImg, TINT } from './kit.js';
 
@@ -8,7 +8,7 @@ const A = '../assets/';
 function initSupportPair(el) {
   const LEN = 4400;
   mountStage(el, {
-    label: 'Choose Mac or Windows PC in Add a device, pick Handspan 3F2A in Bluetooth settings, then press Caps Lock on Mac or open Advanced discovery on Windows.',
+    label: 'Choose Mac or Windows PC in Add a device, pick Open Controller 3F2A in Bluetooth settings, then press Caps Lock on Mac or open Advanced discovery on Windows.',
     stillAt: 1700,
     wideW: 1600,
     wideH: 840,
@@ -24,7 +24,7 @@ function initSupportPair(el) {
           <div class="m-abs m-bt-panel">
             <div class="m-bt-head"><strong>Bluetooth</strong><span>Nearby devices</span></div>
             <div class="m-bt-row is-pick">
-              <span class="m-bt-name">Handspan 3F2A</span>
+              <span class="m-bt-name">Open Controller 3F2A</span>
               <span class="m-bt-btn">Connect</span>
             </div>
             <div class="m-bt-tips">
@@ -94,7 +94,7 @@ function initSupportController(el) {
             <div class="m-bt-head"><strong>Work PC Bluetooth</strong><span>Game pad ready</span></div>
             <div class="m-step-list">
               <div class="m-step-item" data-st="1"><b>1</b><span>Turn on Controller over Bluetooth</span></div>
-              <div class="m-step-item" data-st="2"><b>2</b><span>Forget old Handspan pairing on PC</span></div>
+              <div class="m-step-item" data-st="2"><b>2</b><span>Forget old Open Controller pairing on PC</span></div>
               <div class="m-step-item" data-st="3"><b>3</b><span>Pair again to see game controller</span></div>
             </div>
             <div class="m-kb-inset"><strong>Mac or iPad:</strong> choose the Keyboard pad (WASD and arrows)</div>

@@ -1,4 +1,4 @@
-// Handspan Home & Get interactive physics module (Anime.js v4.5.0).
+// Open Controller Home & Get interactive physics module (Anime.js v4.5.0).
 // Powers all signature set-pieces with calm Dieter Rams / Braun monochrome physics:
 // 1. Hero Kinetic Workbench (#try): single monochrome Flow Bar, 1.5px progress rail, looping 5-beat Live Convenience Flow + instant human takeover.
 // 2. TBWA Six Remotes Collapse (#collapse): centered viewport 950ms hold -> smooth collapse into Phone + 49mm Apple Watch + hover previews.
@@ -3362,7 +3362,7 @@ function initTryWorkbench(root) {
 
 // =============================================================================
 // SET-PIECE 2: TBWA "Six Remotes Collapse Into One Glass" (#collapse)
-// Interactive hover/click silhouettes preview real Handspan screens + normal-flow onScroll convergence.
+// Interactive hover/click silhouettes preview real Open Controller screens + normal-flow onScroll convergence.
 // =============================================================================
 function initCollapseStage(root) {
   const svgEl = root.querySelector('svg');
@@ -3378,7 +3378,7 @@ function initCollapseStage(root) {
   const coreWatch = core.querySelector('[data-collapse-watch], .collapse-watch');
   const guides = [...svgEl.querySelectorAll('.c-guide, .collapse-guide')];
 
-  const defaultCaption = captionEl?.textContent.trim() || 'Your living room collects a TV clicker, trackpad, desk keyboard, slide pointer, game pad, and shortcut deck. Hover or tap any device above to preview its Handspan surface.';
+  const defaultCaption = captionEl?.textContent.trim() || 'Your living room collects a TV clicker, trackpad, desk keyboard, slide pointer, game pad, and shortcut deck. Hover or tap any device above to preview its Open Controller surface.';
   let activeSurfaceIdx = 0;
   let userSelectedSurface = false;
   let userInteracted = false;
