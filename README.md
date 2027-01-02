@@ -1,6 +1,6 @@
 # Open Controller
 
-The website of Open Controller, at https://opencontroller.app/ (served by Vercel; opencontroller.app forwards to it). Its first
+The website of Open Controller, at https://opencontroller.app/ (served by Vercel; handspan.io, its earlier address, forwards to it page by page). Its first
 address, https://saitokiku.github.io/liquid-control/, forwards there too: apps already installed open it.
 
 Open Controller turns your iPhone and Apple Watch, or your Android phone, into the trackpad, keyboard and voice typing for
@@ -9,7 +9,7 @@ downloads. The apps' source code is private. The site names the devices Open Con
 supports, plainly, and never says tested, certified, official or endorsed (the owner's decision 20).
 
 - Get it: https://opencontroller.app/get/
-- Hardware: https://opencontroller.app/stick/
+- Hardware: https://opencontroller.app/relay/
 - Support and questions: https://github.com/saitokiku/liquid-control/issues/new/choose (issues are public)
 - Security problems: report them privately, as https://github.com/saitokiku/liquid-control/security/policy says
 - Privacy policy: https://opencontroller.app/privacy/
